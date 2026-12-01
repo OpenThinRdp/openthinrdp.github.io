@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"OpenThinRDP changelog","item":"https://openthinrdp.github.io/changelog.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
- "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.3.8","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.3.12","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
@@ -36,8 +36,8 @@
   <div class="wrap nav-in">
     <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.7">Download 0.3.8</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.7">Download 0.3.8</a></nav></details>
+    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.7">Download 0.3.12</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.7">Download 0.3.12</a></nav></details>
   </div>
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <span>OpenThinRDP changelog</span></nav></div>
@@ -47,6 +47,56 @@
 the start of an entry, and in the file MAJOR of the repository) changes how a session connects or runs: a device
 with a management folder installs it only once the manager released it, one without asks on its screen.
 Downloads and signed update packages: <a href="https://github.com/OpenThinRdp/openthinrdp/releases">releases</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">0.3.12 (2026-11-30)</h2><a id="0312-2026-11-30" class="anchor" aria-label="Permalink: 0.3.12 (2026-11-30)" href="#0312-2026-11-30"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>No more crackling from USB speakers.</strong> Since 0.3.10 the sound of the session went to a USB speaker through the
+mixing layer of ALSA (dmix), which on these devices crackled every second or two. It now goes straight to the
+card, with the format converted as needed and the volume control FreeRDP needs.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">0.3.11 (2026-11-30)</h2><a id="0311-2026-11-30" class="anchor" aria-label="Permalink: 0.3.11 (2026-11-30)" href="#0311-2026-11-30"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Security: system files owned by the kiosk account</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/issues/239">#239</a>).
+Recent ISOs (0.3.7 certainly) were built from a cache of the Debian base system that had been copied by a normal
+user: about 8700 files of <code>/etc</code>, <code>/usr</code> and <code>/var</code> (<code>/etc/crontab</code>, <code>/etc/nsswitch.conf</code>, programs in <code>/usr/bin</code>...)
+belonged to uid 1000, which on the device is the kiosk account. Someone who got a shell as the kiosk could have
+changed what root runs. The update gives every such file back to root, sets again the special owners and modes
+of the base system (<code>su</code>, <code>passwd</code>, <code>mount</code>, <code>unix_chkpwd</code>...) and writes how many it fixed in <code>events.log</code>; cron
+works again (it ignored <code>/etc/crontab</code>). The build now remakes such a cache and refuses an image with files of a
+user account outside <code>/home</code>. <strong>Devices installed from an ISO should update now.</strong>
+</li>
+<li>
+<strong>Remote assistance: a blue frame around the screen, and the notice can be hidden</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/4">Discussions #4</a>).
+While an administrator can see the screen, a thin blue frame now runs around every monitor, above the session,
+without catching any click. The notice in the corner has a <em>Hide</em> button, so it no longer covers what the user
+needs: the frame stays until the remote screen ends, so the user always knows someone can see it. If the screen
+of the device restarts during the assistance, notice and frame come back.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">0.3.10 (2026-11-30)</h2><a id="0310-2026-11-30" class="anchor" aria-label="Permalink: 0.3.10 (2026-11-30)" href="#0310-2026-11-30"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>USB speakers play again</strong> (headsets, speakerphones like the Jabra SPEAK 510). The session sent its sound to the
+USB device under a name FreeRDP could not open the volume control of, and then gave up the sound entirely: the
+microphone worked, the speaker stayed silent. Nothing to do: the device uses the new name with this update.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">0.3.9 (2026-11-30)</h2><a id="039-2026-11-30" class="anchor" aria-label="Permalink: 0.3.9 (2026-11-30)" href="#039-2026-11-30"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Security: Connect after a session asks the password again</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/issues/240">#240</a>).
+When someone signed out of Windows or disconnected, <em>Connect</em> on the end-of-session screen opened the session again
+with the password still in memory: the next person at the device could get into it without knowing the password.
+Now <em>Connect</em> goes back to the sign-in screen with the name filled in, and the password is typed again. A session
+that drops because of the network still comes back by itself, and a device with <code>REMEMBER_PASSWORD=on</code> still
+connects its default user without asking, as at power on.</li>
+<li>
+<strong>Shut down works also while the manager is connected</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/issues/239">#239</a>).
+With an SSH session open (remote screen, a command from the manager), Shut down and Restart on the screen were
+refused by the system and the device stayed on with the logo. The kiosk may now always switch the device off or
+restart it, and a refusal of any kind is written in <code>events.log</code>.</li>
+<li>
+<code>events.log</code> names the USB speaker used by the session (<code>speaker: USB (...)</code>), as it already did for the microphone.</li>
+</ul>
 <div class="markdown-heading"><h2 class="heading-element">0.3.8 (2026-11-28)</h2><a id="038-2026-11-28" class="anchor" aria-label="Permalink: 0.3.8 (2026-11-28)" href="#038-2026-11-28"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
@@ -1349,7 +1399,7 @@ installation.</li>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.3.8.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.3.12.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

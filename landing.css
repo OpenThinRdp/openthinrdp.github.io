@@ -155,8 +155,9 @@ tr:last-child td { border-bottom: 0; }
 @media (max-width: 480px) { .nav .btn-sm { display: none; } .menu { margin-left: auto; } }
 
 /* footer in columns */
-.foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.foot-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
 .foot-cols nav { display: flex; flex-direction: column; gap: 8px; }
+.foot-cols a { overflow-wrap: anywhere; }
 .foot-cols b { color: var(--text); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
 @media (max-width: 960px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
 

@@ -1,6 +1,6 @@
 # OpenThinRDP: the documentation in one file
 
-Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.3.15, built 2026-12-04. Every section below is one file of the repository.
+Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.3.16, built 2026-12-04. Every section below is one file of the repository.
 
 
 ---
@@ -164,6 +164,13 @@ and more languages. Running Citrix or Omnissa Horizon, or a model we should add?
 The most useful contribution is simple: run it on your hardware and tell us what happened, in the
 [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions) or an issue. Code, translations and how the
 repository is laid out: [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: privately, see [SECURITY.md](SECURITY.md).
+
+## Contact
+
+- Questions, ideas and test reports: the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).
+- Something that does not work: an [issue](https://github.com/OpenThinRdp/openthinrdp/issues).
+- Anything else, or what you would rather not write in public: [openthinrdp@gmail.com](mailto:openthinrdp@gmail.com).
+  Security problems: see [SECURITY.md](SECURITY.md).
 
 ## License
 
@@ -497,7 +504,7 @@ on from the first start, with `TRANSPORT=tcp` one setting away.
 - **Power schedule and Wake-on-LAN**, screen always on, monitors switched on late handled.
 - **Web button**: a web app, free browsing, or a full screen kiosk page, in the browser you choose (installed only when a web page is turned on)
   ([screens that only show a web page](#screens-that-only-show-a-web-page)).
-- English, Italian and Dutch interface; more languages are one file each.
+- English, German, French, Italian, Dutch and Chinese interface; more languages are one file each.
 
 <p align="center">
 <img src="screenshots/connecting.png" alt="Desktop start with the real steps" width="32%">
@@ -2932,7 +2939,7 @@ how it goes in the [Discussions](https://github.com/OpenThinRdp/openthinrdp/disc
 
 | Key | Default | Meaning |
 |---|---|---|
-| `LANGUAGE` | `en` | `en`, `it`, `nl`, `zh` (Simplified Chinese; any file in `/opt/openthinrdp/lang/`). A translation that misses a string falls back to English. The Chinese font is in every image (`fonts-wqy-microhei`) |
+| `LANGUAGE` | `en` | `en`, `de`, `fr`, `it`, `nl`, `zh` (Simplified Chinese; any file in `/opt/openthinrdp/lang/`). A translation that misses a string falls back to English. The Chinese font is in every image (`fonts-wqy-microhei`) |
 | `KEYBOARD` | `us` | X11 layout, e.g. `us`, `it`, `de`, `cn`. `cn` is a US keyboard with Chinese labels (the Chinese input method runs inside the Windows session). The text installer always gets `us` as its console keymap |
 | `TITLE` | `Remote desktop` | window titles |
 | `LOGO` | `/opt/openthinrdp/branding/logo.png` | logo in the dialogs. A logo in the management folder wins, see [management.md](management.md#logo-and-background-picture) |

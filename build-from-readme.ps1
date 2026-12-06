@@ -67,6 +67,9 @@ $site_pages = @(
   @{ Doc = 'docs/udp.md'; Url = 'udp.html'; Lang = 'en'
      Title = "Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux $dash OpenThinRDP"
      Desc = 'Remote Desktop laggy or freezing on Wi-Fi, a VPN or a busy line? RDP over UDP on Linux with FreeRDP:the UDP transport (MS-RDPEUDP, pull request 13608) built and shipped by OpenThinRDP, what travels over UDP, the fixes we found and the measurements with packet loss against TCP.' }
+  @{ Doc = 'docs/post-quantum.md'; Url = 'post-quantum.html'; Lang = 'en'
+     Title = "Post-quantum Remote Desktop: ML-KEM and ML-DSA in a thin client $dash OpenThinRDP"
+     Desc = 'What OpenThinRDP protects against quantum computers today: hybrid X25519MLKEM768 TLS for the RDP session to Windows 11 and Windows Server 2025, post-quantum SSH for the management, a WireGuard pre-shared key, ML-DSA-65 signatures on every update. Measured on real desktops, and how to turn it on.' }
   @{ Doc = 'docs/guides/replace-dell-thinos.md'; Url = 'replace-dell-thinos.html'; Lang = 'en'
      Title = "Replacing Dell ThinOS with OpenThinRDP $dash Wyse and OptiPlex thin clients"
      Desc = 'How to replace Dell ThinOS on Dell OptiPlex Thin Clients and Wyse thin clients with OpenThinRDP for Windows Remote Desktop: settings to copy, firmware settings, trying it live, installing, managing many devices without Wyse Management Suite.' }
@@ -179,7 +182,7 @@ $byUrl = @{}; foreach ($p in $site_pages) { $byUrl[$p.Url] = $p }
 $fullDocs = 'README.md', 'docs/guides.md', 'docs/guides/business.md', 'docs/guides/home.md', 'docs/features.md', 'docs/guides/getting-started.md', 'docs/faq.md', 'docs/alternatives.md', 'docs/hardware.md', 'docs/status.md', 'docs/manager.md',
   'docs/guides/replace-dell-thinos.md', 'docs/guides/old-pc-thin-client.md', 'docs/guides/used-thin-client.md', 'docs/guides/windows-10-end-of-support.md',
   'docs/guides/linux-rdp-client.md', 'docs/guides/raspberry-pi-thin-client.md','docs/guides/proxmox-vmware-thin-client.md', 'docs/configuration.md', 'docs/management.md',
-  'docs/udp.md', 'docs/security.md', 'docs/privacy.md', 'docs/maturity.md'
+  'docs/udp.md', 'docs/post-quantum.md', 'docs/security.md', 'docs/privacy.md', 'docs/maturity.md'
 # the texts of the page around the document
 $ui = @{
   en = @{ Download = "Download $ver"; Manager = 'Manager'; Hardware = 'Hardware'; Compare = 'Compare'; Faq = 'FAQ'; FaqUrl = 'faq.html'; Changelog = 'Changelog'

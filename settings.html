@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openthinrdp.github.io/guides.html"},{"@type":"ListItem","position":3,"name":"Every OpenThinRDP setting","item":"https://openthinrdp.github.io/settings.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
- "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.3.16","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.0","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
@@ -36,8 +36,8 @@
   <div class="wrap nav-in">
     <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.3.16</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.3.16</a></nav></details>
+    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a></nav></details>
   </div>
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.github.io/guides.html">Guides</a> <span>&#8250;</span> <span>Every OpenThinRDP setting</span></nav></div>
@@ -96,6 +96,33 @@ settings, manager); invalid central settings are refused as a whole and the prev
 <td><code>DEFAULT_USER</code></td>
 <td></td>
 <td>user name pre-filled in the sign-in form</td>
+</tr>
+<tr>
+<td><code>SETUP</code></td>
+<td></td>
+<td>
+<code>domain</code> = an Active Directory domain (brokers, collections, central management); <code>workgroup</code> = computers not in a domain (one PC or virtual machine): the settings show only what applies. Empty = guessed: <code>domain</code> when a domain, a collection, a fallback broker, 802.1X or a management folder is set, <code>workgroup</code> otherwise. Asked at the first start</td>
+</tr>
+<tr>
+<td><code>REMEMBER_PASSWORD</code></td>
+<td><code>off</code></td>
+<td>
+<code>on</code> = the password of <code>DEFAULT_USER</code> is remembered, kept like the other secrets of the device (sealed in the TPM when there is one); at power on the session opens by itself. A password Windows refuses is forgotten, and asked again</td>
+</tr>
+<tr>
+<td><code>CONNECTIONS</code></td>
+<td></td>
+<td>other computers to connect to, in a workgroup (names or addresses, optionally <code>:port</code>, separated by spaces): the sign-in screen then offers <code>BROKER</code> and these</td>
+</tr>
+<tr>
+<td><code>WAKE_MAC</code></td>
+<td></td>
+<td>wake the PC before connecting: its MAC address, learned by the device at the first connection when the PC is on the same network (or written here). Empty = never woken</td>
+</tr>
+<tr>
+<td><code>WAKE_WAIT</code></td>
+<td><code>120</code></td>
+<td>seconds to wait for the PC after the magic packet (10-600)</td>
 </tr>
 <tr>
 <td><code>TRANSPORT</code></td>
@@ -344,7 +371,7 @@ own input is used. A device listed in <code>USB_REDIRECT</code> is still passed 
 </tr>
 <tr>
 <td>
-<code>WIFI_SSID_2</code> .. <code>WIFI_SSID_4</code>, <code>WIFI_PSK_2</code> .. <code>WIFI_PSK_4</code>
+<code>WIFI_SSID_2</code>, <code>WIFI_SSID_3</code>, <code>WIFI_SSID_4</code>, <code>WIFI_PSK_2</code>, <code>WIFI_PSK_3</code>, <code>WIFI_PSK_4</code>
 </td>
 <td></td>
 <td>up to three more networks (WPA2-Personal) for every device, e.g. two buildings: their keys kept as <code>WIFI_PSK</code>. The device joins whichever is around, the strongest when more are, as well as the networks a user adds from its Wi-Fi page (up to 10, <em>Forget</em> there)</td>
@@ -672,6 +699,16 @@ how it goes in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussio
 </td>
 </tr>
 <tr>
+<td><code>DEVICE_GROUP</code></td>
+<td></td>
+<td>the group of a device whose file is not in a group folder (<code>config\groups\&lt;name&gt;\</code>); empty = the group named as the account of the management folder</td>
+</tr>
+<tr>
+<td><code>LIVE_PERSISTENCE</code></td>
+<td><code>on</code></td>
+<td>the live system on a USB stick keeps its settings and updates: at the first start a partition "persistence" is made in the free space of the stick (1 GiB at least). <code>off</code> = every start as new</td>
+</tr>
+<tr>
 <td><code>SECURITY_UPDATES</code></td>
 <td><code>on</code></td>
 <td>Debian security updates, never FreeRDP, never a reboot</td>
@@ -705,10 +742,16 @@ how it goes in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussio
 </td>
 </tr>
 <tr>
+<td><code>SIGN_PQ</code></td>
+<td><code>auto</code></td>
+<td>post-quantum signatures (ML-DSA-65) next to the OpenPGP ones of the updates and of the central configuration: <code>auto</code> = checked once the device has the post-quantum key of whoever signs, and required for good on a channel after its first good one; <code>required</code> = always required (a device without the key takes nothing). No <code>off</code>. See <a href="https://openthinrdp.github.io/management.html#post-quantum-signatures">management.md</a>
+</td>
+</tr>
+<tr>
 <td><code>CONFIG_SIGNED</code></td>
 <td><code>off</code></td>
 <td>
-<code>required</code> = the device takes the files of the management folder (<code>config</code>, the group and its own file, <code>authorized_keys</code>) only with the signature of the site key the manager writes next to each; a file without it, or a missing one, leaves the last good settings. Set it in a signed <code>common.conf</code>: once set, only a signed file switches it off. See <a href="https://openthinrdp.github.io/management.html#signed-configuration">management.md</a>
+<code>required</code> = the device takes the files of the management folder (<code>config</code>, the group and its own file, <code>authorized_keys</code>) only with the signature of the site key the manager writes next to each; a file without it, or a missing one, leaves the last good settings. Set it in a signed <code>common.conf</code>: once set, it stays on the device until a signed file switches it off (<a href="#the-signed-manifest">the signed manifest</a>). See <a href="https://openthinrdp.github.io/management.html#signed-configuration">management.md</a>
 </td>
 </tr>
 <tr>
@@ -717,6 +760,11 @@ how it goes in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussio
 <td>
 <code>latest</code> = the newest version published; a version (e.g. <code>0.2.0</code>) = exactly that one, also an older one (going back, FreeRDP included), and nothing newer until it changes. A pilot group: the current version in <code>common.conf</code>, <code>latest</code> for the pilot devices. Going back works to 0.2.0 or later. See <a href="https://openthinrdp.github.io/management.html#signed-updates">management.md</a>
 </td>
+</tr>
+<tr>
+<td><code>UPDATE_MAJOR</code></td>
+<td></td>
+<td>major updates (a change to how a session connects or runs) are installed only up to this version: the manager writes it after its second confirmation. Empty = none. A device without a management folder asks on its screen instead</td>
 </tr>
 <tr>
 <td><code>UPDATE_HOURS</code></td>
@@ -729,6 +777,12 @@ how it goes in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussio
 <td><code>off</code></td>
 <td>
 <code>on</code> = SSH for the <code>otradmin</code> account, key login only</td>
+</tr>
+<tr>
+<td><code>SSH_PQ_ONLY</code></td>
+<td><code>off</code></td>
+<td>
+<code>on</code> = SSH only with a post-quantum key exchange (<code>mlkem768x25519</code>, <code>sntrup761x25519</code>); the <code>ssh.exe</code> of Windows (OpenSSH 9.5) has none: turn it on only when the manager uses OpenSSH 10 (Settings &gt; Security shows it). Off, the device still agrees ML-KEM with every client that offers it</td>
 </tr>
 <tr>
 <td><code>REMOTE_SCREEN</code></td>
@@ -745,6 +799,22 @@ how it goes in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussio
 </tr>
 </tbody>
 </table>
+<div class="markdown-heading"><h3 class="heading-element">The signed manifest</h3><a id="the-signed-manifest" class="anchor" aria-label="Permalink: The signed manifest" href="#the-signed-manifest"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>With <code>CONFIG_SIGNED=required</code> the manager 1.2.0 also writes <code>config\MANIFEST.conf</code>, signed with the key of the site
+(<code>MANIFEST.conf.sig</code>): the list of the files of <code>config\</code> (settings, groups, jobs, SSH keys, CAs, languages,
+pictures) with the SHA-256 of each, a <code>SERIAL</code> that only grows, and <code>CONFIG_SIGNED</code> itself.</p>
+<ul>
+<li>A device takes a file of <code>config\</code> only if the manifest lists it with that SHA-256 (its own <code>.sig</code> is not needed
+then). A file the manifest does not list is not taken; a file it lists that is missing from the folder keeps its
+last copy (a folder copied in part); a file it leaves out, gone from the folder too, is removed.</li>
+<li>A manifest with a <code>SERIAL</code> lower than the one the device already took is not taken.</li>
+<li>A device that took a manifest once and finds no valid one takes nothing new from <code>config\</code>: it keeps its last good
+settings, SSH keys, CAs, languages and pictures, and says so in its events.</li>
+<li>Signing required is kept on the device: it goes off only with a valid manifest saying <code>CONFIG_SIGNED=off</code>, or,
+where no manifest was ever taken, a <code>common.conf</code> signed with the key of the site that says <code>CONFIG_SIGNED=off</code>.</li>
+<li>The per-file <code>.sig</code> stay, for devices that do not read the manifest yet; a device that never took a manifest
+checks them as before.</li>
+</ul>
 <div class="markdown-heading"><h2 class="heading-element">Web button and kiosk page</h2><a id="web-button-and-kiosk-page" class="anchor" aria-label="Permalink: Web button and kiosk page" href="#web-button-and-kiosk-page"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
@@ -760,6 +830,11 @@ how it goes in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussio
 <td><code>none</code></td>
 <td>
 <code>app</code> (only <code>WEB_URL</code> and <code>WEB_ALLOW</code>), <code>browser</code> (free browsing), <code>kiosk</code> (page full screen at power on)</td>
+</tr>
+<tr>
+<td><code>BROWSER</code></td>
+<td><code>chromium</code></td>
+<td>the browser of the web button and the kiosk page: <code>chromium</code> (in the image), <code>firefox</code> (Firefox ESR), <code>brave</code>, <code>chrome</code> or <code>edge</code> (Chrome and Edge on PCs only, not on a Raspberry Pi). Another than Chromium is installed only on the devices that choose it, and kept up to date with the security updates</td>
 </tr>
 <tr>
 <td><code>WEB_LABEL</code></td>
@@ -832,7 +907,7 @@ how it goes in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussio
 <td><code>LANGUAGE</code></td>
 <td><code>en</code></td>
 <td>
-<code>en</code>, <code>de</code>, <code>fr</code>, <code>it</code>, <code>nl</code>, <code>zh</code> (Simplified Chinese; any file in <code>/opt/openthinrdp/lang/</code>). A translation that misses a string falls back to English. The Chinese font is in every image (<code>fonts-wqy-microhei</code>)</td>
+<code>en</code>, <code>de</code>, <code>fr</code>, <code>it</code>, <code>nl</code>, <code>zh</code> (Simplified Chinese), or a language added in the management folder (see <a href="#languages">Languages</a>). A translation that misses a string falls back to English; a language with no file on the device (not there yet, or refused) gives English, and the rest of the settings is still applied. The Chinese font is in every image (<code>fonts-wqy-microhei</code>)</td>
 </tr>
 <tr>
 <td><code>KEYBOARD</code></td>
@@ -867,12 +942,77 @@ how it goes in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussio
 <tr>
 <td><code>SETTINGS_PIN_SHA256</code></td>
 <td></td>
-<td>protects the settings dialog. Set it from the manager, which stores <code>pbkdf2-sha256:&lt;iterations&gt;:&lt;salt&gt;:&lt;key&gt;</code> (salted PBKDF2-SHA256); by hand: <code>python3 -c 'import hashlib,os,sys; s=os.urandom(16); print("pbkdf2-sha256:600000:"+s.hex()+":"+hashlib.pbkdf2_hmac("sha256",sys.argv[1].encode(),s,600000).hex())' 123456</code>. The plain SHA-256 of 0.1.4 and earlier still works. Never shown in the status files</td>
+<td>protects the settings dialog. Set it from the manager, which stores <code>pbkdf2-sha256:&lt;iterations&gt;:&lt;salt&gt;:&lt;key&gt;</code> (salted PBKDF2-SHA256); by hand: <code>python3 -c 'import hashlib,os,sys; s=os.urandom(16); print("pbkdf2-sha256:600000:"+s.hex()+":"+hashlib.pbkdf2_hmac("sha256",sys.argv[1].encode(),s,600000).hex())' 123456</code>. The plain SHA-256 of 0.1.4 and earlier still works. Never shown in the status files. The device checks the PIN again when the settings, a Wi-Fi network or a Bluetooth device are saved from its screen; after 5 wrong PINs it waits a minute. With central settings, the keys the management folder sets, and the keys about management, updates, remote access, the PIN and network security, are not changed from the device screen</td>
 </tr>
 </tbody>
 </table>
 <p><code>HOSTNAME</code>, <code>DEFAULT_USER</code>, <code>NETMODE</code> and <code>IPADDR</code> identify a device: in central settings they are accepted
 only in <code>config\&lt;hostname&gt;.conf</code>, never in <code>config\common.conf</code>.</p>
+<div class="markdown-heading"><h3 class="heading-element">Languages</h3><a id="languages" class="anchor" aria-label="Permalink: Languages" href="#languages"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The texts of the device are in <code>/opt/openthinrdp/lang/&lt;code&gt;.sh</code>, one file per language, <code>en.sh</code> the base of all of
+them. A new language, or one you are translating, can be tried without building an image: put the file in
+<code>config\lang\&lt;code&gt;.sh</code> of the management folder (in the manager: <em>Settings &gt; The site &gt; Add a language for the
+devices</em>). Every device takes it at its next report, lists it in its settings as <em>not signed</em> and can use it with
+<code>LANGUAGE=&lt;code&gt;</code>. A file deleted from the folder goes from the devices too (not with <code>CONFIG_SIGNED=required</code>:
+there only a signed file changes the settings).</p>
+<p>A language file is read as text and never run. A file from the folder is taken only when it holds nothing but texts;
+otherwise it is refused whole, and the reason is in the events of the device (and in the manager):</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Refused with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The name: two lowercase letters, not <code>en</code>
+</td>
+<td><code>the name must be the two letters of the language, as pt.sh</code></td>
+</tr>
+<tr>
+<td>UTF-8, at most 128 KB, lines of at most 4096 bytes</td>
+<td>
+<code>not UTF-8 text</code>, <code>larger than 128 KB</code>, <code>line N is longer than 4096 bytes</code>
+</td>
+</tr>
+<tr>
+<td>Only <code>KEY="text"</code> lines (<code>L_...</code> or <code>V_...</code>), comments (<code>#</code>) and empty lines</td>
+<td><code>line N is not KEY="text" (looks like a command)</code></td>
+</tr>
+<tr>
+<td>No <code>$</code> and no backtick in a text</td>
+<td><code>line N: $ or ` (an attempt to run commands)</code></td>
+</tr>
+<tr>
+<td>A <code>"</code> inside a text written <code>\"</code>
+</td>
+<td><code>line N: a " not written as \" (the text would end there)</code></td>
+</tr>
+<tr>
+<td>No control characters (a tab is fine)</td>
+<td><code>line N: a control character</code></td>
+</tr>
+<tr>
+<td>Markup only <code>&lt;b&gt;</code>, <code>&lt;small&gt;</code>, <code>&lt;code&gt;</code>
+</td>
+<td><code>line N: markup &lt;x&gt; not allowed (only &lt;b&gt;, &lt;small&gt;, &lt;code&gt;)</code></td>
+</tr>
+<tr>
+<td>
+<code>L_LANG_NAME="..."</code>, the name of the language in itself</td>
+<td><code>the line L_LANG_NAME="..." with the name of the language is missing</code></td>
+</tr>
+</tbody>
+</table>
+<p>Not a reason to refuse it, said in the events: a key this version does not have is ignored (a translation made for
+another version), and a text whose <code>%s</code>/<code>%d</code> are not as many as in English stays English (a missing <code>%s</code> would show
+the wrong value). A language of the image (<code>de</code>, <code>fr</code>, <code>it</code>, <code>nl</code>, <code>zh</code>) can be replaced from the folder only by a
+file signed with the key of the site, or by the same text: whoever can write in the folder must not change the
+words of the device's own languages.</p>
+<p>To give a translation to everybody: open a <em>Translation</em> issue in this repository and drag into it a <code>.zip</code> with the
+file (and the manager file <code>lang\&lt;code&gt;.psd1</code>, if you translated it): <em>Settings &gt; The site &gt; Send to the project</em> of
+the manager makes it. GitHub takes no <code>.sh</code> or <code>.psd1</code> attachments.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/configuration.md">docs/configuration.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.github.io/management.html"><b>Managing an OpenThinRDP fleet</b><span>One shared folder runs the whole thin client fleet:</span></a><a href="https://openthinrdp.github.io/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Step by step:</span></a><a href="https://openthinrdp.github.io/guides.html"><b>OpenThinRDP guides</b><span>Every OpenThinRDP guide by what you want to do:</span></a></div></div></section>
@@ -880,7 +1020,7 @@ only in <code>config\&lt;hostname&gt;.conf</code>, never in <code>config\common.
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.3.16.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.0.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

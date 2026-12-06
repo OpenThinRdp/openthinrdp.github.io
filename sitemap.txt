@@ -11,6 +11,7 @@ https://openthinrdp.github.io/alternatives.html
 https://openthinrdp.github.io/hardware.html
 https://openthinrdp.github.io/maturity.html
 https://openthinrdp.github.io/udp.html
+https://openthinrdp.github.io/post-quantum.html
 https://openthinrdp.github.io/replace-dell-thinos.html
 https://openthinrdp.github.io/old-pc-thin-client.html
 https://openthinrdp.github.io/used-thin-client.html

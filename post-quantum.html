@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-quantum Remote Desktop: ML-KEM and ML-DSA in a thin client &#8211; OpenThinRDP</title>
+<meta name="description" content="What OpenThinRDP protects against quantum computers today: hybrid X25519MLKEM768 TLS for the RDP session to Windows 11 and Windows Server 2025, post-quantum SSH for the management, a WireGuard pre-shared key, ML-DSA-65 signatures on every update. Measured on real desktops, and how to turn it on.">
+<link rel="canonical" href="https://openthinrdp.github.io/post-quantum.html">
+
+<link rel="icon" href="https://openthinrdp.github.io/img/icon.png">
+<link rel="alternate" type="text/plain" href="https://openthinrdp.github.io/llms-full.txt" title="The documentation in one text file">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenThinRDP">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Post-quantum Remote Desktop: ML-KEM and ML-DSA in a thin client &#8211; OpenThinRDP">
+<meta property="og:description" content="What OpenThinRDP protects against quantum computers today: hybrid X25519MLKEM768 TLS for the RDP session to Windows 11 and Windows Server 2025, post-quantum SSH for the management, a WireGuard pre-shared key, ML-DSA-65 signatures on every update. Measured on real desktops, and how to turn it on.">
+<meta property="og:url" content="https://openthinrdp.github.io/post-quantum.html">
+<meta property="og:image" content="https://openthinrdp.github.io/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://openthinrdp.github.io/landing.css">
+<link rel="stylesheet" href="https://openthinrdp.github.io/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"Post-quantum Remote Desktop: ML-KEM and ML-DSA in a thin client","item":"https://openthinrdp.github.io/post-quantum.html"}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.0","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
+ "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
+</script>
+
+</head>
+<body class="doc">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
+    <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
+    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a></nav></details>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <span>Post-quantum Remote Desktop: ML-KEM and ML-DSA in a thin client</span></nav></div>
+<main class="markdown-body">
+<div class="markdown-heading"><h1 class="heading-element">Post-quantum security, ready today</h1><a id="post-quantum-security-ready-today" class="anchor" aria-label="Permalink: Post-quantum security, ready today" href="#post-quantum-security-ready-today"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Your remote desktops stay private, also against the quantum computers of tomorrow.</strong> OpenThinRDP 0.4.0 protects
+the session, the management and the updates with the new NIST standards, ML-KEM and ML-DSA, and the manager turns it
+on across your Windows desktops in one step. To our knowledge, it is the first open source thin client to protect all
+three.</p>
+<div class="markdown-heading"><h2 class="heading-element">Why now</h2><a id="why-now" class="anchor" aria-label="Permalink: Why now" href="#why-now"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Traffic recorded today can be decrypted the day a large enough quantum computer exists ("harvest now, decrypt
+later"). Remote desktop sessions carry passwords, documents and screens: exactly the traffic worth recording. NIST's
+transition plan (IR 8547) retires RSA and elliptic-curve key exchange after 2030, and the EU asks for national
+roadmaps by the end of 2026. With OpenThinRDP 0.4.0 you are there already.</p>
+<div class="markdown-heading"><h2 class="heading-element">What is protected</h2><a id="what-is-protected" class="anchor" aria-label="Permalink: What is protected" href="#what-is-protected"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The remote desktop session</strong></td>
+<td>TLS 1.3 with the hybrid <strong>X25519MLKEM768</strong> key exchange (ML-KEM, FIPS 203, together with X25519), offered by the device on every connection to Windows 11 and Windows Server 2025</td>
+</tr>
+<tr>
+<td><strong>SSH between the manager and the devices</strong></td>
+<td>
+<strong>mlkem768x25519</strong> (OpenSSH 10). The manager installs Microsoft's OpenSSH 10 for you in one click, and <code>SSH_PQ_ONLY=on</code> makes a device accept post-quantum SSH only</td>
+</tr>
+<tr>
+<td><strong>Updates and central settings</strong></td>
+<td>every version index and configuration manifest is signed twice: <strong>ML-DSA-65</strong> (FIPS 204) next to the classic signature, so a forgery has to break both. Once a device or the manager has seen the post-quantum signature, it requires it from then on</td>
+</tr>
+<tr>
+<td><strong>WireGuard VPN</strong></td>
+<td>a <strong>pre-shared key</strong> made by the manager and mixed into every handshake, with the lines for the server ready to paste</td>
+</tr>
+<tr>
+<td><strong>The vault of the manager</strong></td>
+<td>AES-256: symmetric cryptography, already out of reach of a quantum computer</td>
+</tr>
+<tr>
+<td><strong>Web pages in the kiosk</strong></td>
+<td>Chromium and Firefox use X25519MLKEM768 with every site that offers it</td>
+</tr>
+<tr>
+<td><strong>Downloads of the device</strong></td>
+<td>OpenSSL 3.5 offers X25519MLKEM768 to every server, GitHub included</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element">Proven on real desktops</h2><a id="proven-on-real-desktops" class="anchor" aria-label="Permalink: Proven on real desktops" href="#proven-on-real-desktops"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Session:</strong> FreeRDP 3.34.1 on a device, a Windows 11 desktop with the hybrid group on: the desktop answered
+<code>X25519MLKEM768</code>. Clients with only classic groups, TLS 1.2 and Windows' own client kept connecting.</li>
+<li>
+<strong>SSH:</strong> the manager and the devices negotiate <code>mlkem768x25519-sha256</code>.</li>
+<li>
+<strong>Signatures:</strong> made with OpenSSL 3.5 and checked by Windows, made by Windows and checked by the device. A file
+changed by a single byte is refused on both sides.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Turn it on in four steps</h2><a id="turn-it-on-in-four-steps" class="anchor" aria-label="Permalink: Turn it on in four steps" href="#turn-it-on-in-four-steps"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Update the devices to 0.4.0 and the manager to 1.2.0.</li>
+<li>Manager &gt; Settings &gt; Security: if the SSH line says "classic", press <strong>Install post-quantum OpenSSH</strong>.</li>
+<li>Same page, <strong>Post-quantum TLS on the desktops</strong>: <strong>Read the desktops</strong>, try <strong>On one VM (test)</strong> if you like, then
+<strong>Enable via GPO</strong>. It applies at once on the running desktops and through the policy after every restart, with
+no restart needed. <strong>Undo (GPO)</strong> takes it back.</li>
+<li>Optional: <code>SSH_PQ_ONLY=on</code>, and the <strong>WireGuard post-quantum key</strong> button on each device with a VPN.</li>
+</ol>
+<p>The Health Center then shows, desktop by desktop, which ones answer with ML-KEM.</p>
+<div class="markdown-heading"><h2 class="heading-element">Questions</h2><a id="questions" class="anchor" aria-label="Permalink: Questions" href="#questions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Which Windows versions do it?</strong> Windows 11 (24H2 and later) and Windows Server 2025 with current updates have
+ML-KEM built in; the manager switches it on. Older Windows versions keep connecting with the classic groups: nothing
+breaks.</p>
+<p><strong>Do older devices or clients stop working?</strong> No. The hybrid group comes first and the classic ones stay after it, so
+every client connects with the best it has.</p>
+<p><strong>And the certificates of the desktops?</strong> A certificate only has to hold while a connection is being made, so
+recorded traffic cannot be used against it later; what must hold for years is the encryption of the session, and that
+is post-quantum. The manager binds the certificate of your CA to RDP on every desktop, binds it again after each
+renewal and warns before one expires. Post-quantum certificates for RDP will come with Windows, and OpenThinRDP will
+use them.</p>
+<p><strong>And the sign-in?</strong> Kerberos and NTLM travel inside the post-quantum TLS tunnel.</p>
+<p><strong>Does it slow anything down?</strong> The hybrid key exchange adds about two kilobytes to the first handshake of a
+connection. Nothing else changes.</p>
+<p>Using it on your desktops? Tell us in <a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a> what you
+see in the Health Center.</p>
+<p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/post-quantum.md">docs/post-quantum.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
+</main>
+
+<section class="final"><div class="wrap center"><h2>Try it live. Nothing is installed.</h2><p class="fine">Write the ISO to a USB stick, start a PC from it, sign in to your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">&#11015; Download the ISO</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/home.html">At home</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/business.html">For companies</a></div></div></section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.0.</p></div>
+    <div class="foot-cols">
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.github.io/manager.html">The manager</a><a href="https://openthinrdp.github.io/hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="https://openthinrdp.github.io/manager-guide.html">Manager guide</a><a href="https://openthinrdp.github.io/replace-dell-thinos.html">Replace Dell ThinOS</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/getting-started.html">Getting started</a><a href="https://openthinrdp.github.io/settings.html">Every setting</a><a href="https://openthinrdp.github.io/management.html">Managing the fleet</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://openthinrdp.github.io/maturity.html">Production readiness</a><a href="https://openthinrdp.github.io/privacy.html">Privacy</a><a href="https://openthinrdp.github.io/changelog.html">Changelog</a></nav>
+      <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a></nav>
+    </div>
+    <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>
+  </div>
+</footer>
+<script async src="/count.js"></script>
+</body>
+</html>

@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openthinrdp.github.io/guides.html"},{"@type":"ListItem","position":3,"name":"Managing an OpenThinRDP fleet","item":"https://openthinrdp.github.io/management.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
- "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.3.16","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.0","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
@@ -36,8 +36,8 @@
   <div class="wrap nav-in">
     <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.3.16</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.3.16</a></nav></details>
+    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a></nav></details>
   </div>
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.github.io/guides.html">Guides</a> <span>&#8250;</span> <span>Managing an OpenThinRDP fleet</span></nav></div>
@@ -497,6 +497,84 @@ Bash with Gpg4win; the folder mounted or reachable as a path):</p>
 <p><code>-d &lt;folder&gt;</code> adds <code>.deb</code> files (e.g. your own FreeRDP build, installed only when newer); <code>-s image/site</code>
 ships your site files too. To keep FreeRDP as it is on one device, create <code>/etc/openthinrdp/freerdp-pinned</code>
 with the reason inside.</p>
+<div class="markdown-heading"><h3 class="heading-element">Post-quantum signatures</h3><a id="post-quantum-signatures" class="anchor" aria-label="Permalink: Post-quantum signatures" href="#post-quantum-signatures"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Next to every OpenPGP (Ed25519) signature the devices check, a second, independent one with <strong>ML-DSA-65</strong> (FIPS 204):
+forging an update or a file of the central configuration then needs both broken. The Ed25519 signature stays required
+as before; the post-quantum one comes on top of it.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>OpenPGP signature</th>
+<th>Post-quantum signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a release, an update package</td>
+<td>
+<code>LATEST.txt.sig</code>, <code>versions\&lt;version&gt;.txt.sig</code>
+</td>
+<td>
+<code>LATEST.txt.mldsa</code>, <code>versions\&lt;version&gt;.txt.mldsa</code> (the package is covered by its hash in <code>LATEST.txt</code>)</td>
+</tr>
+<tr>
+<td>the central configuration</td>
+<td>
+<code>config\MANIFEST.conf.sig</code>, <code>&lt;file&gt;.sig</code>
+</td>
+<td>
+<code>config\MANIFEST.conf.mldsa</code>, <code>&lt;file&gt;.mldsa</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Format.</strong> <code>&lt;file&gt;.mldsa</code> is a text file of two lines: <code>OTR-MLDSA65 1</code>, then the ML-DSA-65 signature (pure ML-DSA,
+empty context, 3309 bytes) of the exact bytes of <code>&lt;file&gt;</code>, in base64 on one line. The public keys are PEM files
+(SubjectPublicKeyInfo, what <code>openssl pkey -pubout</code> writes):</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>On the device</th>
+<th>Comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the project's</td>
+<td><code>/opt/openthinrdp/keys/openthinrdp-release-mldsa.pem</code></td>
+<td>the image and every update, next to <code>openthinrdp-release.asc</code>
+</td>
+</tr>
+<tr>
+<td>your site's</td>
+<td><code>/etc/openthinrdp/update-key-mldsa.pem</code></td>
+<td>the manager, over SSH with the site key (<code>site-key.sh install-pq</code>), or your image (<code>update-key-mldsa.pem</code> in its site folder)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What a device checks</strong> (<code>SIGN_PQ</code>, <a href="https://openthinrdp.github.io/settings.html">configuration.md</a>):</p>
+<ul>
+<li>Without the post-quantum key of whoever signs, nothing changes: the OpenPGP signature alone, as before. Every
+device of before this version, and every device until it gets a post-quantum key, works so.</li>
+<li>With it, a <code>.mldsa</code> next to the file must be good, or the file is refused as with a bad <code>.sig</code>.</li>
+<li>
+<code>SIGN_PQ=auto</code> (default): a file without <code>.mldsa</code> is still taken until the first good post-quantum signature comes
+from that channel (GitHub, the updates of the management folder, the central configuration); from then on that
+channel needs it for good (<code>/var/lib/openthinrdp/pq-required.&lt;channel&gt;</code>), so taking the <code>.mldsa</code> files away is no
+way back to the OpenPGP signature alone. <code>SIGN_PQ=required</code>: always. There is no <code>off</code>.</li>
+<li>The status file reports <code>SITE_KEY_PQ</code>, <code>PROJECT_KEY_PQ</code> (SHA-256 of the key, or <code>none</code>) and <code>PQ_REQUIRED</code>.</li>
+</ul>
+<p><strong>The manager</strong> signs with ML-DSA-65 through Windows itself (CNG): Windows 11 24H2 or Windows Server 2025 with
+current updates. <strong>Vault &gt; Create the site key...</strong> makes the post-quantum half too, kept in the vault next to the
+Ed25519 one; a vault with a site key of before gets it with <strong>Vault &gt; Create the post-quantum key...</strong>. <strong>Save the
+public key...</strong> writes <code>update-key-mldsa.pem</code> next to <code>update-key.asc</code>, <strong>Send to the devices...</strong> sends both. On a
+Windows without ML-DSA the manager signs with Ed25519 alone and says so: the devices that already had good
+post-quantum signatures from it then refuse what it signs, until it signs on a Windows that can.</p>
+<p><strong>Your own packages</strong>: <code>make-update.sh -q &lt;key.pem&gt;</code> writes <code>LATEST.txt.mldsa</code> with an ML-DSA-65 private key of
+OpenSSL 3.5 or later (made by <code>management/publish/make-mldsa-key.sh</code>); <code>-Sign</code> in the manager does it with the key
+of the vault.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/management.md">docs/management.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.github.io/settings.html"><b>Every OpenThinRDP setting</b><span>Every setting of the OpenThinRDP thin client with its default:</span></a><a href="https://openthinrdp.github.io/manager-guide.html"><b>OpenThinRDP Manager guide</b><span>The complete guide of the OpenThinRDP Manager:</span></a><a href="https://openthinrdp.github.io/guides.html"><b>OpenThinRDP guides</b><span>Every OpenThinRDP guide by what you want to do:</span></a></div></div></section>
@@ -504,7 +582,7 @@ with the reason inside.</p>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.3.16.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.0.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

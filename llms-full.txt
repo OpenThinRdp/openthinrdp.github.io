@@ -1,6 +1,6 @@
 # OpenThinRDP: the documentation in one file
 
-Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.3.16, built 2026-12-04. Every section below is one file of the repository.
+Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.0, built 2026-12-06. Every section below is one file of the repository.
 
 
 ---
@@ -48,6 +48,7 @@ client, a mini PC or any PC from 2 GB of RAM. The first start asks one question:
 | **Keeps moving on bad lines** | RDP over UDP on from the first start, with the fixes from our tests merged in FreeRDP itself ([#13608](https://github.com/FreeRDP/FreeRDP/pull/13608)): on a line losing half of its packets the desktop still runs at 19-21 frames per second, where TCP has frozen ([the numbers](docs/udp.md)) |
 | **Meetings that work** | webcams up to 1080p at 30 fps through the RDP camera channel, encoded in hardware where the device can; headsets on the RDP audio channel, in Teams, Zoom and the browser |
 | **Secure and locked down** | no desktop, no terminal, signed updates, secrets in the TPM, Kerberos, 802.1X, RD Gateway and VPN ([security](docs/security.md)) |
+| **Ready for quantum computers** | post-quantum key exchange (ML-KEM) on the session and the management, every update signed twice (ML-DSA next to the classic signature), a pre-shared key for the WireGuard VPN, all turned on from the manager: the first open source thin client to protect all three, to our knowledge ([see how](docs/post-quantum.md)) |
 | **Managed from one place** | settings, signed updates with pilot devices and a way back, remote screen, zero-touch from the domain: from a shared folder, no management server ([the manager](docs/manager.md)) |
 | **Everything Windows needs** | signature keys, tachographs and instruments passed whole, also mid-session; smart cards, several monitors, touch screens |
 | **Any hypervisor, any cloud** | Hyper-V, Proxmox VE, VMware vSphere, Nutanix AHV, XCP-ng, KVM, Azure, AWS, a physical PC; Linux desktops through xrdp ([Proxmox and VMware](docs/guides/proxmox-vmware-thin-client.md)) |
@@ -1356,7 +1357,7 @@ screen**, **Logo and background...**, **Software version...**. Under it:
 **Export...** over the list writes every device with its state, addresses, hardware, peripherals and inventory to a
 CSV file Excel opens as a table (UTF-8, the list separator of your PC). **Manage groups... > Rules...** places the
 new devices by themselves: a device that is in no group goes to the group of the first rule it matches, by its
-network (`192.168.5.0/24`), its name (`CASSA*`) or its model (`*OptiPlex 3000*`). A device you moved by hand stays
+network (`192.168.5.0/24`), its name (`SHOP*`) or its model (`*OptiPlex 3000*`). A device you moved by hand stays
 where it is. The rules are applied by the manager of an administrator, and each move goes to the change log.
 
 ## Peripherals and inventory
@@ -1395,6 +1396,35 @@ common settings it lists the devices that would refuse them. Every save keeps a 
 </p>
 
 All the settings: [configuration.md](configuration.md).
+
+### Versions: compare and go back
+
+**Versions** on the settings page lists every state of the central configuration: a new version at every change
+(the settings, groups, languages, pictures, CAs, the update a device follows), and one copy of the day before kept
+whatever happens. Select one to see what differs from now, file by file and line by line; **Restore...** puts the whole
+`config\` of then back, and, if you tick it, the version of OpenThinRDP the devices followed then: almost a snapshot
+of the fleet. The history is encrypted and kept outside the management folder (a second copy where you choose, if
+you want one), so a folder deleted by mistake can be made again from it, or from a device that still has the last
+configuration.
+
+## Security: post-quantum and the certificates of the desktops
+
+**Settings > Security** holds what protects the way to the desktops:
+
+- **SSH to the devices**: the line says whether the manager reaches the devices with a post-quantum key exchange.
+  When the OpenSSH of Windows is too old for it, **Install post-quantum OpenSSH...** installs Microsoft's OpenSSH 10
+  (the signature of the package is checked first).
+- **Post-quantum TLS on the desktops**: **Read the desktops** shows which Windows have ML-KEM and whether it is on;
+  **On one VM (test)...** turns it on for one; **Enable via GPO** turns it on for all of them, at once on the running
+  ones and through the policy after every restart; **Undo (GPO)** takes it back. Older clients keep connecting.
+- **Bind the RDP certificates**: Windows desktops get a certificate from your CA but keep using their self-signed one
+  for RDP until it is bound. The manager binds it on every desktop and can install a small task that binds again
+  after every renewal. Without an enterprise CA, **Create the manager's own CA for RDP** makes one, and the Health Center
+  renews the certificate of a desktop from it.
+- **WireGuard post-quantum key...** (on a device with `VPN=wireguard`): a pre-shared key for that device, with the
+  lines to add to the server.
+
+What is post-quantum and how it was measured: [post-quantum.md](post-quantum.md).
 
 ## Updates: a few devices first, then all, and back when something breaks
 
@@ -1653,6 +1683,7 @@ Cluster Manager, Hyper-V Manager, Server Manager, SQL Server Management Studio a
 | **DNS** | every DNS server answers and how fast, every server name resolves to one address of its own and back (a storage or APIPA address registered under the name is the classic way of losing seconds at every connection), reverse lookups that are slow, reverse zones for the networks of the servers |
 | **SQL AlwaysOn** (when configured) | the listener and the primary, every replica connected and healthy, every database synchronized (or synchronizing on an asynchronous replica) and not suspended, the SQL services of every replica, the same active logins and SQL Agent jobs on every replica (AlwaysOn copies databases, not logins), failed jobs of the last 3 days, Windows-only authentication on one replica, the last full backup of every database |
 | **Hyper-V host, more** | network adapters (up, speed, driver and its date; a driver different from the other node is said), the UPS or battery when Windows sees one (on battery = a problem), the cluster volumes reachable from this node, the vTPM guardian keys |
+| **Desktops: their RDP certificate** (VMs of the broker that are running) | self-signed (an error once `RDP_CERT=verify` reaches their devices), expiring in 30 days (an error in 7), expired, a newer certificate of the CA on the VM than the one RDP uses, a name the device connects with that the certificate does not cover; the TLS key exchange each desktop answers with (post-quantum or classic). Repairs: *Bind the RDP certificate*, or *Renew* from the CA of the manager |
 | **Remote Desktop Gateway, RD Web** (on any server that has them) | the gateway service, its certificate (found, expired, expiring in 30 days), at least one connection and one resource authorization policy, port 443 answering, the failed connections of the last 24 hours; RD Web: the web server running |
 | **Devices** | ping, the TCP ports given, an SMB share, Wake-on-LAN; a device that is the file share witness of a cluster says so, and the state of the witness |
 | **Custom checks** | your own scripts, on the servers you choose (below) |
@@ -2591,6 +2622,11 @@ The reference with comments is [`rootfs/opt/openthinrdp/defaults.conf`](../rootf
 | `DOMAIN` | | Windows domain of the users |
 | `LOAD_BALANCE_INFO` | | RDS collection, as `loadbalanceinfo` in the .rdp file, e.g. `tsv://VMResource.1.VDI` |
 | `DEFAULT_USER` | | user name pre-filled in the sign-in form |
+| `SETUP` | | `domain` = an Active Directory domain (brokers, collections, central management); `workgroup` = computers not in a domain (one PC or virtual machine): the settings show only what applies. Empty = guessed: `domain` when a domain, a collection, a fallback broker, 802.1X or a management folder is set, `workgroup` otherwise. Asked at the first start |
+| `REMEMBER_PASSWORD` | `off` | `on` = the password of `DEFAULT_USER` is remembered, kept like the other secrets of the device (sealed in the TPM when there is one); at power on the session opens by itself. A password Windows refuses is forgotten, and asked again |
+| `CONNECTIONS` | | other computers to connect to, in a workgroup (names or addresses, optionally `:port`, separated by spaces): the sign-in screen then offers `BROKER` and these |
+| `WAKE_MAC` | | wake the PC before connecting: its MAC address, learned by the device at the first connection when the PC is on the same network (or written here). Empty = never woken |
+| `WAKE_WAIT` | `120` | seconds to wait for the PC after the magic packet (10-600) |
 | `TRANSPORT` | `auto` | `auto` = UDP, TCP when UDP is blocked or fails; `udp` = UDP only; `tcp` = TCP only. See [udp.md](udp.md) |
 | `RDP_AUTH` | `negotiate` | `negotiate` = Kerberos, NTLM when Kerberos is not available (`DOMAIN` must be the full DNS name, e.g. `example.local`); `kerberos` = Kerberos only: the sign-in fails instead of falling back to NTLM (for domains that turned NTLM off, and to see a broken Kerberos setup at once); `ntlm` = NTLM only. Behind an alias shared by several brokers the device connects to one of them by its own name, so that the Kerberos ticket is for the server it talks to |
 | `RDP_CERT` | `tofu` | `ignore`, `tofu` (trust on first use) or `verify` |
@@ -2675,7 +2711,7 @@ own input is used. A device listed in `USB_REDIRECT` is still passed whole.
 | `WIFI` | `off` | `on` = use Wi-Fi when no cable is connected |
 | `WIFI_SSID`, `WIFI_COUNTRY` | | network name, regulatory country (two letters) |
 | `WIFI_PSK` | | password or 64-hex key. Only in central settings or the dialog; stored only in `/etc/wpa_supplicant` |
-| `WIFI_SSID_2` .. `WIFI_SSID_4`, `WIFI_PSK_2` .. `WIFI_PSK_4` | | up to three more networks (WPA2-Personal) for every device, e.g. two buildings: their keys kept as `WIFI_PSK`. The device joins whichever is around, the strongest when more are, as well as the networks a user adds from its Wi-Fi page (up to 10, *Forget* there) |
+| `WIFI_SSID_2`, `WIFI_SSID_3`, `WIFI_SSID_4`, `WIFI_PSK_2`, `WIFI_PSK_3`, `WIFI_PSK_4` | | up to three more networks (WPA2-Personal) for every device, e.g. two buildings: their keys kept as `WIFI_PSK`. The device joins whichever is around, the strongest when more are, as well as the networks a user adds from its Wi-Fi page (up to 10, *Forget* there) |
 | `WIFI_SECURITY` | `psk` | `psk` = a password (WPA2-Personal, `WIFI_PSK`); `peap` or `tls` = WPA2/WPA3-Enterprise with the 802.1X settings below. See [802.1X and Wi-Fi Enterprise](#8021x-and-wi-fi-enterprise) |
 | `DOT1X` | `off` | 802.1X on the cable: `peap` (an account and its password) or `tls` (a certificate of the device). See [802.1X and Wi-Fi Enterprise](#8021x-and-wi-fi-enterprise) |
 | `EAP_IDENTITY` | | the identity: `DOMAIN\user`, `user@domain`, `host/name.domain`. With `tls`, empty = the common name of the certificate |
@@ -2903,24 +2939,47 @@ how it goes in the [Discussions](https://github.com/OpenThinRdp/openthinrdp/disc
 | `MGMT_SHARE` | | management folder, e.g. `\\fileserver\thinclients`, see [management.md](management.md); empty with a domain account (`MGMT_USER`): the folder the manager names for that account in the domain ([manager.md](manager.md#settings--manager-language-and-local-copy)) |
 | `MGMT_USER` | | account of the management folder: `user`, `DOMAIN\user` or `user@domain`. Empty = `smb.cred` of the image |
 | `MGMT_PASSWORD` | | its password. Only in central settings or the dialog; stored only in `/etc/openthinrdp/smb.cred` |
+| `DEVICE_GROUP` | | the group of a device whose file is not in a group folder (`config\groups\<name>\`); empty = the group named as the account of the management folder |
+| `LIVE_PERSISTENCE` | `on` | the live system on a USB stick keeps its settings and updates: at the first start a partition "persistence" is made in the free space of the stick (1 GiB at least). `off` = every start as new |
 | `SECURITY_UPDATES` | `on` | Debian security updates, never FreeRDP, never a reboot |
 | `ANON_STATS` | `full` | anonymous data for the project: `full` = once a week what the device is, how it is set up and used and how fast it runs, and what went wrong as soon as it happens; `errors` = only what went wrong, as soon as it happens; `off` = nothing. Never names, addresses, users, servers or log text. A new device asks at its first start. `on` (before 0.3.3) = `full`. See [privacy.md](privacy.md) |
 | `TPM_SECRETS` | `on` | with a TPM 2.0: folder password, Wi-Fi key, SSH host keys, VPN and 802.1X secrets kept encrypted in it ([security.md](security.md)); `off` = root-only files, and back out of the TPM at the next start |
 | `UPDATE_FROM` | `github` | OpenThinRDP software updates: `github` (signed releases, checked every 3 hours), `share` (`updates\` of the management folder) or `off`, see [management.md](management.md#signed-updates) |
 | `UPDATE_GITHUB` | `OpenThinRdp/openthinrdp` | repository of the releases, `owner/repository` (for a fork) |
 | `UPDATE_KEY` | `any` | signature an update from the management folder needs: `any` (project key or site key) or `site` (only the site key, once the device has it), see [management.md](management.md#a-fleet-on-its-own-key) |
-| `CONFIG_SIGNED` | `off` | `required` = the device takes the files of the management folder (`config`, the group and its own file, `authorized_keys`) only with the signature of the site key the manager writes next to each; a file without it, or a missing one, leaves the last good settings. Set it in a signed `common.conf`: once set, only a signed file switches it off. See [management.md](management.md#signed-configuration) |
+| `SIGN_PQ` | `auto` | post-quantum signatures (ML-DSA-65) next to the OpenPGP ones of the updates and of the central configuration: `auto` = checked once the device has the post-quantum key of whoever signs, and required for good on a channel after its first good one; `required` = always required (a device without the key takes nothing). No `off`. See [management.md](management.md#post-quantum-signatures) |
+| `CONFIG_SIGNED` | `off` | `required` = the device takes the files of the management folder (`config`, the group and its own file, `authorized_keys`) only with the signature of the site key the manager writes next to each; a file without it, or a missing one, leaves the last good settings. Set it in a signed `common.conf`: once set, it stays on the device until a signed file switches it off ([the signed manifest](#the-signed-manifest)). See [management.md](management.md#signed-configuration) |
 | `UPDATE_TO` | `latest` | `latest` = the newest version published; a version (e.g. `0.2.0`) = exactly that one, also an older one (going back, FreeRDP included), and nothing newer until it changes. A pilot group: the current version in `common.conf`, `latest` for the pilot devices. Going back works to 0.2.0 or later. See [management.md](management.md#signed-updates) |
+| `UPDATE_MAJOR` | | major updates (a change to how a session connects or runs) are installed only up to this version: the manager writes it after its second confirmation. Empty = none. A device without a management folder asks on its screen instead |
 | `UPDATE_HOURS` | | `from-to`, e.g. `02-05` (also across midnight: `22-06`): an update installs only in those hours, downloaded before; empty = any time. Devices with a management folder only; a scheduled update job of the manager installs at once |
 | `SSH` | `off` | `on` = SSH for the `otradmin` account, key login only |
+| `SSH_PQ_ONLY` | `off` | `on` = SSH only with a post-quantum key exchange (`mlkem768x25519`, `sntrup761x25519`); the `ssh.exe` of Windows (OpenSSH 9.5) has none: turn it on only when the manager uses OpenSSH 10 (Settings > Security shows it). Off, the device still agrees ML-KEM with every client that offers it |
 | `REMOTE_SCREEN` | `on` | `off` = no remote screen from the manager ([management.md](management.md#remote-screen)); it needs `SSH=on` |
 | `REMOTE_CONSENT` | `off` | `ask` = the device asks its user before the remote screen starts; without *Allow* within a minute it does not start |
+
+### The signed manifest
+
+With `CONFIG_SIGNED=required` the manager 1.2.0 also writes `config\MANIFEST.conf`, signed with the key of the site
+(`MANIFEST.conf.sig`): the list of the files of `config\` (settings, groups, jobs, SSH keys, CAs, languages,
+pictures) with the SHA-256 of each, a `SERIAL` that only grows, and `CONFIG_SIGNED` itself.
+
+- A device takes a file of `config\` only if the manifest lists it with that SHA-256 (its own `.sig` is not needed
+  then). A file the manifest does not list is not taken; a file it lists that is missing from the folder keeps its
+  last copy (a folder copied in part); a file it leaves out, gone from the folder too, is removed.
+- A manifest with a `SERIAL` lower than the one the device already took is not taken.
+- A device that took a manifest once and finds no valid one takes nothing new from `config\`: it keeps its last good
+  settings, SSH keys, CAs, languages and pictures, and says so in its events.
+- Signing required is kept on the device: it goes off only with a valid manifest saying `CONFIG_SIGNED=off`, or,
+  where no manifest was ever taken, a `common.conf` signed with the key of the site that says `CONFIG_SIGNED=off`.
+- The per-file `.sig` stay, for devices that do not read the manifest yet; a device that never took a manifest
+  checks them as before.
 
 ## Web button and kiosk page
 
 | Key | Default | Meaning |
 |---|---|---|
 | `WEB_BUTTON` | `none` | `app` (only `WEB_URL` and `WEB_ALLOW`), `browser` (free browsing), `kiosk` (page full screen at power on) |
+| `BROWSER` | `chromium` | the browser of the web button and the kiosk page: `chromium` (in the image), `firefox` (Firefox ESR), `brave`, `chrome` or `edge` (Chrome and Edge on PCs only, not on a Raspberry Pi). Another than Chromium is installed only on the devices that choose it, and kept up to date with the security updates |
 | `WEB_LABEL` | `Web` | button label |
 | `WEB_URL` | | web address for `app` and `browser` |
 | `WEB_ALLOW` | | other sites allowed in `app` mode (URL prefixes) |
@@ -2939,16 +2998,49 @@ how it goes in the [Discussions](https://github.com/OpenThinRdp/openthinrdp/disc
 
 | Key | Default | Meaning |
 |---|---|---|
-| `LANGUAGE` | `en` | `en`, `de`, `fr`, `it`, `nl`, `zh` (Simplified Chinese; any file in `/opt/openthinrdp/lang/`). A translation that misses a string falls back to English. The Chinese font is in every image (`fonts-wqy-microhei`) |
+| `LANGUAGE` | `en` | `en`, `de`, `fr`, `it`, `nl`, `zh` (Simplified Chinese), or a language added in the management folder (see [Languages](#languages)). A translation that misses a string falls back to English; a language with no file on the device (not there yet, or refused) gives English, and the rest of the settings is still applied. The Chinese font is in every image (`fonts-wqy-microhei`) |
 | `KEYBOARD` | `us` | X11 layout, e.g. `us`, `it`, `de`, `cn`. `cn` is a US keyboard with Chinese labels (the Chinese input method runs inside the Windows session). The text installer always gets `us` as its console keymap |
 | `TITLE` | `Remote desktop` | window titles |
 | `LOGO` | `/opt/openthinrdp/branding/logo.png` | logo in the dialogs. A logo in the management folder wins, see [management.md](management.md#logo-and-background-picture) |
 | `BG_TOP`, `BG_BOTTOM` | `#1b2733`, `#000000` | background gradient (boot splash and behind the form) |
 | `SUPPORT_TEXT` | | extra line in error messages, e.g. "Call the IT desk, ext. 123" |
-| `SETTINGS_PIN_SHA256` | | protects the settings dialog. Set it from the manager, which stores `pbkdf2-sha256:<iterations>:<salt>:<key>` (salted PBKDF2-SHA256); by hand: `python3 -c 'import hashlib,os,sys; s=os.urandom(16); print("pbkdf2-sha256:600000:"+s.hex()+":"+hashlib.pbkdf2_hmac("sha256",sys.argv[1].encode(),s,600000).hex())' 123456`. The plain SHA-256 of 0.1.4 and earlier still works. Never shown in the status files |
+| `SETTINGS_PIN_SHA256` | | protects the settings dialog. Set it from the manager, which stores `pbkdf2-sha256:<iterations>:<salt>:<key>` (salted PBKDF2-SHA256); by hand: `python3 -c 'import hashlib,os,sys; s=os.urandom(16); print("pbkdf2-sha256:600000:"+s.hex()+":"+hashlib.pbkdf2_hmac("sha256",sys.argv[1].encode(),s,600000).hex())' 123456`. The plain SHA-256 of 0.1.4 and earlier still works. Never shown in the status files. The device checks the PIN again when the settings, a Wi-Fi network or a Bluetooth device are saved from its screen; after 5 wrong PINs it waits a minute. With central settings, the keys the management folder sets, and the keys about management, updates, remote access, the PIN and network security, are not changed from the device screen |
 
 `HOSTNAME`, `DEFAULT_USER`, `NETMODE` and `IPADDR` identify a device: in central settings they are accepted
 only in `config\<hostname>.conf`, never in `config\common.conf`.
+
+### Languages
+
+The texts of the device are in `/opt/openthinrdp/lang/<code>.sh`, one file per language, `en.sh` the base of all of
+them. A new language, or one you are translating, can be tried without building an image: put the file in
+`config\lang\<code>.sh` of the management folder (in the manager: *Settings > The site > Add a language for the
+devices*). Every device takes it at its next report, lists it in its settings as *not signed* and can use it with
+`LANGUAGE=<code>`. A file deleted from the folder goes from the devices too (not with `CONFIG_SIGNED=required`:
+there only a signed file changes the settings).
+
+A language file is read as text and never run. A file from the folder is taken only when it holds nothing but texts;
+otherwise it is refused whole, and the reason is in the events of the device (and in the manager):
+
+| Rule | Refused with |
+|---|---|
+| The name: two lowercase letters, not `en` | `the name must be the two letters of the language, as pt.sh` |
+| UTF-8, at most 128 KB, lines of at most 4096 bytes | `not UTF-8 text`, `larger than 128 KB`, `line N is longer than 4096 bytes` |
+| Only `KEY="text"` lines (`L_...` or `V_...`), comments (`#`) and empty lines | `line N is not KEY="text" (looks like a command)` |
+| No `$` and no backtick in a text | `` line N: $ or ` (an attempt to run commands) `` |
+| A `"` inside a text written `\"` | `line N: a " not written as \" (the text would end there)` |
+| No control characters (a tab is fine) | `line N: a control character` |
+| Markup only `<b>`, `<small>`, `<code>` | `line N: markup <x> not allowed (only <b>, <small>, <code>)` |
+| `L_LANG_NAME="..."`, the name of the language in itself | `the line L_LANG_NAME="..." with the name of the language is missing` |
+
+Not a reason to refuse it, said in the events: a key this version does not have is ignored (a translation made for
+another version), and a text whose `%s`/`%d` are not as many as in English stays English (a missing `%s` would show
+the wrong value). A language of the image (`de`, `fr`, `it`, `nl`, `zh`) can be replaced from the folder only by a
+file signed with the key of the site, or by the same text: whoever can write in the folder must not change the
+words of the device's own languages.
+
+To give a translation to everybody: open a *Translation* issue in this repository and drag into it a `.zip` with the
+file (and the manager file `lang\<code>.psd1`, if you translated it): *Settings > The site > Send to the project* of
+the manager makes it. GitHub takes no `.sh` or `.psd1` attachments.
 
 ---
 
@@ -3394,6 +3486,48 @@ management/publish/make-update.sh -v 2026.10.1 -k it@example.com -o /mnt/thincli
 ships your site files too. To keep FreeRDP as it is on one device, create `/etc/openthinrdp/freerdp-pinned`
 with the reason inside.
 
+### Post-quantum signatures
+
+Next to every OpenPGP (Ed25519) signature the devices check, a second, independent one with **ML-DSA-65** (FIPS 204):
+forging an update or a file of the central configuration then needs both broken. The Ed25519 signature stays required
+as before; the post-quantum one comes on top of it.
+
+| What | OpenPGP signature | Post-quantum signature |
+|---|---|---|
+| a release, an update package | `LATEST.txt.sig`, `versions\<version>.txt.sig` | `LATEST.txt.mldsa`, `versions\<version>.txt.mldsa` (the package is covered by its hash in `LATEST.txt`) |
+| the central configuration | `config\MANIFEST.conf.sig`, `<file>.sig` | `config\MANIFEST.conf.mldsa`, `<file>.mldsa` |
+
+**Format.** `<file>.mldsa` is a text file of two lines: `OTR-MLDSA65 1`, then the ML-DSA-65 signature (pure ML-DSA,
+empty context, 3309 bytes) of the exact bytes of `<file>`, in base64 on one line. The public keys are PEM files
+(SubjectPublicKeyInfo, what `openssl pkey -pubout` writes):
+
+| Key | On the device | Comes from |
+|---|---|---|
+| the project's | `/opt/openthinrdp/keys/openthinrdp-release-mldsa.pem` | the image and every update, next to `openthinrdp-release.asc` |
+| your site's | `/etc/openthinrdp/update-key-mldsa.pem` | the manager, over SSH with the site key (`site-key.sh install-pq`), or your image (`update-key-mldsa.pem` in its site folder) |
+
+**What a device checks** (`SIGN_PQ`, [configuration.md](configuration.md)):
+
+- Without the post-quantum key of whoever signs, nothing changes: the OpenPGP signature alone, as before. Every
+  device of before this version, and every device until it gets a post-quantum key, works so.
+- With it, a `.mldsa` next to the file must be good, or the file is refused as with a bad `.sig`.
+- `SIGN_PQ=auto` (default): a file without `.mldsa` is still taken until the first good post-quantum signature comes
+  from that channel (GitHub, the updates of the management folder, the central configuration); from then on that
+  channel needs it for good (`/var/lib/openthinrdp/pq-required.<channel>`), so taking the `.mldsa` files away is no
+  way back to the OpenPGP signature alone. `SIGN_PQ=required`: always. There is no `off`.
+- The status file reports `SITE_KEY_PQ`, `PROJECT_KEY_PQ` (SHA-256 of the key, or `none`) and `PQ_REQUIRED`.
+
+**The manager** signs with ML-DSA-65 through Windows itself (CNG): Windows 11 24H2 or Windows Server 2025 with
+current updates. **Vault > Create the site key...** makes the post-quantum half too, kept in the vault next to the
+Ed25519 one; a vault with a site key of before gets it with **Vault > Create the post-quantum key...**. **Save the
+public key...** writes `update-key-mldsa.pem` next to `update-key.asc`, **Send to the devices...** sends both. On a
+Windows without ML-DSA the manager signs with Ed25519 alone and says so: the devices that already had good
+post-quantum signatures from it then refuse what it signs, until it signs on a Windows that can.
+
+**Your own packages**: `make-update.sh -q <key.pem>` writes `LATEST.txt.mldsa` with an ML-DSA-65 private key of
+OpenSSL 3.5 or later (made by `management/publish/make-mldsa-key.sh`); `-Sign` in the manager does it with the key
+of the vault.
+
 ---
 
 <!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/udp.md -->
@@ -3530,6 +3664,78 @@ in the pull request thread, with:
 - what the network was doing (Wi-Fi, VPN, loss), and the Windows version of the session host.
 
 Problems with the kiosk or the image: issues in this repository.
+
+---
+
+<!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/post-quantum.md -->
+
+# Post-quantum security, ready today
+
+**Your remote desktops stay private, also against the quantum computers of tomorrow.** OpenThinRDP 0.4.0 protects
+the session, the management and the updates with the new NIST standards, ML-KEM and ML-DSA, and the manager turns it
+on across your Windows desktops in one step. To our knowledge, it is the first open source thin client to protect all
+three.
+
+## Why now
+
+Traffic recorded today can be decrypted the day a large enough quantum computer exists ("harvest now, decrypt
+later"). Remote desktop sessions carry passwords, documents and screens: exactly the traffic worth recording. NIST's
+transition plan (IR 8547) retires RSA and elliptic-curve key exchange after 2030, and the EU asks for national
+roadmaps by the end of 2026. With OpenThinRDP 0.4.0 you are there already.
+
+## What is protected
+
+| Where | How |
+|---|---|
+| **The remote desktop session** | TLS 1.3 with the hybrid **X25519MLKEM768** key exchange (ML-KEM, FIPS 203, together with X25519), offered by the device on every connection to Windows 11 and Windows Server 2025 |
+| **SSH between the manager and the devices** | **mlkem768x25519** (OpenSSH 10). The manager installs Microsoft's OpenSSH 10 for you in one click, and `SSH_PQ_ONLY=on` makes a device accept post-quantum SSH only |
+| **Updates and central settings** | every version index and configuration manifest is signed twice: **ML-DSA-65** (FIPS 204) next to the classic signature, so a forgery has to break both. Once a device or the manager has seen the post-quantum signature, it requires it from then on |
+| **WireGuard VPN** | a **pre-shared key** made by the manager and mixed into every handshake, with the lines for the server ready to paste |
+| **The vault of the manager** | AES-256: symmetric cryptography, already out of reach of a quantum computer |
+| **Web pages in the kiosk** | Chromium and Firefox use X25519MLKEM768 with every site that offers it |
+| **Downloads of the device** | OpenSSL 3.5 offers X25519MLKEM768 to every server, GitHub included |
+
+## Proven on real desktops
+
+- **Session:** FreeRDP 3.34.1 on a device, a Windows 11 desktop with the hybrid group on: the desktop answered
+  `X25519MLKEM768`. Clients with only classic groups, TLS 1.2 and Windows' own client kept connecting.
+- **SSH:** the manager and the devices negotiate `mlkem768x25519-sha256`.
+- **Signatures:** made with OpenSSL 3.5 and checked by Windows, made by Windows and checked by the device. A file
+  changed by a single byte is refused on both sides.
+
+## Turn it on in four steps
+
+1. Update the devices to 0.4.0 and the manager to 1.2.0.
+2. Manager > Settings > Security: if the SSH line says "classic", press **Install post-quantum OpenSSH**.
+3. Same page, **Post-quantum TLS on the desktops**: **Read the desktops**, try **On one VM (test)** if you like, then
+   **Enable via GPO**. It applies at once on the running desktops and through the policy after every restart, with
+   no restart needed. **Undo (GPO)** takes it back.
+4. Optional: `SSH_PQ_ONLY=on`, and the **WireGuard post-quantum key** button on each device with a VPN.
+
+The Health Center then shows, desktop by desktop, which ones answer with ML-KEM.
+
+## Questions
+
+**Which Windows versions do it?** Windows 11 (24H2 and later) and Windows Server 2025 with current updates have
+ML-KEM built in; the manager switches it on. Older Windows versions keep connecting with the classic groups: nothing
+breaks.
+
+**Do older devices or clients stop working?** No. The hybrid group comes first and the classic ones stay after it, so
+every client connects with the best it has.
+
+**And the certificates of the desktops?** A certificate only has to hold while a connection is being made, so
+recorded traffic cannot be used against it later; what must hold for years is the encryption of the session, and that
+is post-quantum. The manager binds the certificate of your CA to RDP on every desktop, binds it again after each
+renewal and warns before one expires. Post-quantum certificates for RDP will come with Windows, and OpenThinRDP will
+use them.
+
+**And the sign-in?** Kerberos and NTLM travel inside the post-quantum TLS tunnel.
+
+**Does it slow anything down?** The hybrid key exchange adds about two kilobytes to the first handshake of a
+connection. Nothing else changes.
+
+Using it on your desktops? Tell us in [Discussions](https://github.com/OpenThinRdp/openthinrdp/discussions) what you
+see in the Health Center.
 
 ---
 

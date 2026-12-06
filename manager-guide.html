@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"Manager","item":"https://openthinrdp.github.io/manager.html"},{"@type":"ListItem","position":3,"name":"OpenThinRDP Manager guide","item":"https://openthinrdp.github.io/manager-guide.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
- "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.3.16","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.0","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
@@ -36,8 +36,8 @@
   <div class="wrap nav-in">
     <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.3.16</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.3.16</a></nav></details>
+    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a></nav></details>
   </div>
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.github.io/manager.html">Manager</a> <span>&#8250;</span> <span>OpenThinRDP Manager guide</span></nav></div>
@@ -165,7 +165,7 @@ screen</strong>, <strong>Logo and background...</strong>, <strong>Software versi
 <p><strong>Export...</strong> over the list writes every device with its state, addresses, hardware, peripherals and inventory to a
 CSV file Excel opens as a table (UTF-8, the list separator of your PC). <strong>Manage groups... &gt; Rules...</strong> places the
 new devices by themselves: a device that is in no group goes to the group of the first rule it matches, by its
-network (<code>192.168.5.0/24</code>), its name (<code>CASSA*</code>) or its model (<code>*OptiPlex 3000*</code>). A device you moved by hand stays
+network (<code>192.168.5.0/24</code>), its name (<code>SHOP*</code>) or its model (<code>*OptiPlex 3000*</code>). A device you moved by hand stays
 where it is. The rules are applied by the manager of an administrator, and each move goes to the change log.</p>
 <div class="markdown-heading"><h2 class="heading-element">Peripherals and inventory</h2><a id="peripherals-and-inventory" class="anchor" aria-label="Permalink: Peripherals and inventory" href="#peripherals-and-inventory"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Each device reports its USB peripherals by kind, and its model, serial number and BIOS (0.2.23 and later). On the
@@ -197,6 +197,35 @@ common settings it lists the devices that would refuse them. Every save keeps a 
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-common.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-common.png" alt="Common settings: every setting with its value and the help of the selected one" width="100%" style="max-width: 100%;"></a>
 </p>
 <p>All the settings: <a href="https://openthinrdp.github.io/settings.html">configuration.md</a>.</p>
+<div class="markdown-heading"><h3 class="heading-element">Versions: compare and go back</h3><a id="versions-compare-and-go-back" class="anchor" aria-label="Permalink: Versions: compare and go back" href="#versions-compare-and-go-back"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Versions</strong> on the settings page lists every state of the central configuration: a new version at every change
+(the settings, groups, languages, pictures, CAs, the update a device follows), and one copy of the day before kept
+whatever happens. Select one to see what differs from now, file by file and line by line; <strong>Restore...</strong> puts the whole
+<code>config\</code> of then back, and, if you tick it, the version of OpenThinRDP the devices followed then: almost a snapshot
+of the fleet. The history is encrypted and kept outside the management folder (a second copy where you choose, if
+you want one), so a folder deleted by mistake can be made again from it, or from a device that still has the last
+configuration.</p>
+<div class="markdown-heading"><h2 class="heading-element">Security: post-quantum and the certificates of the desktops</h2><a id="security-post-quantum-and-the-certificates-of-the-desktops" class="anchor" aria-label="Permalink: Security: post-quantum and the certificates of the desktops" href="#security-post-quantum-and-the-certificates-of-the-desktops"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Settings &gt; Security</strong> holds what protects the way to the desktops:</p>
+<ul>
+<li>
+<strong>SSH to the devices</strong>: the line says whether the manager reaches the devices with a post-quantum key exchange.
+When the OpenSSH of Windows is too old for it, <strong>Install post-quantum OpenSSH...</strong> installs Microsoft's OpenSSH 10
+(the signature of the package is checked first).</li>
+<li>
+<strong>Post-quantum TLS on the desktops</strong>: <strong>Read the desktops</strong> shows which Windows have ML-KEM and whether it is on;
+<strong>On one VM (test)...</strong> turns it on for one; <strong>Enable via GPO</strong> turns it on for all of them, at once on the running
+ones and through the policy after every restart; <strong>Undo (GPO)</strong> takes it back. Older clients keep connecting.</li>
+<li>
+<strong>Bind the RDP certificates</strong>: Windows desktops get a certificate from your CA but keep using their self-signed one
+for RDP until it is bound. The manager binds it on every desktop and can install a small task that binds again
+after every renewal. Without an enterprise CA, <strong>Create the manager's own CA for RDP</strong> makes one, and the Health Center
+renews the certificate of a desktop from it.</li>
+<li>
+<strong>WireGuard post-quantum key...</strong> (on a device with <code>VPN=wireguard</code>): a pre-shared key for that device, with the
+lines to add to the server.</li>
+</ul>
+<p>What is post-quantum and how it was measured: <a href="https://openthinrdp.github.io/post-quantum.html">post-quantum.md</a>.</p>
 <div class="markdown-heading"><h2 class="heading-element">Updates: a few devices first, then all, and back when something breaks</h2><a id="updates-a-few-devices-first-then-all-and-back-when-something-breaks" class="anchor" aria-label="Permalink: Updates: a few devices first, then all, and back when something breaks" href="#updates-a-few-devices-first-then-all-and-back-when-something-breaks"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The <strong>Updates</strong> page shows the newest version in the folder, the version all devices are on, the pilot devices,
 the devices kept on a version of their own, the versions you can choose, and what the devices run now.</p>
@@ -536,6 +565,11 @@ self-repair, unblock the RDVH agent, repair the permissions of the brokers).</li
 <tr>
 <td><strong>Hyper-V host, more</strong></td>
 <td>network adapters (up, speed, driver and its date; a driver different from the other node is said), the UPS or battery when Windows sees one (on battery = a problem), the cluster volumes reachable from this node, the vTPM guardian keys</td>
+</tr>
+<tr>
+<td>
+<strong>Desktops: their RDP certificate</strong> (VMs of the broker that are running)</td>
+<td>self-signed (an error once <code>RDP_CERT=verify</code> reaches their devices), expiring in 30 days (an error in 7), expired, a newer certificate of the CA on the VM than the one RDP uses, a name the device connects with that the certificate does not cover; the TLS key exchange each desktop answers with (post-quantum or classic). Repairs: <em>Bind the RDP certificate</em>, or <em>Renew</em> from the CA of the manager</td>
 </tr>
 <tr>
 <td>
@@ -1034,7 +1068,7 @@ are on <a href="https://github.com/OpenThinRdp/openthinrdp-manager">its project<
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.3.16.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.0.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

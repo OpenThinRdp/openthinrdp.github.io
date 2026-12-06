@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openthinrdp.github.io/guides.html"},{"@type":"ListItem","position":3,"name":"Every OpenThinRDP setting","item":"https://openthinrdp.github.io/settings.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
- "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.0","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.1","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
@@ -36,8 +36,8 @@
   <div class="wrap nav-in">
     <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">Download 0.4.0</a></nav></details>
+    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.1">Download 0.4.1</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.1">Download 0.4.1</a></nav></details>
   </div>
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.github.io/guides.html">Guides</a> <span>&#8250;</span> <span>Every OpenThinRDP setting</span></nav></div>
@@ -907,7 +907,7 @@ checks them as before.</li>
 <td><code>LANGUAGE</code></td>
 <td><code>en</code></td>
 <td>
-<code>en</code>, <code>de</code>, <code>fr</code>, <code>it</code>, <code>nl</code>, <code>zh</code> (Simplified Chinese), or a language added in the management folder (see <a href="#languages">Languages</a>). A translation that misses a string falls back to English; a language with no file on the device (not there yet, or refused) gives English, and the rest of the settings is still applied. The Chinese font is in every image (<code>fonts-wqy-microhei</code>)</td>
+<code>en</code>, <code>de</code>, <code>es</code>, <code>fr</code>, <code>it</code>, <code>nl</code>, <code>zh</code> (Simplified Chinese), or a language added in the management folder (see <a href="#languages">Languages</a>). A translation that misses a string falls back to English; a language with no file on the device (not there yet, or refused) gives English, and the rest of the settings is still applied. The Chinese font is in every image (<code>fonts-wqy-microhei</code>)</td>
 </tr>
 <tr>
 <td><code>KEYBOARD</code></td>
@@ -951,8 +951,8 @@ only in <code>config\&lt;hostname&gt;.conf</code>, never in <code>config\common.
 <div class="markdown-heading"><h3 class="heading-element">Languages</h3><a id="languages" class="anchor" aria-label="Permalink: Languages" href="#languages"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The texts of the device are in <code>/opt/openthinrdp/lang/&lt;code&gt;.sh</code>, one file per language, <code>en.sh</code> the base of all of
 them. A new language, or one you are translating, can be tried without building an image: put the file in
-<code>config\lang\&lt;code&gt;.sh</code> of the management folder (in the manager: <em>Settings &gt; The site &gt; Add a language for the
-devices</em>). Every device takes it at its next report, lists it in its settings as <em>not signed</em> and can use it with
+<code>config\lang\&lt;code&gt;.sh</code> of the management folder (in the manager: <em>Settings &gt; The site &gt; Add a language...</em>, which
+also takes the one file of a language, below). Every device takes it at its next report, lists it in its settings as <em>not signed</em> and can use it with
 <code>LANGUAGE=&lt;code&gt;</code>. A file deleted from the folder goes from the devices too (not with <code>CONFIG_SIGNED=required</code>:
 there only a signed file changes the settings).</p>
 <p>A language file is read as text and never run. A file from the folder is taken only when it holds nothing but texts;
@@ -1007,20 +1007,24 @@ otherwise it is refused whole, and the reason is in the events of the device (an
 </table>
 <p>Not a reason to refuse it, said in the events: a key this version does not have is ignored (a translation made for
 another version), and a text whose <code>%s</code>/<code>%d</code> are not as many as in English stays English (a missing <code>%s</code> would show
-the wrong value). A language of the image (<code>de</code>, <code>fr</code>, <code>it</code>, <code>nl</code>, <code>zh</code>) can be replaced from the folder only by a
+the wrong value). A language of the image (<code>de</code>, <code>es</code>, <code>fr</code>, <code>it</code>, <code>nl</code>, <code>zh</code>) can be replaced from the folder only by a
 file signed with the key of the site, or by the same text: whoever can write in the folder must not change the
 words of the device's own languages.</p>
-<p>To give a translation to everybody: open a <em>Translation</em> issue in this repository and drag into it a <code>.zip</code> with the
-file (and the manager file <code>lang\&lt;code&gt;.psd1</code>, if you translated it): <em>Settings &gt; The site &gt; Send to the project</em> of
-the manager makes it. GitHub takes no <code>.sh</code> or <code>.psd1</code> attachments.</p>
+<p><strong>One file per language</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/translations">translations/</a>): <code>&lt;code&gt;.txt</code> holds the texts of the devices
+(<code>[devices]</code>, <code>KEY = text</code>, the same rules once made into <code>&lt;code&gt;.sh</code>) and of the manager (<code>[manager]</code>, a text on more
+lines goes on with lines that start with <code>|</code>). <em>Settings &gt; The site &gt; Add a language...</em> of the manager takes it as it
+is: the part of the devices goes to <code>config\lang\&lt;code&gt;.sh</code> (checked as above; a language of the image only with the
+key of the site), the part of the manager to its own <code>lang\</code> folder. To give a translation to everybody: open a
+<em>Translation</em> issue in this repository and drag the <code>.txt</code> into it (<em>Settings &gt; The site &gt; Send to the project</em> makes
+it from the languages added by hand), or send a pull request with the changed file.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/configuration.md">docs/configuration.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.github.io/management.html"><b>Managing an OpenThinRDP fleet</b><span>One shared folder runs the whole thin client fleet:</span></a><a href="https://openthinrdp.github.io/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Step by step:</span></a><a href="https://openthinrdp.github.io/guides.html"><b>OpenThinRDP guides</b><span>Every OpenThinRDP guide by what you want to do:</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Try it live. Nothing is installed.</h2><p class="fine">Write the ISO to a USB stick, start a PC from it, sign in to your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15">&#11015; Download the ISO</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/home.html">At home</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/business.html">For companies</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Try it live. Nothing is installed.</h2><p class="fine">Write the ISO to a USB stick, start a PC from it, sign in to your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.1">&#11015; Download the ISO</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/home.html">At home</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/business.html">For companies</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.0.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.1.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

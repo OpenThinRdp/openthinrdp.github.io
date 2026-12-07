@@ -1,6 +1,6 @@
 # OpenThinRDP: the documentation in one file
 
-Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.1, built 2026-12-06. Every section below is one file of the repository.
+Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.1, built 2026-12-07. Every section below is one file of the repository.
 
 
 ---
@@ -156,8 +156,19 @@ Every guide by what you want to do, step by step: **[the guides](docs/guides.md)
 
 ## What comes next
 
-Network installation (PXE) for many devices at once, native Proxmox sessions over SPICE and VNC, more tested hardware
-and more languages. Running Citrix or Omnissa Horizon, or a model we should add?
+**In progress: sign in with a PIN.** Shared workstations without shared passwords: everyone types their own short PIN
+on any thin client they are allowed on, and their desktop opens; walk to another device and the session comes with
+them. It is the smart card sign-in Windows already knows: a certificate from your own certificate authority, issued by
+the manager, its key locked in the TPM of the device, which stops answering after a few wrong PINs. Nothing to install
+on Windows, no extra server, through your RDS broker. Badges as an option, who may sign
+in where set in the manager, a complete access log of who is where, and your choice of what happens when someone walks
+away. Already working in our tests; users without a PIN keep their password.
+
+**Next: Microsoft Entra ID and Microsoft 365** sign-in, then Windows 365 and Azure Virtual Desktop: the cloud PC from
+the computers you already have.
+
+Then network installation (PXE) for many devices at once, native Proxmox sessions over SPICE and VNC, more tested
+hardware and more languages. Running Citrix or Omnissa Horizon, or a model we should add?
 [Tell us](https://github.com/OpenThinRdp/openthinrdp/issues): what users ask for comes first.
 
 ## Contributing
@@ -165,6 +176,16 @@ and more languages. Running Citrix or Omnissa Horizon, or a model we should add?
 The most useful contribution is simple: run it on your hardware and tell us what happened, in the
 [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions) or an issue. Code, translations and how the
 repository is laid out: [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: privately, see [SECURITY.md](SECURITY.md).
+
+## Support the project
+
+OpenThinRDP is free and stays free. If it saves you licences, a donation helps it grow: it buys used thin clients to
+test more models, and pays for the subscriptions and services that make every release better.
+
+- [Donate with PayPal](https://paypal.me/openthinrdp)
+- Used thin clients or mini PCs you no longer need? Each model we can test becomes one more on the
+  [hardware list](docs/hardware.md). Write to [openthinrdp@gmail.com](mailto:openthinrdp@gmail.com) and we will tell
+  you where to send it.
 
 ## Contact
 
@@ -1197,15 +1218,24 @@ production fleet does not use them, so test them in your environment first:
   - the JEA endpoint for the Health Center and the Desktops, in the tests only: not yet registered on a real server
     ([manager.md](manager.md#without-administrator-rights-on-the-servers-jea)).
 
+## In progress
+
+- **Sign in with a PIN**: a short PIN instead of the password, on any thin client the user is allowed on. A smart
+  card sign-in with a certificate from your certificate authority, issued by the manager, its key locked in the TPM
+  of the device (a few wrong PINs and the TPM stops answering). Through the RDS broker (tested with personal
+  desktops), nothing to install on Windows. Three ways to use it (a shared station, a desktop that belongs to the
+  device, everyone's own desktop), badges as an option, who may sign in where in the manager, a complete access log,
+  and a choice of what happens when someone walks away. Working in our tests on Windows Server 2025; users without
+  a PIN keep their password.
+- **Next: Microsoft Entra ID and Microsoft 365** sign-in, then Windows 365 and Azure Virtual Desktop.
+
 ## Not available yet
 
 - **Network boot (PXE)**: planned.
 
 - **The Raspberry Pi 4 and 5**: the image exists and runs in QEMU, not tested on a real board yet.
-- **Azure Virtual Desktop and Windows 365**: not planned for now; they need Microsoft Entra ID sign-in and
-  Microsoft's gateway, which the kiosk does not do. An RDS deployment or Windows VMs in Azure work through an RD
-  Gateway or a VPN.
-- **Citrix, VMware/Omnissa Horizon** or any protocol other than RDP: out of scope.
+- **Native Proxmox sessions over SPICE and VNC**: planned.
+- **Citrix, VMware/Omnissa Horizon**: out of scope.
 - Disk encryption.
 
 Tell us what you need first in the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).

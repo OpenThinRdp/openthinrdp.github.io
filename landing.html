@@ -136,6 +136,17 @@
   </div>
 </section>
 
+<section id="next" class="band">
+  <div class="wrap">
+    <p class="eyebrow center">What we are building now</p>
+    <h2 class="center">Shared workstations, <span class="grad">no shared passwords.</span></h2>
+    <div class="cards">
+      <article><div class="ic">&#128290;</div><h3>Sign in with a PIN, the desktop follows you</h3><p>Everyone types their own short PIN on any thin client they are allowed on, and their desktop opens; walk to another device and the session comes with them. It is the smart card sign-in Windows already knows: a certificate from your own certificate authority, issued by the manager, its key locked in the TPM of the device, which stops answering after a few wrong PINs. Nothing to install on Windows, no extra server, through your RDS broker. Badges as an option, who may sign in where set in the manager, a complete access log of who is where, and your choice of what happens when someone walks away. Already working in our tests; users without a PIN keep their password.</p></article>
+      <article><div class="ic">&#9729;</div><h3>Microsoft Entra ID and Microsoft 365, next</h3><p>Sign in with the cloud accounts of Microsoft 365, then Windows 365 and Azure Virtual Desktop: the cloud PC from the computers you already have, with the same kiosk, the same management and no licence per device. Then network installation (PXE) for many devices at once and native Proxmox sessions over SPICE and VNC. <a href="{{SITE}}status.html">Where everything stands</a></p></article>
+    </div>
+  </div>
+</section>
+
 <section id="fit">
   <div class="wrap">
     <p class="eyebrow center">Before you start</p>
@@ -218,6 +229,17 @@
       <article><h3>Can I Remote Desktop into Windows Home?</h3><p>Windows Home has no Remote Desktop host, whatever the client. Windows Pro, Enterprise, Education, Windows Server and most Windows virtual machines do, and Home upgrades to Pro in minutes. <a href="{{SITE}}linux-rdp-client.html">Remote Desktop from Linux</a>.</p></article>
       <article><h3>Why is Remote Desktop slow or laggy on Wi-Fi or a VPN?</h3><p>Most often the session runs over TCP, which stops at every lost packet. OpenThinRDP ships FreeRDP with the RDP UDP transport switched on. We helped fix what made FreeRDP's UDP fail on lossy lines (merged upstream as #13608), and at 50% packet loss the desktop still runs at 19&#8211;21 frames per second, where TCP is frozen.</p></article>
       <article><h3>Is it ready for production?</h3><p>It runs every working day on the 15 thin clients of the company that built it: 389 updates installed and none failed since the first release, dropped sessions back by themselves. <a href="{{SITE}}maturity.html">Area by area</a>, what is proven and what comes next.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="support" class="band">
+  <div class="wrap">
+    <p class="eyebrow center">Free, and it stays free</p>
+    <h2 class="center">Help OpenThinRDP <span class="grad">run on more hardware.</span></h2>
+    <div class="cards">
+      <article><div class="ic">&#10084;</div><h3>Donate</h3><p>If OpenThinRDP saves you licences, a donation helps it grow: it buys used thin clients to test more models, and pays for the subscriptions and services that make every release better.</p><p><a class="btn" href="https://paypal.me/openthinrdp">Donate with PayPal</a></p></article>
+      <article><div class="ic">&#128230;</div><h3>Send us a thin client</h3><p>Used thin clients or mini PCs you no longer need? Each model we can test becomes one more on the <a href="{{SITE}}hardware.html">hardware list</a>, with its drivers and firmware checked. Write to <a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a> and we will tell you where to send it.</p></article>
     </div>
   </div>
 </section>

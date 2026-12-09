@@ -393,3 +393,20 @@ $sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.si
 # (Couldn't fetch, for weeks), and a plain text sitemap was read where the XML one was not (29/10/2026)
 [IO.File]::WriteAllText((Join-Path $here 'sitemap.txt'), (($site_pages | ForEach-Object { "$site$($_.Url)" }) -join "`n") + "`n", $utf8)
 'sitemap.txt written'
+# llms.txt (llmstxt.org): written by hand, what an assistant should know, but its current release and its list of
+# pages come from here, so they are never behind the site (it said 0.3.1 for five weeks, 01/11-09/12/2026). Its lines
+# "Current release:" and "## Pages" must be there: a build that cannot keep it right stops
+$llms = Join-Path $here 'llms.txt'
+$lt = [IO.File]::ReadAllText($llms, $utf8).Replace("`r`n", "`n")
+# (two lines from gh, not one joined by jq: PowerShell 5.1 breaks the double quotes of an argument to a program)
+$relOf = { param($r) $t = @(& $gh api "repos/$r/releases/latest" --jq '.tag_name, .published_at') -join ' '
+  if ($t -notmatch '^v?(\S+) (\d{4}-\d{2}-\d{2})T') { throw "the latest release of $r not read: $t" }; "$($Matches[1]) of $($Matches[2])" }
+$cur = "Current release: OpenThinRDP $(& $relOf 'OpenThinRdp/openthinrdp'), OpenThinRDP Manager $(& $relOf 'OpenThinRdp/openthinrdp-manager') (read from GitHub when the site was built, $today)."
+if ($lt -notmatch '(?m)^Current release: .*$') { throw 'llms.txt: the line "Current release: ..." is missing' }
+$lt = [regex]::Replace($lt, '(?m)^Current release: .*$', $cur.Replace('$', '$$'))
+$plain = { param($s) [Net.WebUtility]::HtmlDecode($s).Replace([string][char]0x2013, '-') }
+$plist = @($site_pages | ForEach-Object { "- [$(& $plain $_.Title)]($site$($_.Url)): $(& $plain $_.Desc)" }) + "- [Everything in one file]($($site)llms-full.txt)"
+if ($lt -notmatch '(?s)\n## Pages\n.*?\n\n## ') { throw 'llms.txt: the section "## Pages" (followed by another section) is missing' }
+$lt = [regex]::Replace($lt, '(?s)(\n## Pages\n).*?(\n\n## )', { param($m) $m.Groups[1].Value + ($plist -join "`n") + $m.Groups[2].Value })
+[IO.File]::WriteAllText($llms, $lt, $utf8)
+"llms.txt: $cur, $($plist.Count) pages"

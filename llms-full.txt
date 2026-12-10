@@ -1,6 +1,6 @@
 # OpenThinRDP: the documentation in one file
 
-Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.2, built 2026-12-08. Every section below is one file of the repository.
+Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.3, built 2026-12-10. Every section below is one file of the repository.
 
 
 ---
@@ -32,7 +32,7 @@ Light, made for Windows Remote Desktop, and your desktop keeps moving when the n
 over UDP: with half the packets lost the desktop still runs at 19-21 frames per second, where TCP
 has frozen. Webcams up to 1080p at 30 fps in Teams and Zoom, headsets, signature keys and USB devices, as if they were
 plugged into Windows. It boots in seconds into a sign-in form and opens your Windows desktop in full screen, on a thin
-client, a mini PC or any PC from 2 GB of RAM. The first start asks one question:
+client, a mini PC or any PC from 2 GB of RAM. The first start asks your language and keyboard, then one question:
 
 - **At home, or one computer** (*Workgroup*): your Windows PC or virtual machine, found on the network, signed in by
   itself at power on and woken up if it is off; from anywhere with Tailscale. Try it from a USB stick that keeps your
@@ -102,7 +102,7 @@ updates itself.
 
 | You need | |
 |---|---|
-| The device | any 64-bit x86 PC or thin client, UEFI (Secure Boot or not) or legacy BIOS, 2 GB of RAM, 8 GB of storage (none to run it live). TPM 2.0 optional ([hardware](docs/hardware.md)) |
+| The device | any 64-bit x86 PC or thin client, UEFI (Secure Boot or not) or legacy BIOS, 2 GB of RAM, 4 GB of storage (none to run it live). TPM 2.0 optional ([hardware](docs/hardware.md)) |
 | The Windows side | an RD Connection Broker (RDS session hosts or VDI), or any Windows PC, server or VM with Remote Desktop on (Pro, Enterprise, Education or Server): [Prepare the PC](docs/guides/pc-setup.md) checks and turns it on |
 
 ## How it compares
@@ -374,7 +374,8 @@ OpenThinRDP turns an old laptop, a mini PC or a Raspberry Pi into a terminal for
 have: a desktop PC in the study, a virtual machine on Hyper-V or Proxmox, the PC at the office. You sign in and get
 your Windows desktop with sound, microphone, webcam and USB keys; nothing is kept on the terminal.
 
-No domain, no server, no subscription. At the first start choose **Workgroup** and fill in two fields.
+No domain, no server, no subscription. At the first start choose your language and keyboard, then **Workgroup**, and
+fill in two fields.
 
 - [Set up in two minutes](#set-up-in-two-minutes)
 - [It feels like a computer of your own](#it-feels-like-a-computer-of-your-own)
@@ -735,7 +736,7 @@ hardware and pull requests are welcome.
 
 ### Which hardware does it run on?
 
-Any 64-bit x86 PC or thin client with UEFI or a legacy BIOS, 2 GB of RAM and 8 GB of storage (none to run it live
+Any 64-bit x86 PC or thin client with UEFI or a legacy BIOS, 2 GB of RAM and 4 GB of storage (none to run it live
 from a USB stick). Tested: Dell OptiPlex 3000 Thin Client in production, QEMU/KVM with UEFI and with BIOS. Used thin
 clients such as Dell Wyse 5070, HP t630 or Fujitsu Futro S740 meet the requirements. See [hardware.md](hardware.md),
 and the guides [replacing Dell ThinOS](guides/replace-dell-thinos.md) and
@@ -744,7 +745,7 @@ and the guides [replacing Dell ThinOS](guides/replace-dell-thinos.md) and
 ### What OS can I put on a used Dell Wyse 5070, HP t630 or Fujitsu Futro S740?
 
 OpenThinRDP: a free thin client OS for Windows Remote Desktop, installed from a USB stick. They meet the
-requirements (64-bit x86, 2 GB of RAM, 8 GB of storage); the Wyse 3040 is at the minimum. Model by model and how
+requirements (64-bit x86, 2 GB of RAM, 4 GB of storage); the Wyse 3040 is at the minimum. Model by model and how
 to install: [which OS for a used thin client](guides/used-thin-client.md).
 
 ### What can I do with a PC that cannot run Windows 11?
@@ -1048,6 +1049,17 @@ the **complete Debian 13 kernel (Linux 6.12) with every driver module, and every
 Debian 13, or with the Ubuntu and Linux Mint releases of the same period, works the same here. Only an image you
 build yourself with `FIRMWARE=thinclient` keeps just the usual thin client firmware, to save about 600 MB.
 
+An installed device keeps only the firmware **its own** hardware uses (0.4.3). The ISO holds the firmware in a
+file of its own (`live/firmware.squashfs`, about half of the system): the live system uses all of it, the installer
+copies the rest of the system to the disk and then, from that file, only the firmware of the devices it finds, plus
+that of USB network and Wi-Fi adapters (Realtek, MediaTek, the older Atheros sticks) and the small odds and ends of
+`firmware-misc-nonfree` (USB serial adapters, card readers). That is a few hundred MB instead of 1.1 GB, which
+matters on a 4 GB flash disk (#271). A device installed before 0.4.3 removes the firmware of hardware it does not
+have once, about 5 minutes after the first start with 0.4.3. Hardware added later (a PCIe card, a disk moved to another PC) is
+covered: when the kernel asks for firmware the disk does not have, its package comes from the Debian mirror (with a
+network and room on the disk; the event log says so, and the hardware works from the next start). Firmware an
+administrator removed by hand is never installed again by itself. The live system keeps everything.
+
 The quickest way to know: start the ISO **live** from a USB stick. Nothing is written to the disk, and the
 diagnostics (ℹ on the sign-in screen) show the network card, the address and whether the brokers answer.
 
@@ -1058,7 +1070,7 @@ diagnostics (ℹ on the sign-in screen) show the network card, the address and w
 | CPU | 64-bit x86 (x86-64): Intel, AMD, VIA |
 | Firmware | UEFI, with or without Secure Boot, or a legacy BIOS |
 | Memory | 2 GB |
-| Storage | 8 GB to install; none to run it live from a USB stick |
+| Storage | 4 GB to install (0.4.3: a 300 MB EFI partition and the system, no swap partition: swap is in compressed memory); none to run it live from a USB stick |
 
 ## Tested
 
@@ -1082,7 +1094,7 @@ Outside our fleet OpenThinRDP already runs on 39 different models, among them:
 
 ## Ready for it: models that meet the requirements
 
-These common used thin clients have a 64-bit CPU, 2 GB of RAM or more and 8 GB of storage or more: everything
+These common used thin clients have a 64-bit CPU, 2 GB of RAM or more and 4 GB of storage or more: everything
 OpenThinRDP needs. Running one? A line in the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions/3)
 (model, how it went) moves it to the tables above.
 
@@ -1093,7 +1105,7 @@ OpenThinRDP needs. Running one? A line in the [discussions](https://github.com/O
 | Fujitsu Futro | S740, S940, S920 |
 | Lenovo, IGEL and others | ThinCentre M625q, IGEL UD3 (x86-64 models), any office mini PC |
 
-Some of them ship with less storage than 8 GB in their smallest version: run them live from a USB stick or put in a
+Some of them ship with less storage than 4 GB in their smallest version: run them live from a USB stick or put in a
 bigger module.
 
 ## Raspberry Pi and other processors
@@ -2277,7 +2289,7 @@ desktop in full screen. Nothing is installed on the Windows side and there is no
 | CPU | 64-bit x86 (Intel or AMD from about 2010 on). 32-bit only CPUs, such as the first Atoms, cannot run it |
 | Firmware | UEFI, with or without Secure Boot, or a legacy BIOS |
 | Memory | 2 GB |
-| Disk | 8 GB (an old SSD, eMMC or hard disk); none to run it live from a USB stick |
+| Disk | 4 GB (an old SSD, eMMC or hard disk); none to run it live from a USB stick |
 | Network | its own card or Wi-Fi; a USB Ethernet adapter works too |
 
 Drivers are not a worry: the system is Debian 13 with its complete kernel and every firmware package
@@ -2345,7 +2357,7 @@ licence per device.
 
 ## Will my thin client run it?
 
-Yes if it has a **64-bit x86 CPU** (Intel or AMD), **2 GB of RAM** and **8 GB of storage** (none to run it live from a
+Yes if it has a **64-bit x86 CPU** (Intel or AMD), **2 GB of RAM** and **4 GB of storage** (none to run it live from a
 USB stick). That covers nearly every x86 thin client sold since about 2014. Drivers are not a worry: the system has
 the complete Debian 13 kernel and every Debian firmware package ([hardware](../hardware.md)).
 
@@ -2365,7 +2377,7 @@ been tested by us yet: if you try one, a line in the
 | **Dell OptiPlex 3000 Thin Client** | Intel Pentium Silver / Celeron | tested: 14 devices in production, sign-in form about 6 s after the firmware |
 | **Dell Wyse 5070** | Intel Celeron J4105 / Pentium J5005 | the most common used thin client; RAM and M.2 SATA storage can be upgraded |
 | **Dell Wyse 5060** | AMD GX-424CC | older and slower, fine for office work |
-| **Dell Wyse 3040** | Intel Atom x5-Z8350, 2 GB soldered | at the minimum: 8 GB eMMC models are tight to install on, run them live or prefer the 16 GB ones |
+| **Dell Wyse 3040** | Intel Atom x5-Z8350, 2 GB soldered | at the minimum for memory (2 GB, soldered); its 8 GB eMMC is enough to install since 0.4.3 |
 | **HP t630** | AMD GX-420GI | two RAM slots and M.2 storage, quiet, no fan |
 | **HP t640** | AMD Ryzen R1505G | the fastest of this list, the one for video calls and several monitors |
 | **HP t620 / t520** | AMD GX series | older, fine for office applications |
@@ -2392,7 +2404,7 @@ PC rather than a thin client: [turning an old PC into a thin client](old-pc-thin
   shows it, so a Celeron is enough.
 - **For video calls, video and two large monitors**: a newer CPU helps (HP t640, Wyse 5070 Pentium, OptiPlex 3000).
 - **Wi-Fi**: many used thin clients come without the Wi-Fi card. A USB Wi-Fi adapter that works on Debian works here.
-- **Storage**: 8 GB is enough to install; a 16 GB or larger module leaves room for updates and the way back.
+- **Storage**: 4 GB is enough to install (since 0.4.3); 8 GB or more leaves room for updates and the way back.
 
 ---
 
@@ -2427,7 +2439,7 @@ options are Windows 11 on supported hardware, or a Linux desktop.
 
 ## What you need
 
-- The old PC: 64-bit x86, 2 GB of RAM, 8 GB of disk; nearly every PC that ran Windows 10 qualifies
+- The old PC: 64-bit x86, 2 GB of RAM, 4 GB of disk; nearly every PC that ran Windows 10 qualifies
   ([hardware](../hardware.md)).
 - A Windows that accepts Remote Desktop: Windows 11 Pro, Enterprise or Education, Windows Server, or a Windows
   virtual machine. Windows Home cannot be connected to.
@@ -2438,7 +2450,8 @@ options are Windows 11 on supported hardware, or a Linux desktop.
 
 1. Write the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) to a USB stick and start the old
    PC from it. It runs live: nothing is written to the disk.
-2. Choose *Workgroup* (home, small office) or *Domain*, set the computer or the broker to connect to, and sign in.
+2. Choose your language and keyboard, then *Workgroup* (home, small office) or *Domain*; set the computer or the
+   broker to connect to, and sign in.
 3. Happy with it? *Install* replaces Windows 10 on the disk, or *Install alongside Windows* keeps it on a laptop
    that still has room.
 
@@ -2663,12 +2676,12 @@ The reference with comments is [`rootfs/opt/openthinrdp/defaults.conf`](../rootf
 | `RDP_GATEWAY` | | RD Gateway (Remote Desktop Gateway) for devices outside the office: `name[:port]`, 443 when no port. See [RD Gateway](#rd-gateway) |
 | `RDP_GATEWAY_USE` | `always` | `always` = every connection through the gateway; `detect` = a server on the local network straight, the others through the gateway |
 | `RDP_GFX` | `progressive,AVC420:off,AVC444:off` | `/gfx` options. Without a GPU on the server this keeps text pixel exact |
-| `RDP_KEYBOARD` | | keyboard layout id for Windows, e.g. `0x00000409`. Empty = taken from the X keyboard |
+| `RDP_KEYBOARD` | | keyboard layout id for Windows, e.g. `0x00000409`. Empty = taken from the keyboard of the device (`KEYBOARD`), which is right in almost every case: leave it empty unless Windows must use a layout different from the device's own. Set to the same layout as `KEYBOARD` it can make things worse, not better (with `de` on both, `Z` typed `y` and `=` could not be typed, #270) |
 | `MULTIMON` | `auto` | `auto` = every monitor when more than one is connected (`/multimon`), `off` = only the main one |
 | `DISPLAY_RESOLUTION` | `native` | `native` = what each monitor prefers, or `WIDTHxHEIGHT` (e.g. `1920x1080`) on every monitor that offers it; the others keep their own |
 | `DISPLAY_SCALE` | `auto` | size of text and buttons on the device, on the web page and in the remote desktop (Windows gets it as its display scale): `auto` = 200 on a monitor 3200 pixels wide or more (4K), 100 otherwise; or `100`, `125`, `150`, `175`, `200`. A `/scale` option in `RDP_EXTRA` wins for the remote desktop |
 | `RDP_EXTRA` | | extra xfreerdp3 options (letters, digits, `/:+,._=#-` and spaces only) |
-| `SESSION_THRESHOLD` | `10` | a session that ends within these seconds counts as a failed attempt |
+| `SESSION_THRESHOLD` | `10` | no longer used: a session counts as open once its desktop appeared on the screen (0.3.7, #222). Accepted so that older settings stay valid |
 | `SHUTDOWN_SECS` | `10` | after the user disconnects, switch off after these seconds (0 = never) |
 | `SESSION_BAR` | `off` | `on` = FreeRDP's bar at the top of the session, with a button that closes it (as a disconnect from Windows: the session stays open on the computer). Off: the session is left from Windows (Start > user > Disconnect or Sign out) |
 | `SESSION_CLOSE_KEY` | | a key combination that closes the session the same way, e.g. `Ctrl+Alt+Q`: Ctrl, Alt or Win (and Shift) with one key, not sent to Windows. Empty = none |
@@ -2970,7 +2983,7 @@ how it goes in the [Discussions](https://github.com/OpenThinRdp/openthinrdp/disc
 | `MGMT_USER` | | account of the management folder: `user`, `DOMAIN\user` or `user@domain`. Empty = `smb.cred` of the image |
 | `MGMT_PASSWORD` | | its password. Only in central settings or the dialog; stored only in `/etc/openthinrdp/smb.cred` |
 | `DEVICE_GROUP` | | the group of a device whose file is not in a group folder (`config\groups\<name>\`); empty = the group named as the account of the management folder |
-| `LIVE_PERSISTENCE` | `on` | the live system on a USB stick keeps its settings and updates: at the first start a partition "persistence" is made in the free space of the stick (1 GiB at least). `off` = every start as new |
+| `LIVE_PERSISTENCE` | `on` | the live system on a USB stick keeps its settings and updates: at the first start a partition "persistence" is made in the free space of the stick (1 GiB at least). `off` = every start as new. Installing from the stick brings them onto the disk (0.4.3): everything when installed on the machine that ran the stick, otherwise the settings, the site and the certificates without the name, passwords and keys of that machine |
 | `SECURITY_UPDATES` | `on` | Debian security updates, never FreeRDP, never a reboot |
 | `ANON_STATS` | `full` | anonymous data for the project: `full` = once a week what the device is, how it is set up and used and how fast it runs, and what went wrong as soon as it happens; `errors` = only what went wrong, as soon as it happens; `off` = nothing. Never names, addresses, users, servers or log text. A new device asks at its first start. `on` (before 0.3.3) = `full`. See [privacy.md](privacy.md) |
 | `TPM_SECRETS` | `on` | with a TPM 2.0: folder password, Wi-Fi key, SSH host keys, VPN and 802.1X secrets kept encrypted in it ([security.md](security.md)); `off` = root-only files, and back out of the TPM at the next start |
@@ -3028,8 +3041,8 @@ pictures) with the SHA-256 of each, a `SERIAL` that only grows, and `CONFIG_SIGN
 
 | Key | Default | Meaning |
 |---|---|---|
-| `LANGUAGE` | `en` | `en`, `de`, `es`, `fr`, `it`, `nl`, `zh` (Simplified Chinese), or a language added in the management folder (see [Languages](#languages)). A translation that misses a string falls back to English; a language with no file on the device (not there yet, or refused) gives English, and the rest of the settings is still applied. The Chinese font is in every image (`fonts-wqy-microhei`) |
-| `KEYBOARD` | `us` | X11 layout, e.g. `us`, `it`, `de`, `cn`. `cn` is a US keyboard with Chinese labels (the Chinese input method runs inside the Windows session). The text installer always gets `us` as its console keymap |
+| `LANGUAGE` | `en` | `en`, `de`, `es`, `fr`, `it`, `nl`, `zh` (Simplified Chinese), or a language added in the management folder (see [Languages](#languages)). A translation that misses a string falls back to English; a language with no file on the device (not there yet, or refused) gives English, and the rest of the settings is still applied. The Chinese font is in every image (`fonts-wqy-microhei`). A new device without a management folder asks the language and the keyboard at its first start, unless its site file sets `LANGUAGE` (the site file of the downloadable ISO does not) |
+| `KEYBOARD` | | keyboard layout of the device (X11 and console), e.g. `us`, `it`, `de`, `fr`, `ch`, `cn`. Empty = the usual one of `LANGUAGE`: `it`, `de`, `fr` and `es` their own, every other language `us`. Also in the settings of the device (Management section), applied as soon as they are saved. `cn` is a US keyboard with Chinese labels (the Chinese input method runs inside the Windows session). The keymap of the installer is the `KEYBOARD` of `build.conf` |
 | `TITLE` | `Remote desktop` | window titles |
 | `LOGO` | `/opt/openthinrdp/branding/logo.png` | logo in the dialogs. A logo in the management folder wins, see [management.md](management.md#logo-and-background-picture) |
 | `BG_TOP`, `BG_BOTTOM` | `#1b2733`, `#000000` | background gradient (boot splash and behind the form) |

@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"For companies","item":"https://openthinrdp.github.io/business.html"},{"@type":"ListItem","position":3,"name":"Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740","item":"https://openthinrdp.github.io/used-thin-client.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
- "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.2","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.3","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
@@ -36,8 +36,8 @@
   <div class="wrap nav-in">
     <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.2">Download 0.4.2</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.2">Download 0.4.2</a></nav></details>
+    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.2">Download 0.4.3</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.2">Download 0.4.3</a></nav></details>
   </div>
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.github.io/business.html">For companies</a> <span>&#8250;</span> <span>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</span></nav></div>
@@ -55,7 +55,7 @@ licence per device.</p>
 <li><a href="#which-one-to-buy">Which one to buy</a></li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">Will my thin client run it?</h2><a id="will-my-thin-client-run-it" class="anchor" aria-label="Permalink: Will my thin client run it?" href="#will-my-thin-client-run-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Yes if it has a <strong>64-bit x86 CPU</strong> (Intel or AMD), <strong>2 GB of RAM</strong> and <strong>8 GB of storage</strong> (none to run it live from a
+<p>Yes if it has a <strong>64-bit x86 CPU</strong> (Intel or AMD), <strong>2 GB of RAM</strong> and <strong>4 GB of storage</strong> (none to run it live from a
 USB stick). That covers nearly every x86 thin client sold since about 2014. Drivers are not a worry: the system has
 the complete Debian 13 kernel and every Debian firmware package (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md">hardware</a>).</p>
 <p>Not supported: ARM thin clients, and older ones with a 32-bit only CPU, which Debian 13 no longer runs on.</p>
@@ -92,7 +92,7 @@ been tested by us yet: if you try one, a line in the
 <tr>
 <td><strong>Dell Wyse 3040</strong></td>
 <td>Intel Atom x5-Z8350, 2 GB soldered</td>
-<td>at the minimum: 8 GB eMMC models are tight to install on, run them live or prefer the 16 GB ones</td>
+<td>at the minimum for memory (2 GB, soldered); its 8 GB eMMC is enough to install since 0.4.3</td>
 </tr>
 <tr>
 <td><strong>HP t630</strong></td>
@@ -150,7 +150,7 @@ shows it, so a Celeron is enough.</li>
 <li>
 <strong>Wi-Fi</strong>: many used thin clients come without the Wi-Fi card. A USB Wi-Fi adapter that works on Debian works here.</li>
 <li>
-<strong>Storage</strong>: 8 GB is enough to install; a 16 GB or larger module leaves room for updates and the way back.</li>
+<strong>Storage</strong>: 4 GB is enough to install (since 0.4.3); 8 GB or more leaves room for updates and the way back.</li>
 </ul>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/used-thin-client.md">docs/guides/used-thin-client.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
@@ -159,7 +159,7 @@ shows it, so a Celeron is enough.</li>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.2.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.3.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

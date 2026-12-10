@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"OpenThinRDP changelog","item":"https://openthinrdp.github.io/changelog.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
- "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.2","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.3","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
@@ -36,8 +36,8 @@
   <div class="wrap nav-in">
     <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.2">Download 0.4.2</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.2">Download 0.4.2</a></nav></details>
+    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.2">Download 0.4.3</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.2">Download 0.4.3</a></nav></details>
   </div>
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <span>OpenThinRDP changelog</span></nav></div>
@@ -47,7 +47,124 @@
 the start of an entry, and in the file MAJOR of the repository) changes how a session connects or runs: a device
 with a management folder installs it only once the manager released it, one without asks on its screen.
 Downloads and signed update packages: <a href="https://github.com/OpenThinRdp/openthinrdp/releases">releases</a>.</p>
-<div class="markdown-heading"><h2 class="heading-element">0.4.2</h2><a id="042" class="anchor" aria-label="Permalink: 0.4.2" href="#042"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element">0.4.3 (2026-12-10)</h2><a id="043-2026-12-10" class="anchor" aria-label="Permalink: 0.4.3 (2026-12-10)" href="#043-2026-12-10"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Major update</strong>: the screen starts in a new way (a systemd service instead of an automatic login), the password
+reaches FreeRDP through a pipe, the keyboard follows the language, and only the firmware of the device's own
+hardware stays on its disk. Devices with a management folder install it once the manager released it (manager 1.2.3,
+best to a group of pilot devices first); devices without one ask on their screen. Update the manager first.</p>
+<ul>
+<li>
+<strong>The keyboard of 0.4.0 to 0.4.2 was always American</strong> (#270, found with @Mario-Geissler and @arnlav-dev): the start
+of X read the setting with the wrong shell and fell back to <code>us</code>, whatever <code>KEYBOARD</code> said. Fixed, with a test that
+runs that line as X does. The sign-in screen also sets the layout itself: one changed in the settings or by the
+management folder applies at once, without a restart.</li>
+<li>
+<strong>The keyboard follows the language</strong> (#269, by @arnlav-dev): <code>KEYBOARD</code> is empty by default and the layout is the
+usual one of <code>LANGUAGE</code> (it, de, fr and es their own, every other us). A layout chosen in the settings (the new
+<em>Keyboard</em> field) or in the manager still wins. The downloadable ISO no longer fixes <code>us</code>.</li>
+<li>
+<strong>Language and keyboard first</strong>: a new device asks them before anything else, with a field to try the keyboard. The
+screens change language at once, and the network folder, the computer and the passwords that follow are typed with
+the keyboard that is really there. An image whose site file sets <code>LANGUAGE</code>, and a device with a management folder,
+are not asked.</li>
+<li>
+<strong>Windows restarting right after the sign-in</strong> (updates waiting on the computer): the session ended before the
+desktop showed and the device asked for the password again. It now waits for the computer and signs in again by
+itself (three times at most), and keeps to the broker that answered instead of trying another one for nothing.</li>
+<li>The status of each device says the keyboard X really uses: the manager shows a device whose keys are not the ones
+set (<a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/v1.2.3">manager 1.2.3</a>).</li>
+<li>
+<strong>A shorter, closed start of the screen</strong>: X, Openbox and the sign-in screen are now one systemd service
+(<code>openthinrdp-session.service</code>) instead of an automatic login on tty1 that went through the shell profile,
+<code>startx</code>, <code>.xinitrc</code> and Openbox's autostart. No shell of the kiosk account opens on tty1 any more, nothing of the
+start lives in the home folder of the kiosk account (where the account itself could change it), Python ignores the
+user's own packages, and systemd starts the screen again if it ever stops. The update moves a device to it by itself.</li>
+<li>
+<strong>The password of a session no longer passes on FreeRDP's command line</strong>, which every process of the device can read
+until FreeRDP blanks it: the arguments now reach FreeRDP through a pipe. The kiosk keeps no file in <code>/tmp</code> any more,
+and the network test no longer builds a shell command out of a server name.</li>
+<li>
+<strong>A lighter kiosk</strong>: the settings are read by the shell itself instead of five programs per value, and a session is
+watched once a second instead of two and a half times: fewer processes before the sign-in screen and less CPU taken
+from the session. The latency the manager shows (<em>Experience</em>) is the real round trip now, and data waiting on a UDP
+connection counts too.</li>
+<li>
+<code>USB_MODE=list</code>: the devices passed whole now wait for the Windows desktop before they go (a device that hangs while
+Windows starts it no longer holds up the session's screen), and are kept out of the choice of the USB sound device, as with
+<code>auto</code>; their list was not read before.</li>
+<li>The kiosk script, 2100 lines in one file, is split by what each part does (<code>lib/kiosk-*.sh</code>: screen, FreeRDP,
+session, settings, updates), the code moved unchanged.</li>
+<li>
+<strong>The update never changes the keys of a device in use</strong>: one set up before 0.4.3 whose keyboard came from the old
+default (<code>us</code>) keeps it, written in its own settings, even when its language would give another layout (passwords
+are typed the same way the day after). Only a new device follows the language.</li>
+<li>The settings dialog saves the keyboard it shows: the usual layout of the language as "follows the language", any
+other as chosen, so changing only the language never changes the keys under the fingers.</li>
+<li>
+<em>Shut down</em> pressed while an update installs: a device on 0.4.x started its screen again instead of switching off.
+It switches off again.</li>
+<li>After a Windows computer that restarted (above), a session that drops once its desktop was ready reconnects at
+once, without waiting for the computer again.</li>
+<li>With a settings PIN, the questions of the first start (kind of setup, usage counts) can be answered without it only
+while the device really asks them: never on a device that already has a broker, or whose site chose them.</li>
+<li>When the settings must be signed, a picture of the management folder without its signature is refused (with the
+reason in the log), as a settings file is.</li>
+<li>A device without a management folder no longer offers, after an update installed another way, the older
+version it had found before it: the offer goes with the install.</li>
+<li>
+<strong>Only the firmware of its own hardware on the disk</strong> (#271, found by @Mario-Geissler on a 4 GB IGEL): the ISO
+keeps the firmware (1.1 GB, half of the system) in a file of its own, which the live system uses whole and the
+installer does not copy to the disk: at the end of the installation it takes from it only the firmware of the
+devices it finds and of USB network and Wi-Fi adapters. A device installed before removes, once, the firmware of
+hardware it does not have. Firmware
+the kernel asks for later (new hardware, a disk moved to another PC) comes from the Debian mirror by itself, with
+an event; firmware an administrator removed by hand never comes back by itself. This replaces the repair of 0.4.2
+(#266), which brought back every firmware package of the image, also those removed by hand.</li>
+<li>
+<strong>Updates check the room on the disk first</strong>: the software updates, the packages they bring, the firmware and
+Debian's security updates install only when they fit with 150 MB left free; otherwise they wait, and the status
+and the event log say how much room is missing, instead of filling the disk. A disk nearly full is reported at every
+start, and the packages downloaded by apt are deleted once installed.</li>
+<li>
+<strong>Installing from a live stick keeps what was set on it</strong>: the settings the live system saved on the stick
+(<code>LIVE_PERSISTENCE</code>) now come onto the disk, so the installed device starts as it was tried, with no question of the
+first start again. Installed on the same machine that ran the stick: everything, its Wi-Fi, VPN, certificates,
+pairings and its name included. A stick prepared once to install many machines brings the settings, the site and
+the certificates only, never the name, passwords or keys of the machine it was set up on.</li>
+<li>
+<strong>Partitions made for a thin client</strong>: an EFI partition of 300 MB and the system on the rest of the disk. Debian's
+recipe, made for desktops, gave the EFI partition up to 1 GB and a swap partition as large as the memory: close to
+half of a 4 GB eMMC. A kiosk never hibernates, so there is no swap partition any more; swap is now in compressed
+memory (zram), on every device, also the ones updated, and nothing is written to the flash disk for it. A 4 GB disk
+is enough. Installing alongside Windows still uses Windows' own EFI partition.</li>
+<li>
+<strong>A shorter end of the installation</strong>: the startup image (initramfs) is made once instead of again for every live
+package the installer removed, and it is compressed with zstd again (the tool was missing, so it fell back to gzip:
+larger, slower to unpack at every start).</li>
+<li>
+<strong>The first start after the installation is silent too</strong>: the boot menu (hidden, or with Windows when installed
+alongside it) is set by the installation instead of at the first start, which showed the messages of the system
+instead of the startup picture.</li>
+<li>A virtual machine, whose devices need no firmware at all, keeps only the firmware of USB network adapters: it was
+taken for hardware that could not be told and got all of it (1.1 GB).</li>
+<li>The address under the name of the device on the sign-in screen follows the network: shown as soon as the network
+gives it, not only from the next sign-in screen.</li>
+<li>A live stick no longer shows the hardware test again at its second start, and keeps the Bluetooth pairings made at
+its first one.</li>
+<li>An update no longer puts the Secure Boot chain (<code>shim-signed</code>, <code>grub-efi-amd64-signed</code>) back on a PC started with a
+legacy BIOS, whose installation removes it; and the restart of the screen during an update no longer counts as the
+time from power on to the sign-in screen (a device updated from 0.3.x reported almost two minutes).</li>
+<li>The installer no longer copies firmware files of its own onto the disk outside the packages, the microcode of the
+other CPU maker is removed, and the line the installer wrote in <code>/etc/fstab</code> for a CD drive is gone (it let the kiosk
+account mount a disc past the USB rules). The installer's file on the ISO no longer contains the hash of the
+administrator password (the image has it already), and a line the installer ignored is fixed.</li>
+<li>
+<code>RDP_KEYBOARD</code>: the documentation says to leave it empty unless Windows must use another layout than the device
+(#270, by @Mario-Geissler).</li>
+<li>The log of an update on a device whose system files were owned by the kiosk account (fixed since 0.3.11) no longer
+shows <code>tr: write error: Broken pipe</code>: harmless, the files were given back to root all the same.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">0.4.2 (2026-12-08)</h2><a id="042-2026-12-08" class="anchor" aria-label="Permalink: 0.4.2 (2026-12-08)" href="#042-2026-12-08"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>Disks installed from the 0.4.1 ISO had no firmware</strong> (#266): no Wi-Fi, and no firmware for Intel and AMD
@@ -1537,7 +1654,7 @@ installation.</li>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.2.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.3.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

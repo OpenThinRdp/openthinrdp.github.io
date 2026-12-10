@@ -280,6 +280,7 @@ function Build-Page($p) {
 $alt
 <link rel="icon" href="${site}img/icon.png">
 <link rel="alternate" type="text/plain" href="${site}llms-full.txt" title="The documentation in one text file">
+<link rel="alternate" type="application/atom+xml" href="${site}feed.xml" title="OpenThinRDP: releases and pages">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenThinRDP">
 <meta property="og:locale" content="$(if ($p.Lang -eq 'it') { 'it_IT' } else { 'en_US' })">
@@ -376,11 +377,27 @@ function Get-DocDate($p) {
     if ($rd -match '^\d{4}-\d\d-\d\d' -and $Matches[0] -gt $d) { $d = $Matches[0] } }
   $d
 }
+# the day the page AS PUBLISHED last changed: every page shows the release (download, footer), so a release changes
+# all of them while their documents stay as they were (manager.html said 1.2.3 with a date of four days before, and
+# Google, reading the old copy, kept showing 0.4.2). Changed by this build = today; else the day git last committed
+# the page (the workflow checks out the whole history for it); never before its document
+function Get-PageDate($p) {
+  $d = Get-DocDate $p
+  $file = if ($p.Url -eq '' -or $p.Url.EndsWith('/')) { $p.Url + 'index.html' } else { $p.Url }
+  # (git's notes on stderr, such as the line endings on Windows, are not errors: PowerShell 5.1 with Stop takes them
+  # for one; safecrlf off keeps them away)
+  $ErrorActionPreference = 'Continue'
+  $known = [string](& git -C $here ls-files -- $file)
+  & git -C $here -c core.safecrlf=false diff --quiet -- $file 2>$null | Out-Null
+  $pd = if (-not $known -or $LASTEXITCODE -ne 0) { $today } else { [string](& git -C $here log -1 --format=%cs -- $file) }
+  if ($pd -match '^\d{4}-\d\d-\d\d$' -and $pd -gt $d) { $pd } else { $d }
+}
+$pageDate = @{}; foreach ($p in $site_pages) { $pageDate[$p.Url] = Get-PageDate $p }
 $urls = foreach ($p in $site_pages) {
   $pr = if ($p.Url -eq '' -or $p.Url -eq 'manager.html') { '1.0' } else { '0.8' }
   $x = ''; if ($p.ContainsKey('Alt')) { $o = $site_pages | Where-Object { $_.Url -eq $p.Alt } | Select-Object -First 1
     if ($o) { $x = "<xhtml:link rel=`"alternate`" hreflang=`"$($p.Lang)`" href=`"$site$($p.Url)`"/><xhtml:link rel=`"alternate`" hreflang=`"$($o.Lang)`" href=`"$site$($o.Url)`"/>" } }
-  "  <url><loc>$site$($p.Url)</loc>$x<lastmod>$(Get-DocDate $p)</lastmod><priority>$pr</priority></url>"
+  "  <url><loc>$site$($p.Url)</loc>$x<lastmod>$($pageDate[$p.Url])</lastmod><priority>$pr</priority></url>"
 }
 $urls += "  <url><loc>${site}llms-full.txt</loc><lastmod>$today</lastmod><priority>0.3</priority></url>"
 $sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`" xmlns:xhtml=`"http://www.w3.org/1999/xhtml`">`n" + ($urls -join "`n") + "`n</urlset>`n"
@@ -393,6 +410,29 @@ $sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.si
 # (Couldn't fetch, for weeks), and a plain text sitemap was read where the XML one was not (29/10/2026)
 [IO.File]::WriteAllText((Join-Path $here 'sitemap.txt'), (($site_pages | ForEach-Object { "$site$($_.Url)" }) -join "`n") + "`n", $utf8)
 'sitemap.txt written'
+# feed.xml (Atom): the pages with the day they changed and the latest releases. Google takes a feed where it cannot fetch
+# the sitemap of a site on GitHub Pages, and the workflow tells Google's WebSub hub each time it changes, so Googlebot
+# comes to read it instead of waiting for Search Console (it showed 0.4.2 and an old release page a day after 0.4.3)
+$xe = { param($s) [Security.SecurityElement]::Escape([Net.WebUtility]::HtmlDecode([string]$s)) }
+$entries = @(foreach ($p in $site_pages) {
+  [pscustomobject]@{ Title = $p.Title; Url = "$site$($p.Url)"; Id = "$site$($p.Url)"; Day = $pageDate[$p.Url]; Summary = $p.Desc } })
+foreach ($r in 'OpenThinRdp/openthinrdp', 'OpenThinRdp/openthinrdp-manager') {
+  $rels = @((@(& $gh api "repos/$r/releases?per_page=5") -join "`n" | ConvertFrom-Json) | Where-Object { -not $_.draft -and -not $_.prerelease })
+  foreach ($rel in $rels) {
+    $first = (([string]$rel.body) -split "`n" | Where-Object { $_.Trim() } | Select-Object -First 1) -replace '\[([^\]]+)\]\([^)]+\)', '$1' -replace '[*`#]', ''
+    $entries += [pscustomobject]@{ Title = "$($rel.name) released"; Url = $rel.html_url; Id = $rel.html_url
+      Day = ([string]$rel.published_at).Substring(0, 10); Summary = $first.Trim() } } }
+$entries = @($entries | Sort-Object Day -Descending)
+$feedDay = ($entries | Select-Object -First 1).Day
+$fx = @("<?xml version=`"1.0`" encoding=`"utf-8`"?>", "<feed xmlns=`"http://www.w3.org/2005/Atom`">",
+  "  <title>OpenThinRDP: releases and pages</title>", "  <id>${site}feed.xml</id>", "  <updated>${feedDay}T00:00:00Z</updated>",
+  "  <link rel=`"self`" href=`"${site}feed.xml`"/>", "  <link rel=`"hub`" href=`"https://pubsubhubbub.appspot.com/`"/>",
+  "  <link rel=`"alternate`" type=`"text/html`" href=`"$site`"/>", "  <author><name>OpenThinRDP</name><uri>https://github.com/$repo</uri></author>")
+foreach ($e in $entries) {
+  $fx += "  <entry><title>$(& $xe $e.Title)</title><link href=`"$(& $xe $e.Url)`"/><id>$(& $xe $e.Id)</id><updated>$($e.Day)T00:00:00Z</updated><summary>$(& $xe $e.Summary)</summary></entry>" }
+$fx += '</feed>'
+[IO.File]::WriteAllText((Join-Path $here 'feed.xml'), ($fx -join "`n") + "`n", $utf8)
+"feed.xml: $($entries.Count) entries, updated $feedDay"
 # llms.txt (llmstxt.org): written by hand, what an assistant should know, but its current release and its list of
 # pages come from here, so they are never behind the site (it said 0.3.1 for five weeks, 01/11-09/12/2026). Its lines
 # "Current release:" and "## Pages" must be there: a build that cannot keep it right stops

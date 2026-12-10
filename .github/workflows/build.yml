@@ -28,6 +28,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the whole history: the sitemap and the feed date each page by its last commit here (git log)
+          fetch-depth: 0
 
       - name: Anything new since the last build?
         id: new
@@ -56,7 +59,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: powershell -NoProfile -ExecutionPolicy Bypass -File build-from-readme.ps1
 
-      - name: Publish, and tell IndexNow what changed
+      - name: Publish, and tell IndexNow and Google's WebSub hub what changed
         if: steps.new.outputs.build == 'yes'
         shell: bash
         run: |
@@ -64,9 +67,18 @@ jobs:
           git config user.email "203820048+Ceschi-ops@users.noreply.github.com"
           git add -A
           changed=$(git diff --cached --name-only -- '*.html' | grep -v '^404.html$' || true)
+          feed=$(git diff --cached --name-only -- feed.xml)
           if git diff --cached --quiet; then echo "no change in the pages"; exit 0; fi
           git commit -q -m "Rebuilt from the documents and releases ($(date -u +%Y-%m-%d))"
           git push -q
+          # Google: the hub (WebSub) makes Googlebot read the feed, and the release feed of GitHub, which Google kept
+          # weeks old; Search Console cannot fetch the sitemap of a site on GitHub Pages. After Pages published the push
+          if [ -n "$feed" ]; then
+            sleep 90
+            for f in https://openthinrdp.github.io/feed.xml https://github.com/OpenThinRdp/openthinrdp/releases.atom https://github.com/OpenThinRdp/openthinrdp-manager/releases.atom; do
+              curl -s -o /dev/null -w "WebSub %{http_code} $f\n" -d hub.mode=publish --data-urlencode "hub.url=$f" https://pubsubhubbub.appspot.com/
+            done
+          fi
           [ -n "$changed" ] || exit 0
           urls=$(printf '%s\n' $changed | sed 's#^index.html$##; s#^#https://openthinrdp.github.io/#' | awk 'BEGIN{printf "["} {printf "%s\"%s\"", (NR>1?",":""), $0} END{printf ",\"https://openthinrdp.github.io/sitemap.xml\"]"}')
           echo "IndexNow: $urls"

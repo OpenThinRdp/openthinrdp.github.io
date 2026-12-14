@@ -43,7 +43,7 @@
         Webcams up to 1080p at 30 fps in Teams and Zoom, headsets, signature keys and USB devices, as if they were plugged into Windows.
         Boots in seconds from 2 GB of RAM. No licence per device. No server.</p>
       <div class="ctas">
-        <a class="btn" href="{{ISO}}">&#11015; Download the ISO</a>
+        <a class="btn" href="#download">&#11015; Download</a>
         <a class="btn btn-ghost" href="#udp">See it beat TCP</a>
       </div>
       <p class="fine">The first open source thin client with RDP over UDP &middot; any Windows PC or VM, RDS and VDI on Hyper-V, Proxmox, VMware or any cloud</p>
@@ -167,11 +167,23 @@
     <p class="eyebrow center">Up and running</p>
     <h2 class="center">From USB stick to Windows desktop in five minutes.</h2>
     <ol class="steps">
-      <li><b>1</b><h3>Download and boot</h3><p>Write the ISO to a USB stick and boot any PC from it. The live system never writes to the disk.</p></li>
+      <li><b>1</b><h3>Make the stick and boot</h3><p>The manager or the Assistant writes the USB stick for you, already set for your broker or your PC. Boot any PC from it: the live system never writes to the disk.</p></li>
       <li><b>2</b><h3>Sign in</h3><p>Set the broker (or a Windows PC) and the domain, and sign in to your desktop. That's the test. Not connecting? The device tells you why: <a href="{{SITE}}cant-connect.html">Can't connect?</a></p></li>
       <li><b>3</b><h3>Install and manage</h3><p>Like it? Choose Install, about three minutes. Then name the folder in the domain and every new device sets itself up.</p></li>
     </ol>
-    <p class="center"><a class="btn" href="{{ISO}}">&#11015; Download OpenThinRDP {{VER}}</a> &nbsp; <a class="btn btn-ghost" href="{{SITE}}getting-started.html">The step by step guide &rarr;</a></p>
+    <p class="center"><a class="btn" href="#download">&#11015; Download</a> &nbsp; <a class="btn btn-ghost" href="{{SITE}}getting-started.html">The step by step guide &rarr;</a></p>
+  </div>
+</section>
+<section id="download">
+  <div class="wrap">
+    <p class="eyebrow center">Download</p>
+    <h2 class="center">Start from the tool that writes the stick.</h2>
+    <p class="narrow center">Both are free and write OpenThinRDP {{VER}}, signed by the project, to a USB stick already set up: plug it in, boot, sign in.</p>
+    <div class="cards">
+      <article><h3>For a company: the manager</h3><p>Sets up your site (broker, language, updates), writes the stick of every new device, and keeps the whole fleet and your Hyper-V, Remote Desktop and SQL servers in one place.</p><p><a class="btn" href="{{MGR}}">&#11015; Download the manager</a></p></article>
+      <article><h3>At home or in a small office: the Assistant</h3><p>Two steps on the Windows PC you connect to: it gets the PC ready for Remote Desktop and writes the stick that connects to it.</p><p><a class="btn" href="{{ASSIST}}">&#11015; Download the Assistant</a></p></article>
+      <article><h3>Just the ISO</h3><p>To write the stick yourself, start a virtual machine or try it live. You set it up on the device itself.</p><p><a class="btn btn-ghost" href="{{ISO}}">&#11015; OpenThinRDP {{VER}} ISO</a></p></article>
+    </div>
   </div>
 </section>
 
@@ -249,7 +261,7 @@
   <div class="wrap center">
     <h2>See the difference on your own network.</h2>
     <p class="narrow center">Boot it live on one device today, on the worst Wi-Fi you have. If it works there, it works for the whole fleet, for free.</p>
-    <div class="ctas center"><a class="btn" href="{{ISO}}">&#11015; Download the ISO</a>
+    <div class="ctas center"><a class="btn" href="#download">&#11015; Download</a>
       <a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp">Star it on GitHub</a></div>
   </div>
 </section>

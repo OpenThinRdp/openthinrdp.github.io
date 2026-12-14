@@ -19,6 +19,12 @@ $otrVer = $ver
 # updates itself), else the latest release
 $iso = try { @((@(& $gh api "repos/$repo/releases?per_page=50") -join "`n" | ConvertFrom-Json) | Where-Object { @($_.assets | Where-Object { $_.name -like '*.iso' }).Count })[0].html_url } catch { $null }
 if (-not $iso) { $iso = "https://github.com/$repo/releases/latest" }
+# the tools that write the stick, the first download offered (0.4.5): the manager, and the Assistant in its own release
+# of the manager repository (assistant-v<version>, before pc-setup-v<version>)
+$mrepo = 'OpenThinRdp/openthinrdp-manager'
+$mgr = "https://github.com/$mrepo/releases/latest"
+$asst = try { @((@(& $gh api "repos/$mrepo/releases?per_page=50") -join "`n" | ConvertFrom-Json) | Where-Object { $_.tag_name -like 'assistant-v*' -or $_.tag_name -like 'pc-setup-v*' })[0].html_url } catch { $null }
+if (-not $asst) { $asst = "https://github.com/$mrepo/releases" }
 $today = Get-Date -Format 'yyyy-MM-dd'
 $dash = '&#8211;'   # PowerShell 5.1 reads this file as ANSI: no non-ASCII characters in it
 
@@ -154,8 +160,8 @@ function Get-Nav([string]$iso) {
   <div class="wrap nav-in">
     <a class="brand" href="$site"><img src="${site}img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main">$navLinks</nav>
-    <a class="btn btn-sm" href="$iso">Download $otrVer</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main">$navLinks<a href="$iso">Download $otrVer</a></nav></details>
+    <a class="btn btn-sm" href="${site}#download">Download</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main">$navLinks<a href="${site}#download">Download</a></nav></details>
   </div>
 </header>
 "@
@@ -333,7 +339,7 @@ foreach ($p in $site_pages) {
 # the home page is the designed landing (landing.html + landing.css), with the facts of the README; the README itself
 # stays the source of every other page
 $script:otherRepo = $false
-$land = [IO.File]::ReadAllText((Join-Path $here 'landing.html')).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso)
+$land = [IO.File]::ReadAllText((Join-Path $here 'landing.html')).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst)
 [IO.File]::WriteAllText((Join-Path $here 'index.html'), $land, $utf8); "index.html: landing, release $ver"
 # 404.html: GitHub Pages shows it for any address that does not exist; the menu and the ways in, not a dead end
 $nf = @"

@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"Manager","item":"https://openthinrdp.github.io/manager.html"},{"@type":"ListItem","position":3,"name":"OpenThinRDP Manager guide","item":"https://openthinrdp.github.io/manager-guide.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
- "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.4","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.5","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
@@ -37,8 +37,8 @@
   <div class="wrap nav-in">
     <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.3">Download 0.4.4</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.3">Download 0.4.4</a></nav></details>
+    <a class="btn btn-sm" href="https://openthinrdp.github.io/#download">Download</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.github.io/#download">Download</a></nav></details>
   </div>
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.github.io/manager.html">Manager</a> <span>&#8250;</span> <span>OpenThinRDP Manager guide</span></nav></div>
@@ -51,14 +51,14 @@ things in one window:</p>
 <strong>A health center for your Windows infrastructure</strong>, also without any OpenThinRDP device: Hyper-V hosts and failover
 clusters, Remote Desktop Services, domain controllers and DNS, SQL Server AlwaysOn, the backups of the VMs and Dell
 iDRAC. It finds what is wrong, says it in one sentence and repairs it when you confirm. No agent, no server, no
-database; what it runs on your servers is readable. See <a href="https://openthinrdp.github.io/hyper-v-rds-health-check.html">a health check for Hyper-V and Remote Desktop</a>.</li>
+database; what it runs on your servers is shown before it runs. See <a href="https://openthinrdp.github.io/hyper-v-rds-health-check.html">a health check for Hyper-V and Remote Desktop</a>.</li>
 <li>
 <strong>The one place where you run a fleet of OpenThinRDP devices</strong>. It works on the shared folder the devices report
 to: what you see is the files in that folder, and everything you change is a file in that folder too, with a backup
 and a line in the change log.</li>
 </ul>
 <p>Download: <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">its releases</a> (or the zip in every
-release of OpenThinRDP). Free for any use, closed: <a href="https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md">its license</a>.</p>
+release of OpenThinRDP). Free for any use: <a href="https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md">its license</a>.</p>
 <p align="center">
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-devices.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-devices.png" alt="Devices page: every device with its state, user, version and last report; the selected device with its settings" width="100%" style="max-width: 100%;"></a>
 </p>
@@ -482,7 +482,7 @@ nodes. <strong>Settings...</strong> on the page (kept for your account on your P
 brokers</strong> (the hosts give their permissions to it, never to single computers), more brokers or hosts if they are not
 found, or the page turned off.</li>
 <li>How it reads them, and why not the RemoteDesktop cmdlets (blind on any server but the active management server):
-<code>commands\vdi-probe.ps1</code> of the manager, readable.</li>
+the probe of the Desktops page (<code>vdi-probe.ps1</code>), sealed with the manager like every command it runs on servers.</li>
 </ul>
 <div class="markdown-heading"><h3 class="heading-element">Broker self-repair</h3><a id="broker-self-repair" class="anchor" aria-label="Permalink: Broker self-repair" href="#broker-self-repair"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>A broker can start failing every sign-in after it leaves and joins the farm again: it presents itself without the <code>$</code>,
@@ -898,7 +898,8 @@ someone other than the administrators can write in that folder. Two examples:</p
 <p>The manager runs as an account that administers the servers, with <strong>WinRM</strong> (5985) to the hosts, DCs, brokers and SQL
 replicas, NTP (UDP 123) from them to the PDC emulator, and a login on every SQL replica (Windows authentication). The
 probe only reads: <code>Get-*</code> commands, <code>repadmin /showrepl</code>, <code>w32tm /query</code>, <code>SELECT</code> on SQL; how it reads and why:
-<code>commands\health-probe.ps1</code> of the manager, readable, as every command it runs on servers (<code>commands\</code>, <code>rds\</code>).
+the probe of the Health Center (<code>health-probe.ps1</code>). An action shows its commands before it runs: <strong>Show the
+commands</strong> in its confirmation gives each step, the server, its arguments and the very script it sends.
 Without rights on a server the item says so in one
 sentence and the rest goes on.</p>
 <div class="markdown-heading"><h2 class="heading-element">Access by account and levels</h2><a id="access-by-account-and-levels" class="anchor" aria-label="Permalink: Access by account and levels" href="#access-by-account-and-levels"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -986,8 +987,9 @@ the message names the file to delete in your profile.</li>
 <li>The launchers are built again only from signed files.</li>
 <li>The check covers the starts through the launcher. Who can write in the folder can still change the launcher on the
 share itself: start the manager from the copy <code>OpenThinRDP-Manager.exe -Install</code> puts on each PC (on its own disk).</li>
-<li>The manager itself is sealed in <code>OpenThinRDP-Manager.core</code> and runs from memory; what it runs on your servers is in
-<code>commands\</code> and <code>rds\</code>, readable, and checked against <code>MANIFEST.txt</code> before it is loaded.</li>
+<li>The manager itself is sealed in <code>OpenThinRDP-Manager.core</code> and runs from memory, with the commands it runs on your
+servers: each action shows them before it runs (<strong>Show the commands</strong> in its confirmation). The self-repair of the
+brokers stays readable in <code>rds\</code>, since it is copied onto them as it is.</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">Power and commands of a device</h2><a id="power-and-commands-of-a-device" class="anchor" aria-label="Permalink: Power and commands of a device" href="#power-and-commands-of-a-device"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Power and commands</strong> in the header of a device:</p>
@@ -1058,18 +1060,18 @@ the key in the vault (<a href="https://openthinrdp.github.io/management.html#sig
 <code>OpenThinRDP-Manager.exe -HealthReport -Json &lt;file&gt;</code>: the Health Center once, without a window
 (<a href="#notices-and-the-health-center-without-the-window">details</a>). With these three the launcher waits for the manager
 and gives back its exit code and its output, for Task Scheduler and scripts.</li>
-<li>The manager is free for any use, closed, under <a href="https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md">its own license</a>; its releases and issues
+<li>The manager is free for any use, under <a href="https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md">its own license</a>; its releases and issues
 are on <a href="https://github.com/OpenThinRdp/openthinrdp-manager">its project</a>.</li>
 </ul>
 <p>What is in the folder, file by file, and how the devices use it: <a href="https://openthinrdp.github.io/management.html">management.md</a>.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/manager.md">docs/manager.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.github.io/manager.html"><b>Free Hyper-V, Proxmox and Remote Desktop health check</b><span>Find what is broken in your Hyper-V cluster, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before your users call.</span></a><a href="https://openthinrdp.github.io/hyper-v-rds-health-check.html"><b>Free Hyper-V cluster and Remote Desktop health check</b><span>A free health check for Hyper-V hosts, failover clusters and S2D, Remote Desktop Services brokers and session hosts, Active Directory, SQL AlwaysOn...</span></a><a href="https://openthinrdp.github.io/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Step by step:</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Try it live. Nothing is installed.</h2><p class="fine">Write the ISO to a USB stick, start a PC from it, sign in to your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.3">&#11015; Download the ISO</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/home.html">At home</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/business.html">For companies</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.5">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.4.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.5.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

@@ -44,10 +44,10 @@ $site_pages = @(
   @{ Doc = 'docs/guides/cant-connect.md'; Url = 'cant-connect.html'; Lang = 'en'
      Title = "Can't connect to your Windows PC with Remote Desktop? Step by step $dash OpenThinRDP"
      Desc = 'Remote Desktop to your Windows PC does not connect: the name is not found, nothing answers, Remote Desktop is off or Windows Home, away from home, a Microsoft account and the Windows Hello PIN. Each case and how to fix it.' }
-  # Prepare the PC: the short address the devices show (openthinrdp.github.io/pc)
+  # OpenThinRDP Assistant: the short address the devices show (openthinrdp.github.io/pc)
   @{ Doc = 'docs/guides/pc-setup.md'; Url = 'pc.html'; Lang = 'en'
-     Title = "Prepare the PC $dash turn on Remote Desktop in one click, free"
-     Desc = 'A free program for the Windows PC you want to reach from OpenThinRDP: it checks Remote Desktop, the firewall, your account, the Windows Hello option and sleep, fixes them with one button and shows what to type on the device.' }
+     Title = "OpenThinRDP Assistant $dash your Windows PC ready for Remote Desktop and the stick, automatic and free"
+     Desc = 'A free program for the Windows PC you want to reach from OpenThinRDP: one button turns on Remote Desktop and fixes the firewall, your account, the Windows Hello option and sleep; a second one writes the USB stick of the device, already set to connect to this PC.' }
   # the page that sells the manager: the page of its own project (Repo), its questions as FAQPage
   @{ Doc = 'README.md'; Repo = 'OpenThinRdp/openthinrdp-manager'; Url = 'manager.html'; Lang = 'en'; Faq = $true
      Title = "Free Hyper-V, Proxmox and Remote Desktop health check $dash OpenThinRDP Manager"
@@ -273,7 +273,7 @@ function Build-Page($p) {
     $d = ($q.Desc -split '(?<=[.:?])\s')[0]; if ($d.Length -gt 150) { $d = $d.Substring(0, 147) + '...' }
     "<a href=`"$site$r`"><b>$(($q.Title -split ' &#8211; ')[0])</b><span>$d</span></a>" } }
   $relHtml = if ($rel) { "<section class=`"related`"><div class=`"wrap`"><p class=`"eyebrow`">Read next</p><div class=`"rel`">$($rel -join '')</div></div></section>" } else { '' }
-  $cta = if ($p.ContainsKey('Repo')) { "<h2>Know what is broken before your users call.</h2><p class=`"fine`">Free, nothing to install, no agent: download, extract, run.</p><div class=`"ctas center`"><a class=`"btn`" href=`"https://github.com/$repo/releases/latest`">&#11015; Download the manager</a><a class=`"btn btn-ghost`" href=`"${site}manager-guide.html`">The guide</a></div>" } else { "<h2>Try it live. Nothing is installed.</h2><p class=`"fine`">Write the ISO to a USB stick, start a PC from it, sign in to your Windows desktop.</p><div class=`"ctas center`"><a class=`"btn`" href=`"$iso`">&#11015; Download the ISO</a><a class=`"btn btn-ghost`" href=`"${site}home.html`">At home</a><a class=`"btn btn-ghost`" href=`"${site}business.html`">For companies</a></div>" }
+  $cta = if ($p.ContainsKey('Repo')) { "<h2>Know what is broken before your users call.</h2><p class=`"fine`">Free, nothing to install, no agent: download, extract, run.</p><div class=`"ctas center`"><a class=`"btn`" href=`"https://github.com/$repo/releases/latest`">&#11015; Download the manager</a><a class=`"btn btn-ghost`" href=`"${site}manager-guide.html`">The guide</a></div>" } else { "<h2>Your thin client, set up by itself.</h2><p class=`"fine`">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class=`"ctas center`"><a class=`"btn`" href=`"$asst`">&#11015; At home: the Assistant</a><a class=`"btn`" href=`"$mgr`">&#11015; For a company: the manager</a><a class=`"btn btn-ghost`" href=`"$iso`">Just the ISO</a></div>" }
   $html = @"
 <!doctype html>
 <html lang="$($p.Lang)">

@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"OpenThinRDP changelog","item":"https://openthinrdp.github.io/changelog.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
- "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.4","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.5","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
@@ -37,8 +37,8 @@
   <div class="wrap nav-in">
     <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
     <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.3">Download 0.4.4</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.3">Download 0.4.4</a></nav></details>
+    <a class="btn btn-sm" href="https://openthinrdp.github.io/#download">Download</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.github.io/#download">Download</a></nav></details>
   </div>
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <span>OpenThinRDP changelog</span></nav></div>
@@ -48,6 +48,104 @@
 the start of an entry, and in the file MAJOR of the repository) changes how a session connects or runs: a device
 with a management folder installs it only once the manager released it, one without asks on its screen.
 Downloads and signed update packages: <a href="https://github.com/OpenThinRdp/openthinrdp/releases">releases</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">0.4.5 (2026-12-14)</h2><a id="045-2026-12-14" class="anchor" aria-label="Permalink: 0.4.5 (2026-12-14)" href="#045-2026-12-14"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Major update</strong>: a firewall on every device, the screens at 8 bits per colour, and updates only from 0.4.3 or later.
+Devices with a management folder install it once the manager released it
+(<a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases">manager 1.3.0</a>); devices without one ask on their screen.
+Update the manager first.</p>
+<ul>
+<li>
+<strong>OpenThinRDP Assistant 1.1.0: a device for your PC, automatic in two clicks.</strong> The free program for the Windows PC
+you connect to, at home or in a small office, in place of Prepare the PC. <em>Fix everything</em> gets the PC ready for
+Remote Desktop (Remote Desktop, firewall, account, Windows Hello, sleep); <em>Create the stick</em> downloads the signed image
+of this release, checks it and writes it already set to connect to this PC: boot the device from it and just sign in.
+It writes the stick with the same code as the manager. <a href="https://openthinrdp.github.io/pc.html">Download</a>
+</li>
+<li>
+<strong>Black screen with some DisplayPort to HDMI adapters</strong> (#278, found and solved by @arnlav-dev on an HP t630): the
+video driver drove the cable at up to 16 bits per colour, more than the adapter or the monitor takes. Every monitor
+now gets at most 8 bits per colour, which is all a remote desktop ever sends: nothing is lost, the cable needs less
+bandwidth and such adapters work without touching anything. <code>DISPLAY_MAX_BPC</code> (in the settings of the device and in
+the manager) changes it: <code>auto</code> leaves it to the driver as before, or <code>10</code>, <code>12</code>, <code>16</code>. Applied when the screen
+starts and when a monitor is plugged in; drivers without the setting are left as they are.</li>
+<li>
+<strong>Headsets and webcams plugged in during a session</strong> (#282, reported by @arnlav-dev with a Jabra SPEAK 510): a
+headset, a speakerphone or the microphone of a webcam becomes the speaker and the microphone of the session as soon
+as it is plugged in, and the built-in ones are used again when it is unplugged, without reconnecting (the sound of
+the session now follows PipeWire). A webcam plugged in or out makes the session reconnect after a short notice, so
+that Windows sees it: a few seconds, the programs stay open.</li>
+<li>
+<strong>USB devices said, and sticks removed safely</strong>: during a session every USB device plugged in or out is named for a
+few seconds in the bottom right corner, just above the clock of Windows. While a USB stick is there as a drive, a
+<strong>Remove stick</strong> button stays in that corner: every write finished, the stick unmounted and switched off, then
+"You can take the stick out"; a stick with a file still open in Windows is said and left as it is.</li>
+<li>
+<strong>The main screen and the order of the screens</strong> (#281, asked by @arnlav-dev): with two monitors or more the sign-in
+screen has a Screens button. Each monitor shows its number, and anyone chooses there the main screen (where Windows
+puts its taskbar) and the order from left to right, without the PIN; <code>SCREENS_BUTTON=off</code> takes the button away.
+The same as settings, in the device and in the manager: <code>DISPLAY_PRIMARY</code>, <code>DISPLAY_ORDER</code>.</li>
+<li>
+<strong>Settings changed on a device with its PIN stay</strong> (#280, asked by @arnlav-dev): on a device that follows a
+management folder, who knows the PIN can change in its settings what the folder sets; the manager then writes it
+into the file of that device, never into the settings of the site or of a group. The keys that decide who controls
+the device (management folder, signatures, updates, SSH, the PIN) still change only in the manager. A <strong>Test</strong>
+button checks the management folder with the folder, user and password typed, before saving.</li>
+<li>
+<strong>The password can be shown</strong> on the sign-in screen, with the eye in its field (#279, asked by @arnlav-dev).</li>
+<li>
+<strong>No more false "missing firmware"</strong> in the hardware test and the anonymous statistics: the files a driver only tries
+before the one it loads (the newer firmware of an Intel Wi-Fi card, its debug file, the per-side files of the Cirrus
+amplifier of HP laptops) are not listed when the file it falls back to is there.</li>
+<li>
+<strong>No more false "kernel errors" in the self test</strong>: systemd's SSH generator (SSH over vsock for virtual machines,
+not used here: the device has its own SSH) wrote "Failed to query local AF_VSOCK CID" at every reload, counted as
+errors of the kernel. It is switched off on the image and by the update.</li>
+<li>
+<strong>The server of the session in the status</strong> (<code>SESSION_SERVER</code>, manager #13, asked by @arnlav-dev): the session
+host or the VM the device is on, by its name in the DNS. The manager shows it on the Users page also without reading
+the brokers.</li>
+<li>
+<strong>A firewall on the device</strong>: what comes in is only SSH (the manager), ping, the messages of the network itself
+(DHCP, IPv6) and the answers to what the device opened: the session, the management folder, the VPN, the updates.
+Everything else is dropped and nothing is forwarded; what goes out is not filtered. The update turns it on at once,
+without closing the SSH connection of the manager, and the self test says when it is off.</li>
+<li>
+<strong>The site stick written on a USB stick of a device</strong> (with manager 1.3.0): the manager can write the installation
+stick of a site on a stick plugged into a thin client, from a remote session or from its web page, when the stick is
+not on the computer of the manager. The image passes through the network and is written as it arrives, then read
+back and compared: nothing is kept on the device. Only removable USB sticks are offered, never the disk the device
+starts from; a stick passed to the remote session is not seen until it is taken back.</li>
+<li>
+<strong>The settings of a site taken from the stick</strong>: the files the manager writes after the image (site file, network
+folder account, certificates, update keys, SSH keys of the administrators) are on a small partition of their own; the
+live system and the installation take them from there.</li>
+<li>
+<strong>Less on the disk</strong>:
+<ul>
+<li>the background of the screen is drawn by OpenThinRDP itself: hsetroot is gone, and with it Ghostscript, Poppler
+and their fonts (about 60 MB);</li>
+<li>xrandr, xset and xhost come from a package of their own built from Debian's source: the eleven other programs of
+<code>x11-xserver-utils</code> and the C preprocessor they need are gone (37 MB);</li>
+<li>
+<code>fuse3</code> and the eight Plymouth themes nobody sees are gone too.
+The update takes them off the devices as well, with what only they had brought, and never a package something else
+still needs.</li>
+</ul>
+</li>
+<li>
+<strong>Updates only from 0.4.3 or later</strong>: what older versions needed on the way stays in the 0.4.4 update. An older
+device says so and installs nothing: install 0.4.4 first (<code>UPDATE_TO=0.4.4</code>), then this one.</li>
+<li>
+<strong>One file per language</strong> for the devices, the manager and OpenThinRDP Assistant: every text once. A translation
+added by hand is used by the manager when it covers at least half of its texts.</li>
+<li>
+<strong>Debian side, put in order</strong>: every installation and removal of packages goes through one place that first checks
+the room on the disk; the services of the image and of an update are one list; the journal is kept under 64 MB;
+Debian's security updates are set by files of the image.</li>
+<li>
+<strong>The image is built with one fixed version of live-build</strong>, checked by its SHA-256, and OpenThinRDP's few changes to
+it are one patch that refuses any other version: the same source builds the same image.</li>
+</ul>
 <div class="markdown-heading"><h2 class="heading-element">0.4.4 (2026-12-11)</h2><a id="044-2026-12-11" class="anchor" aria-label="Permalink: 0.4.4 (2026-12-11)" href="#044-2026-12-11"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>A fix for 0.4.3: update every device that runs it. Not a major update: devices with a management folder install it by
 themselves, nothing to do in the manager.</p>
@@ -1677,11 +1775,11 @@ installation.</li>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/CHANGELOG.md">CHANGELOG.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.github.io/maturity.html"><b>Is OpenThinRDP production ready?</b><span>Production readiness of OpenThinRDP area by area:</span></a><a href="https://openthinrdp.github.io/features.html"><b>OpenThinRDP features</b><span>Every feature of the OpenThinRDP thin client:</span></a><a href="https://openthinrdp.github.io/faq.html"><b>Thin client FAQ</b><span>Free alternative to IGEL OS or Dell ThinOS?</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Try it live. Nothing is installed.</h2><p class="fine">Write the ISO to a USB stick, start a PC from it, sign in to your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.3">&#11015; Download the ISO</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/home.html">At home</a><a class="btn btn-ghost" href="https://openthinrdp.github.io/business.html">For companies</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.5">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.4.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.5.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

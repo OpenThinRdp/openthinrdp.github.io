@@ -1,6 +1,6 @@
 # OpenThinRDP: the documentation in one file
 
-Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.4, built 2026-12-11. Every section below is one file of the repository.
+Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.5, built 2026-12-14. Every section below is one file of the repository.
 
 
 ---
@@ -12,8 +12,11 @@ Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.4, built 
 <p align="center"><b>The first open source thin client with RDP over UDP.<br>
 Light, made for Windows Remote Desktop, and your desktop keeps moving when the network doesn't. Free: no licence, no server, no account.</b></p>
 
+<p align="center"><i>Your users just want to sign in. Your budget just wants to stop bleeding.<br>
+OpenThinRDP is the free thin client that sets itself up.</i></p>
+
 <p align="center">
-<a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest"><b>⬇ Download the ISO</b></a>
+<a href="https://openthinrdp.github.io/?from=readme#download"><b>⬇ Download</b></a> (the manager or the Assistant writes the stick for you)
 &nbsp;·&nbsp; <a href="#try-it-in-five-minutes">Try it live, nothing installed</a>
 &nbsp;·&nbsp; <a href="#the-free-manager-know-what-is-broken-before-your-users-call">The free manager</a>
 &nbsp;·&nbsp; <a href="docs/guides.md">Guides</a>
@@ -22,7 +25,7 @@ Light, made for Windows Remote Desktop, and your desktop keeps moving when the n
 &nbsp;·&nbsp; <a href="README.it.md">Italiano</a>
 </p>
 
-<p align="center"><sub>Current release: <a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.4">OpenThinRDP 0.4.4</a> (2026-12-11) and <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/v1.2.3">OpenThinRDP Manager 1.2.3</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">What changed</a></sub></p>
+<p align="center"><sub>Current release: <a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.5">OpenThinRDP 0.4.5</a> (2026-12-14) and <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/v1.3.0">OpenThinRDP Manager 1.3.0</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">What changed</a></sub></p>
 
 <p align="center">
 <img src="docs/screenshots/boot.png" alt="Boot menu: try it live or install" width="32%">
@@ -38,7 +41,7 @@ client, a mini PC or any PC from 2 GB of RAM. The first start asks your language
 
 - **At home, or one computer** (*Workgroup*): your Windows PC or virtual machine, found on the network, signed in by
   itself at power on and woken up if it is off; from anywhere with Tailscale. Try it from a USB stick that keeps your
-  settings, or install it next to Windows; [Prepare the PC](docs/guides/pc-setup.md) turns on Remote Desktop in one
+  settings, or install it next to Windows; [OpenThinRDP Assistant](docs/guides/pc-setup.md) turns on Remote Desktop in one
   click. **[OpenThinRDP at home](docs/guides/home.md)**
 - **In the office, on a domain**: RD Connection Brokers, session collections and VDI, devices that set themselves up
   from the domain, a whole fleet managed from a shared folder. **[For companies](docs/guides/business.md)** · **[Getting started](docs/guides/getting-started.md)**
@@ -93,8 +96,10 @@ updates itself.
 
 ## Try it in five minutes
 
-1. [Download the ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) and write it to a USB stick (Rufus
-   in DD mode, balenaEtcher, `dd`).
+1. Make the USB stick: the [manager](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest) (a company)
+   or the [OpenThinRDP Assistant](docs/guides/pc-setup.md) (a PC at home or in a small office) writes it already set for
+   your broker or your PC. Or [download the ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) and write
+   it yourself (Rufus in DD mode, balenaEtcher, `dd`).
 2. Start the PC from the stick. The **live system** runs from the stick and **never writes to the disk**; with a
    network it offers the newest version, so the ISO does not need downloading again for every release.
 3. Choose *Workgroup* or *Domain*, set your Windows PC or your broker, and sign in. Not connecting? The device tells
@@ -105,14 +110,14 @@ updates itself.
 | You need | |
 |---|---|
 | The device | any 64-bit x86 PC or thin client, UEFI (Secure Boot or not) or legacy BIOS, 2 GB of RAM, 4 GB of storage (none to run it live). TPM 2.0 optional ([hardware](docs/hardware.md)) |
-| The Windows side | an RD Connection Broker (RDS session hosts or VDI), or any Windows PC, server or VM with Remote Desktop on (Pro, Enterprise, Education or Server): [Prepare the PC](docs/guides/pc-setup.md) checks and turns it on |
+| The Windows side | an RD Connection Broker (RDS session hosts or VDI), or any Windows PC, server or VM with Remote Desktop on (Pro, Enterprise, Education or Server): [OpenThinRDP Assistant](docs/guides/pc-setup.md) checks and turns it on |
 
 ## How it compares
 
 | | **OpenThinRDP** | Dell ThinOS | IGEL OS | Stratodesk NoTouch | ThinStation |
 |---|---|---|---|---|---|
 | Cost | free | comes with Dell thin clients | subscription per device | licence per device | free |
-| Source | client open (GPLv3), manager free but closed | closed | closed | closed | open |
+| Source | client open (GPLv3), manager free | closed | closed | closed | open |
 | Runs on | x86-64 PCs and thin clients, UEFI or BIOS; [Raspberry Pi 4](docs/guides/raspberry-pi-thin-client.md) (new) | Dell thin clients | many x86-64 devices | x86-64 PCs, Raspberry Pi | x86 PCs |
 | Protocols | RDP with UDP on by default, to Windows on any hypervisor or cloud, and xrdp; SPICE and VNC next | Citrix, Omnissa/VMware, Microsoft and more | Citrix, Omnissa/VMware, Microsoft and more | many | many (you build the image) |
 | Management | shared folder + Windows tool, no server | Wyse Management Suite | UMS server | NoTouch Center | configuration files on a network server |
@@ -137,7 +142,7 @@ Every guide by what you want to do, step by step: **[the guides](docs/guides.md)
 - [Remote Desktop from Linux](docs/guides/linux-rdp-client.md): FreeRDP, Remmina or a thin client OS; slow RDP; Windows Home
 - [Raspberry Pi as a thin client](docs/guides/raspberry-pi-thin-client.md) (new)
 - [Can't connect?](docs/guides/cant-connect.md): every case, step by step, and what the device says
-- [Prepare the PC](docs/guides/pc-setup.md): Remote Desktop on your Windows PC in one click
+- [OpenThinRDP Assistant](docs/guides/pc-setup.md): Remote Desktop on your Windows PC in one click, and the stick of the device
 
 **In the office**
 - [OpenThinRDP for companies](docs/guides/business.md): RDS and VDI, zero-touch, updates you control, security, costs
@@ -201,9 +206,9 @@ test more models, and pays for the subscriptions and services that make every re
 The thin client: GNU General Public License version 3 or later, see [LICENSE](LICENSE) and [NOTICE](NOTICE): anyone
 may use, study, change and share it, and every copy or modified version that is distributed must stay under the same
 licence, with its source. The manager for Windows: from 0.2.23 a separate project,
-[openthinrdp-manager](https://github.com/OpenThinRdp/openthinrdp-manager), free for any use but closed
+[openthinrdp-manager](https://github.com/OpenThinRdp/openthinrdp-manager), free for any use
 ([its license](https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md)); the commands it runs on your
-servers stay readable. Included software under other licences: FreeRDP (Apache 2.0), the noVNC viewer for the remote
+servers can be read in it before they run. Included software under other licences: FreeRDP (Apache 2.0), the noVNC viewer for the remote
 screen (unmodified, MPL 2.0 and BSD) and the Debian packages, each under its own licence. Windows and Remote Desktop
 are trademarks of Microsoft; this project is not affiliated with Microsoft or with any vendor named above.
 
@@ -283,6 +288,10 @@ The management folder, one shared folder that runs every device: **[managing the
 <!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/business.md -->
 
 # OpenThinRDP for companies: free thin clients for Remote Desktop Services and VDI
+
+**A licence per device every year, a management server to keep alive, frozen screens on the Wi-Fi, users who call
+before you know what broke. We had all of it. OpenThinRDP is what our IT team built to make it stop, and it runs
+our own fleet every working day.**
 
 OpenThinRDP is the first open source thin client with RDP over UDP, made for organisations that publish Windows
 desktops with Remote Desktop: RDS session hosts, VDI collections behind an RD Connection Broker, or Windows VMs on
@@ -372,6 +381,9 @@ area.
 
 # OpenThinRDP at home: an old laptop as a terminal for your Windows PC
 
+**Your old laptop is not old: it just can't run the latest Windows. Make it the screen and keyboard of the PC you
+already have, set up by itself in two clicks with the [OpenThinRDP Assistant](pc-setup.md).**
+
 OpenThinRDP turns an old laptop, a mini PC or a Raspberry Pi into a terminal for the Windows computer you already
 have: a desktop PC in the study, a virtual machine on Hyper-V or Proxmox, the PC at the office. You sign in and get
 your Windows desktop with sound, microphone, webcam and USB keys; nothing is kept on the terminal.
@@ -395,8 +407,8 @@ fill in two fields.
    is not accepted by Remote Desktop).
 
 Remote Desktop must be on in Windows: *Settings > System > Remote Desktop* (Windows Pro, Enterprise or Education).
-The easiest way: **[Prepare the PC](pc-setup.md)**, a small program for your Windows PC, checks and fixes it in one
-click and shows what to type on the device. Not connecting? [Can't connect?](cant-connect.md) goes through every case.
+The easiest way: **[OpenThinRDP Assistant](pc-setup.md)**, a small program for your Windows PC, checks and fixes it in one
+click, shows what to type on the device and writes its USB stick. Not connecting? [Can't connect?](cant-connect.md) goes through every case.
 
 ## It feels like a computer of your own
 
@@ -713,8 +725,8 @@ the project key, and it updates itself. One computer at home does not need it. I
 
 ### Is it free?
 
-Yes. The client is under the GPLv3 and the [Windows manager](https://github.com/OpenThinRdp/openthinrdp-manager) is free for any use (closed, with the commands it
-runs on your servers readable): no cost per device, no subscription, no account. The ISO and the signed updates are on
+Yes. The client is under the GPLv3 and the [Windows manager](https://github.com/OpenThinRdp/openthinrdp-manager) is free for any use (the commands it
+runs on your servers can be read in it before they run): no cost per device, no subscription, no account. The ISO and the signed updates are on
 [GitHub](https://github.com/OpenThinRdp/openthinrdp/releases/latest).
 
 ### Is it not too young to use in production?
@@ -854,9 +866,12 @@ ask for comes first. Meanwhile, [the alternatives](alternatives.md).
 Yes:
 
 - Webcams through the RDP camera channel, and headsets through the RDP audio channels, so Teams, Zoom and the
-  browser in the session see them.
+  browser in the session see them. A headset plugged in during the session is used at once; a webcam plugged in
+  during the session makes it reconnect for a few seconds, with the programs left open.
 - USB keys go to Windows as drives, or as whole devices: signature keys, tachograph keys and other special devices,
-  also when plugged in during the session.
+  also when plugged in during the session. Every device plugged in or out is named for a few seconds in the bottom
+  right corner, just above the clock of Windows; while a USB key is there as a drive, a **Remove stick** button stays
+  in that corner: it finishes every write and says when the key can be taken out (or that a file on it is still open).
 - Smart card readers through the smart card channel.
 
 ## Management
@@ -920,10 +935,10 @@ the domain, and sign in ([five minutes](../README.md#try-it-in-five-minutes)).
 
 # Free alternative to IGEL OS, Dell ThinOS and Stratodesk: OpenThinRDP compared
 
-**Looking for a free alternative to IGEL OS or Dell ThinOS for Windows Remote Desktop?** OpenThinRDP is free for any
+**Tired of paying every year to switch on thin clients you already own?** OpenThinRDP is free for any
 number of devices, with no licence, subscription or account, and open source; it runs on the same used thin clients
-([which ones](guides/used-thin-client.md)). It is built for RDP, and it is the first open source thin client with RDP over UDP. For Citrix or Horizon, see the
-products below.
+([which ones](guides/used-thin-client.md)). It is built for RDP, and it is the first open source thin client with RDP over UDP: the screen keeps moving where
+others freeze.
 
 What OpenThinRDP does differently from the other ways of turning PCs into Remote Desktop clients, and when another
 choice is better. The facts about other products are public information as we understand it; corrections are
@@ -1088,10 +1103,10 @@ Outside our fleet OpenThinRDP already runs on 39 different models, among them:
 
 | Family | Models |
 |---|---|
-| HP | t520, t530, t620, t655, t730 |
+| HP | t520, t530, t620, t630 ([report](https://github.com/OpenThinRdp/openthinrdp/discussions/3)), t655, t730 |
 | Dell Wyse | 5070 |
 | Centerm | thin clients |
-| PCs | mini PCs and laptops, such as the Lenovo ThinkPad T460s ([report](https://github.com/OpenThinRdp/openthinrdp/issues/264)) |
+| PCs | mini PCs and laptops, such as the Lenovo ThinkPad T460s ([report](https://github.com/OpenThinRdp/openthinrdp/issues/264)) and the Lenovo ThinkCentre M900 with two monitors, Jabra speakerphone and headset, Logitech webcam ([report](https://github.com/OpenThinRdp/openthinrdp/discussions/3)) |
 | Virtual machines | Hyper-V, VMware, Proxmox, VirtualBox |
 
 ## Ready for it: models that meet the requirements
@@ -1306,13 +1321,13 @@ things in one window:
 - **A health center for your Windows infrastructure**, also without any OpenThinRDP device: Hyper-V hosts and failover
   clusters, Remote Desktop Services, domain controllers and DNS, SQL Server AlwaysOn, the backups of the VMs and Dell
   iDRAC. It finds what is wrong, says it in one sentence and repairs it when you confirm. No agent, no server, no
-  database; what it runs on your servers is readable. See [a health check for Hyper-V and Remote Desktop](guides/hyper-v-rds-health-check.md).
+  database; what it runs on your servers is shown before it runs. See [a health check for Hyper-V and Remote Desktop](guides/hyper-v-rds-health-check.md).
 - **The one place where you run a fleet of OpenThinRDP devices**. It works on the shared folder the devices report
   to: what you see is the files in that folder, and everything you change is a file in that folder too, with a backup
   and a line in the change log.
 
 Download: [its releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest) (or the zip in every
-release of OpenThinRDP). Free for any use, closed: [its license](https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md).
+release of OpenThinRDP). Free for any use: [its license](https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md).
 
 <p align="center">
 <img src="screenshots/manager-devices.png" alt="Devices page: every device with its state, user, version and last report; the selected device with its settings" width="100%">
@@ -1673,7 +1688,7 @@ well it is one green line, *Brokers and hosts: all OK*. A right click on a broke
   brokers** (the hosts give their permissions to it, never to single computers), more brokers or hosts if they are not
   found, or the page turned off.
 - How it reads them, and why not the RemoteDesktop cmdlets (blind on any server but the active management server):
-  `commands\vdi-probe.ps1` of the manager, readable.
+  the probe of the Desktops page (`vdi-probe.ps1`), sealed with the manager like every command it runs on servers.
 
 ### Broker self-repair
 
@@ -2014,7 +2029,8 @@ Which check of the original runbook script is where: [health-center-coverage.md]
 The manager runs as an account that administers the servers, with **WinRM** (5985) to the hosts, DCs, brokers and SQL
 replicas, NTP (UDP 123) from them to the PDC emulator, and a login on every SQL replica (Windows authentication). The
 probe only reads: `Get-*` commands, `repadmin /showrepl`, `w32tm /query`, `SELECT` on SQL; how it reads and why:
-`commands\health-probe.ps1` of the manager, readable, as every command it runs on servers (`commands\`, `rds\`).
+the probe of the Health Center (`health-probe.ps1`). An action shows its commands before it runs: **Show the
+commands** in its confirmation gives each step, the server, its arguments and the very script it sends.
 Without rights on a server the item says so in one
 sentence and the rest goes on.
 
@@ -2112,8 +2128,9 @@ the list of those files. The key is the one written in the launcher, not just an
 - The launchers are built again only from signed files.
 - The check covers the starts through the launcher. Who can write in the folder can still change the launcher on the
   share itself: start the manager from the copy `OpenThinRDP-Manager.exe -Install` puts on each PC (on its own disk).
-- The manager itself is sealed in `OpenThinRDP-Manager.core` and runs from memory; what it runs on your servers is in
-  `commands\` and `rds\`, readable, and checked against `MANIFEST.txt` before it is loaded.
+- The manager itself is sealed in `OpenThinRDP-Manager.core` and runs from memory, with the commands it runs on your
+  servers: each action shows them before it runs (**Show the commands** in its confirmation). The self-repair of the
+  brokers stays readable in `rds\`, since it is copied onto them as it is.
 
 ## Power and commands of a device
 
@@ -2168,7 +2185,7 @@ the list of those files. The key is the one written in the launcher, not just an
 - `OpenThinRDP-Manager.exe -HealthReport -Json <file>`: the Health Center once, without a window
   ([details](#notices-and-the-health-center-without-the-window)). With these three the launcher waits for the manager
   and gives back its exit code and its output, for Task Scheduler and scripts.
-- The manager is free for any use, closed, under [its own license](https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md); its releases and issues
+- The manager is free for any use, under [its own license](https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md); its releases and issues
   are on [its project](https://github.com/OpenThinRdp/openthinrdp-manager).
 
 What is in the folder, file by file, and how the devices use it: [management.md](management.md).
@@ -2179,12 +2196,15 @@ What is in the folder, file by file, and how the devices use it: [management.md]
 
 # Replacing Dell ThinOS with OpenThinRDP on Dell thin clients
 
+**Your Dell thin clients still work, and they can do more: RDP over UDP, a sign-in with your logo, signed updates
+and a free manager, with no licence per device.**
+
 Dell OptiPlex Thin Clients and Wyse thin clients that run ThinOS are 64-bit x86 PCs with UEFI. OpenThinRDP runs
 on them like on any other PC: the production fleet OpenThinRDP comes from is Dell OptiPlex 3000 Thin Clients that ran
 ThinOS before, and they connect every day to a Windows 11 VDI through two RD Connection Brokers.
 
-This guide is for networks built on **Windows Remote Desktop** (RDS session hosts, a VDI collection, or Windows PCs).
-If your users need Citrix or Omnissa Horizon, keep ThinOS: OpenThinRDP does RDP only.
+This guide is for networks built on **Windows Remote Desktop** (RDS session hosts, a VDI collection, or Windows PCs),
+where OpenThinRDP does its best work. Citrix or Omnissa Horizon? [Tell us](https://github.com/OpenThinRdp/openthinrdp/issues): what users ask for comes first.
 
 - [1. Write down what ThinOS connects to](#1-write-down-what-thinos-connects-to)
 - [2. Firmware settings](#2-firmware-settings)
@@ -2273,6 +2293,8 @@ Questions: [FAQ](../faq.md). Compared with ThinOS and the others: [alternatives]
 
 # Turning an old PC into a thin client for Windows Remote Desktop
 
+**Your old PCs aren't old. Their licence was. Turn them into terminals that boot in seconds, for free.**
+
 An office PC that cannot run Windows 11 now that Windows 10 support has ended
 ([what to do with it](windows-10-end-of-support.md)), or a used thin client bought for little
 ([which one](used-thin-client.md)), makes a good Remote Desktop client. OpenThinRDP turns it into a kiosk that starts straight into a sign-in form and opens the user's Windows
@@ -2346,6 +2368,8 @@ Questions: [FAQ](../faq.md). Compared with Linux Mint + Remmina and the thin cli
 
 # Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740
 
+**Bought a thin client for little, and its licence stayed with the old owner? Give it an OS that never expires.**
+
 Used thin clients sell for little once companies replace them, and they are quiet, small and frugal: good
 Remote Desktop terminals for an office or for home. Often they come without their operating system, or with a
 licence that ended with the old owner (ThinOS, IGEL OS, HP ThinPro). OpenThinRDP is a free thin client OS for
@@ -2413,6 +2437,8 @@ PC rather than a thin client: [turning an old PC into a thin client](old-pc-thin
 <!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/windows-10-end-of-support.md -->
 
 # Windows 10 end of support: keep the old PCs as Remote Desktop terminals
+
+**Don't throw away PCs that still work. Give them a second life as terminals for a Windows that is up to date.**
 
 Windows 10 support ended on 14 October 2025, and the extended security updates for home users ended a year later.
 Many PCs cannot run Windows 11 (no TPM 2.0, a CPU older than the list). They still work, but connecting them to the
@@ -2584,6 +2610,11 @@ Your Windows desktops run on **Proxmox VE, VMware vSphere/ESXi, Nutanix AHV, XCP
 to them today. Remote Desktop is spoken by Windows inside the VM, so the hypervisor underneath does not matter: the
 same client, the same features, the same five-minute setup as on Hyper-V.
 
+**Your VMware renewal just doubled?** If you run Windows VMs, you most likely already pay for Windows Server
+Datacenter, and Hyper-V comes with it. Move the VMs with Microsoft's free conversion tools, and OpenThinRDP with
+its [free manager](../manager.md) takes it from there: the cluster, the virtual desktops and every thin client in one
+window. Staying on Proxmox or VMware works the same.
+
 - **RDP over UDP**: the desktop keeps moving on a lossy Wi-Fi or VPN where TCP freezes
   ([the numbers](../udp.md#on-a-lossy-line)).
 - **Everything a desk needs**: USB sticks and signature keys, webcams and headsets for Teams, smart cards, serial
@@ -2682,6 +2713,10 @@ The reference with comments is [`rootfs/opt/openthinrdp/defaults.conf`](../rootf
 | `MULTIMON` | `auto` | `auto` = every monitor when more than one is connected (`/multimon`), `off` = only the main one |
 | `DISPLAY_RESOLUTION` | `native` | `native` = what each monitor prefers, or `WIDTHxHEIGHT` (e.g. `1920x1080`) on every monitor that offers it; the others keep their own |
 | `DISPLAY_SCALE` | `auto` | size of text and buttons on the device, on the web page and in the remote desktop (Windows gets it as its display scale): `auto` = 200 on a monitor 3200 pixels wide or more (4K), 100 otherwise; or `100`, `125`, `150`, `175`, `200`. A `/scale` option in `RDP_EXTRA` wins for the remote desktop |
+| `DISPLAY_MAX_BPC` | `8` | most bits per colour on the cable of each monitor (the `max bpc` of the video driver, e.g. amdgpu, i915): `8` works with every monitor and adapter and the remote desktop never sends more; `auto` = what the driver chooses, from the next start; or `10`, `12`, `16`. Since 0.4.5 |
+| `DISPLAY_PRIMARY` | `auto` | the main screen by its number (the place of its video output among the connected ones; the Screens button of the sign-in screen shows each number): Windows puts its taskbar there. `auto` = as the video driver chooses. Since 0.4.5 |
+| `DISPLAY_ORDER` | | the screens from left to right by number, e.g. `2,1` or `2,1,3`; screens not listed follow on the right. Empty = in the order of the video outputs. Since 0.4.5 |
+| `SCREENS_BUTTON` | `on` | with two monitors or more the sign-in screen has a Screens button: anyone chooses the main screen and the order there, without the PIN of the settings. Not shown when the management folder sets `DISPLAY_PRIMARY` or `DISPLAY_ORDER`. `off` = only from the settings. Since 0.4.5 |
 | `RDP_EXTRA` | | extra xfreerdp3 options (letters, digits, `/:+,._=#-` and spaces only) |
 | `SESSION_THRESHOLD` | `10` | no longer used: a session counts as open once its desktop appeared on the screen (0.3.7, #222). Accepted so that older settings stay valid |
 | `SHUTDOWN_SECS` | `10` | after the user disconnects, switch off after these seconds (0 = never) |
@@ -2741,6 +2776,11 @@ camera channel and appears in Windows as "*name* (redirected)", the microphone a
 audio channels ("Remote Audio"). Passed as whole USB devices they reach Windows as devices of the console session,
 and the apps of the remote session see no microphone at all. When there is no USB microphone the thin client's
 own input is used. A device listed in `USB_REDIRECT` is still passed whole.
+
+Plugged in or out during a session (0.4.5): a headset or speakerphone becomes the speaker and the microphone of the
+session at once, and the built-in ones are used again when it is unplugged, without reconnecting. A webcam plugged in
+or out makes the session reconnect after a short notice, so that Windows sees it: a few seconds, the programs stay
+open.
 
 ## Network
 
@@ -3056,40 +3096,40 @@ only in `config\<hostname>.conf`, never in `config\common.conf`.
 
 ### Languages
 
-The texts of the device are in `/opt/openthinrdp/lang/<code>.sh`, one file per language, `en.sh` the base of all of
-them. A new language, or one you are translating, can be tried without building an image: put the file in
-`config\lang\<code>.sh` of the management folder (in the manager: *Settings > The site > Add a language...*, which
-also takes the one file of a language, below). Every device takes it at its next report, lists it in its settings as *not signed* and can use it with
-`LANGUAGE=<code>`. A file deleted from the folder goes from the devices too (not with `CONFIG_SIGNED=required`:
-there only a signed file changes the settings).
+Every text of OpenThinRDP is in **one file per language** ([translations/](../translations/), `<code>.txt`, `en.txt`
+the base of all of them): the screens of the devices, the windows of the manager and of OpenThinRDP Assistant, each
+text once. Every program reads the same file and takes the texts it needs; the image has the files as
+`/opt/openthinrdp/lang/<code>.txt`. A line is `key = text`, a text on more lines goes on with the next lines starting
+with `|`, `#` starts a comment; a key left out, or a text left empty, stays English. The device says a text as
+`$L_<key>`.
 
-A language file is read as text and never run. A file from the folder is taken only when it holds nothing but texts;
+A new language, or one you are translating, can be tried without building an image: put the file in
+`config\lang\<code>.txt` of the management folder (in the manager: *Settings > The site > Add a language...*, which
+also gives it to the manager when at least half of the file is translated). Every device takes it at its next report,
+lists it in its settings as *not signed* and can use it with `LANGUAGE=<code>`. A file deleted from the folder goes
+from the devices too (not with `CONFIG_SIGNED=required`: there only a signed file changes the settings).
+
+A language file is read as text and never run. A file from the folder is taken only when it is a language file;
 otherwise it is refused whole, and the reason is in the events of the device (and in the manager):
 
 | Rule | Refused with |
 |---|---|
-| The name: two lowercase letters, not `en` | `the name must be the two letters of the language, as pt.sh` |
-| UTF-8, at most 128 KB, lines of at most 4096 bytes | `not UTF-8 text`, `larger than 128 KB`, `line N is longer than 4096 bytes` |
-| Only `KEY="text"` lines (`L_...` or `V_...`), comments (`#`) and empty lines | `line N is not KEY="text" (looks like a command)` |
-| No `$` and no backtick in a text | `` line N: $ or ` (an attempt to run commands) `` |
-| A `"` inside a text written `\"` | `line N: a " not written as \" (the text would end there)` |
+| The name: two lowercase letters, not `en` | `the name must be the two letters of the language, as pt.txt` |
+| UTF-8, at most 2 MB, lines of at most 4096 bytes | `not UTF-8 text`, `larger than 2 MB`, `line N is longer than 4096 bytes` |
+| Only `key = text` lines, lines starting with `\|` after one, comments (`#`) and empty lines | `line N is not key = text`, `line N goes on a text (\|) with no text before it` |
 | No control characters (a tab is fine) | `line N: a control character` |
-| Markup only `<b>`, `<small>`, `<code>` | `line N: markup <x> not allowed (only <b>, <small>, <code>)` |
-| `L_LANG_NAME="..."`, the name of the language in itself | `the line L_LANG_NAME="..." with the name of the language is missing` |
+| `LANG_NAME = ...`, the name of the language in itself | `the line LANG_NAME = ... with the name of the language is missing` |
 
 Not a reason to refuse it, said in the events: a key this version does not have is ignored (a translation made for
-another version), and a text whose `%s`/`%d` are not as many as in English stays English (a missing `%s` would show
-the wrong value). A language of the image (`de`, `es`, `fr`, `it`, `nl`, `zh`) can be replaced from the folder only by a
-file signed with the key of the site, or by the same text: whoever can write in the folder must not change the
-words of the device's own languages.
+another version), and a text stays English when it would show something else: its `%s`/`%d` not as many as in
+English (a missing `%s` would show the wrong value), any other `%` in a text that has a `%s` or `%d` (write a percent
+sign there as `%%`), or a `<...>` that is not `<b>`, `<small>` or `<code>` where English has none. A language of the
+image (`de`, `es`, `fr`, `it`, `nl`, `zh`) can be replaced from the folder only by a file signed with the key of the
+site, or by the same text: whoever can write in the folder must not change the words of the device's own languages.
 
-**One file per language** ([translations/](../translations/)): `<code>.txt` holds the texts of the devices
-(`[devices]`, `KEY = text`, the same rules once made into `<code>.sh`) and of the manager (`[manager]`, a text on more
-lines goes on with lines that start with `|`). *Settings > The site > Add a language...* of the manager takes it as it
-is: the part of the devices goes to `config\lang\<code>.sh` (checked as above; a language of the image only with the
-key of the site), the part of the manager to its own `lang\` folder. To give a translation to everybody: open a
-*Translation* issue in this repository and drag the `.txt` into it (*Settings > The site > Send to the project* makes
-it from the languages added by hand), or send a pull request with the changed file.
+To give a translation to everybody: open a *Translation* issue in this repository and drag the `.txt` into it
+(*Settings > The site > Send to the project* of the manager gives the languages added by hand), or send a pull request
+with the changed file.
 
 ---
 
@@ -3954,9 +3994,9 @@ rest as above, and how it got to its first desktop. With the new devices of the 
 | The help to connect seen last before it, if any | `none`, `rdp-off`, `password` |
 | Domain or workgroup | `workgroup` |
 
-## What Prepare the PC sends
+## What OpenThinRDP Assistant sends
 
-[Prepare the PC](guides/pc-setup.md), the program for the Windows PC, sends once when its window closes, only with its
+[OpenThinRDP Assistant](guides/pc-setup.md), the program for the Windows PC, sends once when its window closes, only with its
 box ticked (it is, on the window; untick it to send nothing): `pc_setup` with its version, the class of the Windows
 edition (`home`, `pro`...), the Windows build number, the language, the kind of account (`microsoft`, `local`,
 `domain`), how many things it fixed, whether the PC was ready before and after, whether Tailscale is there and the
@@ -4014,8 +4054,9 @@ The pages of [openthinrdp.github.io](https://openthinrdp.github.io/) count their
 with a small script of our own instead of the PostHog library. It sets no cookie and stores nothing in your browser;
 each page view carries a random identifier made for it alone, and the project keeps no IP address and no place from
 it. What is counted: the page, the site you came from (such as Google or GitHub) and the link that brought you, the
-language of the browser, the width of the screen and the clicks on the download buttons. Until November 2026 the
-website counted its visits on GoatCounter, in the same way.
+language of the browser, the width of the screen and the clicks on the download buttons. When you leave a page, also
+how many seconds it was in view (a tab in the background does not count) and how far down it was read, in percent.
+Until November 2026 the website counted its visits on GoatCounter, in the same way.
 
 ## Choosing or switching it off
 

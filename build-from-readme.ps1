@@ -25,6 +25,21 @@ $mrepo = 'OpenThinRdp/openthinrdp-manager'
 $mgr = "https://github.com/$mrepo/releases/latest"
 $asst = try { @((@(& $gh api "repos/$mrepo/releases?per_page=50") -join "`n" | ConvertFrom-Json) | Where-Object { $_.tag_name -like 'assistant-v*' -or $_.tag_name -like 'pc-setup-v*' })[0].html_url } catch { $null }
 if (-not $asst) { $asst = "https://github.com/$mrepo/releases" }
+# the figures of the home, from where they are true, so no page says one and another page another: the downloads that
+# GitHub counts for the image, the manager and the Assistant (not LATEST.txt and the update packages, which installed
+# devices fetch by themselves), rounded down to the hundred; the models from the one sentence of docs/hardware.md
+$dlCount = 0
+foreach ($r in $repo, $mrepo) {
+  # the filter here and not in --jq: PowerShell 5.1 drops the double quotes inside an argument of a program
+  foreach ($line in @(& $gh api --paginate "repos/$r/releases" --jq '.[].assets[] | [.name, .download_count] | @tsv')) {
+    $name, $count = $line -split "`t"
+    if ($name -match '\.iso$|^openthinrdp-manager-[0-9.]+\.zip$|\.exe$') { $dlCount += [int]$count }
+  }
+}
+$downloads = if ($dlCount -ge 100) { ([math]::Floor($dlCount / 100) * 100).ToString('N0', [Globalization.CultureInfo]::InvariantCulture) + '+' } else { [string]$dlCount }
+$hwDoc = (& $gh api "repos/$repo/contents/docs/hardware.md" -H 'Accept: application/vnd.github.raw') -join "`n"
+if ($hwDoc -notmatch 'already runs on (\d+) different models') { throw 'docs/hardware.md: the sentence with the number of models is gone' }
+$models = $Matches[1]
 $today = Get-Date -Format 'yyyy-MM-dd'
 $dash = '&#8211;'   # PowerShell 5.1 reads this file as ANSI: no non-ASCII characters in it
 
@@ -66,7 +81,7 @@ $site_pages = @(
      Desc = 'A free alternative to IGEL OS, Dell ThinOS, Stratodesk NoTouch, ThinStation and openthinclient for Windows Remote Desktop, and why not just Linux Mint with Remmina: RDP over UDP, a locked kiosk, central management, signed updates with rollback.' }
   @{ Doc = 'docs/hardware.md'; Url = 'hardware.html'; Lang = 'en'
      Title = "Which PCs and thin clients run OpenThinRDP $dash Wyse 5070, HP t630, Futro S740, old PCs"
-     Desc = 'Hardware for OpenThinRDP: any 64-bit x86 PC or thin client, UEFI or legacy BIOS, with the complete Debian 13 kernel and firmware. Tested devices, 39 models already running it, used thin clients that meet the requirements (Dell Wyse, HP t-series, Fujitsu Futro), firmware settings.' }
+     Desc = 'Hardware for OpenThinRDP: any 64-bit x86 PC or thin client, UEFI or legacy BIOS, with the complete Debian 13 kernel and firmware. Tested devices, ' + $models + ' models already running it, used thin clients that meet the requirements (Dell Wyse, HP t-series, Fujitsu Futro), firmware settings.' }
   @{ Doc = 'docs/maturity.md'; Url = 'maturity.html'; Lang = 'en'
      Title = "Is OpenThinRDP production ready? $dash security, tests, rollback, field data"
      Desc = 'Production readiness of OpenThinRDP area by area: security and signed updates, automated tests, tests on a production device (rollback in 30 s, an interrupted update that installs again by itself, network cut, zero-touch), field data and what comes next.' }
@@ -176,7 +191,7 @@ $footHtml = @"
       <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}alternatives.html">Compare</a><a href="${site}linux-rdp-client.html">RDP from Linux</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
       <nav aria-label="Manager"><b>Manager</b><a href="${site}manager.html">The manager</a><a href="${site}hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="${site}manager-guide.html">Manager guide</a><a href="${site}replace-dell-thinos.html">Replace Dell ThinOS</a></nav>
       <nav aria-label="Resources"><b>Resources</b><a href="${site}guides.html">Guides</a><a href="${site}getting-started.html">Getting started</a><a href="${site}settings.html">Every setting</a><a href="${site}management.html">Managing the fleet</a><a href="${site}faq.html">FAQ</a><a href="${site}maturity.html">Production readiness</a><a href="${site}privacy.html">Privacy</a><a href="${site}changelog.html">Changelog</a></nav>
-      <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://paypal.me/openthinrdp">Donate</a></nav>
+      <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
     </div>
     <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>
   </div>
@@ -339,7 +354,7 @@ foreach ($p in $site_pages) {
 # the home page is the designed landing (landing.html + landing.css), with the facts of the README; the README itself
 # stays the source of every other page
 $script:otherRepo = $false
-$land = [IO.File]::ReadAllText((Join-Path $here 'landing.html')).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst)
+$land = [IO.File]::ReadAllText((Join-Path $here 'landing.html')).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
 [IO.File]::WriteAllText((Join-Path $here 'index.html'), $land, $utf8); "index.html: landing, release $ver"
 # 404.html: GitHub Pages shows it for any address that does not exist; the menu and the ways in, not a dead end
 $nf = @"

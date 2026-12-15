@@ -189,6 +189,7 @@ repository is laid out: [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: p
 OpenThinRDP is free and stays free. If it saves you licences, a donation helps it grow: it buys used thin clients to
 test more models, and pays for the subscriptions and services that make every release better.
 
+- [Support it on Liberapay](https://liberapay.com/Ceschi-Ops), once or every month
 - [Donate with PayPal](https://paypal.me/openthinrdp)
 - Used thin clients or mini PCs you no longer need? Each model we can test becomes one more on the
   [hardware list](docs/hardware.md). Write to [openthinrdp@gmail.com](mailto:openthinrdp@gmail.com) and we will tell
@@ -732,7 +733,7 @@ runs on your servers can be read in it before they run): no cost per device, no 
 ### Is it not too young to use in production?
 
 It is young as a public project (October 2026), but not as a system. It comes from the thin client fleet of a
-company, where it replaced a commercial thin client OS. It runs there every day on 14 devices at desks, tills, a
+company, where it replaced a commercial thin client OS. It runs there every day on 12 devices at desks, tills, a
 laboratory and weighing stations, and every release reaches that fleet. On top of that:
 
 - 170+ system tests run on every commit;
@@ -1043,7 +1044,7 @@ protocols other than RDP.
   remote screen over SSH, and the problems of every device read together.
 - **Signed updates with pilot devices and going back**, from GitHub or from your folder, re-signed with your own key
   if you want.
-- **Built from a fleet in production.** It runs every day on 14 thin clients at desks, tills, a laboratory and
+- **Built from a fleet in production.** It runs every day on 12 thin clients at desks, tills, a laboratory and
   weighing stations ([status](status.md)), a fleet that left a commercial thin client OS for it.
 - **Free**: the client open (GPLv3), the [manager](https://github.com/OpenThinRdp/openthinrdp-manager) free for any use, no cost per device.
 
@@ -1093,7 +1094,7 @@ diagnostics (ℹ on the sign-in screen) show the network card, the address and w
 
 | Device | Firmware | Notes |
 |---|---|---|
-| Dell OptiPlex 3000 Thin Client (Intel Pentium Silver/Celeron, eMMC, Realtek NIC, Intel Wi-Fi) | UEFI, Secure Boot | the production fleet: 15 devices, boot to sign-in form in about 6 s after the firmware |
+| Dell OptiPlex 3000 Thin Client (Intel Pentium Silver/Celeron, eMMC, Realtek NIC, Intel Wi-Fi) | UEFI, Secure Boot | the production fleet: 12 devices, boot to sign-in form in about 6 s after the firmware |
 | QEMU/KVM virtual machine (OVMF) | UEFI, Secure Boot | every release: live system, automatic and confirmed installation, first update |
 | QEMU/KVM virtual machine (SeaBIOS) | legacy BIOS | live system and installation |
 
@@ -1288,7 +1289,7 @@ Other versions should work: tell us what you run.
 
 | Device | Status |
 |---|---|
-| Dell OptiPlex 3000 Thin Client | production (14 devices, one of them on its built-in Wi-Fi) |
+| Dell OptiPlex 3000 Thin Client | production (12 devices, one of them on its built-in Wi-Fi) |
 | QEMU/KVM, UEFI with Secure Boot | tested at every release |
 | HP t520 Flexible Thin Client, Intel NUC | used by a second organisation, in testing (October 2026) |
 | Raspberry Pi 4 (arm64) | QEMU only |
@@ -2400,7 +2401,7 @@ been tested by us yet: if you try one, a line in the
 
 | Model | CPU | Notes |
 |---|---|---|
-| **Dell OptiPlex 3000 Thin Client** | Intel Pentium Silver / Celeron | tested: 14 devices in production, sign-in form about 6 s after the firmware |
+| **Dell OptiPlex 3000 Thin Client** | Intel Pentium Silver / Celeron | tested: 12 devices in production, sign-in form about 6 s after the firmware |
 | **Dell Wyse 5070** | Intel Celeron J4105 / Pentium J5005 | the most common used thin client; RAM and M.2 SATA storage can be upgraded |
 | **Dell Wyse 5060** | AMD GX-424CC | older and slower, fine for office work |
 | **Dell Wyse 3040** | Intel Atom x5-Z8350, 2 GB soldered | at the minimum for memory (2 GB, soldered); its 8 GB eMMC is enough to install since 0.4.3 |
@@ -4128,7 +4129,7 @@ laboratory, weighing stations, a wall screen on Wi-Fi). Since the first release 
 | sessions dropped by a lost network, reopened by themselves within 10 minutes (to 16 November) | 63 of 66 |
 | starts of the kiosk | 767 |
 
-**Outside our fleet**: 967 ISO downloads, more than 40 different models already running it (HP t520, t530, t620,
+**Outside our fleet**: 1,700+ downloads (the ISO, the manager and the Assistant), 39 different models already running it ([the list](hardware.md#already-running-it)) (HP t520, t530, t620,
 t655, IGEL M340C, Dell Wyse 5070, Centerm and Wyse thin clients, mini PCs, laptops, virtual machines), and 7 devices in
 regular use outside our fleet. From 0.3.7 the devices also count, once, their first desktop: how many new devices get
 to a working session, and how long it takes.

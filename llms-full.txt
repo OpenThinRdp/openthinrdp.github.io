@@ -1,6 +1,6 @@
 # OpenThinRDP: the documentation in one file
 
-Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.6, built 2026-12-15. Every section below is one file of the repository.
+Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.7, built 2026-12-16. Every section below is one file of the repository.
 
 
 ---
@@ -25,7 +25,7 @@ OpenThinRDP is the free thin client that sets itself up.</i></p>
 &nbsp;·&nbsp; <a href="README.it.md">Italiano</a>
 </p>
 
-<p align="center"><sub>Current release: <a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.6">OpenThinRDP 0.4.6</a> (2026-12-15) and <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/v1.3.2">OpenThinRDP Manager 1.3.2</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">What changed</a></sub></p>
+<p align="center"><sub>Current release: <a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">OpenThinRDP 0.4.7</a> (2026-12-16) and <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/v1.3.3">OpenThinRDP Manager 1.3.3</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">What changed</a></sub></p>
 
 <p align="center">
 <img src="docs/screenshots/boot.png" alt="Boot menu: try it live or install" width="32%">
@@ -902,10 +902,10 @@ See [security.md](security.md) and [SECURITY.md](../SECURITY.md).
 
 ### Does it send anything to the project?
 
-You choose at the first start: *Full* (the default) sends once a week anonymous data on what the device is (model,
+*Full* is on from the first start, and the device says so in the corner of the screen: it sends once a week anonymous data on what the device is (model,
 processor, memory, versions), how it is set up and used and how fast it signs in, and what went wrong as soon as it
 happens; *Errors only* sends only what went wrong, as soon as it happens; *Off* sends nothing. Never names, addresses,
-users, servers, log text or anything typed. It can be changed any time (`ANON_STATS`); [privacy.md](privacy.md) lists everything, item by item.
+users, servers, log text or anything typed. *Errors only* or *Off* can be chosen any time (`ANON_STATS`); [privacy.md](privacy.md) lists everything, item by item.
 
 ### Does it boot over the network (PXE)?
 
@@ -3028,7 +3028,7 @@ how it goes in the [Discussions](https://github.com/OpenThinRdp/openthinrdp/disc
 | `DEVICE_GROUP` | | the group of a device whose file is not in a group folder (`config\groups\<name>\`); empty = the group named as the account of the management folder |
 | `LIVE_PERSISTENCE` | `on` | the live system on a USB stick keeps its settings and updates: at the first start a partition "persistence" is made in the free space of the stick (1 GiB at least). `off` = every start as new. Installing from the stick brings them onto the disk (0.4.3): everything when installed on the machine that ran the stick, otherwise the settings, the site and the certificates without the name, passwords and keys of that machine |
 | `SECURITY_UPDATES` | `on` | Debian security updates, never FreeRDP, never a reboot |
-| `ANON_STATS` | `full` | anonymous data for the project: `full` = once a week what the device is, how it is set up and used and how fast it runs, and what went wrong as soon as it happens; `errors` = only what went wrong, as soon as it happens; `off` = nothing. Never names, addresses, users, servers or log text. A new device asks at its first start. `on` (before 0.3.3) = `full`. See [privacy.md](privacy.md) |
+| `ANON_STATS` | `full` | anonymous data for the project: `full` = once a week what the device is, how it is set up and used and how fast it runs, and what went wrong as soon as it happens; `errors` = only what went wrong, as soon as it happens; `off` = nothing. Never names, addresses, users, servers or log text. On from the first start, said in the corner of the screen (0.4.7). `on` (before 0.3.3) = `full`. See [privacy.md](privacy.md) |
 | `TPM_SECRETS` | `on` | with a TPM 2.0: folder password, Wi-Fi key, SSH host keys, VPN and 802.1X secrets kept encrypted in it ([security.md](security.md)); `off` = root-only files, and back out of the TPM at the next start |
 | `UPDATE_FROM` | `github` | OpenThinRDP software updates: `github` (signed releases, checked every 3 hours), `share` (`updates\` of the management folder) or `off`, see [management.md](management.md#signed-updates) |
 | `UPDATE_GITHUB` | `OpenThinRdp/openthinrdp` | repository of the releases, `owner/repository` (for a fork) |
@@ -3036,6 +3036,7 @@ how it goes in the [Discussions](https://github.com/OpenThinRdp/openthinrdp/disc
 | `SIGN_PQ` | `auto` | post-quantum signatures (ML-DSA-65) next to the OpenPGP ones of the updates and of the central configuration: `auto` = checked once the device has the post-quantum key of whoever signs, and required for good on a channel after its first good one; `required` = always required (a device without the key takes nothing). No `off`. See [management.md](management.md#post-quantum-signatures) |
 | `CONFIG_SIGNED` | `off` | `required` = the device takes the files of the management folder (`config`, the group and its own file, `authorized_keys`) only with the signature of the site key the manager writes next to each; a file without it, or a missing one, leaves the last good settings. Set it in a signed `common.conf`: once set, it stays on the device until a signed file switches it off ([the signed manifest](#the-signed-manifest)). See [management.md](management.md#signed-configuration) |
 | `UPDATE_TO` | `latest` | `latest` = the newest version published; a version (e.g. `0.2.0`) = exactly that one, also an older one (going back, FreeRDP included), and nothing newer until it changes. A pilot group: the current version in `common.conf`, `latest` for the pilot devices. Going back works to 0.2.0 or later. See [management.md](management.md#signed-updates) |
+| `UPDATE_CHANNEL` | `stable` | `beta` = a device without a management folder takes also the test releases (the newer of the beta and the stable one). With a management folder the manager gives a group the beta channel (Updates → Update to... → Beta) |
 | `UPDATE_MAJOR` | | major updates (a change to how a session connects or runs) are installed only up to this version: the manager writes it after its second confirmation. Empty = none. A device without a management folder asks on its screen instead |
 | `UPDATE_HOURS` | | `from-to`, e.g. `02-05` (also across midnight: `22-06`): an update installs only in those hours, downloaded before; empty = any time. Devices with a management folder only; a scheduled update job of the manager installs at once |
 | `SSH` | `off` | `on` = SSH for the `otradmin` account, key login only |
@@ -3925,8 +3926,8 @@ this page lists all of it, item by item. Nothing on it can tell who you are, whe
 | **Errors only** | Only what went wrong, as soon as it happens, on which version and computer |
 | **Off** | Nothing |
 
-A new device asks at its first start, with *Full* ready and the three levels explained on the screen; nothing leaves
-it before the answer. Later: *Anonymous data for the project*, the last setting of the device, or `ANON_STATS` (`full`,
+*Full* is on from the first start (0.4.7): a new device does not ask, it says so for a few seconds in the corner of
+the screen, with where to change it. Then: *Anonymous data for the project*, the last setting of the device, or `ANON_STATS` (`full`,
 `errors`, `off`) for a whole site or group from the manager. The manager has the same three levels for itself
 (*Settings > Manager*). Devices and managers that sent anonymous counts before 0.3.3 and manager 1.1.7 send *Full*.
 
@@ -3984,6 +3985,17 @@ model, processor, memory, FreeRDP, live or installed and language as above, and
 Each kind with how many times it happened since the last send. Only the kind, the number of a code, the name of a
 program, the name of a check of the hardware test and the name of a firmware file leave the device, never the text of
 a message: those hold user and server names.
+
+**The hardware** (`otr_hardware`, *Full* and *Errors only*, after each run of the hardware test: by itself in the
+background at the first start of a device, and from *Diagnostics*): each check of the test by its name and result,
+the network, Wi-Fi, graphics and sound cards by their PCI ids and the driver that took them (or none), and the
+version of the kernel. It tells which computers OpenThinRDP runs on and which cards still lack a driver.
+
+| What | Example |
+|---|---|
+| A check of the test and its result | `t_ip_address`, `FAIL` |
+| A card by its PCI ids and its driver | `pci_wifi_1`, `8086:7740 none` |
+| The version of the kernel | `6.12.57` |
 
 **The first desktop** (`otr_first`, *Full* and *Errors only*, once in the life of a device): the version, model and the
 rest as above, and how it got to its first desktop. With the new devices of the week it tells how many get that far.
@@ -4064,9 +4076,10 @@ Until November 2026 the website counted its visits on GoatCounter, in the same w
 - **One device**: *Anonymous data for the project*, the last setting of the device: *Full*, *Errors only* or *Off*.
 - **Every device of a site**: the same setting in the manager, last in the *Settings* of the site (or of a group), or
   `ANON_STATS=off` (or `errors`) in `common.conf`.
-- **Before the first start**: `ANON_STATS=off` in `image/site/site.conf` of your own image: the question is not asked
-  and nothing is ever sent. `ANON_STATS` in `common.conf` holds from the moment a device has taken the central
-  settings: a new device sends its first data, with the level chosen on its screen, before that.
+- **Before the first start**: `ANON_STATS=off` (or `errors`) in `image/site/site.conf` of your own image, or in the
+  settings the manager and the Assistant write on a stick: nothing is ever sent (or only what went wrong) and the
+  corner does not say it. `ANON_STATS` in `common.conf` holds from the moment a device has taken the central settings:
+  a new device sends its first data before that, with *Full*.
 - **The manager**: *Settings > Manager > Anonymous data for the project*.
 
 When it is off, nothing is sent. A device with no internet sends nothing and tries again at its next report.

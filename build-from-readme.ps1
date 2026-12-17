@@ -28,7 +28,9 @@ if (-not $asst) { $asst = "https://github.com/$mrepo/releases" }
 # the figures of the home, from where they are true, so no page says one and another page another: the downloads that
 # GitHub counts for the image, the manager and the Assistant (not LATEST.txt and the update packages, which installed
 # devices fetch by themselves), rounded down to the hundred; the models from the one sentence of docs/hardware.md
-$dlCount = 0
+# 197: what the releases of the manager before 1.3.0 had been downloaded (zip and .exe, counted as below) when they
+# were taken off GitHub on 2026-12-17, only the manager on the engine in C# being kept
+$dlCount = 197
 foreach ($r in $repo, $mrepo) {
   # the filter here and not in --jq: PowerShell 5.1 drops the double quotes inside an argument of a program
   foreach ($line in @(& $gh api --paginate "repos/$r/releases" --jq '.[].assets[] | [.name, .download_count] | @tsv')) {

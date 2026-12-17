@@ -20,17 +20,17 @@ $otrVer = $ver
 $iso = try { @((@(& $gh api "repos/$repo/releases?per_page=50") -join "`n" | ConvertFrom-Json) | Where-Object { @($_.assets | Where-Object { $_.name -like '*.iso' }).Count })[0].html_url } catch { $null }
 if (-not $iso) { $iso = "https://github.com/$repo/releases/latest" }
 # the tools that write the stick, the first download offered (0.4.5): the manager, and the Assistant in its own release
-# of the manager repository (assistant-v<version>, before pc-setup-v<version>)
+# of the manager repository (assistant-v<version>)
 $mrepo = 'OpenThinRdp/openthinrdp-manager'
 $mgr = "https://github.com/$mrepo/releases/latest"
-$asst = try { @((@(& $gh api "repos/$mrepo/releases?per_page=50") -join "`n" | ConvertFrom-Json) | Where-Object { $_.tag_name -like 'assistant-v*' -or $_.tag_name -like 'pc-setup-v*' })[0].html_url } catch { $null }
+$asst = try { @((@(& $gh api "repos/$mrepo/releases?per_page=50") -join "`n" | ConvertFrom-Json) | Where-Object { $_.tag_name -like 'assistant-v*' })[0].html_url } catch { $null }
 if (-not $asst) { $asst = "https://github.com/$mrepo/releases" }
 # the figures of the home, from where they are true, so no page says one and another page another: the downloads that
 # GitHub counts for the image, the manager and the Assistant (not LATEST.txt and the update packages, which installed
 # devices fetch by themselves), rounded down to the hundred; the models from the one sentence of docs/hardware.md
-# 197: what the releases of the manager before 1.3.0 had been downloaded (zip and .exe, counted as below) when they
-# were taken off GitHub on 2026-12-17, only the manager on the engine in C# being kept
-$dlCount = 197
+# 211: what the releases taken off GitHub on 2026-12-17 had been downloaded (zip and .exe, counted as below): 197 the
+# manager before 1.3.0 (only the manager on the engine in C# kept), 14 Prepare the PC 1.0.0 (the Assistant before it)
+$dlCount = 211
 foreach ($r in $repo, $mrepo) {
   # the filter here and not in --jq: PowerShell 5.1 drops the double quotes inside an argument of a program
   foreach ($line in @(& $gh api --paginate "repos/$r/releases" --jq '.[].assets[] | [.name, .download_count] | @tsv')) {

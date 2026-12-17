@@ -57,7 +57,7 @@
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var h = a.href, what = '';
-    if (/github\.com\/OpenThinRdp\/openthinrdp-manager\/releases\/(tag|download)\/(assistant|pc-setup)-/i.test(h)) what = 'assistant';
+    if (/github\.com\/OpenThinRdp\/openthinrdp-manager\/releases\/(tag|download)\/assistant-/i.test(h)) what = 'assistant';
     else if (/github\.com\/OpenThinRdp\/openthinrdp-manager\/releases/i.test(h)) what = 'manager';
     else if (/github\.com\/OpenThinRdp\/openthinrdp\/releases|\.iso([?#]|$)/i.test(h)) what = 'iso';
     else if (/^https:\/\/github\.com\/OpenThinRdp\//i.test(h)) what = 'github';

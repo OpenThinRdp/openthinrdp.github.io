@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux thin client OS: the free options compared</title>
+<meta name="description" content="OpenThinRDP, openthinclient, IGEL OS, ThinStation, Porteus Kiosk and Remmina compared: cost, protocols, management and status in December 2026.">
+<link rel="canonical" href="https://openthinrdp.com/linux-thin-client.html">
+
+<link rel="icon" href="https://openthinrdp.com/img/icon.png">
+<link rel="alternate" type="text/plain" href="https://openthinrdp.com/llms-full.txt" title="The documentation in one text file">
+<link rel="alternate" type="application/atom+xml" href="https://openthinrdp.com/feed.xml" title="OpenThinRDP: releases and pages">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenThinRDP">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Linux thin client OS: the free options compared">
+<meta property="og:description" content="OpenThinRDP, openthinclient, IGEL OS, ThinStation, Porteus Kiosk and Remmina compared: cost, protocols, management and status in December 2026.">
+<meta property="og:url" content="https://openthinrdp.com/linux-thin-client.html">
+<meta property="og:image" content="https://openthinrdp.com/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://openthinrdp.com/landing.css">
+<link rel="stylesheet" href="https://openthinrdp.com/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.com/"},{"@type":"ListItem","position":2,"name":"For companies","item":"https://openthinrdp.com/business.html"},{"@type":"ListItem","position":3,"name":"Linux thin client OS","item":"https://openthinrdp.com/linux-thin-client.html"}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.7","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.com/",
+ "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
+</script>
+
+</head>
+<body class="doc">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
+    <nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
+    <a class="btn btn-sm" href="https://openthinrdp.com/#download">Download</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.com/#download">Download</a></nav></details>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/business.html">For companies</a> <span>&#8250;</span> <span>Linux thin client OS</span></nav></div>
+<main class="markdown-body">
+<div class="markdown-heading"><h1 class="heading-element">Linux thin client OS: the free and open source options compared</h1><a id="linux-thin-client-os-the-free-and-open-source-options-compared" class="anchor" aria-label="Permalink: Linux thin client OS: the free and open source options compared" href="#linux-thin-client-os-the-free-and-open-source-options-compared"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>A Linux thin client OS turns a PC or a thin client into a terminal for remote desktops.</strong> It boots fast, runs no
+local applications and updates as one piece. OpenThinRDP is one, built on Debian 13 for Windows Remote Desktop: free,
+open source, and the first open source thin client with RDP over UDP. This page compares it with the other Linux
+options as they stand in December 2026.</p>
+<ul>
+<li><a href="#the-linux-thin-client-options">The Linux thin client options</a></li>
+<li><a href="#what-to-look-for">What to look for</a></li>
+<li><a href="#why-openthinrdp-is-built-on-debian">Why OpenThinRDP is built on Debian</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">The Linux thin client options</h2><a id="the-linux-thin-client-options" class="anchor" aria-label="Permalink: The Linux thin client options" href="#the-linux-thin-client-options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Kind</th>
+<th>Cost</th>
+<th>Protocols</th>
+<th>Status (December 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenThinRDP</strong></td>
+<td>ready OS, installed or live, Debian 13</td>
+<td>free, open source</td>
+<td>RDP, with UDP on by default</td>
+<td>active, releases every few weeks</td>
+</tr>
+<tr>
+<td><strong>openthinclient</strong></td>
+<td>network boot from an openthinclient server, Debian 13</td>
+<td>Community edition free up to 24 devices</td>
+<td>many</td>
+<td>active (<a href="https://www.channelpartner.de/article/4148532/openthinclient-2603-mehr-kontrolle-mehr-sicherheit-mehr-leistung.html" rel="nofollow">2603</a>)</td>
+</tr>
+<tr>
+<td><strong>IGEL OS</strong></td>
+<td>commercial OS, IGEL UMS server</td>
+<td>subscription per device</td>
+<td>many</td>
+<td>active (<a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative</a>)</td>
+</tr>
+<tr>
+<td><strong>Stratodesk NoTouch</strong></td>
+<td>commercial OS</td>
+<td>licence per device</td>
+<td>many</td>
+<td>part of IGEL since May 2025</td>
+</tr>
+<tr>
+<td><strong>eLux</strong></td>
+<td>commercial OS</td>
+<td>licence</td>
+<td>many</td>
+<td>part of Citrix since January 2025 (<a href="https://www.citrix.com/news/announcements/jan-2025/citrix-announces-acquisition-of-unicon.html" rel="nofollow">Citrix</a>)</td>
+</tr>
+<tr>
+<td><strong>ThinStation</strong></td>
+<td>a toolkit: you build your own image, often network boot</td>
+<td>free, open source</td>
+<td>many</td>
+<td>last release 6.3.2, October 2024 (<a href="https://github.com/Thinstation/thinstation/releases">releases</a>)</td>
+</tr>
+<tr>
+<td><strong>Porteus Kiosk</strong></td>
+<td>kiosk OS, browser first, a ThinClient edition</td>
+<td>see its site</td>
+<td>RDP among others in the ThinClient edition</td>
+<td>weekly updates, last numbered release 2023 (<a href="https://porteus-kiosk.org/news.html" rel="nofollow">news</a>)</td>
+</tr>
+<tr>
+<td><strong>A desktop Linux with Remmina</strong></td>
+<td>Mint, Ubuntu or Debian, set up by hand</td>
+<td>free</td>
+<td>many</td>
+<td>as the distribution</td>
+</tr>
+</tbody>
+</table>
+<p>The commercial ones fit fleets on Citrix or Omnissa Horizon with a support contract. For a network built on Windows
+Remote Desktop, a free OS that does RDP well is usually enough, and it costs nothing per device.</p>
+<div class="markdown-heading"><h2 class="heading-element">What to look for</h2><a id="what-to-look-for" class="anchor" aria-label="Permalink: What to look for" href="#what-to-look-for"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>RDP over UDP.</strong> The FreeRDP of the distributions is built with the UDP transport switched off, so Remmina and
+most Linux clients run Remote Desktop over TCP, which freezes on lossy Wi-Fi and VPNs. OpenThinRDP ships FreeRDP with
+UDP on (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/udp.md">measurements</a>).</li>
+<li>
+<strong>A kiosk that is really locked.</strong> No desktop, no menus, no text consoles; a sign-in form that never retries a
+wrong password (accounts stay unlocked); reconnection after a network drop but not after a sign out.</li>
+<li>
+<strong>Management without a server.</strong> openthinclient and IGEL need their own server. OpenThinRDP reads its settings
+from a shared folder that every Windows network already has, and a free Windows manager shows the whole fleet.</li>
+<li>
+<strong>Updates you control.</strong> One signed package, tried on a few devices first, and a way back in one click.</li>
+<li>
+<strong>Hardware.</strong> Any 64-bit x86 PC or thin client with 2 GB of RAM, UEFI or BIOS, with every driver and firmware of
+Debian 13 (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md">hardware</a>), and a new Raspberry Pi 4 image.</li>
+<li>
+<strong>Network boot or local install.</strong> Network boot (openthinclient, ThinStation) keeps devices diskless but needs a
+boot server; OpenThinRDP installs on the device or runs live from a USB stick, and network boot is on its list of
+what comes next.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Why OpenThinRDP is built on Debian</h2><a id="why-openthinrdp-is-built-on-debian" class="anchor" aria-label="Permalink: Why OpenThinRDP is built on Debian" href="#why-openthinrdp-is-built-on-debian"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Debian is stable, has security updates for years and every driver and firmware package. On top of it the kiosk is
+a few shell scripts you can read in <code>rootfs/opt/openthinrdp</code>. Debian security updates install by themselves; FreeRDP
+comes with OpenThinRDP releases, tested on real devices first, so a new FreeRDP version never changes a fleet behind
+its back (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/features.md#why-it-is-built-this-way">why it is built this way</a>).</p>
+<div class="markdown-heading"><h2 class="heading-element">Questions</h2><a id="questions" class="anchor" aria-label="Permalink: Questions" href="#questions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Which Linux thin client OS is free for a company?</h3><a id="which-linux-thin-client-os-is-free-for-a-company" class="anchor" aria-label="Permalink: Which Linux thin client OS is free for a company?" href="#which-linux-thin-client-os-is-free-for-a-company"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>OpenThinRDP is free for any number of devices, with no account. ThinStation is free too, as a toolkit you build
+yourself. openthinclient's Community edition is free up to 24 devices.</p>
+<div class="markdown-heading"><h3 class="heading-element">Can I just use Ubuntu with Remmina?</h3><a id="can-i-just-use-ubuntu-with-remmina" class="anchor" aria-label="Permalink: Can I just use Ubuntu with Remmina?" href="#can-i-just-use-ubuntu-with-remmina"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>For one or two PCs whose users also need local programs, yes. For a fleet of Remote Desktop clients it means locking
+down a desktop by hand, no RDP over UDP and no central management
+(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/alternatives.md#linux-mint-ubuntu-or-debian-with-remmina">OpenThinRDP compared</a>).</p>
+<div class="markdown-heading"><h3 class="heading-element">Which hardware should I buy?</h3><a id="which-hardware-should-i-buy" class="anchor" aria-label="Permalink: Which hardware should I buy?" href="#which-hardware-should-i-buy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A used thin client such as the Dell Wyse 5070 or an HP t630: little money, a few watts, no fan
+(<a href="https://openthinrdp.com/used-thin-client.html">which one</a>).</p>
+<p><em>Facts about other projects and products from the public pages linked above, checked on 19 December 2026;
+corrections are welcome in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussions">discussions</a>.</em></p>
+<p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/linux-thin-client.md">docs/guides/linux-thin-client.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
+</main>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/freerdp-kiosk.html"><b>FreeRDP kiosk</b><span>Build a FreeRDP kiosk by hand, or take one ready: OpenThinRDP boots Linux straight into Windows Remote Desktop, with RDP over UDP and reconnection.</span></a><a href="https://openthinrdp.com/igel-alternative.html"><b>IGEL OS alternative</b><span>IGEL is subscription-only since 2026 and OS 11 lost its updates. OpenThinRDP runs on the same x86 devices for free, with RDP over UDP and no server.</span></a><a href="https://openthinrdp.com/udp.html"><b>Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux</b><span>Remote Desktop laggy on Wi-Fi or VPN? RDP over UDP on Linux with FreeRDP (MS-RDPEUDP), shipped by OpenThinRDP and measured against TCP with loss.</span></a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.7.</p></div>
+    <div class="foot-cols">
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="Alternatives"><b>Alternatives</b><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative</a><a href="https://openthinrdp.com/replace-dell-thinos.html">Dell ThinOS alternative</a><a href="https://openthinrdp.com/hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="https://openthinrdp.com/linux-thin-client.html">Linux thin client</a><a href="https://openthinrdp.com/rdp-thin-client.html">RDP thin client</a><a href="https://openthinrdp.com/freerdp-kiosk.html">FreeRDP kiosk</a><a href="https://openthinrdp.com/zero-client.html">Zero client</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/maturity.html">Production readiness</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
+      <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
+    </div>
+    <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>
+  </div>
+</footer>
+<script async src="/count.js"></script>
+</body>
+</html>

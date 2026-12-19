@@ -94,7 +94,7 @@ $site_pages = @(
      Title = "Post-quantum Remote Desktop: ML-KEM and ML-DSA"; Name = "Post-quantum Remote Desktop: ML-KEM and ML-DSA in a thin client"
      Desc = 'Hybrid X25519MLKEM768 TLS for RDP to Windows 11 and Server 2025, post-quantum SSH, WireGuard PSK, ML-DSA-65 signed updates, and how to turn it on.' }
   @{ Doc = 'docs/guides/replace-dell-thinos.md'; Url = 'replace-dell-thinos.html'; Lang = 'en'
-     Title = "Free Dell ThinOS alternative for Wyse and OptiPlex"; Name = "Replacing Dell ThinOS with OpenThinRDP"
+     Title = "Free Dell ThinOS alternative for Wyse and OptiPlex"; Name = "Dell ThinOS alternative"
      Desc = 'Replace Dell ThinOS on Wyse and OptiPlex thin clients with free OpenThinRDP: settings to copy, BIOS, live trial, install, no Wyse Management Suite.' }
   @{ Doc = 'docs/guides/old-pc-thin-client.md'; Url = 'old-pc-thin-client.html'; Lang = 'en'
      Title = "Turn an old PC into a thin client $dash OpenThinRDP"; Name = "Turn an old PC into a thin client for Windows Remote Desktop"
@@ -135,6 +135,24 @@ $site_pages = @(
   @{ Doc = 'docs/management.md'; Url = 'management.html'; Lang = 'en'
      Title = "Thin client fleet management from a shared folder"; Name = "Managing an OpenThinRDP fleet"
      Desc = 'One shared folder runs the whole thin client fleet: settings per device or group, your logo, remote screen, signed updates with pilots and rollback.' }
+  @{ Doc = 'docs/guides/igel-alternative.md'; Url = 'igel-alternative.html'; Lang = 'en'
+     Title = "Free IGEL OS alternative for Remote Desktop"; Name = "IGEL OS alternative"
+     Desc = 'IGEL is subscription-only since 2026 and OS 11 lost its updates. OpenThinRDP runs on the same x86 devices for free, with RDP over UDP and no server.' }
+  @{ Doc = 'docs/guides/hp-thinpro-alternative.md'; Url = 'hp-thinpro-alternative.html'; Lang = 'en'
+     Title = "Free HP ThinPro alternative for HP t620, t630, t730"; Name = "HP ThinPro alternative"
+     Desc = 'Free open source OS for HP t-series thin clients, tested on t620, t630 and t730: RDP over UDP, two monitors, webcams, Jabra headsets, a free manager.' }
+  @{ Doc = 'docs/guides/linux-thin-client.md'; Url = 'linux-thin-client.html'; Lang = 'en'
+     Title = "Linux thin client OS: the free options compared"; Name = "Linux thin client OS"
+     Desc = 'OpenThinRDP, openthinclient, IGEL OS, ThinStation, Porteus Kiosk and Remmina compared: cost, protocols, management and status in December 2026.' }
+  @{ Doc = 'docs/guides/rdp-thin-client.md'; Url = 'rdp-thin-client.html'; Lang = 'en'
+     Title = "RDP thin client: free OS for Windows Remote Desktop"; Name = "RDP thin client"
+     Desc = 'Turn any PC or used thin client into an RDP thin client for RDS, VDI or a Windows PC: free, open source, RDP over UDP, central management, no fees.' }
+  @{ Doc = 'docs/guides/freerdp-kiosk.md'; Url = 'freerdp-kiosk.html'; Lang = 'en'
+     Title = "FreeRDP kiosk: a Linux RDP kiosk, ready to use"; Name = "FreeRDP kiosk"
+     Desc = 'Build a FreeRDP kiosk by hand, or take one ready: OpenThinRDP boots Linux straight into Windows Remote Desktop, with RDP over UDP and reconnection.' }
+  @{ Doc = 'docs/guides/zero-client.md'; Url = 'zero-client.html'; Lang = 'en'
+     Title = "Zero client vs thin client: replacing zero clients"; Name = "Zero client or thin client"
+     Desc = 'HP ended sales of PCoIP zero clients in May 2026. A free RDP thin client OS gives the same zero-client feel on hardware you can still buy, with UDP.' }
 )
 # what search engines show of a page: up to about 60 characters of its title and 150 of its description; longer, the
 # result is cut in the middle of a word and the words that bring people are lost (19/12/2026). The build stops on one too long
@@ -149,7 +167,9 @@ function Get-PageName($p) { if ($p.Name) { $p.Name } else { ($p.Title -split ' &
 $section = @{ 'home.html' = 'At home'; 'business.html' = 'For companies'; 'getting-started.html' = 'For companies'; 'replace-dell-thinos.html' = 'For companies'
   'proxmox-vmware-thin-client.html' = 'For companies'; 'used-thin-client.html' = 'For companies'; 'old-pc-thin-client.html' = 'For companies'; 'windows-10-end-of-support.html' = 'At home'
   'linux-rdp-client.html' = 'At home'; 'raspberry-pi-thin-client.html' = 'At home'; 'manager.html' = 'Manager'; 'manager-guide.html' = 'Manager'; 'hyper-v-rds-health-check.html' = 'Manager'
-  'settings.html' = 'Guides'; 'management.html' = 'Guides'; 'cant-connect.html' = 'At home'; 'pc.html' = 'At home' }
+  'settings.html' = 'Guides'; 'management.html' = 'Guides'; 'cant-connect.html' = 'At home'; 'pc.html' = 'At home'
+  'igel-alternative.html' = 'For companies'; 'hp-thinpro-alternative.html' = 'For companies'; 'linux-thin-client.html' = 'For companies'; 'rdp-thin-client.html' = 'For companies'
+  'freerdp-kiosk.html' = 'For companies'; 'zero-client.html' = 'For companies' }
 $related = @{
   'home.html' = 'pc.html', 'cant-connect.html', 'windows-10-end-of-support.html'
   'cant-connect.html' = 'pc.html', 'home.html', 'faq.html'
@@ -162,11 +182,17 @@ $related = @{
   'linux-rdp-client.html' = 'udp.html', 'alternatives.html', 'home.html'
   'raspberry-pi-thin-client.html' = 'used-thin-client.html', 'hardware.html', 'home.html'
   'faq.html' = 'home.html', 'business.html', 'used-thin-client.html'
-  'alternatives.html' = 'business.html', 'replace-dell-thinos.html', 'features.html'
+  'alternatives.html' = 'igel-alternative.html', 'replace-dell-thinos.html', 'hp-thinpro-alternative.html'
+  'igel-alternative.html' = 'replace-dell-thinos.html', 'hp-thinpro-alternative.html', 'getting-started.html'
+  'hp-thinpro-alternative.html' = 'igel-alternative.html', 'used-thin-client.html', 'getting-started.html'
+  'linux-thin-client.html' = 'freerdp-kiosk.html', 'igel-alternative.html', 'udp.html'
+  'rdp-thin-client.html' = 'used-thin-client.html', 'udp.html', 'getting-started.html'
+  'freerdp-kiosk.html' = 'linux-thin-client.html', 'udp.html', 'getting-started.html'
+  'zero-client.html' = 'rdp-thin-client.html', 'used-thin-client.html', 'igel-alternative.html'
   'hardware.html' = 'used-thin-client.html', 'old-pc-thin-client.html', 'raspberry-pi-thin-client.html'
   'udp.html' = 'linux-rdp-client.html', 'features.html', 'maturity.html'
   'features.html' = 'udp.html', 'manager.html', 'business.html'
-  'replace-dell-thinos.html' = 'used-thin-client.html', 'business.html', 'alternatives.html'
+  'replace-dell-thinos.html' = 'igel-alternative.html', 'hp-thinpro-alternative.html', 'used-thin-client.html'
   'proxmox-vmware-thin-client.html' = 'business.html', 'manager.html', 'getting-started.html'
   'maturity.html' = 'business.html', 'features.html', 'changelog.html'
   'manager.html' = 'hyper-v-rds-health-check.html', 'manager-guide.html', 'business.html'
@@ -200,7 +226,8 @@ $footHtml = @"
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}windows-10-end-of-support.html">Windows 10 end of support</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">Old PC as a thin client</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}alternatives.html">Compare</a><a href="${site}linux-rdp-client.html">RDP from Linux</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
-      <nav aria-label="Manager"><b>Manager</b><a href="${site}manager.html">The manager</a><a href="${site}hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="${site}manager-guide.html">Manager guide</a><a href="${site}replace-dell-thinos.html">Replace Dell ThinOS</a></nav>
+      <nav aria-label="Alternatives"><b>Alternatives</b><a href="${site}alternatives.html">Compare</a><a href="${site}igel-alternative.html">IGEL OS alternative</a><a href="${site}replace-dell-thinos.html">Dell ThinOS alternative</a><a href="${site}hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="${site}linux-thin-client.html">Linux thin client</a><a href="${site}rdp-thin-client.html">RDP thin client</a><a href="${site}freerdp-kiosk.html">FreeRDP kiosk</a><a href="${site}zero-client.html">Zero client</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="${site}manager.html">The manager</a><a href="${site}hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="${site}manager-guide.html">Manager guide</a></nav>
       <nav aria-label="Resources"><b>Resources</b><a href="${site}guides.html">Guides</a><a href="${site}getting-started.html">Getting started</a><a href="${site}settings.html">Every setting</a><a href="${site}management.html">Managing the fleet</a><a href="${site}faq.html">FAQ</a><a href="${site}maturity.html">Production readiness</a><a href="${site}privacy.html">Privacy</a><a href="${site}changelog.html">Changelog</a></nav>
       <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
     </div>
@@ -296,7 +323,7 @@ function Build-Page($p) {
     itemListElement = @($crumbs | ForEach-Object { $i++; [ordered]@{ '@type' = 'ListItem'; position = $i; name = [Net.WebUtility]::HtmlDecode($_.n); item = $_.u } }) }) -Depth 5 -Compress
   # the pages offered at the end
   $rel = foreach ($r in @($related[$p.Url] | Where-Object { $_ })) { $q = $byUrl[$r]; if ($q) {
-    $d = ($q.Desc -split '(?<=[.:?])\s')[0]; if ($d.Length -gt 150) { $d = $d.Substring(0, 147) + '...' }
+    $d = $q.Desc   # whole: every description is within 150 characters (checked above)
     "<a href=`"$site$r`"><b>$(Get-PageName $q)</b><span>$d</span></a>" } }
   $relHtml = if ($rel) { "<section class=`"related`"><div class=`"wrap`"><p class=`"eyebrow`">Read next</p><div class=`"rel`">$($rel -join '')</div></div></section>" } else { '' }
   $cta = if ($p.ContainsKey('Repo')) { "<h2>Know what is broken before your users call.</h2><p class=`"fine`">Free, nothing to install, no agent: download, extract, run.</p><div class=`"ctas center`"><a class=`"btn`" href=`"https://github.com/$repo/releases/latest`">&#11015; Download the manager</a><a class=`"btn btn-ghost`" href=`"${site}manager-guide.html`">The guide</a></div>" } else { "<h2>Your thin client, set up by itself.</h2><p class=`"fine`">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class=`"ctas center`"><a class=`"btn`" href=`"$asst`">&#11015; At home: the Assistant</a><a class=`"btn`" href=`"$mgr`">&#11015; For a company: the manager</a><a class=`"btn btn-ghost`" href=`"$iso`">Just the ISO</a></div>" }

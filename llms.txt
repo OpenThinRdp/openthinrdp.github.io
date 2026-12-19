@@ -57,6 +57,12 @@ Facts that are often stated wrongly:
 - [OpenThinRDP guides: step-by-step how-tos](https://openthinrdp.com/guides.html): Every guide by goal: get started, remote desktop, USB and webcams, Wi-Fi, VPN, 802.1X with NPS or FreeRADIUS, RD Gateway, kiosk screens, updates.
 - [OpenThinRDP settings: RDP, USB, Wi-Fi, VPN, 802.1X](https://openthinrdp.com/settings.html): Every thin client setting with its default: brokers, RDP over UDP, RD Gateway, USB and webcams, Wi-Fi, VPN, 802.1X, cloud desktops, kiosk page, logo.
 - [Thin client fleet management from a shared folder](https://openthinrdp.com/management.html): One shared folder runs the whole thin client fleet: settings per device or group, your logo, remote screen, signed updates with pilots and rollback.
+- [Free IGEL OS alternative for Remote Desktop](https://openthinrdp.com/igel-alternative.html): IGEL is subscription-only since 2026 and OS 11 lost its updates. OpenThinRDP runs on the same x86 devices for free, with RDP over UDP and no server.
+- [Free HP ThinPro alternative for HP t620, t630, t730](https://openthinrdp.com/hp-thinpro-alternative.html): Free open source OS for HP t-series thin clients, tested on t620, t630 and t730: RDP over UDP, two monitors, webcams, Jabra headsets, a free manager.
+- [Linux thin client OS: the free options compared](https://openthinrdp.com/linux-thin-client.html): OpenThinRDP, openthinclient, IGEL OS, ThinStation, Porteus Kiosk and Remmina compared: cost, protocols, management and status in December 2026.
+- [RDP thin client: free OS for Windows Remote Desktop](https://openthinrdp.com/rdp-thin-client.html): Turn any PC or used thin client into an RDP thin client for RDS, VDI or a Windows PC: free, open source, RDP over UDP, central management, no fees.
+- [FreeRDP kiosk: a Linux RDP kiosk, ready to use](https://openthinrdp.com/freerdp-kiosk.html): Build a FreeRDP kiosk by hand, or take one ready: OpenThinRDP boots Linux straight into Windows Remote Desktop, with RDP over UDP and reconnection.
+- [Zero client vs thin client: replacing zero clients](https://openthinrdp.com/zero-client.html): HP ended sales of PCoIP zero clients in May 2026. A free RDP thin client OS gives the same zero-client feel on hardware you can still buy, with UDP.
 - [Everything in one file](https://openthinrdp.com/llms-full.txt)
 
 ## On GitHub

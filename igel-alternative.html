@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free IGEL OS alternative for Remote Desktop</title>
+<meta name="description" content="IGEL is subscription-only since 2026 and OS 11 lost its updates. OpenThinRDP runs on the same x86 devices for free, with RDP over UDP and no server.">
+<link rel="canonical" href="https://openthinrdp.com/igel-alternative.html">
+
+<link rel="icon" href="https://openthinrdp.com/img/icon.png">
+<link rel="alternate" type="text/plain" href="https://openthinrdp.com/llms-full.txt" title="The documentation in one text file">
+<link rel="alternate" type="application/atom+xml" href="https://openthinrdp.com/feed.xml" title="OpenThinRDP: releases and pages">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenThinRDP">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free IGEL OS alternative for Remote Desktop">
+<meta property="og:description" content="IGEL is subscription-only since 2026 and OS 11 lost its updates. OpenThinRDP runs on the same x86 devices for free, with RDP over UDP and no server.">
+<meta property="og:url" content="https://openthinrdp.com/igel-alternative.html">
+<meta property="og:image" content="https://openthinrdp.com/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://openthinrdp.com/landing.css">
+<link rel="stylesheet" href="https://openthinrdp.com/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.com/"},{"@type":"ListItem","position":2,"name":"For companies","item":"https://openthinrdp.com/business.html"},{"@type":"ListItem","position":3,"name":"IGEL OS alternative","item":"https://openthinrdp.com/igel-alternative.html"}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.7","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.com/",
+ "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
+</script>
+
+</head>
+<body class="doc">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
+    <nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
+    <a class="btn btn-sm" href="https://openthinrdp.com/#download">Download</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.com/#download">Download</a></nav></details>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/business.html">For companies</a> <span>&#8250;</span> <span>IGEL OS alternative</span></nav></div>
+<main class="markdown-body">
+<div class="markdown-heading"><h1 class="heading-element">Free IGEL OS alternative for Windows Remote Desktop</h1><a id="free-igel-os-alternative-for-windows-remote-desktop" class="anchor" aria-label="Permalink: Free IGEL OS alternative for Windows Remote Desktop" href="#free-igel-os-alternative-for-windows-remote-desktop"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Keep your thin clients, drop the subscription.</strong> OpenThinRDP is a free, open source thin client OS for Windows
+Remote Desktop: no licence per device, no management server, and the first open source thin client with RDP over UDP.
+It runs on the x86-64 hardware IGEL OS runs on, and a company is moving its factory floor from IGEL to it right now.</p>
+<ul>
+<li><a href="#what-changed-at-igel">What changed at IGEL</a></li>
+<li><a href="#a-real-switch-20-devices-from-igel-to-openthinrdp">A real switch: 20 devices from IGEL to OpenThinRDP</a></li>
+<li><a href="#igel-os-and-openthinrdp-side-by-side">IGEL OS and OpenThinRDP side by side</a></li>
+<li><a href="#switching-one-group-at-a-time">Switching, one group at a time</a></li>
+<li><a href="#when-igel-is-the-better-choice">When IGEL is the better choice</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">What changed at IGEL</h2><a id="what-changed-at-igel" class="anchor" aria-label="Permalink: What changed at IGEL" href="#what-changed-at-igel"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>From IGEL's own knowledge base (checked December 2026):</p>
+<ul>
+<li>
+<strong>Subscription only.</strong> Perpetual licences stopped being sold at the end of November 2022. Since 1 January 2026 new
+device licences are the IGEL Subscription License (ISL), which needs IGEL OS 12.7.2 or later
+(<a href="https://kb.igel.com/en/igel-subscription-and-more/current/igel-subscription-license-isl-faq" rel="nofollow">ISL FAQ</a>).</li>
+<li>
+<strong>IGEL OS 11 is out of maintenance</strong> since 30 June 2026: no more updates or security fixes
+(<a href="https://kb.igel.com/en/igel-subscription-and-more/current/igel-product-lifecycle" rel="nofollow">product lifecycle</a>).
+Devices still on OS 11 must move to OS 12 with a subscription, or to another OS.</li>
+<li>
+<strong>Stratodesk is now part of IGEL</strong> (acquisition completed in May 2025,
+<a href="https://www.igel.com/about-us/press-releases/igel-acquires-stratodesk-expanding-its-customer-base-and-strengthening-its-team-in-secure-endpoint-computing/" rel="nofollow">press release</a>).</li>
+</ul>
+<p>IGEL does not publish a price per device; resellers list IGEL OS Enterprise with support at about $155 per device
+per year (<a href="https://www.cdw.com/product/igel-os-enterprise-subscription-license-1-license/8193796" rel="nofollow">CDW</a>). OpenThinRDP
+costs nothing, for any number of devices.</p>
+<div class="markdown-heading"><h2 class="heading-element">A real switch: 20 devices from IGEL to OpenThinRDP</h2><a id="a-real-switch-20-devices-from-igel-to-openthinrdp" class="anchor" aria-label="Permalink: A real switch: 20 devices from IGEL to OpenThinRDP" href="#a-real-switch-20-devices-from-igel-to-openthinrdp"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>In December 2026 a company started moving its factory devices from IGEL to OpenThinRDP, step by step: about 20 of
+them (HP t620, t630 and t730, Lenovo ThinkCentre M700 and M900), connecting to a Windows RDS broker with two servers.
+Its administrator, after more than six years on IGEL, explained why
+(<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/4">discussion</a>):</p>
+<blockquote>
+<p>OTR is far more easier to configure than IGEL (and more intuitive to use through manager than IGEL UMS) [...]
+ORT is efficient and reliable (no connection troubles up to now) [...] IGEL licence cost is getting more and more
+expensive every year</p>
+</blockquote>
+<p>Each of those models has a public test report: UDP in use, two monitors, Jabra speakerphones and headsets, webcams,
+a French keyboard, the remote screen (<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">test reports</a>).</p>
+<div class="markdown-heading"><h2 class="heading-element">IGEL OS and OpenThinRDP side by side</h2><a id="igel-os-and-openthinrdp-side-by-side" class="anchor" aria-label="Permalink: IGEL OS and OpenThinRDP side by side" href="#igel-os-and-openthinrdp-side-by-side"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>IGEL OS 12</th>
+<th>OpenThinRDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>subscription per device (ISL)</td>
+<td>free, any number of devices</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>closed</td>
+<td>open source (GPLv3)</td>
+</tr>
+<tr>
+<td>Management</td>
+<td>IGEL UMS server</td>
+<td>a shared folder and a free Windows manager, no server</td>
+</tr>
+<tr>
+<td>Protocols</td>
+<td>Citrix, Omnissa Horizon, AVD, Windows 365, RDP and more</td>
+<td>RDP: Windows PCs, RDS, VDI</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>x86-64 devices, a tested list</td>
+<td>any 64-bit x86 PC or thin client, Raspberry Pi 4 (new)</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>through UMS</td>
+<td>signed, pilot devices first, one-click rollback</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>IGEL's Linux</td>
+<td>Debian 13</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element">Switching, one group at a time</h2><a id="switching-one-group-at-a-time" class="anchor" aria-label="Permalink: Switching, one group at a time" href="#switching-one-group-at-a-time"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>
+<strong>Write down the RDP settings</strong> of an IGEL profile: broker, collection (<code>loadbalanceinfo</code>), domain, gateway.
+They become <code>BROKER</code>, <code>LOAD_BALANCE_INFO</code>, <code>DOMAIN</code> and <code>RDP_GATEWAY</code> (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/configuration.md">every setting</a>).</li>
+<li>
+<strong>Try one device live</strong> from a USB stick: nothing is written to its disk, so it goes back to IGEL by removing the
+stick. A hardware test checks it first.</li>
+<li>
+<strong>Set up the shared folder and the manager</strong> in place of UMS: settings for all devices, a group or one device,
+your logo, the remote screen (<a href="https://openthinrdp.com/getting-started.html">getting started</a>).</li>
+<li>
+<strong>Install group by group.</strong> New devices set themselves up from the domain with one account.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element">When IGEL is the better choice</h2><a id="when-igel-is-the-better-choice" class="anchor" aria-label="Permalink: When IGEL is the better choice" href="#when-igel-is-the-better-choice"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Citrix, Omnissa Horizon, Azure Virtual Desktop or Windows 365; a support contract with the vendor; hardware certified
+by the vendor. OpenThinRDP is built for networks that run on Windows Remote Desktop.</p>
+<div class="markdown-heading"><h2 class="heading-element">Questions</h2><a id="questions" class="anchor" aria-label="Permalink: Questions" href="#questions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Does it run on IGEL hardware?</h3><a id="does-it-run-on-igel-hardware" class="anchor" aria-label="Permalink: Does it run on IGEL hardware?" href="#does-it-run-on-igel-hardware"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>On IGEL's x86-64 devices, such as the UD3, yes: they meet the requirements (64-bit CPU, 2 GB of RAM, 4 GB of
+storage). Running one? A line in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">test reports</a> adds it
+to the <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md">hardware list</a>.</p>
+<div class="markdown-heading"><h3 class="heading-element">What do we lose?</h3><a id="what-do-we-lose" class="anchor" aria-label="Permalink: What do we lose?" href="#what-do-we-lose"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Protocols other than RDP, and the vendor's support contract. Support here is the project's GitHub, where reports get
+answers and fixes ship in the next release.</p>
+<div class="markdown-heading"><h3 class="heading-element">Is it really free for a company?</h3><a id="is-it-really-free-for-a-company" class="anchor" aria-label="Permalink: Is it really free for a company?" href="#is-it-really-free-for-a-company"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Yes. No licence, subscription or account, for any number of devices. The Windows manager is free for any use too.</p>
+<p><em>The facts about IGEL are from the public pages linked above, checked on 19 December 2026; corrections are welcome
+in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussions">discussions</a>.</em></p>
+<p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/igel-alternative.md">docs/guides/igel-alternative.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
+</main>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/replace-dell-thinos.html"><b>Dell ThinOS alternative</b><span>Replace Dell ThinOS on Wyse and OptiPlex thin clients with free OpenThinRDP: settings to copy, BIOS, live trial, install, no Wyse Management Suite.</span></a><a href="https://openthinrdp.com/hp-thinpro-alternative.html"><b>HP ThinPro alternative</b><span>Free open source OS for HP t-series thin clients, tested on t620, t630 and t730: RDP over UDP, two monitors, webcams, Jabra headsets, a free manager.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.7.</p></div>
+    <div class="foot-cols">
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="Alternatives"><b>Alternatives</b><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative</a><a href="https://openthinrdp.com/replace-dell-thinos.html">Dell ThinOS alternative</a><a href="https://openthinrdp.com/hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="https://openthinrdp.com/linux-thin-client.html">Linux thin client</a><a href="https://openthinrdp.com/rdp-thin-client.html">RDP thin client</a><a href="https://openthinrdp.com/freerdp-kiosk.html">FreeRDP kiosk</a><a href="https://openthinrdp.com/zero-client.html">Zero client</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/maturity.html">Production readiness</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
+      <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
+    </div>
+    <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>
+  </div>
+</footer>
+<script async src="/count.js"></script>
+</body>
+</html>

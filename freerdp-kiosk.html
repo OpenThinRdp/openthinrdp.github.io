@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeRDP kiosk: a Linux RDP kiosk, ready to use</title>
+<meta name="description" content="Build a FreeRDP kiosk by hand, or take one ready: OpenThinRDP boots Linux straight into Windows Remote Desktop, with RDP over UDP and reconnection.">
+<link rel="canonical" href="https://openthinrdp.com/freerdp-kiosk.html">
+
+<link rel="icon" href="https://openthinrdp.com/img/icon.png">
+<link rel="alternate" type="text/plain" href="https://openthinrdp.com/llms-full.txt" title="The documentation in one text file">
+<link rel="alternate" type="application/atom+xml" href="https://openthinrdp.com/feed.xml" title="OpenThinRDP: releases and pages">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenThinRDP">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="FreeRDP kiosk: a Linux RDP kiosk, ready to use">
+<meta property="og:description" content="Build a FreeRDP kiosk by hand, or take one ready: OpenThinRDP boots Linux straight into Windows Remote Desktop, with RDP over UDP and reconnection.">
+<meta property="og:url" content="https://openthinrdp.com/freerdp-kiosk.html">
+<meta property="og:image" content="https://openthinrdp.com/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://openthinrdp.com/landing.css">
+<link rel="stylesheet" href="https://openthinrdp.com/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.com/"},{"@type":"ListItem","position":2,"name":"For companies","item":"https://openthinrdp.com/business.html"},{"@type":"ListItem","position":3,"name":"FreeRDP kiosk","item":"https://openthinrdp.com/freerdp-kiosk.html"}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.7","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.com/",
+ "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
+</script>
+
+</head>
+<body class="doc">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
+    <nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
+    <a class="btn btn-sm" href="https://openthinrdp.com/#download">Download</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.com/#download">Download</a></nav></details>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/business.html">For companies</a> <span>&#8250;</span> <span>FreeRDP kiosk</span></nav></div>
+<main class="markdown-body">
+<div class="markdown-heading"><h1 class="heading-element">FreeRDP kiosk: a Linux RDP kiosk, ready instead of hand-built</h1><a id="freerdp-kiosk-a-linux-rdp-kiosk-ready-instead-of-hand-built" class="anchor" aria-label="Permalink: FreeRDP kiosk: a Linux RDP kiosk, ready instead of hand-built" href="#freerdp-kiosk-a-linux-rdp-kiosk-ready-instead-of-hand-built"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>You want a Linux box that boots straight into a Windows Remote Desktop session, and nothing else.</strong> The usual
+recipe is a minimal Linux, automatic sign-in and FreeRDP started in a loop. It works for a demo. OpenThinRDP is
+the same idea finished for daily use: Debian 13, FreeRDP with RDP over UDP switched on, a sign-in form,
+reconnection and signed updates. It is free and open source, and it is a USB stick away.</p>
+<ul>
+<li><a href="#the-do-it-yourself-freerdp-kiosk">The do-it-yourself FreeRDP kiosk</a></li>
+<li><a href="#what-the-loop-does-not-handle">What the loop does not handle</a></li>
+<li><a href="#the-same-kiosk-ready-openthinrdp">The same kiosk, ready: OpenThinRDP</a></li>
+<li><a href="#try-it-in-ten-minutes">Try it in ten minutes</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">The do-it-yourself FreeRDP kiosk</h2><a id="the-do-it-yourself-freerdp-kiosk" class="anchor" aria-label="Permalink: The do-it-yourself FreeRDP kiosk" href="#the-do-it-yourself-freerdp-kiosk"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>On Debian 13 the pieces are a user that signs in by itself, a minimal X session and <code>xfreerdp3</code> (package
+<code>freerdp3-x11</code>) started again whenever it ends:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c"><span class="pl-c">#</span> /etc/systemd/system/getty@tty1.service.d/autologin.conf</span>
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin kiosk --noclear %I <span class="pl-smi">$TERM</span>
+
+<span class="pl-c"><span class="pl-c">#</span> ~kiosk/.bash_profile: start X on the first console</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>tty<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span> <span class="pl-k">=</span> /dev/tty1 ] <span class="pl-k">&amp;&amp;</span> <span class="pl-c1">exec</span> startx
+
+<span class="pl-c"><span class="pl-c">#</span> ~kiosk/.xinitrc: the remote desktop, again and again</span>
+<span class="pl-k">while</span> <span class="pl-c1">true</span><span class="pl-k">;</span> <span class="pl-k">do</span>
+  xfreerdp3 /v:rdsh.example.com /d:EXAMPLE /f /cert:tofu /network:auto +auto-reconnect
+  sleep 2
+<span class="pl-k">done</span></pre></div>
+<p>That is a kiosk in three files, and for one PC on a desk it may be all you need.</p>
+<div class="markdown-heading"><h2 class="heading-element">What the loop does not handle</h2><a id="what-the-loop-does-not-handle" class="anchor" aria-label="Permalink: What the loop does not handle" href="#what-the-loop-does-not-handle"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Every line below is something a real office runs into within weeks. Each was built and tested in OpenThinRDP.</p>
+<ul>
+<li>
+<strong>The password.</strong> With <code>/u:</code> and <code>/p:</code> in a file, anyone with the box has the account. Without them, FreeRDP asks
+in a plain dialog, and a wrong password typed again and again <strong>locks the Windows account</strong>. OpenThinRDP has a
+sign-in form that never retries a wrong password, and keeps a remembered one sealed in the TPM.</li>
+<li>
+<strong>Sign out means sign out.</strong> The loop reconnects after the user signed out, after an administrator disconnected
+the session and after the VM was shut down. OpenThinRDP reconnects only after a network drop, and shows the end of
+the session otherwise.</li>
+<li>
+<strong>The broker.</strong> An RD Connection Broker with a collection needs its <code>loadbalanceinfo</code>, fallback brokers and
+Kerberos behind a shared name. A VM that is restarting needs <em>Waiting for Windows</em>, not an error every 2 seconds.</li>
+<li>
+<strong>RDP over UDP.</strong> The FreeRDP of the distributions is built with the UDP transport switched off, so the session
+runs over TCP and freezes on a lossy Wi-Fi or a VPN. OpenThinRDP ships FreeRDP with UDP on
+(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/udp.md">measurements</a>).</li>
+<li>
+<strong>USB.</strong> Which devices go to Windows whole (signature keys, instruments) and which as drives, also when plugged in
+during the session; webcams at 1080p through the RDP camera channel, so Teams sees them; smart card readers.</li>
+<li>
+<strong>Locking it down.</strong> The other text consoles (Ctrl+Alt+F2) and whatever runs when the loop breaks are ways out of
+the kiosk. OpenThinRDP has no desktop, no menus and no text consoles.</li>
+<li>
+<strong>Updates.</strong> A distribution upgrade can change FreeRDP under every box at once. OpenThinRDP updates are one signed
+package: try it on a few devices first, and go back in one click if something breaks.</li>
+<li>
+<strong>More than one box.</strong> Each one is set up by hand, and nobody sees which ones are off. OpenThinRDP boxes read their
+settings from a shared folder, and a free Windows manager shows the whole fleet and the screen of any device.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">The same kiosk, ready: OpenThinRDP</h2><a id="the-same-kiosk-ready-openthinrdp" class="anchor" aria-label="Permalink: The same kiosk, ready: OpenThinRDP" href="#the-same-kiosk-ready-openthinrdp"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Do-it-yourself loop</th>
+<th>OpenThinRDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boots into the remote desktop</td>
+<td>yes</td>
+<td>yes, a sign-in form with your logo first</td>
+</tr>
+<tr>
+<td>RDP over UDP</td>
+<td>no (FreeRDP built without it)</td>
+<td>yes, on by default, TCP when UDP is blocked</td>
+</tr>
+<tr>
+<td>Wrong password</td>
+<td>retried until the account locks</td>
+<td>never retried</td>
+</tr>
+<tr>
+<td>Reconnect</td>
+<td>always, even after a sign out</td>
+<td>after a network drop only</td>
+</tr>
+<tr>
+<td>RD Connection Broker, collections, fallback</td>
+<td>by hand</td>
+<td>settings: <code>BROKER</code>, <code>LOAD_BALANCE_INFO</code>, <code>BROKER_FALLBACK</code>
+</td>
+</tr>
+<tr>
+<td>RD Gateway, VPN, 802.1X, Wi-Fi</td>
+<td>by hand</td>
+<td>settings</td>
+</tr>
+<tr>
+<td>USB, webcams, smart cards</td>
+<td>partly</td>
+<td>device by device, 1080p webcam channel</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>the distribution's</td>
+<td>signed, pilot devices, rollback</td>
+</tr>
+<tr>
+<td>Many devices</td>
+<td>one by one</td>
+<td>shared folder and a Windows manager</td>
+</tr>
+</tbody>
+</table>
+<p>The kiosk is still Linux you can read: Debian 13 underneath, and the whole client side a few shell scripts in
+<code>rootfs/opt/openthinrdp</code>. A setting it does not have yet can go through <code>RDP_EXTRA</code>, extra <code>xfreerdp3</code> options
+(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/configuration.md">every setting</a>).</p>
+<div class="markdown-heading"><h2 class="heading-element">Try it in ten minutes</h2><a id="try-it-in-ten-minutes" class="anchor" aria-label="Permalink: Try it in ten minutes" href="#try-it-in-ten-minutes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Write the ISO to a USB stick and boot the box from it: it runs live, nothing is installed, and a hardware test
+checks it first.</li>
+<li>Fill in the broker or the PC, and sign in.</li>
+<li>Happy with it: install it from the live system, or keep running it live.</li>
+</ol>
+<p>The whole path, up to a managed fleet: <a href="https://openthinrdp.com/getting-started.html">getting started</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">Questions</h2><a id="questions" class="anchor" aria-label="Permalink: Questions" href="#questions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Is it really free?</h3><a id="is-it-really-free" class="anchor" aria-label="Permalink: Is it really free?" href="#is-it-really-free"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Yes, for any number of devices, with no account and nothing to register. The thin client is GPLv3; the Windows
+manager is free for any use.</p>
+<div class="markdown-heading"><h3 class="heading-element">Can I use my own FreeRDP options?</h3><a id="can-i-use-my-own-freerdp-options" class="anchor" aria-label="Permalink: Can I use my own FreeRDP options?" href="#can-i-use-my-own-freerdp-options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Yes: <code>RDP_EXTRA</code> adds <code>xfreerdp3</code> options to every session, and a device can keep its FreeRDP as it is with
+<code>/etc/openthinrdp/freerdp-pinned</code>.</p>
+<div class="markdown-heading"><h3 class="heading-element">Does it run on a Raspberry Pi?</h3><a id="does-it-run-on-a-raspberry-pi" class="anchor" aria-label="Permalink: Does it run on a Raspberry Pi?" href="#does-it-run-on-a-raspberry-pi"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>On a Raspberry Pi 4, with a new SD card image (<a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi thin client</a>). On x86 it
+runs on any 64-bit PC or thin client with 2 GB of RAM (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md">hardware</a>).</p>
+<div class="markdown-heading"><h3 class="heading-element">Does it do Citrix or Horizon?</h3><a id="does-it-do-citrix-or-horizon" class="anchor" aria-label="Permalink: Does it do Citrix or Horizon?" href="#does-it-do-citrix-or-horizon"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>It is built for RDP: Windows Remote Desktop, RDS, VDI and single PCs. Citrix and Omnissa Horizon have their own
+protocols and clients.</p>
+<p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/freerdp-kiosk.md">docs/guides/freerdp-kiosk.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
+</main>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/linux-thin-client.html"><b>Linux thin client OS</b><span>OpenThinRDP, openthinclient, IGEL OS, ThinStation, Porteus Kiosk and Remmina compared: cost, protocols, management and status in December 2026.</span></a><a href="https://openthinrdp.com/udp.html"><b>Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux</b><span>Remote Desktop laggy on Wi-Fi or VPN? RDP over UDP on Linux with FreeRDP (MS-RDPEUDP), shipped by OpenThinRDP and measured against TCP with loss.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.7.</p></div>
+    <div class="foot-cols">
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="Alternatives"><b>Alternatives</b><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative</a><a href="https://openthinrdp.com/replace-dell-thinos.html">Dell ThinOS alternative</a><a href="https://openthinrdp.com/hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="https://openthinrdp.com/linux-thin-client.html">Linux thin client</a><a href="https://openthinrdp.com/rdp-thin-client.html">RDP thin client</a><a href="https://openthinrdp.com/freerdp-kiosk.html">FreeRDP kiosk</a><a href="https://openthinrdp.com/zero-client.html">Zero client</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/maturity.html">Production readiness</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
+      <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
+    </div>
+    <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>
+  </div>
+</footer>
+<script async src="/count.js"></script>
+</body>
+</html>

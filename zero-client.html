@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero client vs thin client: replacing zero clients</title>
+<meta name="description" content="HP ended sales of PCoIP zero clients in May 2026. A free RDP thin client OS gives the same zero-client feel on hardware you can still buy, with UDP.">
+<link rel="canonical" href="https://openthinrdp.com/zero-client.html">
+
+<link rel="icon" href="https://openthinrdp.com/img/icon.png">
+<link rel="alternate" type="text/plain" href="https://openthinrdp.com/llms-full.txt" title="The documentation in one text file">
+<link rel="alternate" type="application/atom+xml" href="https://openthinrdp.com/feed.xml" title="OpenThinRDP: releases and pages">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenThinRDP">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Zero client vs thin client: replacing zero clients">
+<meta property="og:description" content="HP ended sales of PCoIP zero clients in May 2026. A free RDP thin client OS gives the same zero-client feel on hardware you can still buy, with UDP.">
+<meta property="og:url" content="https://openthinrdp.com/zero-client.html">
+<meta property="og:image" content="https://openthinrdp.com/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://openthinrdp.com/landing.css">
+<link rel="stylesheet" href="https://openthinrdp.com/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.com/"},{"@type":"ListItem","position":2,"name":"For companies","item":"https://openthinrdp.com/business.html"},{"@type":"ListItem","position":3,"name":"Zero client or thin client","item":"https://openthinrdp.com/zero-client.html"}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
+ "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.7","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.com/",
+ "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
+</script>
+
+</head>
+<body class="doc">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
+    <nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
+    <a class="btn btn-sm" href="https://openthinrdp.com/#download">Download</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.com/#download">Download</a></nav></details>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/business.html">For companies</a> <span>&#8250;</span> <span>Zero client or thin client</span></nav></div>
+<main class="markdown-body">
+<div class="markdown-heading"><h1 class="heading-element">Zero client or thin client? What to use now that zero clients are ending</h1><a id="zero-client-or-thin-client-what-to-use-now-that-zero-clients-are-ending" class="anchor" aria-label="Permalink: Zero client or thin client? What to use now that zero clients are ending" href="#zero-client-or-thin-client-what-to-use-now-that-zero-clients-are-ending"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>A zero client is a box with almost no local operating system:</strong> it decodes one remote display protocol in
+hardware and nothing else. The best known were the PCoIP zero clients for VMware and HP Anyware. A thin client runs a
+small OS and a remote desktop client. OpenThinRDP is a thin client OS that behaves like a zero client for the user,
+on hardware you can still buy, for free.</p>
+<ul>
+<li><a href="#zero-clients-are-ending">Zero clients are ending</a></li>
+<li><a href="#zero-client-and-thin-client-compared">Zero client and thin client compared</a></li>
+<li><a href="#a-zero-client-experience-on-a-thin-client">A zero client experience on a thin client</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Zero clients are ending</h2><a id="zero-clients-are-ending" class="anchor" aria-label="Permalink: Zero clients are ending" href="#zero-clients-are-ending"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>HP stopped selling HP Anyware and its Trusted Zero Clients on 7 May 2026, with support until 31 October 2029
+(<a href="https://www.theregister.com/2026/04/20/hp_anyware_eol" rel="nofollow">The Register</a>). The firmware of a zero client is made for its
+one protocol, so it cannot become anything else: the way forward is new endpoints, and the remote desktops behind
+them.</p>
+<p>For desktops on Windows (RDS session hosts, VDI on Hyper-V, Proxmox or VMware, Windows PCs), Microsoft's own protocol
+is RDP, and an RDP thin client is the natural replacement.</p>
+<div class="markdown-heading"><h2 class="heading-element">Zero client and thin client compared</h2><a id="zero-client-and-thin-client-compared" class="anchor" aria-label="Permalink: Zero client and thin client compared" href="#zero-client-and-thin-client-compared"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Zero client (PCoIP)</th>
+<th>Thin client with OpenThinRDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local OS</td>
+<td>firmware only</td>
+<td>Debian 13, locked kiosk</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>one (PCoIP)</td>
+<td>RDP, with UDP</td>
+</tr>
+<tr>
+<td>What the user sees</td>
+<td>the sign-in, then the remote desktop</td>
+<td>the sign-in with your logo, then the remote desktop</td>
+</tr>
+<tr>
+<td>Local applications</td>
+<td>none</td>
+<td>none (a web page screen if you want one)</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>the vendor's box</td>
+<td>any 64-bit x86 PC or thin client, Raspberry Pi 4 (new)</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>the box, plus the protocol's licences</td>
+<td>free OS on hardware you may already own</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>vendor firmware</td>
+<td>signed, pilot devices first, one-click rollback</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>HP: end of sale May 2026</td>
+<td>active</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element">A zero client experience on a thin client</h2><a id="a-zero-client-experience-on-a-thin-client" class="anchor" aria-label="Permalink: A zero client experience on a thin client" href="#a-zero-client-experience-on-a-thin-client"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>What made zero clients popular is what OpenThinRDP does on a thin client:</p>
+<ul>
+<li>
+<strong>Nothing to manage on the device.</strong> No desktop, no menus, no text consoles; it boots in seconds to the sign-in
+form, then the remote desktop full screen.</li>
+<li>
+<strong>Nothing stored that matters.</strong> Settings come from a shared folder; secrets are sealed in the TPM.</li>
+<li>
+<strong>Smooth on a bad line.</strong> RDP over UDP keeps the screen moving on lossy Wi-Fi and VPNs, as PCoIP did over UDP
+(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/udp.md">measurements</a>).</li>
+<li>
+<strong>Peripherals for real work:</strong> webcams up to 1080p at 30 fps, headsets, smart card readers, signature keys and
+instruments passed whole (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/features.md">features</a>).</li>
+<li>
+<strong>Updated as one piece</strong>, signed, tried on a few devices first.</li>
+</ul>
+<p>A used thin client such as a Dell Wyse 5070 or an HP t630 costs little, uses a few watts and has no fan
+(<a href="https://openthinrdp.com/used-thin-client.html">which one</a>).</p>
+<div class="markdown-heading"><h2 class="heading-element">Questions</h2><a id="questions" class="anchor" aria-label="Permalink: Questions" href="#questions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Can I install OpenThinRDP on my zero client?</h3><a id="can-i-install-openthinrdp-on-my-zero-client" class="anchor" aria-label="Permalink: Can I install OpenThinRDP on my zero client?" href="#can-i-install-openthinrdp-on-my-zero-client"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>No: a PCoIP zero client has no PC inside to run another OS. Thin clients and PCs can, from a USB stick.</p>
+<div class="markdown-heading"><h3 class="heading-element">Do I need a server for it?</h3><a id="do-i-need-a-server-for-it" class="anchor" aria-label="Permalink: Do I need a server for it?" href="#do-i-need-a-server-for-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Not for the thin clients: a shared folder is enough to manage them, with a free Windows manager. The desktops run
+where they run today, on Windows behind RDP.</p>
+<div class="markdown-heading"><h3 class="heading-element">What about VMware Horizon or HP Anyware desktops?</h3><a id="what-about-vmware-horizon-or-hp-anyware-desktops" class="anchor" aria-label="Permalink: What about VMware Horizon or HP Anyware desktops?" href="#what-about-vmware-horizon-or-hp-anyware-desktops"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>OpenThinRDP speaks RDP. Desktops on Windows can be reached over RDP; Horizon's Blast and PCoIP are other protocols.</p>
+<p><em>Facts about zero clients from the public sources linked above, checked on 19 December 2026.</em></p>
+<p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/zero-client.md">docs/guides/zero-client.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
+</main>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/rdp-thin-client.html"><b>RDP thin client</b><span>Turn any PC or used thin client into an RDP thin client for RDS, VDI or a Windows PC: free, open source, RDP over UDP, central management, no fees.</span></a><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/igel-alternative.html"><b>IGEL OS alternative</b><span>IGEL is subscription-only since 2026 and OS 11 lost its updates. OpenThinRDP runs on the same x86 devices for free, with RDP over UDP and no server.</span></a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.7.</p></div>
+    <div class="foot-cols">
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="Alternatives"><b>Alternatives</b><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative</a><a href="https://openthinrdp.com/replace-dell-thinos.html">Dell ThinOS alternative</a><a href="https://openthinrdp.com/hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="https://openthinrdp.com/linux-thin-client.html">Linux thin client</a><a href="https://openthinrdp.com/rdp-thin-client.html">RDP thin client</a><a href="https://openthinrdp.com/freerdp-kiosk.html">FreeRDP kiosk</a><a href="https://openthinrdp.com/zero-client.html">Zero client</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/maturity.html">Production readiness</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
+      <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
+    </div>
+    <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>
+  </div>
+</footer>
+<script async src="/count.js"></script>
+</body>
+</html>

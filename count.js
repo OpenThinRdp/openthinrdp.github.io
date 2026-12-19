@@ -18,7 +18,7 @@
 
   function send(event, extra) {
     var p = {
-      $lib: 'openthinrdp-site', $process_person_profile: false, $geoip_disable: true,
+      $lib: 'openthinrdp-site', $process_person_profile: false,
       $current_url: location.origin + location.pathname, $host: location.hostname, $pathname: location.pathname,
       $referrer: ref || '$direct', $referring_domain: refHost || '$direct',
       $screen_width: screen.width, $browser_language: navigator.language || ''

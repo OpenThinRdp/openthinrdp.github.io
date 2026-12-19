@@ -687,10 +687,12 @@ $urls = foreach ($p in $site_pages) {
   $pr = if ($p.Url -eq '' -or $p.Url -eq 'manager.html') { '1.0' } else { '0.8' }
   $x = ''; if ($p.ContainsKey('Alt')) { $o = $site_pages | Where-Object { $_.Url -eq $p.Alt } | Select-Object -First 1
     if ($o) { $x = "<xhtml:link rel=`"alternate`" hreflang=`"$($p.Lang)`" href=`"$site$($p.Url)`"/><xhtml:link rel=`"alternate`" hreflang=`"$($o.Lang)`" href=`"$site$($o.Url)`"/>" } }
-  "  <url><loc>$site$($p.Url)</loc>$x<lastmod>$($pageDate[$p.Url])</lastmod><priority>$pr</priority></url>"
+  # the video of the home (Google's video sitemap): the start of an installed device at real speed, 10 seconds
+  $v = if ($p.Url -eq '') { "<video:video><video:thumbnail_loc>${site}img/start-installed.jpg</video:thumbnail_loc><video:title>OpenThinRDP starting on an installed thin client, at real speed</video:title><video:description>An installed OpenThinRDP thin client from its boot logo to the Windows Remote Desktop sign-in form, at real speed, not sped up.</video:description><video:content_loc>${site}img/start-installed.mp4</video:content_loc><video:duration>10</video:duration><video:publication_date>2026-12-19</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>" } else { '' }
+  "  <url><loc>$site$($p.Url)</loc>$x<lastmod>$($pageDate[$p.Url])</lastmod><priority>$pr</priority>$v</url>"
 }
 $urls += "  <url><loc>${site}llms-full.txt</loc><lastmod>$today</lastmod><priority>0.3</priority></url>"
-$sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`" xmlns:xhtml=`"http://www.w3.org/1999/xhtml`">`n" + ($urls -join "`n") + "`n</urlset>`n"
+$sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`" xmlns:xhtml=`"http://www.w3.org/1999/xhtml`" xmlns:video=`"http://www.google.com/schemas/sitemap-video/1.1`">`n" + ($urls -join "`n") + "`n</urlset>`n"
 # addresses that moved (pages merged on 19/12/2026, compare.html before): a page that sends there, never indexed, so
 # links and bookmarks keep working
 $moved = [ordered]@{ 'compare.html' = 'alternatives.html'; 'hyper-v-rds-health-check.html' = 'manager.html'

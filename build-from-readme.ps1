@@ -27,7 +27,7 @@ $asst = try { @((@(& $gh api "repos/$mrepo/releases?per_page=50") -join "`n" | C
 if (-not $asst) { $asst = "https://github.com/$mrepo/releases" }
 # the figures of the home, from where they are true, so no page says one and another page another: the downloads that
 # GitHub counts for the image, the manager and the Assistant (not LATEST.txt and the update packages, which installed
-# devices fetch by themselves), rounded down to the hundred; the models from the one sentence of docs/hardware.md
+# devices fetch by themselves), rounded down to the hundred; the models as counted below
 # 211: what the releases taken off GitHub on 2026-12-17 had been downloaded (zip and .exe, counted as below): 197 the
 # manager before 1.3.0 (only the manager on the engine in C# kept), 14 Prepare the PC 1.0.0 (the Assistant before it)
 $dlCount = 211
@@ -39,9 +39,149 @@ foreach ($r in $repo, $mrepo) {
   }
 }
 $downloads = if ($dlCount -ge 100) { ([math]::Floor($dlCount / 100) * 100).ToString('N0', [Globalization.CultureInfo]::InvariantCulture) + '+' } else { [string]$dlCount }
-$hwDoc = (& $gh api "repos/$repo/contents/docs/hardware.md" -H 'Accept: application/vnd.github.raw') -join "`n"
-if ($hwDoc -notmatch 'already runs on (\d+) different models') { throw 'docs/hardware.md: the sentence with the number of models is gone' }
-$models = $Matches[1]
+# The models (19/12/2026): the tables of "## Models by brand" in docs/hardware.md hold what is written by hand (the
+# reports of users, our fleet, the virtual machines); models-seen.txt adds every other model, each under its brand.
+# The workflow keeps that file from the anonymous counts in PostHog (model names only; a model once seen stays), so the
+# page, its number and the number of the home grow by themselves. The names below were checked one by one (Lenovo by
+# its machine type); a model not in the list gets its brand from the maker's name and shows as the device reports it.
+$modelMap = @{}
+foreach ($l in (@'
+Dell Inc. OptiPlex 3000 Thin Client|Dell|Dell OptiPlex 3000 Thin Client|thin client
+Dell Inc. Wyse 5070 Thin Client|Dell|Dell Wyse 5070 Thin Client|thin client
+Dell Inc. Wyse 3040 Thin Client|Dell|Dell Wyse 3040 Thin Client|thin client
+WYSE Dell Wyse Thin Client AIO 5212|Dell|Dell Wyse 5212 all-in-one thin client|all-in-one
+WYSE D CLASS|Dell|Dell Wyse D class|thin client
+WYSE Z CLASS|Dell|Dell Wyse Z class|thin client
+Dell Inc. OptiPlex 3050|Dell|Dell OptiPlex 3050|desktop
+Dell Inc. OptiPlex 9020M|Dell|Dell OptiPlex 9020M|mini PC
+Dell Inc. OptiPlex Micro 7020|Dell|Dell OptiPlex Micro 7020|mini PC
+Dell Inc. Vostro 260s|Dell|Dell Vostro 260s|desktop
+Dell Inc. Inspiron 5770|Dell|Dell Inspiron 5770|laptop
+Dell Inc. Latitude 7380|Dell|Dell Latitude 7380|laptop
+HP t520|HP|HP t520|thin client
+HP t530|HP|HP t530|thin client
+HP HP Elite t655 Thin Client|HP|HP Elite t655|thin client
+HP HP Pro Mini 260 G9 Desktop PC|HP|HP Pro Mini 260 G9|mini PC
+HP HP ProDesk 400 G4 DM|HP|HP ProDesk 400 G4 DM|mini PC
+HP HP ProDesk 400 G3 MT|HP|HP ProDesk 400 G3 MT|desktop
+HP HP ProDesk 400 G6 SFF|HP|HP ProDesk 400 G6 SFF|desktop
+HP HP 290 G3 MT Business PC|HP|HP 290 G3 MT|desktop
+HP HP ProOne 440 23.8 inch G9 All-in-One Desktop PC|HP|HP ProOne 440 G9 23.8 inch|all-in-one
+HP HP EliteBook x360 1030 G2|HP|HP EliteBook x360 1030 G2|laptop
+HP HP Pro x360 435 13.3 inch G10 Notebook PC|HP|HP Pro x360 435 G10|laptop
+HP HP ZBook Firefly 16 inch G9 Mobile Workstation PC|HP|HP ZBook Firefly 16 G9|laptop
+LENOVO 10BV000CFN|Lenovo|Lenovo ThinkCentre M32 (type 10BV)|thin client
+LENOVO 10YM004QUS|Lenovo|Lenovo ThinkCentre M630e (type 10YM)|mini PC
+LENOVO 20F9003VPB|Lenovo|Lenovo ThinkPad T460s (type 20F9)|laptop
+LENOVO 20L8S4NH00|Lenovo|Lenovo ThinkPad T480s (type 20L8)|laptop
+LENOVO 20FJS05D00|Lenovo|Lenovo ThinkPad T560 (type 20FJ)|laptop
+LENOVO 20U2A0B5CD|Lenovo|Lenovo ThinkPad L14 (type 20U2)|laptop
+LENOVO 81A5|Lenovo|Lenovo IdeaPad 120S-14IAP (type 81A5)|laptop
+FUJITSU FUTRO S700|Fujitsu|Fujitsu FUTRO S700|thin client
+FUJITSU ESPRIMO Q558|Fujitsu|Fujitsu ESPRIMO Q558|mini PC
+IGEL Technology GmbH M340C|IGEL|IGEL M340C|thin client
+IGEL Technology GmbH M250C|IGEL|IGEL M250C|thin client
+IGEL Technology GmbH IGEL-D220|IGEL|IGEL D220|thin client
+Centerm C92|Other thin clients|Centerm C92|thin client
+Centerm GA690-2|Other thin clients|Centerm GA690-2|thin client
+H3C C101|Other thin clients|H3C C101|thin client
+WINCOR NIXDORF BEETLE|Other thin clients|Wincor Nixdorf BEETLE|point of sale
+ASUSTeK COMPUTER INC. PN41|Mini PCs|ASUS PN41|mini PC
+ASUSTeK COMPUTER INC. VM42|Mini PCs|ASUS VM42|mini PC
+Intel(R) Client Systems NUC8CCHK|Mini PCs|Intel NUC8CCHK|mini PC
+ZOTAC ZBOX-CI323NANO|Mini PCs|ZOTAC ZBOX CI323 nano|mini PC
+NA ZBOX-CI327NANO-GS-01|Mini PCs|ZOTAC ZBOX CI327 nano|mini PC
+Maxtang EHL30|Mini PCs|Maxtang EHL30|mini PC
+Acer Aspire 5552|Other brands|Acer Aspire 5552|laptop
+Acer Aspire 5749|Other brands|Acer Aspire 5749|laptop
+Acer Aspire ES1-431|Other brands|Acer Aspire ES1-431|laptop
+Acer TravelMate B311-32|Other brands|Acer TravelMate B311-32|laptop
+ASUSTeK COMPUTER INC. X541UJ|Other brands|ASUS X541UJ|laptop
+HUAWEI BOM-WXX9|Other brands|Huawei BOM-WXX9|laptop
+Medion P6634|Other brands|Medion P6634|laptop
+NEC PC-GN276U1GA|Other brands|NEC PC-GN276U1GA|laptop
+Sony Corporation SVF1421L1EW|Other brands|Sony VAIO SVF1421L1EW|laptop
+TOSHIBA SATELLITE C50-A-19U|Other brands|Toshiba Satellite C50-A|laptop
+TOSHIBA Satellite L300|Other brands|Toshiba Satellite L300|laptop
+Wortmann_AG TERRA_PC|Other brands|Wortmann TERRA PC|desktop
+Gigabyte Technology Co. Ltd. H110N|Other brands|Gigabyte H110N|self-built PC
+Gigabyte Technology Co. Ltd. H97-HD3|Other brands|Gigabyte H97-HD3|self-built PC
+ASUS All Series|Other brands|ASUS boards (self-built)|self-built PC
+ASUS System Product Name|Other brands|ASUS boards (self-built)|self-built PC
+'@ -split "`r?`n")) { $f = $l -split '\|'; if ($f.Count -eq 4) { $modelMap[$f[0]] = $f[1..3] } }
+
+function Get-ModelRow([string]$raw) {
+  if ($modelMap.ContainsKey($raw)) { return ,$modelMap[$raw] }
+  # hypervisors: one row each, written in the doc
+  if ($raw -match 'Virtual|VMware|QEMU|VirtualBox|Parallels|KVM|Xen|Bochs') { return $null }
+  # the same check as the workflow, for a name put in models-seen.txt by hand: plain names only
+  if ($raw -cnotmatch '^[A-Za-z0-9][A-Za-z0-9 ._()/+,-]{1,59}$' -or $raw -match 'http|www\.') { return $null }
+  $brand = 'Other brands'; $name = $raw
+  if ($raw -match '^(Dell Inc\.|WYSE) ') { $brand = 'Dell'; $name = 'Dell ' + ($raw -replace '^(Dell Inc\.|WYSE) (Dell )?', '') }
+  elseif ($raw -match '^(HP|Hewlett-Packard) ') { $brand = 'HP'; $name = 'HP ' + ($raw -replace '^(HP|Hewlett-Packard) (HP )?', '') }
+  elseif ($raw -match '^LENOVO (.+)$') { $brand = 'Lenovo'; $n = $Matches[1]; $name = if ($n -match '^[0-9A-Z]{4,10}$') { 'Lenovo type ' + $n.Substring(0, 4) } else { 'Lenovo ' + $n } }
+  elseif ($raw -match '^FUJITSU') { $brand = 'Fujitsu'; $name = 'Fujitsu ' + ($raw -replace '^FUJITSU( CLIENT COMPUTING LIMITED)? ', '') }
+  elseif ($raw -match '^IGEL') { $brand = 'IGEL'; $name = 'IGEL ' + ($raw -replace '^IGEL Technology GmbH (IGEL-)?', '') }
+  $kind = if ($raw -match 'Thin Client|\bt\d{3}\b|FUTRO|IGEL') { 'thin client' } elseif ($raw -match 'All-in-One|\bAIO\b|ProOne') { 'all-in-one' }
+    elseif ($raw -match 'Notebook|Book|ThinkPad|Latitude|Inspiron|Satellite|Aspire|TravelMate|Laptop|IdeaPad') { 'laptop' }
+    elseif ($raw -match 'Mini|Micro|\bNUC|ZBOX|\bDM\b|Tiny|\bPN\d') { 'mini PC' } else { '' }
+  return ,@($brand, $name, $kind)
+}
+
+# "## Models by brand" of the doc with the rows of models-seen.txt added; the number of models (the virtual machines
+# not counted) put into its first sentence. Returns the doc and the number.
+function Merge-Models([string]$doc, [string[]]$seen) {
+  $lines = $doc -split "`r?`n"
+  $s = [array]::IndexOf($lines, '## Models by brand')
+  if ($s -lt 0) { throw 'docs/hardware.md: the section "## Models by brand" is gone' }
+  $e = $s + 1; while ($e -lt $lines.Count -and -not $lines[$e].StartsWith('## ')) { $e++ }
+  $intro = @(); $rows = [ordered]@{}; $brand = $null
+  for ($i = $s + 1; $i -lt $e; $i++) {
+    $l = $lines[$i]
+    if ($l.StartsWith('### ')) { $brand = $l.Substring(4).Trim(); if (-not $rows.Contains($brand)) { $rows[$brand] = New-Object Collections.ArrayList } }
+    elseif (-not $brand) { $intro += $l }
+    elseif ($l -match '^\| ' -and $l -notmatch '^\| (Model|Platform) \|') { [void]$rows[$brand].Add($l) }
+  }
+  $key = { param($n) ($n -replace '[^A-Za-z0-9]', '').ToLowerInvariant() }
+  $have = @{}
+  foreach ($b in $rows.Keys) { foreach ($l in $rows[$b]) { $have[(& $key ($l -split '\|')[1])] = 1 } }
+  $rank = @{ 'thin client' = 0; 'all-in-one' = 1; 'mini PC' = 2; 'desktop' = 3; 'laptop' = 4; 'point of sale' = 5; 'self-built PC' = 6 }
+  $auto = @{}
+  foreach ($raw in $seen) {
+    $r = Get-ModelRow $raw
+    if (-not $r) { continue }
+    $k = & $key $r[1]
+    if ($have[$k]) { continue }
+    $have[$k] = 1
+    if (-not $auto.ContainsKey($r[0])) { $auto[$r[0]] = New-Object Collections.ArrayList }
+    [void]$auto[$r[0]].Add($r)
+  }
+  $order = @('Dell', 'HP', 'Lenovo', 'Fujitsu', 'IGEL', 'Other thin clients', 'Mini PCs', 'Other brands')
+  $order += @($rows.Keys + $auto.Keys | Where-Object { $order -notcontains $_ -and $_ -ne 'Virtual machines' } | Sort-Object -Unique)
+  $order += 'Virtual machines'
+  $out = New-Object Collections.ArrayList; $n = 0
+  foreach ($b in $order) {
+    $mine = @(if ($rows.Contains($b)) { $rows[$b] })
+    $more = @(if ($auto.ContainsKey($b)) { $auto[$b] | Sort-Object { $(if ($rank.ContainsKey($_[2])) { $rank[$_[2]] } else { 9 }) }, { $_[1] } | ForEach-Object { "| $($_[1]) | $($_[2]) | anonymous count |" } })
+    if (-not ($mine + $more)) { continue }
+    $head = if ($b -eq 'Virtual machines') { '| Platform | Kind | How we know |' } else { '| Model | Kind | How we know |' }
+    [void]$out.Add("### $b"); [void]$out.Add(''); [void]$out.Add($head); [void]$out.Add('|---|---|---|')
+    foreach ($l in $mine + $more) { [void]$out.Add($l) }
+    [void]$out.Add('')
+    if ($b -ne 'Virtual machines') { $n += $mine.Count + $more.Count }
+  }
+  # on the site the list is whole: the sentence pointing at the site (for the readers on GitHub) goes
+  $text = ($intro -join "`n") -replace '(?s)\nThe tables below hold the reports;.*?grow by themselves\.\n', "`n"
+  if ($text -notmatch 'already runs on \d+ different models') { throw 'docs/hardware.md: the sentence with the number of models is gone' }
+  $text = $text -replace 'already runs on \d+ different models', "already runs on $n different models"
+  $merged = (@($lines[0..$s]) -join "`n") + "`n" + $text.TrimEnd() + "`n`n" + ($out -join "`n") + "`n" + (@($lines[$e..($lines.Count - 1)]) -join "`n")
+  return @($merged, $n)
+}
+$hwRef = if ($env:OTR_DOCS_REF) { "?ref=$($env:OTR_DOCS_REF)" } else { '' }
+$hwDoc = if ($env:OTR_HARDWARE_MD) { [IO.File]::ReadAllText($env:OTR_HARDWARE_MD) } else { (& $gh api "repos/$repo/contents/docs/hardware.md$hwRef" -H 'Accept: application/vnd.github.raw') -join "`n" }
+$seenModels = @([IO.File]::ReadAllLines((Join-Path $here 'models-seen.txt')) | Where-Object { $_.Trim() })
+$hwMerged, $models = Merge-Models $hwDoc $seenModels
+"models: $models ($($seenModels.Count) names seen)"
 $today = Get-Date -Format 'yyyy-MM-dd'
 $dash = '&#8211;'   # PowerShell 5.1 reads this file as ANSI: no non-ASCII characters in it
 
@@ -237,7 +377,7 @@ $ui = @{
 
 # OTR_DOCS_REF=<branch>: a preview built from the documents of a branch not merged yet (never pushed as the site)
 $ref = if ($env:OTR_DOCS_REF) { $env:OTR_DOCS_REF } else { '' }
-function Get-Doc([string]$doc) { $q = if ($ref -and -not $script:otherRepo) { "?ref=$ref" } else { '' }; (& $gh api "repos/$repo/contents/$doc$q" -H 'Accept: application/vnd.github.raw') -join "`n" }
+function Get-Doc([string]$doc) { if ($doc -eq 'docs/hardware.md' -and -not $script:otherRepo) { return $hwMerged }; $q = if ($ref -and -not $script:otherRepo) { "?ref=$ref" } else { '' }; (& $gh api "repos/$repo/contents/$doc$q" -H 'Accept: application/vnd.github.raw') -join "`n" }
 
 # a path relative to the folder of the document, as a path of the repository
 function Resolve-RepoPath([string]$dir, [string]$p) {
@@ -256,6 +396,39 @@ function Get-FaqJson([string]$md) {
   }
   ConvertTo-Json ([ordered]@{ '@context' = 'https://schema.org'; '@type' = 'FAQPage'; mainEntity = @($items) }) -Depth 6 -Compress
 }
+
+# the search box of the models (hardware.html): every word typed must be in the row or in its brand; brands with no row
+# left are hidden, and how many rows are shown is said
+$findHtml = @'
+<div class="find"><input type="search" id="find" placeholder="Search a model: Wyse 5070, t630, ThinkPad, laptop..." aria-label="Search the models" autocomplete="off"><span id="find-n" aria-live="polite"></span></div>
+<script>
+// after the whole page is read: this script comes before the tables it searches
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.getElementById('find'), out = document.getElementById('find-n'), groups = [], g = null;
+  for (var el = box.parentNode.nextElementSibling; el; el = el.nextElementSibling) {
+    if (el.querySelector('h2')) break;
+    if (el.querySelector('h3')) { g = { head: el, parts: [], rows: [] }; groups.push(g); continue; }
+    if (!g) continue;
+    g.parts.push(el);
+    var rs = el.querySelectorAll('tbody tr');
+    for (var i = 0; i < rs.length; i++) g.rows.push({ tr: rs[i], text: (g.head.textContent + ' ' + rs[i].textContent).toLowerCase() });
+  }
+  box.addEventListener('input', function () {
+    var words = box.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0, total = 0;
+    groups.forEach(function (g) {
+      var any = 0;
+      g.rows.forEach(function (r) {
+        var ok = words.every(function (w) { return r.text.indexOf(w) >= 0; });
+        r.tr.hidden = !ok; if (ok) any++;
+      });
+      shown += any; total += g.rows.length;
+      g.head.hidden = !any; g.parts.forEach(function (p) { p.hidden = !any; });
+    });
+    out.textContent = words.length ? (shown ? shown + ' of ' + total : 'Not in the list yet: tell us how it went in the discussions') : '';
+  });
+});
+</script>
+'@
 
 function Build-Page($p) {
   $t = $ui[$p.Lang]
@@ -284,6 +457,12 @@ function Build-Page($p) {
     $s = (($s0 -replace '[^\p{L}\p{Nd}\s_-]', '') -replace '\s', '-')
     if ($seen.ContainsKey($s)) { $seen[$s]++; $s = "$s-$($seen[$s])" } else { $seen[$s] = 0 }
     "<h$($m.Groups[1].Value) id=`"$s`" dir=`"auto`">$($m.Groups[2].Value)</h$($m.Groups[1].Value)>" }, 'Singleline')
+  # the models by brand: a search box over every table of the section, before its first brand
+  if ($p.Url -eq 'hardware.html') {
+    $re = [regex]'(id="models-by-brand"[\s\S]*?)(<div class="markdown-heading"><h3)'
+    if (-not $re.IsMatch($body)) { throw 'hardware.html: no brand table after "Models by brand"' }
+    $body = $re.Replace($body, { param($m) $m.Groups[1].Value + $findHtml + $m.Groups[2].Value }, 1)
+  }
   $url = $site + $p.Url
   $alt = ''; $other = ''
   if ($p.ContainsKey('Alt') -and ($site_pages | Where-Object { $_.Url -eq $p.Alt -and $_.Doc -ne $p.Doc })) {

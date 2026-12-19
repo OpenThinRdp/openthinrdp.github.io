@@ -1,0 +1,72 @@
+Acer Aspire 5552
+Acer Aspire 5749
+Acer Aspire ES1-431
+Acer TravelMate B311-32
+ASUS All Series
+ASUS System Product Name
+ASUSTeK COMPUTER INC. PN41
+ASUSTeK COMPUTER INC. VM42
+ASUSTeK COMPUTER INC. X541UJ
+Centerm C92
+Centerm GA690-2
+Dell Inc. Inspiron 5770
+Dell Inc. Latitude 7380
+Dell Inc. OptiPlex 3000 Thin Client
+Dell Inc. OptiPlex 3050
+Dell Inc. OptiPlex 9020M
+Dell Inc. OptiPlex Micro 7020
+Dell Inc. Vostro 260s
+Dell Inc. Wyse 3040 Thin Client
+Dell Inc. Wyse 5070 Thin Client
+FUJITSU ESPRIMO Q558
+FUJITSU FUTRO S700
+Gigabyte Technology Co. Ltd. H110N
+Gigabyte Technology Co. Ltd. H97-HD3
+H3C C101
+HP HP 290 G3 MT Business PC
+HP HP Elite t655 Thin Client
+HP HP EliteBook x360 1030 G2
+HP HP Pro Mini 260 G9 Desktop PC
+HP HP Pro x360 435 13.3 inch G10 Notebook PC
+HP HP ProDesk 400 G3 MT
+HP HP ProDesk 400 G4 DM
+HP HP ProDesk 400 G6 SFF
+HP HP ProOne 440 23.8 inch G9 All-in-One Desktop PC
+HP HP ZBook Firefly 16 inch G9 Mobile Workstation PC
+HP t520
+HP t530
+HUAWEI BOM-WXX9
+IGEL Technology GmbH IGEL-D220
+IGEL Technology GmbH M250C
+IGEL Technology GmbH M340C
+innotek GmbH VirtualBox
+Intel(R) Client Systems NUC8CCHK
+LENOVO 10BV000CFN
+LENOVO 10YM004QUS
+LENOVO 20F9003VPB
+LENOVO 20FJS05D00
+LENOVO 20L8S4NH00
+LENOVO 20U2A0B5CD
+LENOVO 21V8S2X400
+LENOVO 37014BG
+LENOVO 81A5
+LENOVO 9728AA3
+Maxtang EHL30
+Medion P6634
+Microsoft Corporation Virtual Machine
+NA ZBOX-CI327NANO-GS-01
+NEC PC-GN276U1GA
+Parallels International GmbH. Parallels Virtual Platform
+QEMU Standard PC (i440FX + PIIX 1996)
+QEMU Standard PC (Q35 + ICH9 2009)
+Sony Corporation SVF1421L1EW
+TOSHIBA SATELLITE C50-A-19U
+TOSHIBA Satellite L300
+VMware Inc. VMware Virtual Platform
+VMware Inc. VMware20 1
+WINCOR NIXDORF BEETLE
+Wortmann_AG TERRA_PC
+WYSE D CLASS
+WYSE Dell Wyse Thin Client AIO 5212
+WYSE Z CLASS
+ZOTAC ZBOX-CI323NANO

@@ -364,10 +364,10 @@ foreach ($p in $site_pages) {
 # the home page is the designed landing (landing.html + landing.css), with the facts of the README; the README itself
 # stays the source of every other page
 $script:otherRepo = $false
-# landing.html is served too, as it is: it says noindex, and only the home it becomes leaves that line out; its title and
-# description are those of the README in $site_pages (checked with the others)
+# landing.html is served too, as it is: it says noindex, and only the home it becomes leaves that line out (with CRLF
+# too: the checkout of the Windows runner); its title and description are those of the README in $site_pages
 $homePage = $site_pages | Where-Object { $_.Url -eq '' }
-$land = [IO.File]::ReadAllText((Join-Path $here 'landing.html')).Replace("<meta name=`"robots`" content=`"noindex`">`n", '').Replace('{{TITLE}}', $homePage.Title).Replace('{{DESC}}', $homePage.Desc).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
+$land = ([IO.File]::ReadAllText((Join-Path $here 'landing.html')) -replace '<meta name="robots" content="noindex">\r?\n', '').Replace('{{TITLE}}', $homePage.Title).Replace('{{DESC}}', $homePage.Desc).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
 if ($land -match 'noindex|\{\{[A-Z]+\}\}') { throw "index.html: noindex or a {{...}} left: $($Matches[0])" }
 [IO.File]::WriteAllText((Join-Path $here 'index.html'), $land, $utf8); "index.html: landing, release $ver"
 # 404.html: GitHub Pages shows it for any address that does not exist; the menu and the ways in, not a dead end

@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://openthinrdp.com/sitemap-pages.xml
-Sitemap: https://openthinrdp.com/sitemap.txt
 Sitemap: https://openthinrdp.com/sitemap.xml
 Sitemap: https://openthinrdp.com/feed.xml

@@ -49,93 +49,102 @@ $dash = '&#8211;'   # PowerShell 5.1 reads this file as ANSI: no non-ASCII chara
 # the other language; Faq = FAQPage structured data from its "### question" sections
 $site_pages = @(
   @{ Doc = 'README.md'; Url = ''; Lang = 'en'
-     Title = "OpenThinRDP $dash the first open source thin client with RDP over UDP"
-     Desc = 'OpenThinRDP: free, open source thin client operating system for Microsoft Remote Desktop (RDS and VDI) and Windows VMs on Hyper-V, Proxmox, VMware or any cloud. Debian 13 with FreeRDP and the RDP UDP transport, a kiosk sign-in, central management from a shared folder, signed updates with pilot devices and rollback.' }
+     Title = "Free thin client OS for RDP, open source $dash OpenThinRDP"; Name = "OpenThinRDP"
+     Desc = 'Free, open source thin client OS for Windows Remote Desktop: RDP over UDP, a locked kiosk and a free manager. For old PCs and used thin clients.' }
   @{ Doc = 'docs/guides/getting-started.md'; Url = 'getting-started.html'; Lang = 'en'
-     Title = "Getting started with OpenThinRDP $dash from a USB stick to a managed thin client fleet"
-     Desc = 'Step by step: try OpenThinRDP live with its hardware test, install it, set up the management folder and the Windows manager, and set up every new thin client with only a domain account.' }
+     Title = "Getting started with OpenThinRDP: USB stick to fleet"; Name = "Getting started with OpenThinRDP"
+     Desc = 'Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.' }
   @{ Doc = 'docs/guides/home.md'; Url = 'home.html'; Lang = 'en'
-     Title = "OpenThinRDP at home $dash an old laptop as a Remote Desktop terminal for your Windows PC"
-     Desc = 'Free and open source: sign in to your Windows PC or virtual machine from an old laptop, a mini PC or a Raspberry Pi, at home or from outside with Tailscale. No domain, no server: choose Workgroup and fill in two fields.' }
+     Title = "Old laptop as a Remote Desktop terminal $dash OpenThinRDP"; Name = "OpenThinRDP at home"
+     Desc = 'Reach your Windows PC from an old laptop, mini PC or Raspberry Pi, at home or away with Tailscale. Free, no domain, no server: two fields to fill in.' }
   # the help to connect (0.3.7): the QR codes of the devices open it at its cases (#name, #remote-desktop-off...)
   @{ Doc = 'docs/guides/cant-connect.md'; Url = 'cant-connect.html'; Lang = 'en'
-     Title = "Can't connect to your Windows PC with Remote Desktop? Step by step $dash OpenThinRDP"
-     Desc = 'Remote Desktop to your Windows PC does not connect: the name is not found, nothing answers, Remote Desktop is off or Windows Home, away from home, a Microsoft account and the Windows Hello PIN. Each case and how to fix it.' }
+     Title = "Remote Desktop can't connect? Fix it step by step"; Name = "Can't connect to your Windows PC with Remote Desktop? Step by step"
+     Desc = 'Remote Desktop to your PC fails? Name not found, no answer, RDP off, Windows Home, a Microsoft account or Windows Hello PIN: each case, each fix.' }
   # OpenThinRDP Assistant: the short address the devices show (openthinrdp.com/pc)
   @{ Doc = 'docs/guides/pc-setup.md'; Url = 'pc.html'; Lang = 'en'
-     Title = "OpenThinRDP Assistant $dash your Windows PC ready for Remote Desktop and the stick, automatic and free"
-     Desc = 'A free program for the Windows PC you want to reach from OpenThinRDP: one button turns on Remote Desktop and fixes the firewall, your account, the Windows Hello option and sleep; a second one writes the USB stick of the device, already set to connect to this PC.' }
+     Title = "OpenThinRDP Assistant: a Windows PC ready for RDP"; Name = "OpenThinRDP Assistant"
+     Desc = 'Free Windows app: one button turns on Remote Desktop and fixes firewall, account, Windows Hello and sleep; one more writes the device''s USB stick.' }
   # the page that sells the manager: the page of its own project (Repo), its questions as FAQPage
   @{ Doc = 'README.md'; Repo = 'OpenThinRdp/openthinrdp-manager'; Url = 'manager.html'; Lang = 'en'; Faq = $true
-     Title = "Free Hyper-V, Proxmox and Remote Desktop health check $dash OpenThinRDP Manager"
-     Desc = 'Find what is broken in your Hyper-V cluster, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before your users call. One free Windows app, no agent, no server: plain-English findings and repairs you confirm.' }
+     Title = "Free RDS, Hyper-V and Proxmox health check tool"; Name = "Free Hyper-V, Proxmox and Remote Desktop health check"
+     Desc = 'Find what is broken in Hyper-V, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before users call. Free, no agent, no server.' }
   @{ Doc = 'docs/manager.md'; Url = 'manager-guide.html'; Lang = 'en'
-     Title = "OpenThinRDP Manager guide $dash the Health Center, certificates, platforms and the thin client fleet"
-     Desc = 'The complete guide of the OpenThinRDP Manager: Home, the Health Center for Hyper-V, Proxmox, vSphere, RDS, Citrix, SQL and Veeam, certificates and the enterprise CA, updates of the thin clients, scheduled jobs, the vault and the command line.' }
+     Title = "OpenThinRDP Manager guide: Health Center and fleet"; Name = "OpenThinRDP Manager guide"
+     Desc = 'The free OpenThinRDP Manager in full: Health Center for Hyper-V, Proxmox, vSphere, RDS and SQL, certificates, thin client updates, jobs and the vault.' }
   @{ Doc = 'docs/guides/hyper-v-rds-health-check.md'; Url = 'hyper-v-rds-health-check.html'; Lang = 'en'
-     Title = "Free Hyper-V cluster and Remote Desktop health check $dash no agent, no server"
-     Desc = 'A free health check for Hyper-V hosts, failover clusters and S2D, Remote Desktop Services brokers and session hosts, Active Directory, SQL AlwaysOn and VM backups: one window, no agent, no server, a repair you confirm for each problem.' }
+     Title = "Hyper-V cluster and S2D health check, free"; Name = "Free Hyper-V cluster and Remote Desktop health check"
+     Desc = 'Free health check for Hyper-V hosts, failover clusters and S2D, RDS brokers, Active Directory, SQL AlwaysOn and VM backups. No agent, no server.' }
   @{ Doc = 'docs/faq.md'; Url = 'faq.html'; Lang = 'en'; Faq = $true
-     Title = "Thin client FAQ $dash free IGEL alternative, used thin clients, old PCs, slow RDP, licences"
-     Desc = 'Free alternative to IGEL OS or Dell ThinOS? Which OS for a used Wyse 5070 or HP t630? What to do with a PC that cannot run Windows 11? Remote Desktop into Windows Home, slow RDP, Remmina or FreeRDP, RDS CALs: answered.' }
+     Title = "Thin client FAQ: IGEL alternative, used devices, slow RDP"; Name = "Thin client FAQ"
+     Desc = 'Free IGEL or Dell ThinOS alternative? Which OS for a used Wyse 5070 or HP t630? Old PCs after Windows 10, slow RDP, Remmina or FreeRDP: answered.' }
   @{ Doc = 'docs/alternatives.md'; Url = 'alternatives.html'; Lang = 'en'
-     Title = "Free alternative to IGEL OS and Dell ThinOS $dash OpenThinRDP compared with Stratodesk, ThinStation, Remmina"
-     Desc = 'A free alternative to IGEL OS, Dell ThinOS, Stratodesk NoTouch, ThinStation and openthinclient for Windows Remote Desktop, and why not just Linux Mint with Remmina: RDP over UDP, a locked kiosk, central management, signed updates with rollback.' }
+     Title = "Thin client OS alternatives compared $dash OpenThinRDP"; Name = "Thin client OS alternatives compared"
+     Desc = 'OpenThinRDP next to IGEL OS, Dell ThinOS, Stratodesk, ThinStation, openthinclient and Linux with Remmina: protocol, kiosk, management, licences.' }
   @{ Doc = 'docs/hardware.md'; Url = 'hardware.html'; Lang = 'en'
-     Title = "Which PCs and thin clients run OpenThinRDP $dash Wyse 5070, HP t630, Futro S740, old PCs"
-     Desc = 'Hardware for OpenThinRDP: any 64-bit x86 PC or thin client, UEFI or legacy BIOS, with the complete Debian 13 kernel and firmware. Tested devices, ' + $models + ' models already running it, used thin clients that meet the requirements (Dell Wyse, HP t-series, Fujitsu Futro), firmware settings.' }
+     Title = "Thin client hardware: Wyse 5070, HP t630, Futro S740"; Name = "Which PCs and thin clients run OpenThinRDP"
+     Desc = 'Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: ' + $models + ' models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.' }
   @{ Doc = 'docs/maturity.md'; Url = 'maturity.html'; Lang = 'en'
-     Title = "Is OpenThinRDP production ready? $dash security, tests, rollback, field data"
-     Desc = 'Production readiness of OpenThinRDP area by area: security and signed updates, automated tests, tests on a production device (rollback in 30 s, an interrupted update that installs again by itself, network cut, zero-touch), field data and what comes next.' }
+     Title = "Is OpenThinRDP production ready? Security and tests"; Name = "Is OpenThinRDP production ready?"
+     Desc = 'Production readiness area by area: signed updates, automated tests, rollback in 30 s, updates that resume, network cuts, zero-touch and field data.' }
   @{ Doc = 'docs/udp.md'; Url = 'udp.html'; Lang = 'en'
-     Title = "Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux $dash OpenThinRDP"
-     Desc = 'Remote Desktop laggy or freezing on Wi-Fi, a VPN or a busy line? RDP over UDP on Linux with FreeRDP:the UDP transport (MS-RDPEUDP, pull request 13608) built and shipped by OpenThinRDP, what travels over UDP, the fixes we found and the measurements with packet loss against TCP.' }
+     Title = "RDP over UDP on Linux: fix slow Remote Desktop"; Name = "Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux"
+     Desc = 'Remote Desktop laggy on Wi-Fi or VPN? RDP over UDP on Linux with FreeRDP (MS-RDPEUDP), shipped by OpenThinRDP and measured against TCP with loss.' }
   @{ Doc = 'docs/post-quantum.md'; Url = 'post-quantum.html'; Lang = 'en'
-     Title = "Post-quantum Remote Desktop: ML-KEM and ML-DSA in a thin client $dash OpenThinRDP"
-     Desc = 'What OpenThinRDP protects against quantum computers today: hybrid X25519MLKEM768 TLS for the RDP session to Windows 11 and Windows Server 2025, post-quantum SSH for the management, a WireGuard pre-shared key, ML-DSA-65 signatures on every update. Measured on real desktops, and how to turn it on.' }
+     Title = "Post-quantum Remote Desktop: ML-KEM and ML-DSA"; Name = "Post-quantum Remote Desktop: ML-KEM and ML-DSA in a thin client"
+     Desc = 'Hybrid X25519MLKEM768 TLS for RDP to Windows 11 and Server 2025, post-quantum SSH, WireGuard PSK, ML-DSA-65 signed updates, and how to turn it on.' }
   @{ Doc = 'docs/guides/replace-dell-thinos.md'; Url = 'replace-dell-thinos.html'; Lang = 'en'
-     Title = "Replacing Dell ThinOS with OpenThinRDP $dash Wyse and OptiPlex thin clients"
-     Desc = 'How to replace Dell ThinOS on Dell OptiPlex Thin Clients and Wyse thin clients with OpenThinRDP for Windows Remote Desktop: settings to copy, firmware settings, trying it live, installing, managing many devices without Wyse Management Suite.' }
+     Title = "Free Dell ThinOS alternative for Wyse and OptiPlex"; Name = "Replacing Dell ThinOS with OpenThinRDP"
+     Desc = 'Replace Dell ThinOS on Wyse and OptiPlex thin clients with free OpenThinRDP: settings to copy, BIOS, live trial, install, no Wyse Management Suite.' }
   @{ Doc = 'docs/guides/old-pc-thin-client.md'; Url = 'old-pc-thin-client.html'; Lang = 'en'
-     Title = "Turn an old PC into a thin client for Windows Remote Desktop $dash OpenThinRDP"
-     Desc = 'Turn an old office PC or a used thin client into a free Remote Desktop thin client for a Windows PC, RDS or VDI: requirements, step by step from a USB stick, power schedule, USB, 802.1X, and when it is not the right choice.' }
+     Title = "Turn an old PC into a thin client $dash OpenThinRDP"; Name = "Turn an old PC into a thin client for Windows Remote Desktop"
+     Desc = 'Make an old office PC a free Remote Desktop thin client for a Windows PC, RDS or VDI: requirements, USB stick install, power schedule, USB, 802.1X.' }
   @{ Doc = 'docs/guides/used-thin-client.md'; Url = 'used-thin-client.html'; Lang = 'en'
-     Title = "Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740"
-     Desc = 'A free thin client OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: will it run, model by model, how to install it from a USB stick, and which one to buy for Windows Remote Desktop.' }
+     Title = "OS for used thin clients: Wyse 5070, HP t630, S740"; Name = "Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740"
+     Desc = 'Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.' }
   @{ Doc = 'docs/guides/windows-10-end-of-support.md'; Url = 'windows-10-end-of-support.html'; Lang = 'en'
-     Title = "Windows 10 end of support: keep old PCs as Remote Desktop terminals $dash OpenThinRDP"
-     Desc = 'PCs that cannot run Windows 11 do not have to be thrown away or left unpatched: turn them into free, self-updating terminals for an up-to-date Windows 11 PC, Windows Server or virtual desktop, at home or in the office.' }
+     Title = "Windows 10 end of support: reuse old PCs for RDP"; Name = "Windows 10 end of support: keep old PCs as Remote Desktop terminals"
+     Desc = 'PCs that cannot run Windows 11 need not be scrapped: make them free, self-updating Remote Desktop terminals for a Windows 11 PC, a server or VDI.' }
   @{ Doc = 'docs/guides/linux-rdp-client.md'; Url = 'linux-rdp-client.html'; Lang = 'en'
-     Title = "Remote Desktop from Linux to Windows $dash FreeRDP, Remmina or a thin client OS"
-     Desc = 'FreeRDP, Remmina or a thin client OS to open Windows from Linux: what each is for, why Remote Desktop is slow from Linux and how RDP over UDP fixes it, Windows Home, two monitors, sound, webcam and USB.' }
+     Title = "Remote Desktop from Linux: FreeRDP or Remmina?"; Name = "Remote Desktop from Linux to Windows"
+     Desc = 'FreeRDP, Remmina or a thin client OS to reach Windows from Linux: which to use, why RDP from Linux feels slow and how UDP fixes it, webcam, USB.' }
   @{ Doc = 'docs/guides/raspberry-pi-thin-client.md'; Url = 'raspberry-pi-thin-client.html'; Lang = 'en'
-     Title = "Raspberry Pi as a Remote Desktop thin client for Windows $dash OpenThinRDP"
-     Desc = 'A Raspberry Pi 4 as an RDP thin client for Windows, RDS and VDI: the same OpenThinRDP system as on a PC, a new SD card image ready for its first boards, how to try it, and a Pi compared with a used x86 thin client.' }
+     Title = "Raspberry Pi thin client for Windows RDP $dash OpenThinRDP"; Name = "Raspberry Pi as a Remote Desktop thin client for Windows"
+     Desc = 'A Raspberry Pi 4 as an RDP thin client for Windows, RDS and VDI: the same system as on PCs, an SD card image, and a Pi next to a used x86 thin client.' }
   @{ Doc = 'docs/guides/proxmox-vmware-thin-client.md'; Url = 'proxmox-vmware-thin-client.html'; Lang = 'en'
-     Title = "Free thin client for Proxmox, VMware and Nutanix VMs $dash OpenThinRDP"
-     Desc = 'A free thin client OS for Windows VMs on Proxmox VE, VMware vSphere/ESXi, Nutanix AHV, XCP-ng and KVM, and Linux desktops through xrdp: RDP over UDP, USB, webcams, a whole fleet managed from one window, no licence per device.' }
+     Title = "Free thin client for Proxmox, VMware and Nutanix VMs"
+     Desc = 'Free thin client OS for Windows VMs on Proxmox VE, VMware ESXi, Nutanix AHV, XCP-ng and KVM: RDP over UDP, USB, webcams, fleet management, no fees.' }
   @{ Doc = 'docs/privacy.md'; Url = 'privacy.html'; Lang = 'en'
-     Title = "OpenThinRDP privacy $dash the anonymous counts, all of them, and how to switch them off"
-     Desc = 'What OpenThinRDP and its manager send to the project: anonymous data at three levels (full, errors only, off), never names, addresses or users. To PostHog in the EU, no IP addresses kept. How to choose the level on one device, a whole site or the manager.' }
+     Title = "OpenThinRDP privacy: the anonymous data, and opt-out"; Name = "OpenThinRDP privacy"
+     Desc = 'What OpenThinRDP and its manager send: anonymous data at three levels (full, errors, off), never names or users, PostHog EU, no IP kept. Your choice.' }
   @{ Doc = 'CHANGELOG.md'; Url = 'changelog.html'; Lang = 'en'
-     Title = "OpenThinRDP changelog $dash what changed in every release"
+     Title = "OpenThinRDP changelog: every release"; Name = "OpenThinRDP changelog"
      Desc = 'Every release of OpenThinRDP, newest first: new features, fixes, security updates and major updates of the thin client OS and of its Windows manager.' }
   @{ Doc = 'docs/guides/business.md'; Url = 'business.html'; Lang = 'en'
-     Title = "Free thin clients for Remote Desktop Services and VDI $dash OpenThinRDP for companies"
-     Desc = 'A free thin client OS for RDS session hosts, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch from the domain, no management server, signed updates with pilot devices and rollback, no licence per device.' }
+     Title = "Free thin clients for RDS and VDI $dash OpenThinRDP"; Name = "Free thin clients for Remote Desktop Services and VDI"
+     Desc = 'Free thin client OS for RDS, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch, signed updates, no fees.' }
   @{ Doc = 'docs/features.md'; Url = 'features.html'; Lang = 'en'
-     Title = "OpenThinRDP features $dash RDP over UDP, USB and webcams, kiosk, signed updates, web page screens"
-     Desc = 'Every feature of the OpenThinRDP thin client: RDP over UDP with measurements, sign-in kiosk, reconnection, USB, webcams and smart cards, managed from a shared folder, signed updates with rollback, hardware test, screens that only show a web page.' }
+     Title = "OpenThinRDP features: RDP over UDP, USB, kiosk"; Name = "OpenThinRDP features"
+     Desc = 'RDP over UDP, sign-in kiosk, reconnection, USB, webcams and smart cards, shared-folder management, signed updates with rollback, web page screens.' }
   @{ Doc = 'docs/guides.md'; Url = 'guides.html'; Lang = 'en'
-     Title = "OpenThinRDP guides $dash how to do it, step by step"
-     Desc = 'Every OpenThinRDP guide by what you want to do: get started, set up the remote desktop, USB and webcams, Wi-Fi, VPN, 802.1X with NPS or FreeRADIUS, RD Gateway, a web page screen, the power schedule, central settings, signed updates and the free manager.' }
+     Title = "OpenThinRDP guides: step-by-step how-tos"; Name = "OpenThinRDP guides"
+     Desc = 'Every guide by goal: get started, remote desktop, USB and webcams, Wi-Fi, VPN, 802.1X with NPS or FreeRADIUS, RD Gateway, kiosk screens, updates.' }
   @{ Doc = 'docs/configuration.md'; Url = 'settings.html'; Lang = 'en'
-     Title = "Every OpenThinRDP setting $dash remote desktop, USB, Wi-Fi, VPN, 802.1X, RD Gateway"
-     Desc = 'Every setting of the OpenThinRDP thin client with its default: brokers and collections, RDP over UDP, RD Gateway, USB devices and webcams, Wi-Fi, VPN, 802.1X with Windows NPS or FreeRADIUS, desktops in the cloud, a web page screen, the power schedule, logo and language.' }
+     Title = "OpenThinRDP settings: RDP, USB, Wi-Fi, VPN, 802.1X"; Name = "Every OpenThinRDP setting"
+     Desc = 'Every thin client setting with its default: brokers, RDP over UDP, RD Gateway, USB and webcams, Wi-Fi, VPN, 802.1X, cloud desktops, kiosk page, logo.' }
   @{ Doc = 'docs/management.md'; Url = 'management.html'; Lang = 'en'
-     Title = "Managing an OpenThinRDP fleet $dash one shared folder, signed updates, remote screen"
-     Desc = 'One shared folder runs the whole thin client fleet: central settings for every device, a group or one device, your logo, the screen of any device, signed updates with pilot devices and going back, signed configuration, a fleet on its own key.' }
+     Title = "Thin client fleet management from a shared folder"; Name = "Managing an OpenThinRDP fleet"
+     Desc = 'One shared folder runs the whole thin client fleet: settings per device or group, your logo, remote screen, signed updates with pilots and rollback.' }
 )
+# what search engines show of a page: up to about 60 characters of its title and 150 of its description; longer, the
+# result is cut in the middle of a word and the words that bring people are lost (19/12/2026). The build stops on one too long
+function Get-Shown([string]$s) { [Net.WebUtility]::HtmlDecode($s) }
+foreach ($p in $site_pages) {
+  if ((Get-Shown $p.Title).Length -gt 60) { throw "title over 60 characters ($((Get-Shown $p.Title).Length)): $($p.Url) $($p.Title)" }
+  if ((Get-Shown $p.Desc).Length -gt 150) { throw "description over 150 characters ($((Get-Shown $p.Desc).Length)): $($p.Url)" }
+}
+# the name of a page in the breadcrumb and in "Read next": its Name, else its title up to the dash
+function Get-PageName($p) { if ($p.Name) { $p.Name } else { ($p.Title -split ' &#8211; ')[0] } }
 # where each page sits on the site (the breadcrumb) and the pages offered at its end
 $section = @{ 'home.html' = 'At home'; 'business.html' = 'For companies'; 'getting-started.html' = 'For companies'; 'replace-dell-thinos.html' = 'For companies'
   'proxmox-vmware-thin-client.html' = 'For companies'; 'used-thin-client.html' = 'For companies'; 'old-pc-thin-client.html' = 'For companies'; 'windows-10-end-of-support.html' = 'At home'
@@ -276,7 +285,7 @@ function Build-Page($p) {
   $faqLd = if ($p.Faq) { "<script type=`"application/ld+json`">" + (Get-FaqJson $md) + "</script>" } else { '' }
   $footer = $t.Footer -f "<a href=`"$blob/$doc`">$doc</a>", $repo
   # breadcrumb: Home > the part of the site > this page, on the page and as BreadcrumbList for search engines
-  $name = ($p.Title -split ' &#8211; ')[0]
+  $name = Get-PageName $p
   $crumbs = @(@{ n = 'Home'; u = $site })
   $sec = $section[$p.Url]
   if ($sec) { $su = $site + @{ 'At home' = 'home.html'; 'For companies' = 'business.html'; 'Manager' = 'manager.html'; 'Guides' = 'guides.html' }[$sec]; if ($su -ne $url) { $crumbs += @{ n = $sec; u = $su } } }
@@ -288,7 +297,7 @@ function Build-Page($p) {
   # the pages offered at the end
   $rel = foreach ($r in @($related[$p.Url] | Where-Object { $_ })) { $q = $byUrl[$r]; if ($q) {
     $d = ($q.Desc -split '(?<=[.:?])\s')[0]; if ($d.Length -gt 150) { $d = $d.Substring(0, 147) + '...' }
-    "<a href=`"$site$r`"><b>$(($q.Title -split ' &#8211; ')[0])</b><span>$d</span></a>" } }
+    "<a href=`"$site$r`"><b>$(Get-PageName $q)</b><span>$d</span></a>" } }
   $relHtml = if ($rel) { "<section class=`"related`"><div class=`"wrap`"><p class=`"eyebrow`">Read next</p><div class=`"rel`">$($rel -join '')</div></div></section>" } else { '' }
   $cta = if ($p.ContainsKey('Repo')) { "<h2>Know what is broken before your users call.</h2><p class=`"fine`">Free, nothing to install, no agent: download, extract, run.</p><div class=`"ctas center`"><a class=`"btn`" href=`"https://github.com/$repo/releases/latest`">&#11015; Download the manager</a><a class=`"btn btn-ghost`" href=`"${site}manager-guide.html`">The guide</a></div>" } else { "<h2>Your thin client, set up by itself.</h2><p class=`"fine`">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class=`"ctas center`"><a class=`"btn`" href=`"$asst`">&#11015; At home: the Assistant</a><a class=`"btn`" href=`"$mgr`">&#11015; For a company: the manager</a><a class=`"btn btn-ghost`" href=`"$iso`">Just the ISO</a></div>" }
   $html = @"
@@ -355,7 +364,11 @@ foreach ($p in $site_pages) {
 # the home page is the designed landing (landing.html + landing.css), with the facts of the README; the README itself
 # stays the source of every other page
 $script:otherRepo = $false
-$land = [IO.File]::ReadAllText((Join-Path $here 'landing.html')).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
+# landing.html is served too, as it is: it says noindex, and only the home it becomes leaves that line out; its title and
+# description are those of the README in $site_pages (checked with the others)
+$homePage = $site_pages | Where-Object { $_.Url -eq '' }
+$land = [IO.File]::ReadAllText((Join-Path $here 'landing.html')).Replace("<meta name=`"robots`" content=`"noindex`">`n", '').Replace('{{TITLE}}', $homePage.Title).Replace('{{DESC}}', $homePage.Desc).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
+if ($land -match 'noindex|\{\{[A-Z]+\}\}') { throw "index.html: noindex or a {{...}} left: $($Matches[0])" }
 [IO.File]::WriteAllText((Join-Path $here 'index.html'), $land, $utf8); "index.html: landing, release $ver"
 # 404.html: GitHub Pages shows it for any address that does not exist; the menu and the ways in, not a dead end
 $nf = @"
@@ -423,15 +436,10 @@ $urls = foreach ($p in $site_pages) {
 }
 $urls += "  <url><loc>${site}llms-full.txt</loc><lastmod>$today</lastmod><priority>0.3</priority></url>"
 $sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`" xmlns:xhtml=`"http://www.w3.org/1999/xhtml`">`n" + ($urls -join "`n") + "`n</urlset>`n"
+# one sitemap: sitemap-pages.xml and sitemap.txt were second tries while the site was on github.io, whose sitemap Search
+# Console could not fetch; on openthinrdp.com one is enough (19/12/2026)
 [IO.File]::WriteAllText((Join-Path $here 'sitemap.xml'), $sm, $utf8)
-# the same under a second name: Search Console kept "Couldn't fetch" on sitemap.xml for weeks (a first failure it never
-# tries again); a sitemap submitted under a new name is fetched anew (24/11/2026). Both named in robots.txt
-[IO.File]::WriteAllText((Join-Path $here 'sitemap-pages.xml'), $sm, $utf8)
 'sitemap.xml written'
-# sitemap.txt too, the same pages one per line: Google often cannot fetch the sitemap.xml of a site on GitHub Pages
-# (Couldn't fetch, for weeks), and a plain text sitemap was read where the XML one was not (29/10/2026)
-[IO.File]::WriteAllText((Join-Path $here 'sitemap.txt'), (($site_pages | ForEach-Object { "$site$($_.Url)" }) -join "`n") + "`n", $utf8)
-'sitemap.txt written'
 # feed.xml (Atom): the pages with the day they changed and the latest releases. Google takes a feed where it cannot fetch
 # the sitemap of a site on GitHub Pages, and the workflow tells Google's WebSub hub each time it changes, so Googlebot
 # comes to read it instead of waiting for Search Console (it showed 0.4.2 and an old release page a day after 0.4.3)

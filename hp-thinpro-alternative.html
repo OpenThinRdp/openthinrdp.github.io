@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://openthinrdp.com/hp-thinpro-alternative.html">
 <meta property="og:image" content="https://openthinrdp.com/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-dark.min.css">
 <link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://openthinrdp.com/landing.css">
 <link rel="stylesheet" href="https://openthinrdp.com/style.css">
@@ -53,37 +53,12 @@ free Windows manager, with no licence per device. Three HP models have full publ
 <li><a href="#questions">Questions</a></li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">Tested on HP thin clients</h2><a id="tested-on-hp-thin-clients" class="anchor" aria-label="Permalink: Tested on HP thin clients" href="#tested-on-hp-thin-clients"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>From the reports of an administrator moving about 20 factory devices to OpenThinRDP
-(<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">test reports</a>), connecting to a Windows Server 2022 RDS
-broker with RDP over UDP in use:</p>
-<table>
-<thead>
-<tr>
-<th>Model</th>
-<th>Processor</th>
-<th>What was tested and works</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>HP t620</strong></td>
-<td>AMD GX-415GA, 4 cores</td>
-<td>two monitors (2 x 1920x1080), Logitech Brio webcam, Jabra Evolve2 30 headset, French keyboard, remote screen, a barcode scanner and a SafeNet eToken passed whole</td>
-</tr>
-<tr>
-<td><strong>HP t630</strong></td>
-<td>AMD GX-420GI, 4 cores</td>
-<td>installed, Intel Wi-Fi, Jabra SPEAK 510 and Evolve2 30 with microphones, webcam, remote screen</td>
-</tr>
-<tr>
-<td><strong>HP t730</strong></td>
-<td>AMD RX-427BB, 4 cores</td>
-<td>Jabra SPEAK 510 and Evolve2 30 with microphones, webcam, remote screen</td>
-</tr>
-</tbody>
-</table>
-<p>The Realtek network card of these models needs no manual step: its firmware is in the system. OpenThinRDP also runs
-on the HP t520, t530 and t655, and the t640 and t540 meet the requirements (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md">hardware</a>).</p>
+<p>An administrator moving about 20 factory devices to OpenThinRDP runs it on the <strong>HP t620, t630 and t730</strong>, to a
+Windows Server 2022 RDS broker over UDP: two monitors, webcams, Jabra headsets with their microphones, Intel Wi-Fi,
+the remote screen, a barcode scanner and a SafeNet eToken passed whole
+(<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">the reports</a>). The Realtek network card of these models
+needs no manual step: its firmware is in the system. Every HP model seen so far, with what works:
+<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md#hp">hardware</a>. Older 32-bit HP models do not run it.</p>
 <div class="markdown-heading"><h2 class="heading-element">HP ThinPro and OpenThinRDP side by side</h2><a id="hp-thinpro-and-openthinrdp-side-by-side" class="anchor" aria-label="Permalink: HP ThinPro and OpenThinRDP side by side" href="#hp-thinpro-and-openthinrdp-side-by-side"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>HP ThinPro is still sold (version 8.1), and HP thin clients also ship with Windows IoT or IGEL OS depending on the
 model (<a href="https://www.hp.com/us-en/tech-takes/business/glossary/thin-clients.html" rel="nofollow">HP</a>, checked December 2026).</p>
@@ -154,11 +129,6 @@ smaller, so run those live or fit a bigger M.2 or mSATA module.</li>
 <div class="markdown-heading"><h3 class="heading-element">Does it replace HP Device Manager?</h3><a id="does-it-replace-hp-device-manager" class="anchor" aria-label="Permalink: Does it replace HP Device Manager?" href="#does-it-replace-hp-device-manager"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>For RDP fleets, yes: settings for all devices, a group or one, signed updates and the screen of any device, from a
 shared folder and a Windows app (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/manager.md">the manager</a>).</p>
-<div class="markdown-heading"><h3 class="heading-element">What about older HP thin clients?</h3><a id="what-about-older-hp-thin-clients" class="anchor" aria-label="Permalink: What about older HP thin clients?" href="#what-about-older-hp-thin-clients"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Any HP model with a 64-bit processor, 2 GB of RAM and 4 GB of storage: the t520, t530, t620 and t730 already run it.
-Older 32-bit models do not.</p>
-<div class="markdown-heading"><h3 class="heading-element">Is it free for a company?</h3><a id="is-it-free-for-a-company" class="anchor" aria-label="Permalink: Is it free for a company?" href="#is-it-free-for-a-company"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Yes, for any number of devices: no licence, subscription or account.</p>
 <p><em>The facts about HP ThinPro are from HP's public pages, checked on 19 December 2026; corrections are welcome in the
 <a href="https://github.com/OpenThinRdp/openthinrdp/discussions">discussions</a>.</em></p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hp-thinpro-alternative.md">docs/guides/hp-thinpro-alternative.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>

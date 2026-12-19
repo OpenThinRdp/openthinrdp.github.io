@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://openthinrdp.com/management.html">
 <meta property="og:image" content="https://openthinrdp.com/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-dark.min.css">
 <link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://openthinrdp.com/landing.css">
 <link rel="stylesheet" href="https://openthinrdp.com/style.css">
@@ -117,8 +117,9 @@ devices or put anything in <code>updates\</code>.</p>
 </tbody>
 </table>
 <p>With PowerShell on the file server (example account <code>EXAMPLE\svc-thinclients</code>, folder <code>D:\thinclients</code>):</p>
-<div class="highlight highlight-source-powershell"><pre>icacls D:\thinclients <span class="pl-k">/</span>grant <span class="pl-s"><span class="pl-pds">"</span>EXAMPLE\svc-thinclients:(OI)(CI)RX<span class="pl-pds">"</span></span>
-icacls D:\thinclients\status <span class="pl-k">/</span>grant <span class="pl-s"><span class="pl-pds">"</span>EXAMPLE\svc-thinclients:(OI)(CI)M<span class="pl-pds">"</span></span></pre></div>
+<pre lang="powershell"><code>icacls D:\thinclients /grant "EXAMPLE\svc-thinclients:(OI)(CI)RX"
+icacls D:\thinclients\status /grant "EXAMPLE\svc-thinclients:(OI)(CI)M"
+</code></pre>
 <p>The icacls lines only add rights: whatever the folder inherits stays, and a group such as Users or Domain
 Users with write access inherited from above still lets the devices, or every user, change the settings.
 <strong>Check permissions</strong> in the Windows manager reads the permissions of the folder for the account the devices

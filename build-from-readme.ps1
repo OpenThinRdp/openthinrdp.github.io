@@ -259,7 +259,7 @@ $site_pages = @(
      Desc = 'Free thin client OS for Windows VMs on Proxmox VE, VMware ESXi, Nutanix AHV, XCP-ng and KVM: RDP over UDP, USB, webcams, fleet management, no fees.' }
   @{ Doc = 'docs/stories.md'; Url = 'stories.html'; Lang = 'en'
      Title = "OpenThinRDP stories: who runs it, and how it went"; Name = "Stories"
-     Desc = 'A factory that left IGEL for OpenThinRDP after 6 years, the fleet where it started, and the models and USB devices they run. Tell yours: no account.' }
+     Desc = 'Who runs OpenThinRDP and how it went, in their own words: the fleet where it started, and yours. Tell your story in a few lines, no account needed.' }
   @{ Doc = 'docs/privacy.md'; Url = 'privacy.html'; Lang = 'en'
      Title = "OpenThinRDP privacy: the anonymous data, and opt-out"; Name = "OpenThinRDP privacy"
      Desc = 'What OpenThinRDP and its manager send: anonymous data at three levels (full, errors, off), never names or users, PostHog EU, no IP kept. Your choice.' }

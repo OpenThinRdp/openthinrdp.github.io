@@ -185,3 +185,12 @@ tr:last-child td { border-bottom: 0; }
 .pain .q{margin:0 0 .4rem;font-weight:600;color:#fdba74;font-size:1.02rem}
 .pain h3{margin-top:0}
 .btn-big{font-size:1.15rem;padding:.95rem 1.9rem}
+
+/* a word from someone who uses it (the home, Proven) */
+blockquote { margin: 32px auto 0; padding: 20px 26px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 12px; }
+blockquote p { margin: 0 0 10px; font-size: 18px; line-height: 1.5; font-style: italic; }
+blockquote footer { color: var(--muted); font-size: 14px; }
+/* rows of two or four cards (the home): no half-empty row */
+.cards.c2 { grid-template-columns: 1fr 1fr; } .cards.c4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 960px) { .cards.c4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .cards.c2, .cards.c4 { grid-template-columns: 1fr; } }

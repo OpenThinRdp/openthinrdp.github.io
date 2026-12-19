@@ -128,9 +128,17 @@ function Get-ModelRow([string]$raw) {
   return ,@($brand, $name, $kind)
 }
 
+# what the anonymous counts of a model show (models-status.tsv): a Windows desktop reached, Wi-Fi, the most monitors
+function Get-ModelStatus([int[]]$st) {
+  if (-not $st[3]) { return 'seen in the anonymous counts' }
+  if (-not $st[0]) { return 'starts and gets a network; no session yet' }
+  $more = @(); if ($st[1]) { $more += 'Wi-Fi' }; if ($st[2] -ge 2) { $more += "$($st[2]) monitors" }
+  '&#9989; works: Windows desktop reached' + $(if ($more) { ', ' + ($more -join ', ') } else { '' })
+}
+
 # "## Models by brand" of the doc with the rows of models-seen.txt added; the number of models (the virtual machines
 # not counted) put into its first sentence. Returns the doc and the number.
-function Merge-Models([string]$doc, [string[]]$seen) {
+function Merge-Models([string]$doc, [string[]]$seen, [hashtable]$status = @{}) {
   $lines = $doc -split "`r?`n"
   $s = [array]::IndexOf($lines, '## Models by brand')
   if ($s -lt 0) { throw 'docs/hardware.md: the section "## Models by brand" is gone' }
@@ -146,15 +154,19 @@ function Merge-Models([string]$doc, [string[]]$seen) {
   $have = @{}
   foreach ($b in $rows.Keys) { foreach ($l in $rows[$b]) { $have[(& $key ($l -split '\|')[1])] = 1 } }
   $rank = @{ 'thin client' = 0; 'all-in-one' = 1; 'mini PC' = 2; 'desktop' = 3; 'laptop' = 4; 'point of sale' = 5; 'self-built PC' = 6 }
-  $auto = @{}
+  # one row a model; names that come out the same (two ASUS boards) take the best of their status
+  $auto = @{}; $byKey = @{}
   foreach ($raw in $seen) {
     $r = Get-ModelRow $raw
     if (-not $r) { continue }
     $k = & $key $r[1]
     if ($have[$k]) { continue }
-    $have[$k] = 1
+    $st = if ($status.ContainsKey($raw)) { $status[$raw] } else { @(0, 0, 0, 0) }
+    if ($byKey.ContainsKey($k)) { $o = $byKey[$k]; $o.St = @(0..2 | ForEach-Object { [Math]::Max($o.St[$_], $st[$_]) }) + [Math]::Max($o.St[3], [int]$status.ContainsKey($raw)); continue }
+    $o = [pscustomobject]@{ Brand = $r[0]; Name = $r[1]; Kind = $r[2]; St = @($st[0], $st[1], $st[2], [int]$status.ContainsKey($raw)) }
+    $byKey[$k] = $o
     if (-not $auto.ContainsKey($r[0])) { $auto[$r[0]] = New-Object Collections.ArrayList }
-    [void]$auto[$r[0]].Add($r)
+    [void]$auto[$r[0]].Add($o)
   }
   $order = @('Dell', 'HP', 'Lenovo', 'Fujitsu', 'IGEL', 'Other thin clients', 'Mini PCs', 'Other brands')
   $order += @($rows.Keys + $auto.Keys | Where-Object { $order -notcontains $_ -and $_ -ne 'Virtual machines' } | Sort-Object -Unique)
@@ -162,9 +174,9 @@ function Merge-Models([string]$doc, [string[]]$seen) {
   $out = New-Object Collections.ArrayList; $n = 0
   foreach ($b in $order) {
     $mine = @(if ($rows.Contains($b)) { $rows[$b] })
-    $more = @(if ($auto.ContainsKey($b)) { $auto[$b] | Sort-Object { $(if ($rank.ContainsKey($_[2])) { $rank[$_[2]] } else { 9 }) }, { $_[1] } | ForEach-Object { "| $($_[1]) | $($_[2]) | anonymous count |" } })
+    $more = @(if ($auto.ContainsKey($b)) { $auto[$b] | Sort-Object { $(if ($rank.ContainsKey($_.Kind)) { $rank[$_.Kind] } else { 9 }) }, { $_.Name } | ForEach-Object { "| $($_.Name) | $($_.Kind) | $(Get-ModelStatus $_.St) |" } })
     if (-not ($mine + $more)) { continue }
-    $head = if ($b -eq 'Virtual machines') { '| Platform | Kind | How we know |' } else { '| Model | Kind | How we know |' }
+    $head = if ($b -eq 'Virtual machines') { '| Platform | Kind | Status |' } else { '| Model | Kind | Status |' }
     [void]$out.Add("### $b"); [void]$out.Add(''); [void]$out.Add($head); [void]$out.Add('|---|---|---|')
     foreach ($l in $mine + $more) { [void]$out.Add($l) }
     [void]$out.Add('')
@@ -180,7 +192,10 @@ function Merge-Models([string]$doc, [string[]]$seen) {
 $hwRef = if ($env:OTR_DOCS_REF) { "?ref=$($env:OTR_DOCS_REF)" } else { '' }
 $hwDoc = if ($env:OTR_HARDWARE_MD) { [IO.File]::ReadAllText($env:OTR_HARDWARE_MD) } else { (& $gh api "repos/$repo/contents/docs/hardware.md$hwRef" -H 'Accept: application/vnd.github.raw') -join "`n" }
 $seenModels = @([IO.File]::ReadAllLines((Join-Path $here 'models-seen.txt')) | Where-Object { $_.Trim() })
-$hwMerged, $models = Merge-Models $hwDoc $seenModels
+$modelStatus = @{}
+$stFile = Join-Path $here 'models-status.tsv'
+if (Test-Path $stFile) { foreach ($l in [IO.File]::ReadAllLines($stFile)) { $f = $l -split "`t"; if ($f.Count -eq 4) { $modelStatus[$f[0]] = @([int]$f[1], [int]$f[2], [int]$f[3]) } } }
+$hwMerged, $models = Merge-Models $hwDoc $seenModels $modelStatus
 "models: $models ($($seenModels.Count) names seen)"
 $today = Get-Date -Format 'yyyy-MM-dd'
 $dash = '&#8211;'   # PowerShell 5.1 reads this file as ANSI: no non-ASCII characters in it

@@ -34,3 +34,9 @@ body.doc { background: radial-gradient(900px 420px at 80% 0%, rgba(31, 107, 255,
   .markdown-body { margin: 10px 0 40px; padding: 26px 18px; border-radius: 12px; }
   .crumbs { margin-top: 16px; }
 }
+/* the search box of the models (hardware.html) */
+.markdown-body [hidden] { display: none !important; }
+.find { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 18px 0 8px; }
+.find input { flex: 1 1 320px; max-width: 520px; font: inherit; font-size: 16px; padding: 10px 14px; color: #1f2328; background: #fff; border: 1px solid #d0d7de; border-radius: 10px; }
+.find input:focus { outline: 2px solid #0969da; outline-offset: 1px; border-color: #0969da; }
+#find-n { color: #59636e; font-size: 14px; }

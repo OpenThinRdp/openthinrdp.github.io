@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thin client hardware: Wyse 5070, HP t630, Futro S740</title>
-<meta name="description" content="Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: 39 models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.">
+<meta name="description" content="Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: 69 models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.">
 <link rel="canonical" href="https://openthinrdp.com/hardware.html">
 
 <link rel="icon" href="https://openthinrdp.com/img/icon.png">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="OpenThinRDP">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Thin client hardware: Wyse 5070, HP t630, Futro S740">
-<meta property="og:description" content="Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: 39 models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.">
+<meta property="og:description" content="Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: 69 models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.">
 <meta property="og:url" content="https://openthinrdp.com/hardware.html">
 <meta property="og:image" content="https://openthinrdp.com/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -92,62 +92,520 @@ diagnostics (ℹ on the sign-in screen) show the network card, the address and w
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">Tested</h2><a id="tested" class="anchor" aria-label="Permalink: Tested" href="#tested"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element">Models by brand</h2><a id="models-by-brand" class="anchor" aria-label="Permalink: Models by brand" href="#models-by-brand"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>OpenThinRDP already runs on 69 different models of PCs and thin clients, and in every common hypervisor. The status
+says what was seen: a <strong>report</strong> is a written test by a user, with what was tried; <strong>works</strong> means a device of that
+model reached a Windows desktop, as its <a href="https://openthinrdp.com/privacy.html">anonymous counts</a> say, with Wi-Fi and more monitors when they
+were in use; <strong>starts</strong> means it started and got a network, without a session yet. Yours is missing? A line in the
+<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">discussions</a> (model, how it went) adds it.</p>
+<div class="find"><input type="search" id="find" placeholder="Search a model: Wyse 5070, t630, ThinkPad, laptop..." aria-label="Search the models" autocomplete="off"><span id="find-n" aria-live="polite"></span></div>
+<script>
+// after the whole page is read: this script comes before the tables it searches
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.getElementById('find'), out = document.getElementById('find-n'), groups = [], g = null;
+  for (var el = box.parentNode.nextElementSibling; el; el = el.nextElementSibling) {
+    if (el.querySelector('h2')) break;
+    if (el.querySelector('h3')) { g = { head: el, parts: [], rows: [] }; groups.push(g); continue; }
+    if (!g) continue;
+    g.parts.push(el);
+    var rs = el.querySelectorAll('tbody tr');
+    for (var i = 0; i < rs.length; i++) g.rows.push({ tr: rs[i], text: (g.head.textContent + ' ' + rs[i].textContent).toLowerCase() });
+  }
+  box.addEventListener('input', function () {
+    var words = box.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0, total = 0;
+    groups.forEach(function (g) {
+      var any = 0;
+      g.rows.forEach(function (r) {
+        var ok = words.every(function (w) { return r.text.indexOf(w) >= 0; });
+        r.tr.hidden = !ok; if (ok) any++;
+      });
+      shown += any; total += g.rows.length;
+      g.head.hidden = !any; g.parts.forEach(function (p) { p.hidden = !any; });
+    });
+    out.textContent = words.length ? (shown ? shown + ' of ' + total : 'Not in the list yet: tell us how it went in the discussions') : '';
+  });
+});
+</script><div class="markdown-heading"><h3 class="heading-element">Dell</h3><a id="dell" class="anchor" aria-label="Permalink: Dell" href="#dell"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
-<th>Device</th>
-<th>Firmware</th>
-<th>Notes</th>
+<th>Model</th>
+<th>Kind</th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Dell OptiPlex 3000 Thin Client (Intel Pentium Silver/Celeron, eMMC, Realtek NIC, Intel Wi-Fi)</td>
-<td>UEFI, Secure Boot</td>
-<td>the production fleet: 12 devices, boot to sign-in form in about 6 s after the firmware</td>
+<td>Dell OptiPlex 3000 Thin Client</td>
+<td>thin client</td>
+<td>our production fleet: 12 devices, UEFI with Secure Boot, sign-in form about 6 s after the firmware</td>
 </tr>
 <tr>
-<td>QEMU/KVM virtual machine (OVMF)</td>
-<td>UEFI, Secure Boot</td>
-<td>every release: live system, automatic and confirmed installation, first update</td>
+<td>Dell Wyse 5070 Thin Client</td>
+<td>thin client</td>
+<td><a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3#discussioncomment-20540787">report</a></td>
 </tr>
 <tr>
-<td>QEMU/KVM virtual machine (SeaBIOS)</td>
-<td>legacy BIOS</td>
-<td>live system and installation</td>
+<td>Dell Wyse 3040 Thin Client</td>
+<td>thin client</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Dell Wyse D class</td>
+<td>thin client</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Dell Wyse Z class</td>
+<td>thin client</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Dell Wyse 5212 all-in-one thin client</td>
+<td>all-in-one</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Dell OptiPlex 9020M</td>
+<td>mini PC</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Dell OptiPlex Micro 7020</td>
+<td>mini PC</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Dell OptiPlex 3050</td>
+<td>desktop</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Dell Vostro 260s</td>
+<td>desktop</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Dell Inspiron 5770</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Dell Latitude 7380</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
 </tr>
 </tbody>
 </table>
-<div class="markdown-heading"><h2 class="heading-element">Already running it</h2><a id="already-running-it" class="anchor" aria-label="Permalink: Already running it" href="#already-running-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Outside our fleet OpenThinRDP already runs on 39 different models, among them:</p>
+<div class="markdown-heading"><h3 class="heading-element">HP</h3><a id="hp" class="anchor" aria-label="Permalink: HP" href="#hp"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
-<th>Family</th>
-<th>Models</th>
+<th>Model</th>
+<th>Kind</th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>HP</td>
-<td>t520, t530, t620, t630 (<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">report</a>), t655, t730</td>
+<td>HP t620</td>
+<td>thin client</td>
+<td><a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3#discussioncomment-20023449">report</a></td>
 </tr>
 <tr>
-<td>Dell Wyse</td>
-<td>5070</td>
+<td>HP t630</td>
+<td>thin client</td>
+<td><a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3#discussioncomment-20311390">report</a></td>
 </tr>
 <tr>
-<td>Centerm</td>
-<td>thin clients</td>
+<td>HP t730</td>
+<td>thin client</td>
+<td><a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3#discussioncomment-20056345">report</a></td>
 </tr>
 <tr>
-<td>PCs</td>
-<td>mini PCs and laptops, such as the Lenovo ThinkPad T460s (<a href="https://github.com/OpenThinRdp/openthinrdp/issues/264">report</a>) and the Lenovo ThinkCentre M900 with two monitors, Jabra speakerphone and headset, Logitech webcam (<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">report</a>)</td>
+<td>HP Elite t655</td>
+<td>thin client</td>
+<td>✅ works: Windows desktop reached, 2 monitors</td>
 </tr>
 <tr>
-<td>Virtual machines</td>
-<td>Hyper-V, VMware, Proxmox, VirtualBox</td>
+<td>HP t520</td>
+<td>thin client</td>
+<td>seen in the anonymous counts</td>
+</tr>
+<tr>
+<td>HP t530</td>
+<td>thin client</td>
+<td>seen in the anonymous counts</td>
+</tr>
+<tr>
+<td>HP ProOne 440 G9 23.8 inch</td>
+<td>all-in-one</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>HP Pro Mini 260 G9</td>
+<td>mini PC</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>HP ProDesk 400 G4 DM</td>
+<td>mini PC</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>HP 290 G3 MT</td>
+<td>desktop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>HP ProDesk 400 G3 MT</td>
+<td>desktop</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>HP ProDesk 400 G6 SFF</td>
+<td>desktop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>HP EliteBook x360 1030 G2</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>HP Pro x360 435 G10</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>HP ZBook Firefly 16 G9</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element">Lenovo</h3><a id="lenovo" class="anchor" aria-label="Permalink: Lenovo" href="#lenovo"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Kind</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lenovo ThinkCentre M900</td>
+<td>desktop</td>
+<td>
+<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3#discussioncomment-20388002">report</a>: two monitors, Jabra speakerphone and headset, Logitech webcam</td>
+</tr>
+<tr>
+<td>Lenovo ThinkCentre M700</td>
+<td>desktop</td>
+<td><a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3#discussioncomment-20452603">report</a></td>
+</tr>
+<tr>
+<td>Lenovo ThinkPad T460s (type 20F9)</td>
+<td>laptop</td>
+<td><a href="https://github.com/OpenThinRdp/openthinrdp/issues/264">report</a></td>
+</tr>
+<tr>
+<td>Lenovo ThinkCentre M32 (type 10BV)</td>
+<td>thin client</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Lenovo ThinkCentre M630e (type 10YM)</td>
+<td>mini PC</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Lenovo IdeaPad 120S-14IAP (type 81A5)</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Lenovo ThinkPad L14 (type 20U2)</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Lenovo ThinkPad T480s (type 20L8)</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Lenovo ThinkPad T560 (type 20FJ)</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Lenovo type 21V8</td>
+<td></td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Lenovo type 3701</td>
+<td></td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Lenovo type 9728</td>
+<td></td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element">Fujitsu</h3><a id="fujitsu" class="anchor" aria-label="Permalink: Fujitsu" href="#fujitsu"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Kind</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fujitsu FUTRO S700</td>
+<td>thin client</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Fujitsu ESPRIMO Q558</td>
+<td>mini PC</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element">IGEL</h3><a id="igel" class="anchor" aria-label="Permalink: IGEL" href="#igel"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Kind</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IGEL D220</td>
+<td>thin client</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>IGEL M250C</td>
+<td>thin client</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>IGEL M340C</td>
+<td>thin client</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element">Other thin clients</h3><a id="other-thin-clients" class="anchor" aria-label="Permalink: Other thin clients" href="#other-thin-clients"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Kind</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centerm C92</td>
+<td>thin client</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Centerm GA690-2</td>
+<td>thin client</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>H3C C101</td>
+<td>thin client</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Wincor Nixdorf BEETLE</td>
+<td>point of sale</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element">Mini PCs</h3><a id="mini-pcs" class="anchor" aria-label="Permalink: Mini PCs" href="#mini-pcs"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Kind</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ASUS PN41</td>
+<td>mini PC</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>ASUS VM42</td>
+<td>mini PC</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Intel NUC8CCHK</td>
+<td>mini PC</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Maxtang EHL30</td>
+<td>mini PC</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>ZOTAC ZBOX CI323 nano</td>
+<td>mini PC</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>ZOTAC ZBOX CI327 nano</td>
+<td>mini PC</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element">Other brands</h3><a id="other-brands" class="anchor" aria-label="Permalink: Other brands" href="#other-brands"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Kind</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wortmann TERRA PC</td>
+<td>desktop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Acer Aspire 5552</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Acer Aspire 5749</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Acer Aspire ES1-431</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Acer TravelMate B311-32</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>ASUS X541UJ</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Huawei BOM-WXX9</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Medion P6634</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>NEC PC-GN276U1GA</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached, Wi-Fi</td>
+</tr>
+<tr>
+<td>Sony VAIO SVF1421L1EW</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>Toshiba Satellite C50-A</td>
+<td>laptop</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Toshiba Satellite L300</td>
+<td>laptop</td>
+<td>✅ works: Windows desktop reached</td>
+</tr>
+<tr>
+<td>ASUS boards (self-built)</td>
+<td>self-built PC</td>
+<td>✅ works: Windows desktop reached, 3 monitors</td>
+</tr>
+<tr>
+<td>Gigabyte H110N</td>
+<td>self-built PC</td>
+<td>starts and gets a network; no session yet</td>
+</tr>
+<tr>
+<td>Gigabyte H97-HD3</td>
+<td>self-built PC</td>
+<td>✅ works: Windows desktop reached, 2 monitors</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element">Virtual machines</h3><a id="virtual-machines" class="anchor" aria-label="Permalink: Virtual machines" href="#virtual-machines"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Kind</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QEMU/KVM, Proxmox (UEFI with Secure Boot)</td>
+<td>virtual machine</td>
+<td>every release: live system, installation, first update</td>
+</tr>
+<tr>
+<td>QEMU/KVM, Proxmox (legacy BIOS)</td>
+<td>virtual machine</td>
+<td>live system and installation</td>
+</tr>
+<tr>
+<td>Hyper-V</td>
+<td>virtual machine</td>
+<td>anonymous count</td>
+</tr>
+<tr>
+<td>VMware</td>
+<td>virtual machine</td>
+<td>anonymous count</td>
+</tr>
+<tr>
+<td>VirtualBox</td>
+<td>virtual machine</td>
+<td>anonymous count</td>
+</tr>
+<tr>
+<td>Parallels</td>
+<td>virtual machine</td>
+<td>anonymous count</td>
 </tr>
 </tbody>
 </table>
@@ -165,11 +623,11 @@ OpenThinRDP needs. Running one? A line in the <a href="https://github.com/OpenTh
 <tbody>
 <tr>
 <td>Dell Wyse</td>
-<td>3040, 5060, 5470</td>
+<td>5060, 5470</td>
 </tr>
 <tr>
 <td>HP</td>
-<td>t630, t640, t540</td>
+<td>t640, t540</td>
 </tr>
 <tr>
 <td>Fujitsu Futro</td>
@@ -177,7 +635,7 @@ OpenThinRDP needs. Running one? A line in the <a href="https://github.com/OpenTh
 </tr>
 <tr>
 <td>Lenovo, IGEL and others</td>
-<td>ThinCentre M625q, IGEL UD3 (x86-64 models), any office mini PC</td>
+<td>ThinkCentre M625q, IGEL UD3 (x86-64 models), any office mini PC</td>
 </tr>
 </tbody>
 </table>

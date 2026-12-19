@@ -576,7 +576,7 @@ $alt
 <meta property="og:url" content="$url">
 <meta property="og:image" content="${site}img/social.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-dark.min.css">
 <link rel="preload" href="${site}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${site}landing.css">
 <link rel="stylesheet" href="${site}style.css">

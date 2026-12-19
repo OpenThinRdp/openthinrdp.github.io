@@ -1,4 +1,4 @@
-# Builds https://openthinrdp.github.io/ from the documents published on GitHub, so the site is never a second copy
+# Builds https://openthinrdp.com/ from the documents published on GitHub, so the site is never a second copy
 # of the documentation: the text rendered by GitHub itself, links pointing to the pages of the site or to GitHub.
 # The pages are listed in $site_pages below. English only (decided 13/10; the Italian pages were removed on 20/10), because a
 # translation lags behind and says wrong things. Then llms-full.txt (the main documents whole, for AI assistants) and sitemap.xml.
@@ -11,7 +11,7 @@ $utf8 = New-Object Text.UTF8Encoding $false
 $gh = 'C:\Program Files\GitHub CLI\gh.exe'
 if (-not (Test-Path -LiteralPath $gh)) { $gh = 'gh' }   # the GitHub runner of .github/workflows/build.yml: gh on the PATH
 $repo = 'OpenThinRdp/openthinrdp'; $blob = "https://github.com/$repo/blob/main"; $raw = "https://raw.githubusercontent.com/$repo/main"
-$site = 'https://openthinrdp.github.io/'
+$site = 'https://openthinrdp.com/'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ver = (& $gh api "repos/$repo/releases/latest" --jq .tag_name) -replace '^v', ''
 $otrVer = $ver
@@ -61,7 +61,7 @@ $site_pages = @(
   @{ Doc = 'docs/guides/cant-connect.md'; Url = 'cant-connect.html'; Lang = 'en'
      Title = "Can't connect to your Windows PC with Remote Desktop? Step by step $dash OpenThinRDP"
      Desc = 'Remote Desktop to your Windows PC does not connect: the name is not found, nothing answers, Remote Desktop is off or Windows Home, away from home, a Microsoft account and the Windows Hello PIN. Each case and how to fix it.' }
-  # OpenThinRDP Assistant: the short address the devices show (openthinrdp.github.io/pc)
+  # OpenThinRDP Assistant: the short address the devices show (openthinrdp.com/pc)
   @{ Doc = 'docs/guides/pc-setup.md'; Url = 'pc.html'; Lang = 'en'
      Title = "OpenThinRDP Assistant $dash your Windows PC ready for Remote Desktop and the stick, automatic and free"
      Desc = 'A free program for the Windows PC you want to reach from OpenThinRDP: one button turns on Remote Desktop and fixes the firewall, your account, the Windows Hello option and sleep; a second one writes the USB stick of the device, already set to connect to this PC.' }

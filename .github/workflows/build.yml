@@ -75,13 +75,13 @@ jobs:
           # weeks old; Search Console cannot fetch the sitemap of a site on GitHub Pages. After Pages published the push
           if [ -n "$feed" ]; then
             sleep 90
-            for f in https://openthinrdp.github.io/feed.xml https://github.com/OpenThinRdp/openthinrdp/releases.atom https://github.com/OpenThinRdp/openthinrdp-manager/releases.atom; do
+            for f in https://openthinrdp.com/feed.xml https://github.com/OpenThinRdp/openthinrdp/releases.atom https://github.com/OpenThinRdp/openthinrdp-manager/releases.atom; do
               curl -s -o /dev/null -w "WebSub %{http_code} $f\n" -d hub.mode=publish --data-urlencode "hub.url=$f" https://pubsubhubbub.appspot.com/
             done
           fi
           [ -n "$changed" ] || exit 0
-          urls=$(printf '%s\n' $changed | sed 's#^index.html$##; s#^#https://openthinrdp.github.io/#' | awk 'BEGIN{printf "["} {printf "%s\"%s\"", (NR>1?",":""), $0} END{printf ",\"https://openthinrdp.github.io/sitemap.xml\"]"}')
+          urls=$(printf '%s\n' $changed | sed 's#^index.html$##; s#^#https://openthinrdp.com/#' | awk 'BEGIN{printf "["} {printf "%s\"%s\"", (NR>1?",":""), $0} END{printf ",\"https://openthinrdp.com/sitemap.xml\"]"}')
           echo "IndexNow: $urls"
           curl -s -o /dev/null -w 'IndexNow %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' \
-            -d "{\"host\":\"openthinrdp.github.io\",\"key\":\"a2f57a1c0211f2a80d6b455ecdffcf26\",\"urlList\":$urls}"
+            -d "{\"host\":\"openthinrdp.com\",\"key\":\"a2f57a1c0211f2a80d6b455ecdffcf26\",\"urlList\":$urls}"

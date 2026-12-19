@@ -3,7 +3,7 @@
    no IP address (the PostHog EU project discards it) and no place from it.
    When the page is left: how many seconds it was in view and how far it was read (in %). */
 (function () {
-  if (location.hostname !== 'openthinrdp.github.io') return;
+  if (location.hostname !== 'openthinrdp.com') return;
   var KEY = 'phc_BEG5o8qxzJmJpuRfKbA9EZ6TvTy35NeDUFGWfbQx2cFx';
   var EP = 'https://eu.i.posthog.com/i/v0/e/';
 

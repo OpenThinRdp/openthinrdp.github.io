@@ -17,17 +17,18 @@
 <meta property="og:url" content="https://openthinrdp.com/">
 <meta property="og:image" content="https://openthinrdp.com/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="https://openthinrdp.com/img/start-installed.jpg" as="image">
 <link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://openthinrdp.com/landing.css">
+<link rel="stylesheet" href="https://openthinrdp.com/home.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
  "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.7","license":"https://www.gnu.org/licenses/gpl-3.0.html",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.com/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best free thin client OS for Windows Remote Desktop?","acceptedAnswer":{"@type":"Answer","text":"OpenThinRDP: a free, open source (GPLv3) thin client OS for RDS, VDI and Windows PCs, and the first open source thin client with RDP over UDP. Any x86-64 PC or thin client becomes a locked RDP kiosk, managed from a shared folder, with no licence per device."}},{"@type":"Question","name":"Is there a free alternative to IGEL OS or Dell ThinOS?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenThinRDP installs on the same x86-64 devices at no cost per device: from IGEL, from ThinOS, from HP ThinPro."}},{"@type":"Question","name":"What OS for a used Wyse 5070, HP t630 or Futro S740?","acceptedAnswer":{"@type":"Answer","text":"OpenThinRDP, from a USB stick: any 64-bit x86 thin client with 2 GB of RAM runs it, with every Debian 13 driver. Model by model."}},{"@type":"Question","name":"What can I do with a PC that cannot run Windows 11?","acceptedAnswer":{"@type":"Answer","text":"Make it a terminal for a Windows that is up to date, at home or at work: a small system that updates itself. Old PC as a thin client."}},{"@type":"Question","name":"Why is Remote Desktop slow on Wi-Fi or a VPN?","acceptedAnswer":{"@type":"Answer","text":"Most often the session runs over TCP, which stops at every lost packet. OpenThinRDP runs RDP over UDP: 19–21 frames per second at 50% loss, where TCP is frozen."}},{"@type":"Question","name":"Can I Remote Desktop into Windows Home?","acceptedAnswer":{"@type":"Answer","text":"No client can: Windows Home has no Remote Desktop host. Pro, Enterprise, Education, Windows Server and most Windows VMs do, and Home upgrades to Pro in minutes."}}]}</script>
 </head>
-<body>
+<body class="home">
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -42,161 +43,92 @@
   <div class="wrap hero-in">
     <div class="hero-text">
       <picture><source srcset="https://openthinrdp.com/img/logo-hero.webp" type="image/webp"><img class="hero-logo" src="https://openthinrdp.com/img/logo-hero.png" alt="OpenThinRDP" width="300" height="150"></picture>
-      <h1><span class="eyebrow">Free thin client OS for Windows Remote Desktop &middot; Open source (GPLv3) &middot; No licence per device, ever</span> Your users just want to sign in. <span class="grad">Your budget just wants to stop bleeding.</span></h1>
-      <p class="lead"><b>OpenThinRDP is the free thin client that sets itself up.</b> From a USB stick to the Windows desktop in minutes,
-        and the screen keeps moving even on the worst Wi-Fi in the building.</p>
-      <ul class="ticks">
-        <li><b>Two clicks at home:</b> the Assistant gets your Windows PC ready and writes the stick that connects to it.</li>
-        <li><b>A whole fleet at work:</b> the free manager writes every stick, updates every device and watches your servers.</li>
-        <li><b>Light and fast:</b> boots in seconds, brings back PCs with 2 GB of RAM, webcams in 1080p.</li>
-      </ul>
+      <h1><span class="eyebrow">Free &middot; Open source &middot; No licence per device</span> The free thin client OS <span class="grad">for Windows Remote Desktop.</span></h1>
+      <p class="lead">Old PCs and used thin clients become fast, locked Remote Desktop terminals. The first open source thin client with RDP over UDP.</p>
       <div class="ctas">
-        <a class="btn btn-big" href="#download">&#11015; Download free</a>
+        <a class="btn btn-big" href="https://openthinrdp.com/home.html">&#127968; At home</a>
+        <a class="btn btn-big btn-ghost" href="https://openthinrdp.com/business.html">&#127970; For companies</a>
       </div>
-      <p class="fine">At home? <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">The Assistant</a> &middot; For a company? <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">The manager</a> &middot; <a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></p>
-      <p class="fine">No sales call. No trial that expires. No account. Download, boot, sign in.</p>
+      <p class="fine">Or straight to the <a href="#download">download</a>: the Assistant, the manager or the ISO.</p>
     </div>
     <div class="hero-shot">
-      <div class="window"><div class="dots"><i></i><i></i><i></i></div><picture><source srcset="https://openthinrdp.com/img/m-home.webp" type="image/webp"><img src="https://openthinrdp.com/img/m-home.png" alt="OpenThinRDP manager home: health score, Hyper-V cluster, remote desktops, server hardware, device versions, what to look at first and today's sign-ins" width="1616" height="841"></picture></div>
-      <div class="device"><picture><source srcset="https://openthinrdp.com/img/sign-in.webp" type="image/webp"><img src="https://openthinrdp.com/img/sign-in.png" width="1360" height="768" alt="The sign-in screen of an OpenThinRDP thin client"></picture></div>
+      <div class="screen"><video autoplay muted loop playsinline preload="metadata" poster="https://openthinrdp.com/img/start-installed.jpg" width="1280" height="720" aria-label="An installed OpenThinRDP thin client starting, at real speed: from the boot logo to the sign-in form"><source src="https://openthinrdp.com/img/start-installed.mp4" type="video/mp4"></video></div>
+      <div class="stand"></div>
+      <span class="badge b1">&#10003; RDP over UDP</span>
+      <span class="badge b2">&#10003; Ready in minutes</span>
     </div>
   </div>
 </section>
 
-<section class="stats">
-  <div class="wrap stats-in">
-    <div><b>19&#8211;21 fps</b><span>with 50% of the packets lost, where TCP is frozen</span></div>
-    <div><b>&euro;0</b><span>per device, no subscription, no account</span></div>
-    <div><b>1080p &middot; 30 fps</b><span>webcams in Teams and Zoom</span></div>
-    <div><b>1,800+</b><span>downloads, 69 models already running it</span></div>
+<section class="numbers">
+  <div class="wrap numbers-in reveal">
+    <div><b data-count="70">70</b><span>models already run it</span></div>
+    <div><b>1,800+</b><span>downloads</span></div>
+    <div><b>&euro;0</b><span>per device, no account</span></div>
+    <div><b>19&#8211;21 fps</b><span>with half the packets lost</span></div>
   </div>
 </section>
 
-<section id="udp" class="band">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">RDP over UDP, on from the first start</p>
+<section class="block">
+  <div class="wrap block-in reveal">
+    <div class="block-text">
+      <p class="eyebrow">RDP over UDP</p>
       <h2>TCP freezes. <span class="grad">UDP keeps moving.</span></h2>
-      <p>Over TCP every lost packet stops the screen: a weak Wi-Fi or a VPN is enough. Over UDP Windows lowers the
-        quality instead, and the desktop keeps moving.</p>
-      <p><b>The first open source thin client with RDP over UDP.</b> We ran FreeRDP's UDP transport on a production
-        fleet and helped fix it until it was merged (<a href="https://github.com/FreeRDP/FreeRDP/pull/13608">#13608</a>).
-        Stock FreeRDP builds it switched off; OpenThinRDP turns it on. <a href="https://openthinrdp.com/udp.html">How we measured</a></p>
+      <p>On a bad Wi-Fi or a busy line the screen keeps moving, where other thin clients stop.</p>
+      <a href="https://openthinrdp.com/udp.html">How UDP works &rarr;</a>
     </div>
-    <div class="chart" role="img" aria-label="Frames per second by packet loss: TCP 7-12 fps at 5%, 6 at 10%, 0.6 at 20%, 0.2 at 30%; UDP 15-21 at 0%, 19-21 at 50%, 14-21 at 60%, 18-19 at 70%, 4 at 80%">
-      <div class="legend"><span class="k tcp"></span>over TCP <span class="k udp"></span>OpenThinRDP over UDP <em>frames per second</em></div>
-      <div class="row"><span class="l">0%</span><div class="bar udp" style="--v:100%"><b>15&#8211;21</b></div></div>
-      <div class="row"><span class="l">5%</span><div class="bar tcp" style="--v:57%"><b>7&#8211;12</b></div></div>
-      <div class="row"><span class="l">10%</span><div class="bar tcp" style="--v:29%"><b>6</b></div></div>
-      <div class="row"><span class="l">20%</span><div class="bar tcp" style="--v:3%"><b>0.6</b></div></div>
-      <div class="row"><span class="l">30%</span><div class="bar tcp" style="--v:1%"><b>0.2 &middot; frozen</b></div></div>
-      <div class="row"><span class="l">50%</span><div class="bar udp" style="--v:100%"><b>19&#8211;21</b></div></div>
-      <div class="row"><span class="l">70%</span><div class="bar udp" style="--v:90%"><b>18&#8211;19</b></div></div>
-      <p class="cap">packets lost &rarr; TCP is frozen by 30%; UDP still runs at 18&#8211;19 fps with 70% lost.</p>
+    <div class="hchart" aria-label="Frames per second with 50% of the packets lost: TCP frozen, UDP 19 to 21">
+      <p class="hchart-title">Frames per second, 50% of the packets lost</p>
+      <div class="hbar tcp"><span>RDP over TCP</span><i style="--w: 4%"></i><b>frozen</b></div>
+      <div class="hbar udp"><span>OpenThinRDP, UDP</span><i style="--w: 100%"></i><b>19&#8211;21</b></div>
     </div>
   </div>
 </section>
 
-<section id="features">
+<section class="block alt">
+  <div class="wrap block-in reveal">
+    <div class="block-text">
+      <p class="eyebrow">The free manager</p>
+      <h2>One window for the fleet <span class="grad">and the servers behind it.</span></h2>
+      <p>Every device, its version and its sign-ins; RDS, Hyper-V, Proxmox and SQL checked before your users call.</p>
+      <a href="https://openthinrdp.com/manager.html">The manager &rarr;</a>
+    </div>
+    <div class="shot"><picture><source srcset="https://openthinrdp.com/img/m-home.webp" type="image/webp"><img src="https://openthinrdp.com/img/m-home.png" alt="The home of the OpenThinRDP manager: health score, cluster, desktops, devices and today's sign-ins" width="1616" height="841" loading="lazy"></picture></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap block-in reveal">
+    <div class="block-text">
+      <p class="eyebrow">Hardware</p>
+      <h2>Runs on what <span class="grad">you already have.</span></h2>
+      <p>Any 64-bit PC or thin client with 2 GB of RAM, live from a USB stick or installed.</p>
+      <a href="https://openthinrdp.com/hardware.html">70 models by brand &rarr;</a>
+    </div>
+    <div class="chips">
+      <span>Dell Wyse 5070</span><span>HP t630</span><span>HP t730</span><span>Lenovo ThinkCentre</span><span>Fujitsu Futro</span><span>IGEL UD</span><span>Dell OptiPlex</span><span>Intel NUC</span><span>old laptops</span><span>Raspberry Pi 4</span><span>Hyper-V, Proxmox, VMware</span>
+    </div>
+  </div>
+</section>
+
+<section class="who">
+  <div class="wrap narrow center reveal">
+    <p class="eyebrow center">Who we are</p>
+    <h2 class="center">Born from our own trouble, <span class="grad">open to everyone.</span></h2>
+    <p>It started from the endless trouble with Dell ThinOS on our own thin clients, so we built our own system. It worked so well that we made it public. Today it runs every day on that fleet, and the code, the releases and the discussions are on GitHub.</p>
+    <p><a href="https://openthinrdp.com/stories.html">Stories</a> &middot; <a href="https://openthinrdp.com/alternatives.html">Compare with IGEL, ThinOS, ThinPro</a> &middot; <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></p>
+  </div>
+</section>
+
+<section id="download" class="download">
   <div class="wrap">
-    <p class="eyebrow center">Everything a thin client fleet needs</p>
-    <h2 class="center">Built for real offices, tills and labs.</h2>
-    <div class="cards c4">
-      <article><div class="ic">&#128274;</div><h3>A kiosk, not a desktop</h3><p>Boots in seconds to a sign-in with your logo, then full-screen Windows. It never locks accounts by retrying a password.</p></article>
-      <article><div class="ic">&#9889;</div><h3>Sets itself up</h3><p>The manager or the Assistant writes the USB stick already pointed at your broker or PC. On a domain, a new device needs one account.</p></article>
-      <article><div class="ic">&#127909;</div><h3>Webcams and USB that work</h3><p>1080p webcams and headsets for Teams and Zoom; signature keys and instruments passed whole; smart cards; several monitors.</p></article>
-      <article><div class="ic">&#128737;</div><h3>Signed updates, a way back</h3><p>Try a version on a few devices first, go back in one click. Post-quantum ready: <a href="https://openthinrdp.com/post-quantum.html">see how</a>.</p></article>
+    <h2 class="center">Download, free.</h2>
+    <div class="cards reveal">
+      <article><h3>At home</h3><p>The Assistant gets your Windows PC ready and writes the stick.</p><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; OpenThinRDP Assistant</a></article>
+      <article><h3>For a company</h3><p>The manager writes every stick, updates every device, watches the servers.</p><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; OpenThinRDP Manager</a></article>
+      <article><h3>Just the image</h3><p>The ISO for any 64-bit PC: live from a stick, or installed.</p><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">&#11015; OpenThinRDP 0.4.7</a></article>
     </div>
-    <p class="center"><a class="btn btn-ghost" href="https://openthinrdp.com/features.html">Every feature &rarr;</a></p>
-  </div>
-</section>
-
-<section id="manager" class="band">
-  <div class="wrap">
-    <p class="eyebrow center">The free manager</p>
-    <h2 class="center">Know what is broken <span class="grad">before your users call.</span></h2>
-    <p class="center narrow">Hyper-V and S2D, Proxmox, vSphere, Remote Desktop brokers, domain controllers, SQL Always On, Veeam and certificates, checked in 30 seconds: each problem in a plain sentence, the worst first, with the repair you confirm. No agent, no server. And the whole thin client fleet in the same window.</p>
-    <div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; Download the free manager</a> <a class="btn btn-ghost" href="https://openthinrdp.com/manager.html">Everything it does &rarr;</a></div>
-    <div class="gallery">
-      <figure><picture><source srcset="https://openthinrdp.com/img/m-health.webp" type="image/webp"><img src="https://openthinrdp.com/img/m-health.png" width="1616" height="841" alt="Health Center: a Hyper-V host with memory, disk and power, each problem in a plain sentence with its fix" loading="lazy"></picture><figcaption><b>Health Center</b> Each problem in a plain sentence, with a fix you confirm.</figcaption></figure>
-      <figure><picture><source srcset="https://openthinrdp.com/img/m-devices.webp" type="image/webp"><img src="https://openthinrdp.com/img/m-devices.png" width="1616" height="841" alt="Devices: every thin client with its state, session, version and last report" loading="lazy"></picture><figcaption><b>Devices</b> Every thin client, its version and its screen, one click away.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="ways">
-  <div class="wrap">
-    <p class="eyebrow center">The first start asks one question</p>
-    <h2 class="center">One computer at home, <span class="grad">or a whole office.</span></h2>
-    <div class="cards c2">
-      <article><div class="ic">&#127968;</div><h3>At home</h3><p>Your Windows PC from an old laptop, a mini PC or a Raspberry Pi: choose <i>Workgroup</i>, pick your PC, sign in. Woken up if it is off, reached from anywhere with Tailscale.</p><p><a href="https://openthinrdp.com/home.html">At home &rarr;</a></p></article>
-      <article><div class="ic">&#127970;</div><h3>In the office</h3><p>RD Connection Brokers, session hosts and VDI on Hyper-V, Proxmox or VMware. Old PCs and used thin clients become one managed fleet.</p><p><a href="https://openthinrdp.com/business.html">For companies &rarr;</a> &nbsp; <a href="https://openthinrdp.com/getting-started.html">Getting started &rarr;</a></p></article>
-    </div>
-  </div>
-</section>
-
-<section id="proven" class="band">
-  <div class="wrap">
-    <p class="eyebrow center">Proven, not promised</p>
-    <h2 class="center">Every working day, <span class="grad">at tills, desks and labs.</span></h2>
-    <div class="cards proof">
-      <article><b class="big">399 / 0</b><h3>Updates installed / failed</h3><p>On the production fleet, 11 October &#8211; 24 November 2026.</p></article>
-      <article><b class="big">63 / 66</b><h3>Dropped sessions back by themselves</h3><p>Reopened within 10 minutes, nobody touching the device.</p></article>
-      <article><b class="big">30 s</b><h3>Rollback</h3><p>Back to the previous version, on a production device.</p></article>
-    </div>
-    <blockquote class="narrow center"><p>&#8220;OTR is far more easier to configure than IGEL (and more intuitive to use through manager than IGEL UMS) [...] efficient and reliable [...] IGEL licence cost is getting more and more expensive every year.&#8221;</p>
-      <footer>An administrator moving 20 factory devices from IGEL, December 2026 &middot; <a href="https://github.com/OpenThinRdp/openthinrdp/discussions/4">the discussion</a></footer></blockquote>
-  </div>
-</section>
-
-<section id="compare">
-  <div class="wrap">
-    <p class="eyebrow center">Coming from another thin client OS?</p>
-    <h2 class="center">The same devices. <span class="grad">No licence per device.</span></h2>
-    <div class="cards c4">
-      <article><h3>IGEL OS</h3><p>Subscription only since 2026, OS 11 out of maintenance. Keep the x86 devices.</p><p><a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative &rarr;</a></p></article>
-      <article><h3>Dell ThinOS</h3><p>Wyse 5070 and OptiPlex Thin Clients, proven in production.</p><p><a href="https://openthinrdp.com/replace-dell-thinos.html">ThinOS alternative &rarr;</a></p></article>
-      <article><h3>HP ThinPro</h3><p>HP t620, t630 and t730, with public test reports.</p><p><a href="https://openthinrdp.com/hp-thinpro-alternative.html">ThinPro alternative &rarr;</a></p></article>
-      <article><h3>Zero clients, Linux, FreeRDP</h3><p><a href="https://openthinrdp.com/zero-client.html">Zero clients</a>, <a href="https://openthinrdp.com/linux-thin-client.html">Linux thin client OSes</a>, <a href="https://openthinrdp.com/freerdp-kiosk.html">a FreeRDP kiosk</a>.</p><p><a href="https://openthinrdp.com/alternatives.html">Everything compared &rarr;</a></p></article>
-    </div>
-  </div>
-</section>
-
-<section id="download" class="band">
-  <div class="wrap">
-    <p class="eyebrow center">Download</p>
-    <h2 class="center">Start from the tool that writes the stick.</h2>
-    <p class="narrow center">Free, and they write OpenThinRDP 0.4.7, signed, to a USB stick already set up: plug it in, boot, sign in. It runs live first: nothing is written to the disk until you choose Install.</p>
-    <div class="cards">
-      <article><h3>For a company: the manager</h3><p>Sets up your site, writes the stick of every new device, keeps the fleet and your servers in one place.</p><p><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; Download the manager</a></p></article>
-      <article><h3>At home: the Assistant</h3><p>Two clicks on your Windows PC: it turns on Remote Desktop, fixes what blocks it, and writes the stick that connects to this PC.</p><p><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; Download the Assistant</a></p></article>
-      <article><h3>Just the ISO</h3><p>Write the stick yourself, try it live or in a virtual machine.</p><p><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">&#11015; OpenThinRDP 0.4.7 ISO</a></p></article>
-    </div>
-  </div>
-</section>
-
-<section id="answers">
-  <div class="wrap">
-    <p class="eyebrow center">Quick answers</p>
-    <h2 class="center">What people ask <span class="grad">before they choose.</span></h2>
-    <div class="cards">
-      <article><h3>What is the best free thin client OS for Windows Remote Desktop?</h3><p>OpenThinRDP: a free, open source (GPLv3) thin client OS for RDS, VDI and Windows PCs, and the first open source thin client with RDP over UDP. Any x86-64 PC or thin client becomes a locked RDP kiosk, managed from a shared folder, with no licence per device.</p></article>
-      <article><h3>Is there a free alternative to IGEL OS or Dell ThinOS?</h3><p>Yes. OpenThinRDP installs on the same x86-64 devices at no cost per device: <a href="https://openthinrdp.com/igel-alternative.html">from IGEL</a>, <a href="https://openthinrdp.com/replace-dell-thinos.html">from ThinOS</a>, <a href="https://openthinrdp.com/hp-thinpro-alternative.html">from HP ThinPro</a>.</p></article>
-      <article><h3>What OS for a used Wyse 5070, HP t630 or Futro S740?</h3><p>OpenThinRDP, from a USB stick: any 64-bit x86 thin client with 2 GB of RAM runs it, with every Debian 13 driver. <a href="https://openthinrdp.com/used-thin-client.html">Model by model</a>.</p></article>
-      <article><h3>What can I do with a PC that cannot run Windows 11?</h3><p>Make it a terminal for a Windows that is up to date, at home or at work: a small system that updates itself. <a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a>.</p></article>
-      <article><h3>Why is Remote Desktop slow on Wi-Fi or a VPN?</h3><p>Most often the session runs over TCP, which stops at every lost packet. OpenThinRDP runs RDP over UDP: 19&#8211;21 frames per second at 50% loss, where TCP is frozen.</p></article>
-      <article><h3>Can I Remote Desktop into Windows Home?</h3><p>No client can: Windows Home has no Remote Desktop host. Pro, Enterprise, Education, Windows Server and most Windows VMs do, and Home upgrades to Pro in minutes.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap center">
-    <h2>Your users just want to sign in. <span class="grad">Give them a desktop that just works.</span></h2>
-    <p class="narrow center">Boot it live on one device today, on the worst Wi-Fi you have.</p>
-    <div class="ctas center"><a class="btn btn-big" href="#download">&#11015; Download free</a>
-      <a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp">Star it on GitHub</a></div>
-    <p class="fine center">Free, and it stays free. It saves you licences? <a href="https://liberapay.com/Ceschi-Ops">Liberapay</a> &middot; <a href="https://paypal.me/openthinrdp">PayPal</a> &middot; a used thin client to test: <a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a></p>
+    <p class="fine center">Free, and it stays free. It saves you licences? <a href="https://liberapay.com/Ceschi-Ops">Liberapay</a> &middot; <a href="https://paypal.me/openthinrdp">PayPal</a></p>
   </div>
 </section>
 
@@ -215,6 +147,26 @@
     <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>
   </div>
 </footer>
+<script>
+// sections slide in once they are seen, the number of models counts up; nothing moves for who asked for less motion
+(function () {
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (still || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      x.target.classList.add('in'); io.unobserve(x.target);
+      x.target.querySelectorAll('[data-count]').forEach(function (b) {
+        var n = parseInt(b.getAttribute('data-count'), 10), t0 = null;
+        if (!n) return;
+        (function step(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(performance.now());
+      });
+    });
+  }, { threshold: 0.2 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
 <script async src="/count.js"></script>
 </body>
 </html>

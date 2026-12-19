@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://openthinrdp.com/used-thin-client.html">
 <meta property="og:image" content="https://openthinrdp.com/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-dark.min.css">
 <link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://openthinrdp.com/landing.css">
 <link rel="stylesheet" href="https://openthinrdp.com/style.css">
@@ -63,9 +63,9 @@ the complete Debian 13 kernel and every Debian firmware package (<a href="https:
 <p>The quickest test is to start it <strong>live</strong> from a USB stick: nothing is written to the disk, and the hardware test
 shows the network card, the address and whether your Windows server answers.</p>
 <div class="markdown-heading"><h2 class="heading-element">Model by model</h2><a id="model-by-model" class="anchor" aria-label="Permalink: Model by model" href="#model-by-model"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Our production devices are Dell OptiPlex 3000 Thin Clients. The models below meet the requirements but have not
-been tested by us yet: if you try one, a line in the
-<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">discussions</a> moves it to the tested list.</p>
+<p>What each common model is like to buy and to use. Which ones have already been seen running it, and how far, is in
+the <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md#models-by-brand">hardware list</a>, kept up to date from the anonymous counts; tried one? A line in
+the <a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">discussions</a> adds it.</p>
 <table>
 <thead>
 <tr>
@@ -78,7 +78,7 @@ been tested by us yet: if you try one, a line in the
 <tr>
 <td><strong>Dell OptiPlex 3000 Thin Client</strong></td>
 <td>Intel Pentium Silver / Celeron</td>
-<td>tested: 12 devices in production, sign-in form about 6 s after the firmware</td>
+<td>the newest of the list (2022), the model our own fleet runs</td>
 </tr>
 <tr>
 <td><strong>Dell Wyse 5070</strong></td>
@@ -89,6 +89,11 @@ been tested by us yet: if you try one, a line in the
 <td><strong>Dell Wyse 5060</strong></td>
 <td>AMD GX-424CC</td>
 <td>older and slower, fine for office work</td>
+</tr>
+<tr>
+<td><strong>Dell Wyse 5470</strong></td>
+<td>Intel Celeron</td>
+<td>the mobile and all-in-one Wyse: a thin client with its own screen</td>
 </tr>
 <tr>
 <td><strong>Dell Wyse 3040</strong></td>
@@ -106,6 +111,11 @@ been tested by us yet: if you try one, a line in the
 <td>the fastest of this list, the one for video calls and several monitors</td>
 </tr>
 <tr>
+<td><strong>HP t540</strong></td>
+<td>AMD Ryzen R1305G</td>
+<td>the smaller sister of the t640</td>
+</tr>
+<tr>
 <td><strong>HP t620 / t520</strong></td>
 <td>AMD GX series</td>
 <td>older, fine for office applications</td>
@@ -121,12 +131,19 @@ been tested by us yet: if you try one, a line in the
 <td>as above</td>
 </tr>
 <tr>
+<td><strong>Lenovo ThinkCentre M625q, IGEL UD3</strong></td>
+<td>64-bit x86</td>
+<td>the x86-64 models; IGEL hardware loses its IGEL licence, not its use</td>
+</tr>
+<tr>
 <td><strong>Any office mini PC</strong></td>
 <td>64-bit x86</td>
 <td>Lenovo ThinkCentre Tiny, HP EliteDesk Mini, Dell OptiPlex Micro: more than enough</td>
 </tr>
 </tbody>
 </table>
+<p>Some of them ship with less storage than 4 GB in their smallest version: run them live from a USB stick or put in a
+bigger module.</p>
 <div class="markdown-heading"><h2 class="heading-element">How to install it</h2><a id="how-to-install-it" class="anchor" aria-label="Permalink: How to install it" href="#how-to-install-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ol>
 <li>
@@ -155,7 +172,7 @@ shows it, so a Celeron is enough.</li>
 </ul>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/used-thin-client.md">docs/guides/used-thin-client.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
-<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/hardware.html"><b>Which PCs and thin clients run OpenThinRDP</b><span>Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: 69 models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.</span></a><a href="https://openthinrdp.com/replace-dell-thinos.html"><b>Dell ThinOS alternative</b><span>Replace Dell ThinOS on Wyse and OptiPlex thin clients with free OpenThinRDP: settings to copy, BIOS, live trial, install, no Wyse Management Suite.</span></a><a href="https://openthinrdp.com/old-pc-thin-client.html"><b>Old PC as a thin client</b><span>PCs that cannot run Windows 11: make them free, self-updating Remote Desktop thin clients for a Windows PC, RDS or VDI. Requirements, step by step.</span></a></div></div></section>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/hardware.html"><b>Which PCs and thin clients run OpenThinRDP</b><span>Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: 70 models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.</span></a><a href="https://openthinrdp.com/replace-dell-thinos.html"><b>Dell ThinOS alternative</b><span>Replace Dell ThinOS on Wyse and OptiPlex thin clients with free OpenThinRDP: settings to copy, BIOS, live trial, install, no Wyse Management Suite.</span></a><a href="https://openthinrdp.com/old-pc-thin-client.html"><b>Old PC as a thin client</b><span>PCs that cannot run Windows 11: make them free, self-updating Remote Desktop thin clients for a Windows PC, RDS or VDI. Requirements, step by step.</span></a></div></div></section>
 <section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">

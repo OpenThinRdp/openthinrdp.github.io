@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://openthinrdp.com/rdp-thin-client.html">
 <meta property="og:image" content="https://openthinrdp.com/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-dark.min.css">
 <link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://openthinrdp.com/landing.css">
 <link rel="stylesheet" href="https://openthinrdp.com/style.css">
@@ -52,7 +52,7 @@ client with RDP over UDP.</p>
 <li><a href="#what-makes-a-good-rdp-thin-client">What makes a good RDP thin client</a></li>
 <li><a href="#the-hardware">The hardware</a></li>
 <li><a href="#three-ways-to-set-it-up">Three ways to set it up</a></li>
-<li><a href="#questions">Questions</a></li>
+<li><a href="#more-questions">More questions</a></li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">Where an RDP thin client connects</h2><a id="where-an-rdp-thin-client-connects" class="anchor" aria-label="Permalink: Where an RDP thin client connects" href="#where-an-rdp-thin-client-connects"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
@@ -140,21 +140,9 @@ from the domain with one domain account (<a href="https://openthinrdp.com/gettin
 <strong>Replacing a commercial thin client OS:</strong> the same devices, the same broker, no licence per device
 (<a href="https://openthinrdp.com/replace-dell-thinos.html">from Dell ThinOS</a>, <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/alternatives.md">compared with the others</a>).</li>
 </ol>
-<div class="markdown-heading"><h2 class="heading-element">Questions</h2><a id="questions" class="anchor" aria-label="Permalink: Questions" href="#questions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<div class="markdown-heading"><h3 class="heading-element">Do I still need Windows Remote Desktop licences?</h3><a id="do-i-still-need-windows-remote-desktop-licences" class="anchor" aria-label="Permalink: Do I still need Windows Remote Desktop licences?" href="#do-i-still-need-windows-remote-desktop-licences"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Yes, as with any other thin client: Microsoft licenses the access, not the client. Session hosts and desktops behind
-an RD Connection Broker need RDS CALs (per user or per device), and Windows 10/11 virtual desktops also need the
-Windows virtual desktop rights (VDA, or Enterprise E3/E5 per user). A single Windows Pro PC reached by its own user
-needs nothing more.</p>
-<div class="markdown-heading"><h3 class="heading-element">Can a Windows Home PC be reached?</h3><a id="can-a-windows-home-pc-be-reached" class="anchor" aria-label="Permalink: Can a Windows Home PC be reached?" href="#can-a-windows-home-pc-be-reached"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Windows Home cannot accept Remote Desktop connections; Pro, Enterprise and Windows Server can
-(<a href="https://openthinrdp.com/cant-connect.html">can't connect?</a>).</p>
-<div class="markdown-heading"><h3 class="heading-element">Is it free for a company?</h3><a id="is-it-free-for-a-company" class="anchor" aria-label="Permalink: Is it free for a company?" href="#is-it-free-for-a-company"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Yes, for any number of devices: no licence, no subscription, no account. The thin client is open source and the manager
-free for any use.</p>
-<div class="markdown-heading"><h3 class="heading-element">What about Citrix, Horizon, Azure Virtual Desktop?</h3><a id="what-about-citrix-horizon-azure-virtual-desktop" class="anchor" aria-label="Permalink: What about Citrix, Horizon, Azure Virtual Desktop?" href="#what-about-citrix-horizon-azure-virtual-desktop"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>OpenThinRDP is built for RDP. Citrix and Omnissa Horizon have their own protocols. Azure Virtual Desktop and Windows
-365 sign in through Microsoft's own gateway and broker, and they are on the list of what comes next.</p>
+<div class="markdown-heading"><h2 class="heading-element">More questions</h2><a id="more-questions" class="anchor" aria-label="Permalink: More questions" href="#more-questions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Free for a company, Windows Home, Microsoft licences, Citrix and Horizon, which hardware: the
+<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/faq.md">FAQ</a> answers them once for every page.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/rdp-thin-client.md">docs/guides/rdp-thin-client.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/udp.html"><b>Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux</b><span>Remote Desktop laggy on Wi-Fi or VPN? RDP over UDP on Linux with FreeRDP (MS-RDPEUDP), shipped by OpenThinRDP and measured against TCP with loss.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a></div></div></section>

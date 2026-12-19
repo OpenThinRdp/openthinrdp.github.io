@@ -757,16 +757,13 @@ hardware and pull requests are welcome.
 ### Which hardware does it run on?
 
 Any 64-bit x86 PC or thin client with UEFI or a legacy BIOS, 2 GB of RAM and 4 GB of storage (none to run it live
-from a USB stick). Tested: Dell OptiPlex 3000 Thin Client in production, QEMU/KVM with UEFI and with BIOS. Used thin
-clients such as Dell Wyse 5070, HP t630 or Fujitsu Futro S740 meet the requirements. See [hardware.md](hardware.md),
-and the guides [replacing Dell ThinOS](guides/replace-dell-thinos.md) and
-[turning an old PC into a thin client](guides/old-pc-thin-client.md).
+from a USB stick). Old 32-bit thin clients do not run it, as they do not run Debian 13. Every model seen so far, and
+how far it got: [hardware](hardware.md#models-by-brand).
 
 ### What OS can I put on a used Dell Wyse 5070, HP t630 or Fujitsu Futro S740?
 
-OpenThinRDP: a free thin client OS for Windows Remote Desktop, installed from a USB stick. They meet the
-requirements (64-bit x86, 2 GB of RAM, 4 GB of storage); the Wyse 3040 is at the minimum. Model by model and how
-to install: [which OS for a used thin client](guides/used-thin-client.md).
+OpenThinRDP, installed from a USB stick: they meet the requirements. Model by model, which one to buy and how to
+install: [which OS for a used thin client](guides/used-thin-client.md).
 
 ### What can I do with a PC that cannot run Windows 11?
 
@@ -786,11 +783,6 @@ Yes, the Raspberry Pi 4: a new SD card image, ready to write
 ([Raspberry Pi as a thin client](guides/raspberry-pi-thin-client.md), [what to check](arm.md)). Be among the first to
 run it on a real board and tell us how it goes; the Pi 5 comes next. For a whole office today, a used x86 thin client
 is the proven choice.
-
-### Does it run on old 32-bit thin clients?
-
-It needs a 64-bit CPU, like Debian 13: the Dell Wyse 5070, HP t620, t630 and t640 and the Fujitsu Futro S740 all
-have one ([which ones](guides/used-thin-client.md)).
 
 ## Remote Desktop
 
@@ -820,13 +812,6 @@ RD Gateway, and its own WireGuard or OpenVPN for devices outside the office.
 Windows Home has no Remote Desktop host, whatever the client. Windows Pro, Enterprise, Education and Windows Server
 do, and so do most Windows virtual machines. Home can be upgraded to Pro from *Settings >
 System > Activation*.
-
-### Remmina or FreeRDP: which one?
-
-They are the same engine: Remmina is a desktop application built on FreeRDP. On a Linux PC used for other things
-too, Remmina is the simple choice. On a computer that should only open Windows, OpenThinRDP gives the same FreeRDP
-with UDP, a locked-down sign-in and central management:
-[FreeRDP, Remmina or a thin client OS](guides/linux-thin-client.md#from-a-linux-desktop-freerdp-or-remmina).
 
 ### Can it open my Windows desktop by itself at power on?
 
@@ -926,9 +911,10 @@ and on a switch without 802.1X the device goes on by itself. Setup with Windows 
 
 ### Why not just Linux Mint with Remmina?
 
-The hardware support is the same, but Remmina has no RDP over UDP. A desktop also has to be locked down and set up
-PC by PC, and its updates come without pilot devices or a way back. See
-[the alternatives](alternatives.md#linux-mint-ubuntu-or-debian-with-remmina).
+For a PC or two whose users also need local programs, it is the simple choice: Remmina is a desktop application on
+the same engine, FreeRDP. For a fleet, the FreeRDP of the distributions has no RDP over UDP, and the desktop has to be
+locked down and set up PC by PC ([FreeRDP, Remmina or a thin client OS](guides/linux-thin-client.md#from-a-linux-desktop-freerdp-or-remmina),
+[point by point](alternatives.md#linux-mint-ubuntu-or-debian-with-remmina)).
 
 ### How do I try it?
 
@@ -1101,7 +1087,7 @@ diagnostics (ℹ on the sign-in screen) show the network card, the address and w
 
 ## Models by brand
 
-OpenThinRDP already runs on 69 different models of PCs and thin clients, and in every common hypervisor. The status
+OpenThinRDP already runs on 70 different models of PCs and thin clients, and in every common hypervisor. The status
 says what was seen: a **report** is a written test by a user, with what was tried; **works** means a device of that
 model reached a Windows desktop, as its [anonymous counts](privacy.md) say, with Wi-Fi and more monitors when they
 were in use; **starts** means it started and got a network, without a session yet. Yours is missing? A line in the
@@ -1134,6 +1120,7 @@ were in use; **starts** means it started and got a network, without a session ye
 | HP Elite t655 | thin client | &#9989; works: Windows desktop reached, 2 monitors |
 | HP t520 | thin client | seen in the anonymous counts |
 | HP t530 | thin client | seen in the anonymous counts |
+| HP t530 Thin Client | thin client | &#9989; works: Windows desktop reached |
 | HP ProOne 440 G9 23.8 inch | all-in-one | starts and gets a network; no session yet |
 | HP Pro Mini 260 G9 | mini PC | &#9989; works: Windows desktop reached |
 | HP ProDesk 400 G4 DM | mini PC | &#9989; works: Windows desktop reached |
@@ -1227,21 +1214,11 @@ were in use; **starts** means it started and got a network, without a session ye
 | VirtualBox | virtual machine | anonymous count |
 | Parallels | virtual machine | anonymous count |
 
-## Ready for it: models that meet the requirements
+## Used thin clients
 
-These common used thin clients have a 64-bit CPU, 2 GB of RAM or more and 4 GB of storage or more: everything
-OpenThinRDP needs. Running one? A line in the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions/3)
-(model, how it went) moves it to the tables above.
-
-| Family | Examples |
-|---|---|
-| Dell Wyse | 5060, 5470 |
-| HP | t640, t540 |
-| Fujitsu Futro | S740, S940, S920 |
-| Lenovo, IGEL and others | ThinkCentre M625q, IGEL UD3 (x86-64 models), any office mini PC |
-
-Some of them ship with less storage than 4 GB in their smallest version: run them live from a USB stick or put in a
-bigger module.
+Which used thin clients meet the requirements, what each one is like and which one to buy:
+[which OS for a used thin client](guides/used-thin-client.md). Running one that is not in the tables above? A line in
+the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions/3) (model, how it went) adds it.
 
 ## Raspberry Pi and other processors
 
@@ -2394,10 +2371,6 @@ to the [hardware list](../hardware.md).
 Protocols other than RDP, and the vendor's support contract. Support here is the project's GitHub, where reports get
 answers and fixes ship in the next release.
 
-### Is it really free for a company?
-
-Yes. No licence, subscription or account, for any number of devices. The Windows manager is free for any use too.
-
 *The facts about IGEL are from the public pages linked above, checked on 19 December 2026; corrections are welcome
 in the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).*
 
@@ -2532,18 +2505,12 @@ free Windows manager, with no licence per device. Three HP models have full publ
 
 ## Tested on HP thin clients
 
-From the reports of an administrator moving about 20 factory devices to OpenThinRDP
-([test reports](https://github.com/OpenThinRdp/openthinrdp/discussions/3)), connecting to a Windows Server 2022 RDS
-broker with RDP over UDP in use:
-
-| Model | Processor | What was tested and works |
-|---|---|---|
-| **HP t620** | AMD GX-415GA, 4 cores | two monitors (2 x 1920x1080), Logitech Brio webcam, Jabra Evolve2 30 headset, French keyboard, remote screen, a barcode scanner and a SafeNet eToken passed whole |
-| **HP t630** | AMD GX-420GI, 4 cores | installed, Intel Wi-Fi, Jabra SPEAK 510 and Evolve2 30 with microphones, webcam, remote screen |
-| **HP t730** | AMD RX-427BB, 4 cores | Jabra SPEAK 510 and Evolve2 30 with microphones, webcam, remote screen |
-
-The Realtek network card of these models needs no manual step: its firmware is in the system. OpenThinRDP also runs
-on the HP t520, t530 and t655, and the t640 and t540 meet the requirements ([hardware](../hardware.md)).
+An administrator moving about 20 factory devices to OpenThinRDP runs it on the **HP t620, t630 and t730**, to a
+Windows Server 2022 RDS broker over UDP: two monitors, webcams, Jabra headsets with their microphones, Intel Wi-Fi,
+the remote screen, a barcode scanner and a SafeNet eToken passed whole
+([the reports](https://github.com/OpenThinRdp/openthinrdp/discussions/3)). The Realtek network card of these models
+needs no manual step: its firmware is in the system. Every HP model seen so far, with what works:
+[hardware](../hardware.md#hp). Older 32-bit HP models do not run it.
 
 ## HP ThinPro and OpenThinRDP side by side
 
@@ -2580,15 +2547,6 @@ managed together.
 
 For RDP fleets, yes: settings for all devices, a group or one, signed updates and the screen of any device, from a
 shared folder and a Windows app ([the manager](../manager.md)).
-
-### What about older HP thin clients?
-
-Any HP model with a 64-bit processor, 2 GB of RAM and 4 GB of storage: the t520, t530, t620 and t730 already run it.
-Older 32-bit models do not.
-
-### Is it free for a company?
-
-Yes, for any number of devices: no licence, subscription or account.
 
 *The facts about HP ThinPro are from HP's public pages, checked on 19 December 2026; corrections are welcome in the
 [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).*
@@ -2653,11 +2611,6 @@ A used thin client such as a Dell Wyse 5070 or an HP t630 costs little, uses a f
 
 No: a PCoIP zero client has no PC inside to run another OS. Thin clients and PCs can, from a USB stick.
 
-### Do I need a server for it?
-
-Not for the thin clients: a shared folder is enough to manage them, with a free Windows manager. The desktops run
-where they run today, on Windows behind RDP.
-
 ### What about VMware Horizon or HP Anyware desktops?
 
 OpenThinRDP speaks RDP. Desktops on Windows can be reached over RDP; Horizon's Blast and PCoIP are other protocols.
@@ -2680,7 +2633,7 @@ options as they stand in December 2026.
 - [Why OpenThinRDP is built on Debian](#why-openthinrdp-is-built-on-debian)
 - [From a Linux desktop: FreeRDP or Remmina?](#from-a-linux-desktop-freerdp-or-remmina)
 - [Why is Remote Desktop slow from Linux?](#why-is-remote-desktop-slow-from-linux)
-- [Questions](#questions)
+- [More questions](#more-questions)
 
 ## The Linux thin client options
 
@@ -2749,28 +2702,10 @@ Windows, see [the FreeRDP kiosk, ready](freerdp-kiosk.md).
 4. **The server**: a busy session host or VM is slow from any client; the [manager's health check](https://openthinrdp.com/manager.html)
    shows it.
 
-## Questions
+## More questions
 
-### Which Linux thin client OS is free for a company?
-
-OpenThinRDP is free for any number of devices, with no account. ThinStation is free too, as a toolkit you build
-yourself. openthinclient's Community edition is free up to 24 devices.
-
-### Can I just use Ubuntu with Remmina?
-
-For one or two PCs whose users also need local programs, yes. For a fleet of Remote Desktop clients it means locking
-down a desktop by hand, no RDP over UDP and no central management
-([OpenThinRDP compared](../alternatives.md#linux-mint-ubuntu-or-debian-with-remmina)).
-
-### Can I connect to Windows Home?
-
-No: Windows Home cannot be connected to with Remote Desktop, from any client. Windows Pro, Enterprise, Education and
-Windows Server can (*Settings > System > Remote Desktop*); Home becomes Pro from *Settings > System > Activation*.
-
-### Which hardware should I buy?
-
-A used thin client such as the Dell Wyse 5070 or an HP t630: little money, a few watts, no fan
-([which one](used-thin-client.md)).
+Free for a company, Windows Home, Microsoft licences, Citrix and Horizon, which hardware: the
+[FAQ](../faq.md) answers them once for every page.
 
 *Facts about other projects and products from the public pages linked above, checked on 19 December 2026;
 corrections are welcome in the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).*
@@ -2790,7 +2725,7 @@ client with RDP over UDP.
 - [What makes a good RDP thin client](#what-makes-a-good-rdp-thin-client)
 - [The hardware](#the-hardware)
 - [Three ways to set it up](#three-ways-to-set-it-up)
-- [Questions](#questions)
+- [More questions](#more-questions)
 
 ## Where an RDP thin client connects
 
@@ -2833,29 +2768,11 @@ Raspberry Pi 4 with a new SD card image. A used thin client costs little, uses a
 3. **Replacing a commercial thin client OS:** the same devices, the same broker, no licence per device
    ([from Dell ThinOS](replace-dell-thinos.md), [compared with the others](../alternatives.md)).
 
-## Questions
+## More questions
 
-### Do I still need Windows Remote Desktop licences?
+Free for a company, Windows Home, Microsoft licences, Citrix and Horizon, which hardware: the
+[FAQ](../faq.md) answers them once for every page.
 
-Yes, as with any other thin client: Microsoft licenses the access, not the client. Session hosts and desktops behind
-an RD Connection Broker need RDS CALs (per user or per device), and Windows 10/11 virtual desktops also need the
-Windows virtual desktop rights (VDA, or Enterprise E3/E5 per user). A single Windows Pro PC reached by its own user
-needs nothing more.
-
-### Can a Windows Home PC be reached?
-
-Windows Home cannot accept Remote Desktop connections; Pro, Enterprise and Windows Server can
-([can't connect?](cant-connect.md)).
-
-### Is it free for a company?
-
-Yes, for any number of devices: no licence, no subscription, no account. The thin client is open source and the manager
-free for any use.
-
-### What about Citrix, Horizon, Azure Virtual Desktop?
-
-OpenThinRDP is built for RDP. Citrix and Omnissa Horizon have their own protocols. Azure Virtual Desktop and Windows
-365 sign in through Microsoft's own gateway and broker, and they are on the list of what comes next.
 
 ---
 
@@ -2950,25 +2867,11 @@ The whole path, up to a managed fleet: [getting started](getting-started.md).
 
 ## Questions
 
-### Is it really free?
-
-Yes, for any number of devices, with no account and nothing to register. The thin client is open source; the Windows
-manager is free for any use.
-
 ### Can I use my own FreeRDP options?
 
 Yes: `RDP_EXTRA` adds `xfreerdp3` options to every session, and a device can keep its FreeRDP as it is with
 `/etc/openthinrdp/freerdp-pinned`.
 
-### Does it run on a Raspberry Pi?
-
-On a Raspberry Pi 4, with a new SD card image ([Raspberry Pi thin client](raspberry-pi-thin-client.md)). On x86 it
-runs on any 64-bit PC or thin client with 2 GB of RAM ([hardware](../hardware.md)).
-
-### Does it do Citrix or Horizon?
-
-It is built for RDP: Windows Remote Desktop, RDS, VDI and single PCs. Citrix and Omnissa Horizon have their own
-protocols and clients.
 
 ---
 
@@ -3096,22 +2999,28 @@ shows the network card, the address and whether your Windows server answers.
 
 ## Model by model
 
-Our production devices are Dell OptiPlex 3000 Thin Clients. The models below meet the requirements but have not
-been tested by us yet: if you try one, a line in the
-[discussions](https://github.com/OpenThinRdp/openthinrdp/discussions/3) moves it to the tested list.
+What each common model is like to buy and to use. Which ones have already been seen running it, and how far, is in
+the [hardware list](../hardware.md#models-by-brand), kept up to date from the anonymous counts; tried one? A line in
+the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions/3) adds it.
 
 | Model | CPU | Notes |
 |---|---|---|
-| **Dell OptiPlex 3000 Thin Client** | Intel Pentium Silver / Celeron | tested: 12 devices in production, sign-in form about 6 s after the firmware |
+| **Dell OptiPlex 3000 Thin Client** | Intel Pentium Silver / Celeron | the newest of the list (2022), the model our own fleet runs |
 | **Dell Wyse 5070** | Intel Celeron J4105 / Pentium J5005 | the most common used thin client; RAM and M.2 SATA storage can be upgraded |
 | **Dell Wyse 5060** | AMD GX-424CC | older and slower, fine for office work |
+| **Dell Wyse 5470** | Intel Celeron | the mobile and all-in-one Wyse: a thin client with its own screen |
 | **Dell Wyse 3040** | Intel Atom x5-Z8350, 2 GB soldered | at the minimum for memory (2 GB, soldered); its 8 GB eMMC is enough to install since 0.4.3 |
 | **HP t630** | AMD GX-420GI | two RAM slots and M.2 storage, quiet, no fan |
 | **HP t640** | AMD Ryzen R1505G | the fastest of this list, the one for video calls and several monitors |
+| **HP t540** | AMD Ryzen R1305G | the smaller sister of the t640 |
 | **HP t620 / t520** | AMD GX series | older, fine for office applications |
 | **Fujitsu Futro S740** | Intel Celeron J4105 | popular in Europe, one RAM slot, M.2 SATA |
 | **Fujitsu Futro S920 / S940** | AMD GX / Intel Celeron | as above |
+| **Lenovo ThinkCentre M625q, IGEL UD3** | 64-bit x86 | the x86-64 models; IGEL hardware loses its IGEL licence, not its use |
 | **Any office mini PC** | 64-bit x86 | Lenovo ThinkCentre Tiny, HP EliteDesk Mini, Dell OptiPlex Micro: more than enough |
+
+Some of them ship with less storage than 4 GB in their smallest version: run them live from a USB stick or put in a
+bigger module.
 
 ## How to install it
 
@@ -4682,12 +4591,14 @@ When it is off, nothing is sent. A device with no internet sends nothing and tri
 Who runs OpenThinRDP, and how it went, told by the people who run it. Run it too?
 [Tell your story](#tell-your-story): a few lines, no account.
 
-## Where it started: 12 Dell OptiPlex 3000 thin clients on Hyper-V VDI
+## How it started: our Dell thin clients and ThinOS
 
-OpenThinRDP was written for a real fleet first, and still runs it every day: 12 Dell OptiPlex 3000 Thin Clients
-signing in to Windows 11 virtual desktops on a Hyper-V cluster, through an RDS broker, over UDP. The sign-in form is
-up about 6 seconds after the firmware, every release goes to these devices from the [manager](manager.md), and what
-breaks there is fixed in the next release, not in a ticket queue.
+It started from despair. Our Dell thin clients ran Dell ThinOS, and the problems never stopped. So we built our own
+system for them. It worked so well that we decided to make it public, free for anyone with the same trouble.
+
+Today it runs every day on that same fleet: 12 Dell OptiPlex 3000 Thin Clients signing in to Windows 11 virtual
+desktops on a Hyper-V cluster, through an RDS broker, over UDP. The sign-in form is up about 6 seconds after the
+firmware.
 
 ## Tell your story
 

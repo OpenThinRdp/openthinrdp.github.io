@@ -2,8 +2,9 @@ name: build
 
 # The website rebuilds itself (24/11/2026): every 15 minutes it looks whether the documents of OpenThinRDP (README,
 # docs, CHANGELOG on main) or a release of OpenThinRDP or of its manager changed since the last build. If so it runs
-# build-from-readme.ps1 as by hand, publishes the pages and tells IndexNow (Bing, Yandex...) which ones changed. Once an
-# hour it also looks for new models in the anonymous counts (hardware.html, see the step below).
+# build-from-readme.ps1 as by hand, publishes the pages and tells IndexNow (Bing, Yandex...) which ones changed. At every
+# round it also looks for new models in the anonymous counts (hardware.html, see the step below). GitHub starts the
+# rounds of the schedule late, every few hours: a change to publish at once is a Run workflow by hand.
 # Nothing to do = a few seconds. Also by hand: Actions > build > Run workflow.
 on:
   schedule:

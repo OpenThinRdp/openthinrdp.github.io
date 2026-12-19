@@ -313,8 +313,7 @@ $alt
 <meta property="og:image" content="${site}img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="${site}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${site}landing.css">
 <link rel="stylesheet" href="${site}style.css">
 <script type="application/ld+json">$crumbLd</script>
@@ -368,7 +367,7 @@ $nf = @"
 <title>Page not found $dash OpenThinRDP</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="${site}img/icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="${site}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${site}landing.css">
 <link rel="stylesheet" href="${site}style.css">
 </head>

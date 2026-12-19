@@ -86,7 +86,7 @@ laboratory and weighing stations, and every release reaches that fleet. On top o
 <li>every release is installed in QEMU/KVM with Secure Boot;</li>
 <li>UDP was tested for hours with packet loss, cut networks and killed clients.</li>
 </ul>
-<p>What runs in production today and what comes next: <a href="https://openthinrdp.com/maturity.html">production readiness</a>.</p>
+<p>What runs in production today and what comes next: <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/maturity.md">production readiness</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Who maintains it?</h3><a id="who-maintains-it" class="anchor" aria-label="Permalink: Who maintains it?" href="#who-maintains-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The IT team of the company where it runs in production, in the open on GitHub. Bug reports, test reports on other
 hardware and pull requests are welcome.</p>
@@ -104,7 +104,7 @@ to install: <a href="https://openthinrdp.com/used-thin-client.html">which OS for
 <div class="markdown-heading"><h3 class="heading-element">What can I do with a PC that cannot run Windows 11?</h3><a id="what-can-i-do-with-a-pc-that-cannot-run-windows-11" class="anchor" aria-label="Permalink: What can I do with a PC that cannot run Windows 11?" href="#what-can-i-do-with-a-pc-that-cannot-run-windows-11"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Turn it into a terminal for a Windows that is up to date: your newer PC at home, or a server or virtual machine at
 work. The old PC gets a small system that updates itself and shows the Windows desktop; programs and data stay on
-the up-to-date computer. <a href="https://openthinrdp.com/windows-10-end-of-support.html">Windows 10 end of support</a>.</p>
+the up-to-date computer. <a href="https://openthinrdp.com/old-pc-thin-client.html#windows-10-end-of-support">Windows 10 end of support</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Did it leave drivers out to be light?</h3><a id="did-it-leave-drivers-out-to-be-light" class="anchor" aria-label="Permalink: Did it leave drivers out to be light?" href="#did-it-leave-drivers-out-to-be-light"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>No. The ISO has the complete Debian 13 kernel (Linux 6.12) with every driver, and every firmware package of Debian.
 Whatever works with Debian 13, or with Ubuntu and Linux Mint of the same period, works here. It is light because it
@@ -128,7 +128,7 @@ where TCP was down to 0.6 at 20% (<a href="https://openthinrdp.com/udp.html">udp
 <p>Most often because the session runs over TCP on a line that loses packets: Wi-Fi, a VPN, a busy link. Windows' own
 client switches to UDP; Linux clients based on a released FreeRDP do not. OpenThinRDP does, and falls back to TCP
 when UDP is blocked. Other causes and how to tell them apart:
-<a href="https://openthinrdp.com/linux-rdp-client.html#why-is-remote-desktop-slow-from-linux">Remote Desktop from Linux</a>.</p>
+<a href="https://openthinrdp.com/linux-thin-client.html#why-is-remote-desktop-slow-from-linux">Remote Desktop from Linux</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Which Windows can it connect to?</h3><a id="which-windows-can-it-connect-to" class="anchor" aria-label="Permalink: Which Windows can it connect to?" href="#which-windows-can-it-connect-to"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Windows RDS session hosts and VDI collections through an RD Connection Broker, or a single Windows PC or server with
 Remote Desktop on (Pro, Enterprise, Server), on premises or in Azure, AWS or any cloud. Kerberos with NTLM as fallback,
@@ -141,7 +141,7 @@ System &gt; Activation</em>.</p>
 <p>They are the same engine: Remmina is a desktop application built on FreeRDP. On a Linux PC used for other things
 too, Remmina is the simple choice. On a computer that should only open Windows, OpenThinRDP gives the same FreeRDP
 with UDP, a locked-down sign-in and central management:
-<a href="https://openthinrdp.com/linux-rdp-client.html">FreeRDP, Remmina or a thin client OS</a>.</p>
+<a href="https://openthinrdp.com/linux-thin-client.html#from-a-linux-desktop-freerdp-or-remmina">FreeRDP, Remmina or a thin client OS</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Can it open my Windows desktop by itself at power on?</h3><a id="can-it-open-my-windows-desktop-by-itself-at-power-on" class="anchor" aria-label="Permalink: Can it open my Windows desktop by itself at power on?" href="#can-it-open-my-windows-desktop-by-itself-at-power-on"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Yes, on a computer used by one person: turn on <em>Remember password</em> in the settings, sign in once, and from then on
 the desktop opens by itself at power on, with the password sealed in the TPM when the computer has one. A PC that is off is woken up first
@@ -229,11 +229,11 @@ the domain, and sign in (<a href="https://github.com/OpenThinRdp/openthinrdp/blo
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
       <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.7.</p></div>
     <div class="foot-cols">
-      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
-      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/old-pc-thin-client.html#windows-10-end-of-support">Windows 10 end of support</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
       <nav aria-label="Alternatives"><b>Alternatives</b><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative</a><a href="https://openthinrdp.com/replace-dell-thinos.html">Dell ThinOS alternative</a><a href="https://openthinrdp.com/hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="https://openthinrdp.com/linux-thin-client.html">Linux thin client</a><a href="https://openthinrdp.com/rdp-thin-client.html">RDP thin client</a><a href="https://openthinrdp.com/freerdp-kiosk.html">FreeRDP kiosk</a><a href="https://openthinrdp.com/zero-client.html">Zero client</a></nav>
-      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>
-      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/maturity.html">Production readiness</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
       <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
     </div>
     <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>

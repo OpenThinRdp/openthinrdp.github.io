@@ -72,9 +72,6 @@ $site_pages = @(
   @{ Doc = 'docs/manager.md'; Url = 'manager-guide.html'; Lang = 'en'
      Title = "OpenThinRDP Manager guide: Health Center and fleet"; Name = "OpenThinRDP Manager guide"
      Desc = 'The free OpenThinRDP Manager in full: Health Center for Hyper-V, Proxmox, vSphere, RDS and SQL, certificates, thin client updates, jobs and the vault.' }
-  @{ Doc = 'docs/guides/hyper-v-rds-health-check.md'; Url = 'hyper-v-rds-health-check.html'; Lang = 'en'
-     Title = "Hyper-V cluster and S2D health check, free"; Name = "Free Hyper-V cluster and Remote Desktop health check"
-     Desc = 'Free health check for Hyper-V hosts, failover clusters and S2D, RDS brokers, Active Directory, SQL AlwaysOn and VM backups. No agent, no server.' }
   @{ Doc = 'docs/faq.md'; Url = 'faq.html'; Lang = 'en'; Faq = $true
      Title = "Thin client FAQ: IGEL alternative, used devices, slow RDP"; Name = "Thin client FAQ"
      Desc = 'Free IGEL or Dell ThinOS alternative? Which OS for a used Wyse 5070 or HP t630? Old PCs after Windows 10, slow RDP, Remmina or FreeRDP: answered.' }
@@ -84,9 +81,6 @@ $site_pages = @(
   @{ Doc = 'docs/hardware.md'; Url = 'hardware.html'; Lang = 'en'
      Title = "Thin client hardware: Wyse 5070, HP t630, Futro S740"; Name = "Which PCs and thin clients run OpenThinRDP"
      Desc = 'Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: ' + $models + ' models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.' }
-  @{ Doc = 'docs/maturity.md'; Url = 'maturity.html'; Lang = 'en'
-     Title = "Is OpenThinRDP production ready? Security and tests"; Name = "Is OpenThinRDP production ready?"
-     Desc = 'Production readiness area by area: signed updates, automated tests, rollback in 30 s, updates that resume, network cuts, zero-touch and field data.' }
   @{ Doc = 'docs/udp.md'; Url = 'udp.html'; Lang = 'en'
      Title = "RDP over UDP on Linux: fix slow Remote Desktop"; Name = "Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux"
      Desc = 'Remote Desktop laggy on Wi-Fi or VPN? RDP over UDP on Linux with FreeRDP (MS-RDPEUDP), shipped by OpenThinRDP and measured against TCP with loss.' }
@@ -97,17 +91,11 @@ $site_pages = @(
      Title = "Free Dell ThinOS alternative for Wyse and OptiPlex"; Name = "Dell ThinOS alternative"
      Desc = 'Replace Dell ThinOS on Wyse and OptiPlex thin clients with free OpenThinRDP: settings to copy, BIOS, live trial, install, no Wyse Management Suite.' }
   @{ Doc = 'docs/guides/old-pc-thin-client.md'; Url = 'old-pc-thin-client.html'; Lang = 'en'
-     Title = "Turn an old PC into a thin client $dash OpenThinRDP"; Name = "Turn an old PC into a thin client for Windows Remote Desktop"
-     Desc = 'Make an old office PC a free Remote Desktop thin client for a Windows PC, RDS or VDI: requirements, USB stick install, power schedule, USB, 802.1X.' }
+     Title = "Old PC to thin client after Windows 10 end of support"; Name = "Old PC as a thin client"
+     Desc = 'PCs that cannot run Windows 11: make them free, self-updating Remote Desktop thin clients for a Windows PC, RDS or VDI. Requirements, step by step.' }
   @{ Doc = 'docs/guides/used-thin-client.md'; Url = 'used-thin-client.html'; Lang = 'en'
      Title = "OS for used thin clients: Wyse 5070, HP t630, S740"; Name = "Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740"
      Desc = 'Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.' }
-  @{ Doc = 'docs/guides/windows-10-end-of-support.md'; Url = 'windows-10-end-of-support.html'; Lang = 'en'
-     Title = "Windows 10 end of support: reuse old PCs for RDP"; Name = "Windows 10 end of support: keep old PCs as Remote Desktop terminals"
-     Desc = 'PCs that cannot run Windows 11 need not be scrapped: make them free, self-updating Remote Desktop terminals for a Windows 11 PC, a server or VDI.' }
-  @{ Doc = 'docs/guides/linux-rdp-client.md'; Url = 'linux-rdp-client.html'; Lang = 'en'
-     Title = "Remote Desktop from Linux: FreeRDP or Remmina?"; Name = "Remote Desktop from Linux to Windows"
-     Desc = 'FreeRDP, Remmina or a thin client OS to reach Windows from Linux: which to use, why RDP from Linux feels slow and how UDP fixes it, webcam, USB.' }
   @{ Doc = 'docs/guides/raspberry-pi-thin-client.md'; Url = 'raspberry-pi-thin-client.html'; Lang = 'en'
      Title = "Raspberry Pi thin client for Windows RDP $dash OpenThinRDP"; Name = "Raspberry Pi as a Remote Desktop thin client for Windows"
      Desc = 'A Raspberry Pi 4 as an RDP thin client for Windows, RDS and VDI: the same system as on PCs, an SD card image, and a Pi next to a used x86 thin client.' }
@@ -165,21 +153,19 @@ foreach ($p in $site_pages) {
 function Get-PageName($p) { if ($p.Name) { $p.Name } else { ($p.Title -split ' &#8211; ')[0] } }
 # where each page sits on the site (the breadcrumb) and the pages offered at its end
 $section = @{ 'home.html' = 'At home'; 'business.html' = 'For companies'; 'getting-started.html' = 'For companies'; 'replace-dell-thinos.html' = 'For companies'
-  'proxmox-vmware-thin-client.html' = 'For companies'; 'used-thin-client.html' = 'For companies'; 'old-pc-thin-client.html' = 'For companies'; 'windows-10-end-of-support.html' = 'At home'
-  'linux-rdp-client.html' = 'At home'; 'raspberry-pi-thin-client.html' = 'At home'; 'manager.html' = 'Manager'; 'manager-guide.html' = 'Manager'; 'hyper-v-rds-health-check.html' = 'Manager'
+  'proxmox-vmware-thin-client.html' = 'For companies'; 'used-thin-client.html' = 'For companies'; 'old-pc-thin-client.html' = 'For companies'
+  'raspberry-pi-thin-client.html' = 'At home'; 'manager.html' = 'Manager'; 'manager-guide.html' = 'Manager'
   'settings.html' = 'Guides'; 'management.html' = 'Guides'; 'cant-connect.html' = 'At home'; 'pc.html' = 'At home'
   'igel-alternative.html' = 'For companies'; 'hp-thinpro-alternative.html' = 'For companies'; 'linux-thin-client.html' = 'For companies'; 'rdp-thin-client.html' = 'For companies'
   'freerdp-kiosk.html' = 'For companies'; 'zero-client.html' = 'For companies' }
 $related = @{
-  'home.html' = 'pc.html', 'cant-connect.html', 'windows-10-end-of-support.html'
+  'home.html' = 'pc.html', 'cant-connect.html', 'old-pc-thin-client.html'
   'cant-connect.html' = 'pc.html', 'home.html', 'faq.html'
   'pc.html' = 'cant-connect.html', 'home.html', 'privacy.html'
-  'business.html' = 'getting-started.html', 'manager.html', 'maturity.html'
+  'business.html' = 'getting-started.html', 'manager.html', 'igel-alternative.html'
   'getting-started.html' = 'business.html', 'manager-guide.html', 'hardware.html'
   'used-thin-client.html' = 'hardware.html', 'replace-dell-thinos.html', 'old-pc-thin-client.html'
-  'old-pc-thin-client.html' = 'used-thin-client.html', 'windows-10-end-of-support.html', 'getting-started.html'
-  'windows-10-end-of-support.html' = 'old-pc-thin-client.html', 'home.html', 'used-thin-client.html'
-  'linux-rdp-client.html' = 'udp.html', 'alternatives.html', 'home.html'
+  'old-pc-thin-client.html' = 'used-thin-client.html', 'home.html', 'getting-started.html'
   'raspberry-pi-thin-client.html' = 'used-thin-client.html', 'hardware.html', 'home.html'
   'faq.html' = 'home.html', 'business.html', 'used-thin-client.html'
   'alternatives.html' = 'igel-alternative.html', 'replace-dell-thinos.html', 'hp-thinpro-alternative.html'
@@ -190,16 +176,14 @@ $related = @{
   'freerdp-kiosk.html' = 'linux-thin-client.html', 'udp.html', 'getting-started.html'
   'zero-client.html' = 'rdp-thin-client.html', 'used-thin-client.html', 'igel-alternative.html'
   'hardware.html' = 'used-thin-client.html', 'old-pc-thin-client.html', 'raspberry-pi-thin-client.html'
-  'udp.html' = 'linux-rdp-client.html', 'features.html', 'maturity.html'
+  'udp.html' = 'linux-thin-client.html', 'features.html', 'freerdp-kiosk.html'
   'features.html' = 'udp.html', 'manager.html', 'business.html'
   'replace-dell-thinos.html' = 'igel-alternative.html', 'hp-thinpro-alternative.html', 'used-thin-client.html'
   'proxmox-vmware-thin-client.html' = 'business.html', 'manager.html', 'getting-started.html'
-  'maturity.html' = 'business.html', 'features.html', 'changelog.html'
-  'manager.html' = 'hyper-v-rds-health-check.html', 'manager-guide.html', 'business.html'
-  'manager-guide.html' = 'manager.html', 'hyper-v-rds-health-check.html', 'getting-started.html'
-  'hyper-v-rds-health-check.html' = 'manager.html', 'manager-guide.html', 'business.html'
-  'privacy.html' = 'maturity.html', 'faq.html', 'features.html'
-  'changelog.html' = 'maturity.html', 'features.html', 'faq.html'
+  'manager.html' = 'manager-guide.html', 'business.html', 'getting-started.html'
+  'manager-guide.html' = 'manager.html', 'getting-started.html', 'business.html'
+  'privacy.html' = 'faq.html', 'features.html', 'business.html'
+  'changelog.html' = 'features.html', 'faq.html', 'getting-started.html'
   'guides.html' = 'getting-started.html', 'settings.html', 'management.html'
   'settings.html' = 'management.html', 'getting-started.html', 'guides.html'
   'management.html' = 'settings.html', 'manager-guide.html', 'guides.html'
@@ -224,11 +208,11 @@ $footHtml = @"
     <div><a class="brand" href="$site"><img src="${site}img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
       <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release $ver.</p></div>
     <div class="foot-cols">
-      <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}windows-10-end-of-support.html">Windows 10 end of support</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">Old PC as a thin client</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
-      <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}alternatives.html">Compare</a><a href="${site}linux-rdp-client.html">RDP from Linux</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}old-pc-thin-client.html#windows-10-end-of-support">Windows 10 end of support</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">Old PC as a thin client</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}alternatives.html">Compare</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
       <nav aria-label="Alternatives"><b>Alternatives</b><a href="${site}alternatives.html">Compare</a><a href="${site}igel-alternative.html">IGEL OS alternative</a><a href="${site}replace-dell-thinos.html">Dell ThinOS alternative</a><a href="${site}hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="${site}linux-thin-client.html">Linux thin client</a><a href="${site}rdp-thin-client.html">RDP thin client</a><a href="${site}freerdp-kiosk.html">FreeRDP kiosk</a><a href="${site}zero-client.html">Zero client</a></nav>
-      <nav aria-label="Manager"><b>Manager</b><a href="${site}manager.html">The manager</a><a href="${site}hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="${site}manager-guide.html">Manager guide</a></nav>
-      <nav aria-label="Resources"><b>Resources</b><a href="${site}guides.html">Guides</a><a href="${site}getting-started.html">Getting started</a><a href="${site}settings.html">Every setting</a><a href="${site}management.html">Managing the fleet</a><a href="${site}faq.html">FAQ</a><a href="${site}maturity.html">Production readiness</a><a href="${site}privacy.html">Privacy</a><a href="${site}changelog.html">Changelog</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="${site}manager.html">The manager</a><a href="${site}manager-guide.html">Manager guide</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="${site}guides.html">Guides</a><a href="${site}getting-started.html">Getting started</a><a href="${site}settings.html">Every setting</a><a href="${site}management.html">Managing the fleet</a><a href="${site}faq.html">FAQ</a><a href="${site}privacy.html">Privacy</a><a href="${site}changelog.html">Changelog</a></nav>
       <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
     </div>
     <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>
@@ -239,8 +223,9 @@ $pages = @{}; foreach ($p in $site_pages) { if (-not $p.ContainsKey('Repo')) { $
 $byUrl = @{}; foreach ($p in $site_pages) { $byUrl[$p.Url] = $p }
 # the documents an AI assistant should read whole, in llms-full.txt, in this order
 $fullDocs = 'README.md', 'docs/guides.md', 'docs/guides/business.md', 'docs/guides/home.md', 'docs/features.md', 'docs/guides/getting-started.md', 'docs/faq.md', 'docs/alternatives.md', 'docs/hardware.md', 'docs/status.md', 'docs/manager.md',
-  'docs/guides/replace-dell-thinos.md', 'docs/guides/old-pc-thin-client.md', 'docs/guides/used-thin-client.md', 'docs/guides/windows-10-end-of-support.md',
-  'docs/guides/linux-rdp-client.md', 'docs/guides/raspberry-pi-thin-client.md','docs/guides/proxmox-vmware-thin-client.md', 'docs/configuration.md', 'docs/management.md',
+  'docs/guides/igel-alternative.md', 'docs/guides/replace-dell-thinos.md', 'docs/guides/hp-thinpro-alternative.md', 'docs/guides/zero-client.md',
+  'docs/guides/linux-thin-client.md', 'docs/guides/rdp-thin-client.md', 'docs/guides/freerdp-kiosk.md',
+  'docs/guides/old-pc-thin-client.md', 'docs/guides/used-thin-client.md', 'docs/guides/raspberry-pi-thin-client.md','docs/guides/proxmox-vmware-thin-client.md', 'docs/configuration.md', 'docs/management.md',
   'docs/udp.md', 'docs/post-quantum.md', 'docs/security.md', 'docs/privacy.md', 'docs/maturity.md'
 # the texts of the page around the document
 $ui = @{
@@ -463,6 +448,17 @@ $urls = foreach ($p in $site_pages) {
 }
 $urls += "  <url><loc>${site}llms-full.txt</loc><lastmod>$today</lastmod><priority>0.3</priority></url>"
 $sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`" xmlns:xhtml=`"http://www.w3.org/1999/xhtml`">`n" + ($urls -join "`n") + "`n</urlset>`n"
+# addresses that moved (pages merged on 19/12/2026, compare.html before): a page that sends there, never indexed, so
+# links and bookmarks keep working
+$moved = [ordered]@{ 'compare.html' = 'alternatives.html'; 'hyper-v-rds-health-check.html' = 'manager.html'
+  'windows-10-end-of-support.html' = 'old-pc-thin-client.html#windows-10-end-of-support'; 'linux-rdp-client.html' = 'linux-thin-client.html'
+  'maturity.html' = 'business.html' }
+foreach ($m in $moved.Keys) {
+  $to = $site + $moved[$m]
+  $stub = "<!doctype html>`n<html lang=`"en`">`n<head>`n<meta charset=`"utf-8`">`n<title>OpenThinRDP</title>`n<meta name=`"robots`" content=`"noindex`">`n<link rel=`"canonical`" href=`"$($to -replace '#.*$', '')`">`n<meta http-equiv=`"refresh`" content=`"0; url=$to`">`n</head>`n<body><p><a href=`"$to`">This page has moved</a></p></body>`n</html>`n"
+  [IO.File]::WriteAllText((Join-Path $here $m), $stub, $utf8)
+}
+"moved: $($moved.Count) addresses send to their new page"
 # one sitemap: sitemap-pages.xml and sitemap.txt were second tries while the site was on github.io, whose sitemap Search
 # Console could not fetch; on openthinrdp.com one is enough (19/12/2026)
 [IO.File]::WriteAllText((Join-Path $here 'sitemap.xml'), $sm, $utf8)

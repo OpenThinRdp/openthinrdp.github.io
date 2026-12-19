@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turn an old PC into a thin client &#8211; OpenThinRDP</title>
-<meta name="description" content="Make an old office PC a free Remote Desktop thin client for a Windows PC, RDS or VDI: requirements, USB stick install, power schedule, USB, 802.1X.">
+<title>Old PC to thin client after Windows 10 end of support</title>
+<meta name="description" content="PCs that cannot run Windows 11: make them free, self-updating Remote Desktop thin clients for a Windows PC, RDS or VDI. Requirements, step by step.">
 <link rel="canonical" href="https://openthinrdp.com/old-pc-thin-client.html">
 
 <link rel="icon" href="https://openthinrdp.com/img/icon.png">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenThinRDP">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Turn an old PC into a thin client &#8211; OpenThinRDP">
-<meta property="og:description" content="Make an old office PC a free Remote Desktop thin client for a Windows PC, RDS or VDI: requirements, USB stick install, power schedule, USB, 802.1X.">
+<meta property="og:title" content="Old PC to thin client after Windows 10 end of support">
+<meta property="og:description" content="PCs that cannot run Windows 11: make them free, self-updating Remote Desktop thin clients for a Windows PC, RDS or VDI. Requirements, step by step.">
 <meta property="og:url" content="https://openthinrdp.com/old-pc-thin-client.html">
 <meta property="og:image" content="https://openthinrdp.com/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
 <link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://openthinrdp.com/landing.css">
 <link rel="stylesheet" href="https://openthinrdp.com/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.com/"},{"@type":"ListItem","position":2,"name":"For companies","item":"https://openthinrdp.com/business.html"},{"@type":"ListItem","position":3,"name":"Turn an old PC into a thin client for Windows Remote Desktop","item":"https://openthinrdp.com/old-pc-thin-client.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.com/"},{"@type":"ListItem","position":2,"name":"For companies","item":"https://openthinrdp.com/business.html"},{"@type":"ListItem","position":3,"name":"Old PC as a thin client","item":"https://openthinrdp.com/old-pc-thin-client.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
  "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.7","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
@@ -40,21 +40,56 @@
     <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.com/#download">Download</a></nav></details>
   </div>
 </header>
-<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/business.html">For companies</a> <span>&#8250;</span> <span>Turn an old PC into a thin client for Windows Remote Desktop</span></nav></div>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/business.html">For companies</a> <span>&#8250;</span> <span>Old PC as a thin client</span></nav></div>
 <main class="markdown-body">
 <div class="markdown-heading"><h1 class="heading-element">Turning an old PC into a thin client for Windows Remote Desktop</h1><a id="turning-an-old-pc-into-a-thin-client-for-windows-remote-desktop" class="anchor" aria-label="Permalink: Turning an old PC into a thin client for Windows Remote Desktop" href="#turning-an-old-pc-into-a-thin-client-for-windows-remote-desktop"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Your old PCs aren't old. Their licence was. Turn them into terminals that boot in seconds, for free.</strong></p>
 <p>An office PC that cannot run Windows 11 now that Windows 10 support has ended
-(<a href="https://openthinrdp.com/windows-10-end-of-support.html">what to do with it</a>), or a used thin client bought for little
+(<a href="#windows-10-end-of-support">below</a>), or a used thin client bought for little
 (<a href="https://openthinrdp.com/used-thin-client.html">which one</a>), makes a good Remote Desktop client. OpenThinRDP turns it into a kiosk that starts straight into a sign-in form and opens the user's Windows
 desktop in full screen. Nothing is installed on the Windows side and there is no licence per device.</p>
 <ul>
+<li><a href="#windows-10-end-of-support">Windows 10 end of support</a></li>
 <li><a href="#what-the-pc-needs">What the PC needs</a></li>
 <li><a href="#what-it-connects-to">What it connects to</a></li>
 <li><a href="#step-by-step">Step by step</a></li>
 <li><a href="#making-it-a-good-thin-client">Making it a good thin client</a></li>
 <li><a href="#when-it-is-not-the-right-choice">When it is not the right choice</a></li>
 </ul>
+<div class="markdown-heading"><h2 class="heading-element">Windows 10 end of support</h2><a id="windows-10-end-of-support" class="anchor" aria-label="Permalink: Windows 10 end of support" href="#windows-10-end-of-support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Windows 10 support ended on 14 October 2025, and the extended security updates for home users a year later. Many PCs
+cannot run Windows 11 (no TPM 2.0, a CPU older than the list): they still work, but online without security updates
+they are a risk. The third way between throwing them away and keeping them unpatched: <strong>terminals for a Windows that
+is up to date</strong>. OpenThinRDP replaces Windows 10 with a small, locked-down system that updates itself, and opens a
+Windows 11 or Windows Server desktop over Remote Desktop; programs and data stay on the up-to-date computer.</p>
+<table>
+<thead>
+<tr>
+<th>You have</th>
+<th>Connect the old PCs to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<strong>At home</strong>: one newer PC with Windows 11 Pro, and an old laptop</td>
+<td>that PC, from another room or from outside (<a href="https://openthinrdp.com/home.html">at home</a>)</td>
+</tr>
+<tr>
+<td>
+<strong>A small office</strong>: a Windows Server or a few Windows 11 Pro PCs</td>
+<td>Remote Desktop Services on the server, or each user's PC</td>
+</tr>
+<tr>
+<td>
+<strong>A company with a domain</strong>: RDS or VDI on Hyper-V, Proxmox or VMware</td>
+<td>the RD Connection Broker: a managed fleet of thin clients (<a href="https://openthinrdp.com/getting-started.html">getting started</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>What it saves: new hardware (a terminal needs far less than a Windows PC), updates on every PC (Windows, programs and
+antivirus are updated in one place; the terminals update themselves, signed, with a way back), and licences (no cost
+per device). On a laptop with room to spare, <em>Install alongside Windows</em> keeps Windows 10 next to it.</p>
 <div class="markdown-heading"><h2 class="heading-element">What the PC needs</h2><a id="what-the-pc-needs" class="anchor" aria-label="Permalink: What the PC needs" href="#what-the-pc-needs"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
@@ -145,18 +180,18 @@ headsets work in Teams.</li>
 <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/alternatives.md">alternatives</a>.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/old-pc-thin-client.md">docs/guides/old-pc-thin-client.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
-<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/windows-10-end-of-support.html"><b>Windows 10 end of support: keep old PCs as Remote Desktop terminals</b><span>PCs that cannot run Windows 11 need not be scrapped: make them free, self-updating Remote Desktop terminals for a Windows 11 PC, a server or VDI.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a></div></div></section>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/home.html"><b>OpenThinRDP at home</b><span>Reach your Windows PC from an old laptop, mini PC or Raspberry Pi, at home or away with Tailscale. Free, no domain, no server: two fields to fill in.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a></div></div></section>
 <section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
       <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.7.</p></div>
     <div class="foot-cols">
-      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
-      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/old-pc-thin-client.html#windows-10-end-of-support">Windows 10 end of support</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
       <nav aria-label="Alternatives"><b>Alternatives</b><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative</a><a href="https://openthinrdp.com/replace-dell-thinos.html">Dell ThinOS alternative</a><a href="https://openthinrdp.com/hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="https://openthinrdp.com/linux-thin-client.html">Linux thin client</a><a href="https://openthinrdp.com/rdp-thin-client.html">RDP thin client</a><a href="https://openthinrdp.com/freerdp-kiosk.html">FreeRDP kiosk</a><a href="https://openthinrdp.com/zero-client.html">Zero client</a></nav>
-      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>
-      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/maturity.html">Production readiness</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
       <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
     </div>
     <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>

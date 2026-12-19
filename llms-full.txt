@@ -57,7 +57,7 @@ client, a mini PC or any PC from 2 GB of RAM. The first start asks your language
 | **Managed from one place** | settings, signed updates with pilot devices and a way back, remote screen, zero-touch from the domain: from a shared folder, no management server ([the manager](docs/manager.md)) |
 | **Everything Windows needs** | signature keys, tachographs and instruments passed whole, also mid-session; smart cards, several monitors, touch screens |
 | **Any hypervisor, any cloud** | Hyper-V, Proxmox VE, VMware vSphere, Nutanix AHV, XCP-ng, KVM, Azure, AWS, a physical PC; Linux desktops through xrdp ([Proxmox and VMware](docs/guides/proxmox-vmware-thin-client.md)) |
-| **Light, on what you have** | boots in seconds from 2 GB of RAM on any 64-bit PC or thin client: a used Dell Wyse 5070, HP t630 or Fujitsu Futro ([which ones](docs/guides/used-thin-client.md)), a mini PC, a laptop that cannot run Windows 11 ([after Windows 10](docs/guides/windows-10-end-of-support.md)) |
+| **Light, on what you have** | boots in seconds from 2 GB of RAM on any 64-bit PC or thin client: a used Dell Wyse 5070, HP t630 or Fujitsu Futro ([which ones](docs/guides/used-thin-client.md)), a mini PC, a laptop that cannot run Windows 11 ([after Windows 10](docs/guides/old-pc-thin-client.md#windows-10-end-of-support)) |
 | **Free** | no cost per device, no subscription, no account: the client is open source (GPLv3), the [Windows manager](https://github.com/OpenThinRdp/openthinrdp-manager) free for any use |
 
 > **In production every day.** OpenThinRDP runs the whole thin client fleet of the company it was built for:
@@ -126,7 +126,7 @@ updates itself.
 Need Citrix or Horizon? [Tell us](https://github.com/OpenThinRdp/openthinrdp/issues): what users ask for comes
 first. The comparison reflects
 public information and our understanding; product names are trademarks of their owners. In detail, with Linux Mint
-or Ubuntu with Remmina: [the alternatives](docs/alternatives.md) and [Remote Desktop from Linux](docs/guides/linux-rdp-client.md).
+or Ubuntu with Remmina: [the alternatives](docs/alternatives.md) and [Remote Desktop from Linux](docs/guides/linux-thin-client.md#from-a-linux-desktop-freerdp-or-remmina).
 
 > **Not openthinclient.** OpenThinRDP is a new, independent project, not affiliated with openthinclient: the names
 > sound alike, nothing else is shared.
@@ -138,8 +138,8 @@ Every guide by what you want to do, step by step: **[the guides](docs/guides.md)
 
 **At home and for one PC**
 - [OpenThinRDP at home](docs/guides/home.md): an old laptop as a terminal for your Windows PC
-- [Windows 10 end of support](docs/guides/windows-10-end-of-support.md): old PCs as terminals for an up-to-date Windows
-- [Remote Desktop from Linux](docs/guides/linux-rdp-client.md): FreeRDP, Remmina or a thin client OS; slow RDP; Windows Home
+- [Windows 10 end of support](docs/guides/old-pc-thin-client.md#windows-10-end-of-support): old PCs as terminals for an up-to-date Windows
+- [Linux thin client OS and Remote Desktop from Linux](docs/guides/linux-thin-client.md): FreeRDP, Remmina or a thin client OS; slow RDP; Windows Home
 - [Raspberry Pi as a thin client](docs/guides/raspberry-pi-thin-client.md) (new)
 - [Can't connect?](docs/guides/cant-connect.md): every case, step by step, and what the device says
 - [OpenThinRDP Assistant](docs/guides/pc-setup.md): Remote Desktop on your Windows PC in one click, and the stick of the device
@@ -151,7 +151,7 @@ Every guide by what you want to do, step by step: **[the guides](docs/guides.md)
 - [Turning an old PC into a thin client](docs/guides/old-pc-thin-client.md)
 - [Replacing Dell ThinOS](docs/guides/replace-dell-thinos.md)
 - [Proxmox, VMware and Nutanix](docs/guides/proxmox-vmware-thin-client.md)
-- [A free health check for Hyper-V and Remote Desktop](docs/guides/hyper-v-rds-health-check.md): the manager alone
+- [A free health check for Hyper-V and Remote Desktop](https://openthinrdp.com/manager.html): the manager alone
 
 **Reference**
 - [Every feature in detail](docs/features.md), [every setting](docs/configuration.md), [RDP over UDP](docs/udp.md),
@@ -278,7 +278,7 @@ The management folder, one shared folder that runs every device: **[managing the
 - **[The manager](https://openthinrdp.com/manager.html)**: a free health center for Hyper-V, Proxmox, vSphere,
   Remote Desktop, SQL, Veeam and certificates, and the fleet in the same window.
 - **[The manager, page by page](manager.md)**.
-- **[A free health check for Hyper-V and Remote Desktop](guides/hyper-v-rds-health-check.md)**: the manager alone,
+- **[A free health check for Hyper-V and Remote Desktop](https://openthinrdp.com/manager.html)**: the manager alone,
   in five minutes.
 
 ## Under the hood
@@ -333,7 +333,7 @@ already own, is managed from a shared folder you already have, and costs nothing
   version on a few pilot devices first, then on all; back to the version before in one click, for the fleet or one
   device ([management](../management.md)).
 - **A free manager for Windows** that shows every device, who cannot sign in and why, and the remote screen of any
-  device; and a [Health Center](hyper-v-rds-health-check.md) for the infrastructure behind the desktops: Hyper-V and
+  device; and a [Health Center](https://openthinrdp.com/manager.html) for the infrastructure behind the desktops: Hyper-V and
   clusters, brokers, AD and DNS, SQL Server, backups, iDRAC, Proxmox, vSphere, Veeam, Citrix and certificates
   ([the manager](https://openthinrdp.com/manager.html)).
 - **Help desk diagnostics** on every device without a PIN: network, brokers, time, management folder, last events.
@@ -451,7 +451,7 @@ Tailscale is free for personal use, and it is installed on the terminal only whe
   terminal needs the Internet that first time.
 - Chrome and Edge exist for PCs only; on a Raspberry Pi choose Chromium, Firefox or Brave.
 
-More: [Remote Desktop from Linux, and Windows Home](linux-rdp-client.md),
+More: [Remote Desktop from Linux, and Windows Home](linux-thin-client.md#from-a-linux-desktop-freerdp-or-remmina),
 [a Raspberry Pi as the terminal](raspberry-pi-thin-client.md).
 
 Questions and ideas: [Discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).
@@ -771,7 +771,7 @@ to install: [which OS for a used thin client](guides/used-thin-client.md).
 
 Turn it into a terminal for a Windows that is up to date: your newer PC at home, or a server or virtual machine at
 work. The old PC gets a small system that updates itself and shows the Windows desktop; programs and data stay on
-the up-to-date computer. [Windows 10 end of support](guides/windows-10-end-of-support.md).
+the up-to-date computer. [Windows 10 end of support](guides/old-pc-thin-client.md#windows-10-end-of-support).
 
 ### Did it leave drivers out to be light?
 
@@ -806,7 +806,7 @@ where TCP was down to 0.6 at 20% ([udp.md](udp.md)).
 Most often because the session runs over TCP on a line that loses packets: Wi-Fi, a VPN, a busy link. Windows' own
 client switches to UDP; Linux clients based on a released FreeRDP do not. OpenThinRDP does, and falls back to TCP
 when UDP is blocked. Other causes and how to tell them apart:
-[Remote Desktop from Linux](guides/linux-rdp-client.md#why-is-remote-desktop-slow-from-linux).
+[Remote Desktop from Linux](guides/linux-thin-client.md#why-is-remote-desktop-slow-from-linux).
 
 ### Which Windows can it connect to?
 
@@ -825,7 +825,7 @@ System > Activation*.
 They are the same engine: Remmina is a desktop application built on FreeRDP. On a Linux PC used for other things
 too, Remmina is the simple choice. On a computer that should only open Windows, OpenThinRDP gives the same FreeRDP
 with UDP, a locked-down sign-in and central management:
-[FreeRDP, Remmina or a thin client OS](guides/linux-rdp-client.md).
+[FreeRDP, Remmina or a thin client OS](guides/linux-thin-client.md#from-a-linux-desktop-freerdp-or-remmina).
 
 ### Can it open my Windows desktop by itself at power on?
 
@@ -1329,7 +1329,7 @@ things in one window:
 - **A health center for your Windows infrastructure**, also without any OpenThinRDP device: Hyper-V hosts and failover
   clusters, Remote Desktop Services, domain controllers and DNS, SQL Server AlwaysOn, the backups of the VMs and Dell
   iDRAC. It finds what is wrong, says it in one sentence and repairs it when you confirm. No agent, no server, no
-  database; what it runs on your servers is shown before it runs. See [a health check for Hyper-V and Remote Desktop](guides/hyper-v-rds-health-check.md).
+  database; what it runs on your servers is shown before it runs. See [a health check for Hyper-V and Remote Desktop](https://openthinrdp.com/manager.html).
 - **The one place where you run a fleet of OpenThinRDP devices**. It works on the shared folder the devices report
   to: what you see is the files in that folder, and everything you change is a file in that folder too, with a backup
   and a line in the change log.
@@ -2200,6 +2200,100 @@ What is in the folder, file by file, and how the devices use it: [management.md]
 
 ---
 
+<!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/igel-alternative.md -->
+
+# Free IGEL OS alternative for Windows Remote Desktop
+
+**Keep your thin clients, drop the subscription.** OpenThinRDP is a free, open source thin client OS for Windows
+Remote Desktop: no licence per device, no management server, and the first open source thin client with RDP over UDP.
+It runs on the x86-64 hardware IGEL OS runs on, and a company is moving its factory floor from IGEL to it right now.
+
+- [What changed at IGEL](#what-changed-at-igel)
+- [A real switch: 20 devices from IGEL to OpenThinRDP](#a-real-switch-20-devices-from-igel-to-openthinrdp)
+- [IGEL OS and OpenThinRDP side by side](#igel-os-and-openthinrdp-side-by-side)
+- [Switching, one group at a time](#switching-one-group-at-a-time)
+- [When IGEL is the better choice](#when-igel-is-the-better-choice)
+- [Questions](#questions)
+
+## What changed at IGEL
+
+From IGEL's own knowledge base (checked December 2026):
+- **Subscription only.** Perpetual licences stopped being sold at the end of November 2022. Since 1 January 2026 new
+  device licences are the IGEL Subscription License (ISL), which needs IGEL OS 12.7.2 or later
+  ([ISL FAQ](https://kb.igel.com/en/igel-subscription-and-more/current/igel-subscription-license-isl-faq)).
+- **IGEL OS 11 is out of maintenance** since 30 June 2026: no more updates or security fixes
+  ([product lifecycle](https://kb.igel.com/en/igel-subscription-and-more/current/igel-product-lifecycle)).
+  Devices still on OS 11 must move to OS 12 with a subscription, or to another OS.
+- **Stratodesk is now part of IGEL** (acquisition completed in May 2025,
+  [press release](https://www.igel.com/about-us/press-releases/igel-acquires-stratodesk-expanding-its-customer-base-and-strengthening-its-team-in-secure-endpoint-computing/)).
+
+IGEL does not publish a price per device; resellers list IGEL OS Enterprise with support at about $155 per device
+per year ([CDW](https://www.cdw.com/product/igel-os-enterprise-subscription-license-1-license/8193796)). OpenThinRDP
+costs nothing, for any number of devices.
+
+## A real switch: 20 devices from IGEL to OpenThinRDP
+
+In December 2026 a company started moving its factory devices from IGEL to OpenThinRDP, step by step: about 20 of
+them (HP t620, t630 and t730, Lenovo ThinkCentre M700 and M900), connecting to a Windows RDS broker with two servers.
+Its administrator, after more than six years on IGEL, explained why
+([discussion](https://github.com/OpenThinRdp/openthinrdp/discussions/4)):
+
+> OTR is far more easier to configure than IGEL (and more intuitive to use through manager than IGEL UMS) [...]
+> ORT is efficient and reliable (no connection troubles up to now) [...] IGEL licence cost is getting more and more
+> expensive every year
+
+Each of those models has a public test report: UDP in use, two monitors, Jabra speakerphones and headsets, webcams,
+a French keyboard, the remote screen ([test reports](https://github.com/OpenThinRdp/openthinrdp/discussions/3)).
+
+## IGEL OS and OpenThinRDP side by side
+
+| | IGEL OS 12 | OpenThinRDP |
+|---|---|---|
+| Price | subscription per device (ISL) | free, any number of devices |
+| Source | closed | open source (GPLv3) |
+| Management | IGEL UMS server | a shared folder and a free Windows manager, no server |
+| Protocols | Citrix, Omnissa Horizon, AVD, Windows 365, RDP and more | RDP: Windows PCs, RDS, VDI |
+| Hardware | x86-64 devices, a tested list | any 64-bit x86 PC or thin client, Raspberry Pi 4 (new) |
+| Updates | through UMS | signed, pilot devices first, one-click rollback |
+| Base | IGEL's Linux | Debian 13 |
+
+## Switching, one group at a time
+
+1. **Write down the RDP settings** of an IGEL profile: broker, collection (`loadbalanceinfo`), domain, gateway.
+   They become `BROKER`, `LOAD_BALANCE_INFO`, `DOMAIN` and `RDP_GATEWAY` ([every setting](../configuration.md)).
+2. **Try one device live** from a USB stick: nothing is written to its disk, so it goes back to IGEL by removing the
+   stick. A hardware test checks it first.
+3. **Set up the shared folder and the manager** in place of UMS: settings for all devices, a group or one device,
+   your logo, the remote screen ([getting started](getting-started.md)).
+4. **Install group by group.** New devices set themselves up from the domain with one account.
+
+## When IGEL is the better choice
+
+Citrix, Omnissa Horizon, Azure Virtual Desktop or Windows 365; a support contract with the vendor; hardware certified
+by the vendor. OpenThinRDP is built for networks that run on Windows Remote Desktop.
+
+## Questions
+
+### Does it run on IGEL hardware?
+
+On IGEL's x86-64 devices, such as the UD3, yes: they meet the requirements (64-bit CPU, 2 GB of RAM, 4 GB of
+storage). Running one? A line in the [test reports](https://github.com/OpenThinRdp/openthinrdp/discussions/3) adds it
+to the [hardware list](../hardware.md).
+
+### What do we lose?
+
+Protocols other than RDP, and the vendor's support contract. Support here is the project's GitHub, where reports get
+answers and fixes ship in the next release.
+
+### Is it really free for a company?
+
+Yes. No licence, subscription or account, for any number of devices. The Windows manager is free for any use too.
+
+*The facts about IGEL are from the public pages linked above, checked on 19 December 2026; corrections are welcome
+in the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).*
+
+---
+
 <!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/replace-dell-thinos.md -->
 
 # Free Dell ThinOS alternative: OpenThinRDP on Wyse and OptiPlex thin clients
@@ -2314,6 +2408,461 @@ Questions: [FAQ](../faq.md). Compared with ThinOS and the others: [alternatives]
 
 ---
 
+<!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hp-thinpro-alternative.md -->
+
+# Free HP ThinPro alternative for HP t620, t630, t730 and t640 thin clients
+
+**Your HP t-series still has years in it.** OpenThinRDP is a free, open source thin client OS for Windows Remote
+Desktop that runs on HP thin clients as on any 64-bit PC: RDP over UDP, a sign-in with your logo, signed updates and a
+free Windows manager, with no licence per device. Three HP models have full public test reports.
+
+- [Tested on HP thin clients](#tested-on-hp-thin-clients)
+- [HP ThinPro and OpenThinRDP side by side](#hp-thinpro-and-openthinrdp-side-by-side)
+- [Install it on an HP t-series](#install-it-on-an-hp-t-series)
+- [Questions](#questions)
+
+## Tested on HP thin clients
+
+From the reports of an administrator moving about 20 factory devices to OpenThinRDP
+([test reports](https://github.com/OpenThinRdp/openthinrdp/discussions/3)), connecting to a Windows Server 2022 RDS
+broker with RDP over UDP in use:
+
+| Model | Processor | What was tested and works |
+|---|---|---|
+| **HP t620** | AMD GX-415GA, 4 cores | two monitors (2 x 1920x1080), Logitech Brio webcam, Jabra Evolve2 30 headset, French keyboard, remote screen, a barcode scanner and a SafeNet eToken passed whole |
+| **HP t630** | AMD GX-420GI, 4 cores | installed, Intel Wi-Fi, Jabra SPEAK 510 and Evolve2 30 with microphones, webcam, remote screen |
+| **HP t730** | AMD RX-427BB, 4 cores | Jabra SPEAK 510 and Evolve2 30 with microphones, webcam, remote screen |
+
+The Realtek network card of these models needs no manual step: its firmware is in the system. OpenThinRDP also runs
+on the HP t520, t530 and t655, and the t640 and t540 meet the requirements ([hardware](../hardware.md)).
+
+## HP ThinPro and OpenThinRDP side by side
+
+HP ThinPro is still sold (version 8.1), and HP thin clients also ship with Windows IoT or IGEL OS depending on the
+model ([HP](https://www.hp.com/us-en/tech-takes/business/glossary/thin-clients.html), checked December 2026).
+
+| | HP ThinPro | OpenThinRDP |
+|---|---|---|
+| Price | comes with HP thin clients | free, any device, any number |
+| Source | closed | open source (GPLv3) |
+| Hardware | HP thin clients | HP, Dell, Fujitsu, Lenovo, any 64-bit x86 PC, Raspberry Pi 4 (new) |
+| Protocols | Citrix, Omnissa Horizon, RDP and others | RDP: Windows PCs, RDS, VDI |
+| Management | HP Device Manager | a shared folder and a free Windows manager, no server |
+| Updates | HP's images | signed, pilot devices first, one-click rollback |
+| Base | HP's Linux | Debian 13 with its security updates |
+
+**ThinPro is the better choice** for Citrix or Horizon, and for devices under an HP support contract.
+**OpenThinRDP is for** networks on Windows Remote Desktop, and for mixed fleets: HP next to Dell, Fujitsu and old PCs,
+managed together.
+
+## Install it on an HP t-series
+
+1. **Firmware:** with F10 at power on, allow booting from USB and set UEFI boot; Secure Boot can stay on.
+2. **Try it live:** write the ISO to a USB stick and boot it (F9 for the boot menu). Nothing is written to the
+   device, and a hardware test checks it first.
+3. **Install** from the live system. Storage of 4 GB or more is needed: the smallest modules of some models are
+   smaller, so run those live or fit a bigger M.2 or mSATA module.
+4. **Many devices:** a shared folder with the settings and the free Windows manager
+   ([getting started](getting-started.md)).
+
+## Questions
+
+### Does it replace HP Device Manager?
+
+For RDP fleets, yes: settings for all devices, a group or one, signed updates and the screen of any device, from a
+shared folder and a Windows app ([the manager](../manager.md)).
+
+### What about older HP thin clients?
+
+Any HP model with a 64-bit processor, 2 GB of RAM and 4 GB of storage: the t520, t530, t620 and t730 already run it.
+Older 32-bit models do not.
+
+### Is it free for a company?
+
+Yes, for any number of devices: no licence, subscription or account.
+
+*The facts about HP ThinPro are from HP's public pages, checked on 19 December 2026; corrections are welcome in the
+[discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).*
+
+---
+
+<!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/zero-client.md -->
+
+# Zero client or thin client? What to use now that zero clients are ending
+
+**A zero client is a box with almost no local operating system:** it decodes one remote display protocol in
+hardware and nothing else. The best known were the PCoIP zero clients for VMware and HP Anyware. A thin client runs a
+small OS and a remote desktop client. OpenThinRDP is a thin client OS that behaves like a zero client for the user,
+on hardware you can still buy, for free.
+
+- [Zero clients are ending](#zero-clients-are-ending)
+- [Zero client and thin client compared](#zero-client-and-thin-client-compared)
+- [A zero client experience on a thin client](#a-zero-client-experience-on-a-thin-client)
+- [Questions](#questions)
+
+## Zero clients are ending
+
+HP stopped selling HP Anyware and its Trusted Zero Clients on 7 May 2026, with support until 31 October 2029
+([The Register](https://www.theregister.com/2026/04/20/hp_anyware_eol)). The firmware of a zero client is made for its
+one protocol, so it cannot become anything else: the way forward is new endpoints, and the remote desktops behind
+them.
+
+For desktops on Windows (RDS session hosts, VDI on Hyper-V, Proxmox or VMware, Windows PCs), Microsoft's own protocol
+is RDP, and an RDP thin client is the natural replacement.
+
+## Zero client and thin client compared
+
+| | Zero client (PCoIP) | Thin client with OpenThinRDP |
+|---|---|---|
+| Local OS | firmware only | Debian 13, locked kiosk |
+| Protocol | one (PCoIP) | RDP, with UDP |
+| What the user sees | the sign-in, then the remote desktop | the sign-in with your logo, then the remote desktop |
+| Local applications | none | none (a web page screen if you want one) |
+| Hardware | the vendor's box | any 64-bit x86 PC or thin client, Raspberry Pi 4 (new) |
+| Cost | the box, plus the protocol's licences | free OS on hardware you may already own |
+| Updates | vendor firmware | signed, pilot devices first, one-click rollback |
+| Status | HP: end of sale May 2026 | active |
+
+## A zero client experience on a thin client
+
+What made zero clients popular is what OpenThinRDP does on a thin client:
+- **Nothing to manage on the device.** No desktop, no menus, no text consoles; it boots in seconds to the sign-in
+  form, then the remote desktop full screen.
+- **Nothing stored that matters.** Settings come from a shared folder; secrets are sealed in the TPM.
+- **Smooth on a bad line.** RDP over UDP keeps the screen moving on lossy Wi-Fi and VPNs, as PCoIP did over UDP
+  ([measurements](../udp.md)).
+- **Peripherals for real work:** webcams up to 1080p at 30 fps, headsets, smart card readers, signature keys and
+  instruments passed whole ([features](../features.md)).
+- **Updated as one piece**, signed, tried on a few devices first.
+
+A used thin client such as a Dell Wyse 5070 or an HP t630 costs little, uses a few watts and has no fan
+([which one](used-thin-client.md)).
+
+## Questions
+
+### Can I install OpenThinRDP on my zero client?
+
+No: a PCoIP zero client has no PC inside to run another OS. Thin clients and PCs can, from a USB stick.
+
+### Do I need a server for it?
+
+Not for the thin clients: a shared folder is enough to manage them, with a free Windows manager. The desktops run
+where they run today, on Windows behind RDP.
+
+### What about VMware Horizon or HP Anyware desktops?
+
+OpenThinRDP speaks RDP. Desktops on Windows can be reached over RDP; Horizon's Blast and PCoIP are other protocols.
+
+*Facts about zero clients from the public sources linked above, checked on 19 December 2026.*
+
+---
+
+<!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/linux-thin-client.md -->
+
+# Linux thin client OS: the free and open source options compared
+
+**A Linux thin client OS turns a PC or a thin client into a terminal for remote desktops.** It boots fast, runs no
+local applications and updates as one piece. OpenThinRDP is one, built on Debian 13 for Windows Remote Desktop: free,
+open source, and the first open source thin client with RDP over UDP. This page compares it with the other Linux
+options as they stand in December 2026.
+
+- [The Linux thin client options](#the-linux-thin-client-options)
+- [What to look for](#what-to-look-for)
+- [Why OpenThinRDP is built on Debian](#why-openthinrdp-is-built-on-debian)
+- [From a Linux desktop: FreeRDP or Remmina?](#from-a-linux-desktop-freerdp-or-remmina)
+- [Why is Remote Desktop slow from Linux?](#why-is-remote-desktop-slow-from-linux)
+- [Questions](#questions)
+
+## The Linux thin client options
+
+| | Kind | Cost | Protocols | Status (December 2026) |
+|---|---|---|---|---|
+| **OpenThinRDP** | ready OS, installed or live, Debian 13 | free, open source | RDP, with UDP on by default | active, releases every few weeks |
+| **openthinclient** | network boot from an openthinclient server, Debian 13 | Community edition free up to 24 devices | many | active ([2603](https://www.channelpartner.de/article/4148532/openthinclient-2603-mehr-kontrolle-mehr-sicherheit-mehr-leistung.html)) |
+| **IGEL OS** | commercial OS, IGEL UMS server | subscription per device | many | active ([IGEL OS alternative](igel-alternative.md)) |
+| **Stratodesk NoTouch** | commercial OS | licence per device | many | part of IGEL since May 2025 |
+| **eLux** | commercial OS | licence | many | part of Citrix since January 2025 ([Citrix](https://www.citrix.com/news/announcements/jan-2025/citrix-announces-acquisition-of-unicon.html)) |
+| **ThinStation** | a toolkit: you build your own image, often network boot | free, open source | many | last release 6.3.2, October 2024 ([releases](https://github.com/Thinstation/thinstation/releases)) |
+| **Porteus Kiosk** | kiosk OS, browser first, a ThinClient edition | see its site | RDP among others in the ThinClient edition | weekly updates, last numbered release 2023 ([news](https://porteus-kiosk.org/news.html)) |
+| **A desktop Linux with Remmina** | Mint, Ubuntu or Debian, set up by hand | free | many | as the distribution |
+
+The commercial ones fit fleets on Citrix or Omnissa Horizon with a support contract. For a network built on Windows
+Remote Desktop, a free OS that does RDP well is usually enough, and it costs nothing per device.
+
+## What to look for
+
+- **RDP over UDP.** The FreeRDP of the distributions is built with the UDP transport switched off, so Remmina and
+  most Linux clients run Remote Desktop over TCP, which freezes on lossy Wi-Fi and VPNs. OpenThinRDP ships FreeRDP with
+  UDP on ([measurements](../udp.md)).
+- **A kiosk that is really locked.** No desktop, no menus, no text consoles; a sign-in form that never retries a
+  wrong password (accounts stay unlocked); reconnection after a network drop but not after a sign out.
+- **Management without a server.** openthinclient and IGEL need their own server. OpenThinRDP reads its settings
+  from a shared folder that every Windows network already has, and a free Windows manager shows the whole fleet.
+- **Updates you control.** One signed package, tried on a few devices first, and a way back in one click.
+- **Hardware.** Any 64-bit x86 PC or thin client with 2 GB of RAM, UEFI or BIOS, with every driver and firmware of
+  Debian 13 ([hardware](../hardware.md)), and a new Raspberry Pi 4 image.
+- **Network boot or local install.** Network boot (openthinclient, ThinStation) keeps devices diskless but needs a
+  boot server; OpenThinRDP installs on the device or runs live from a USB stick, and network boot is on its list of
+  what comes next.
+
+## Why OpenThinRDP is built on Debian
+
+Debian is stable, has security updates for years and every driver and firmware package. On top of it the kiosk is
+a few shell scripts you can read in `rootfs/opt/openthinrdp`. Debian security updates install by themselves; FreeRDP
+comes with OpenThinRDP releases, tested on real devices first, so a new FreeRDP version never changes a fleet behind
+its back ([why it is built this way](../features.md#why-it-is-built-this-way)).
+
+## From a Linux desktop: FreeRDP or Remmina?
+
+To open Windows from a Linux computer you also use for other things, the engine is the same, FreeRDP; what changes
+is how much is done for you.
+
+| | FreeRDP (`xfreerdp3`, `sdl-freerdp3`) | Remmina | OpenThinRDP |
+|---|---|---|---|
+| What it is | the RDP client, from the command line | a desktop application with saved connections | a whole system that starts straight into the Windows sign-in |
+| For | one Linux user who wants control | a Linux desktop that sometimes opens Windows | computers whose only job is Windows |
+| RDP over UDP | built switched off in the released versions | as its FreeRDP | on, falls back to TCP |
+| RD Connection Broker, RDS, VDI | by hand, with options | partly | built in: broker, collections, Kerberos, RD Gateway |
+| Locked down for users | no | no | kiosk: no desktop, no terminal |
+| Many computers | one by one | one by one | a shared folder, signed updates with pilot devices |
+
+On a Linux PC used for other things too, **Remmina** is the simple choice. On a computer that should only open
+Windows, see [the FreeRDP kiosk, ready](freerdp-kiosk.md).
+
+## Why is Remote Desktop slow from Linux?
+
+1. **TCP on a line that loses packets** (Wi-Fi, VPN, a busy link). Windows' own client switches to UDP; Linux clients
+   on a released FreeRDP stay on TCP, which stops at every lost packet. With UDP, at 50% loss we measured 19-21 frames
+   per second, where TCP was down to 0.6 at 20% ([measurements](../udp.md#on-a-lossy-line)).
+2. **Graphics mode**: without the GFX pipeline (`/gfx`) the screen goes as plain bitmaps. OpenThinRDP uses it, with
+   the progressive codec that keeps text sharp on servers without a GPU (`RDP_GFX`).
+3. **The packaging**: a Flatpak or Snap of Remmina can be slower than the native package.
+4. **The server**: a busy session host or VM is slow from any client; the [manager's health check](https://openthinrdp.com/manager.html)
+   shows it.
+
+## Questions
+
+### Which Linux thin client OS is free for a company?
+
+OpenThinRDP is free for any number of devices, with no account. ThinStation is free too, as a toolkit you build
+yourself. openthinclient's Community edition is free up to 24 devices.
+
+### Can I just use Ubuntu with Remmina?
+
+For one or two PCs whose users also need local programs, yes. For a fleet of Remote Desktop clients it means locking
+down a desktop by hand, no RDP over UDP and no central management
+([OpenThinRDP compared](../alternatives.md#linux-mint-ubuntu-or-debian-with-remmina)).
+
+### Can I connect to Windows Home?
+
+No: Windows Home cannot be connected to with Remote Desktop, from any client. Windows Pro, Enterprise, Education and
+Windows Server can (*Settings > System > Remote Desktop*); Home becomes Pro from *Settings > System > Activation*.
+
+### Which hardware should I buy?
+
+A used thin client such as the Dell Wyse 5070 or an HP t630: little money, a few watts, no fan
+([which one](used-thin-client.md)).
+
+*Facts about other projects and products from the public pages linked above, checked on 19 December 2026;
+corrections are welcome in the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).*
+
+---
+
+<!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/rdp-thin-client.md -->
+
+# RDP thin client: a free OS that turns any PC into a Remote Desktop terminal
+
+**An RDP thin client is a small device that only opens a Windows Remote Desktop session.** The applications run on
+a Windows PC, a session host or a virtual machine, and the device shows them. OpenThinRDP is a free, open source
+operating system that makes an RDP thin client of any 64-bit PC or used thin client, and the first open source thin
+client with RDP over UDP.
+
+- [Where an RDP thin client connects](#where-an-rdp-thin-client-connects)
+- [What makes a good RDP thin client](#what-makes-a-good-rdp-thin-client)
+- [The hardware](#the-hardware)
+- [Three ways to set it up](#three-ways-to-set-it-up)
+- [Questions](#questions)
+
+## Where an RDP thin client connects
+
+| Where the desktop runs | What the thin client needs | OpenThinRDP setting |
+|---|---|---|
+| **One Windows PC** (Pro or Enterprise) | its name or address | `BROKER` = the PC, or `CONNECTIONS` for several |
+| **Session hosts** (RDS, many users on one Windows Server) | the RD Connection Broker and its collection | `BROKER`, `LOAD_BALANCE_INFO` |
+| **Virtual desktops** (VDI on Hyper-V, Proxmox, VMware) | the broker, a personal or pooled desktop | `BROKER`, `LOAD_BALANCE_INFO` |
+| **From outside the office** | an RD Gateway or a VPN | `RDP_GATEWAY`, or the device's own WireGuard or OpenVPN |
+| **In the cloud** (RDS on Azure, AWS, any cloud) | a gateway or a VPN, as above | the same settings ([cloud desktops](../configuration.md)) |
+
+## What makes a good RDP thin client
+
+- **RDP over UDP.** Over TCP every lost packet stops the screen until it is sent again: a busy Wi-Fi or a VPN is
+  enough to freeze it. Over UDP Windows lowers the quality instead and the desktop keeps moving. On a line losing 20%
+  of its packets TCP gave 0.6 frames per second; OpenThinRDP over UDP kept 19-21 at 50% loss
+  ([the measurements](../udp.md)).
+- **A sign-in that cannot lock accounts.** A wrong password is never retried by itself.
+- **Reconnection that knows the difference** between a network drop (reconnect) and a sign out (stop).
+- **USB for real work**: signature keys and instruments whole, sticks as drives, webcams up to 1080p at 30 fps
+  through the RDP camera channel (Teams, Zoom and the browser in the session see them), smart card readers, headsets.
+- **Several monitors** as one desktop, 4K with scaling.
+- **Locked down**: no desktop, no menus, no consoles. The user sees the sign-in form, then Windows.
+- **Managed together**: settings for all devices or one from a shared folder, the screen of any device from a
+  Windows manager, and signed updates that try a version on a few devices first and go back in one click.
+
+## The hardware
+
+Any 64-bit x86 PC or thin client with 2 GB of RAM and 4 GB of storage, UEFI or legacy BIOS: an old office PC or
+laptop, a mini PC, a used Dell Wyse 5070, HP t630 or t640, a Fujitsu Futro S740, a Dell OptiPlex Thin Client, and a
+Raspberry Pi 4 with a new SD card image. A used thin client costs little, uses a few watts and has no fan
+([which one to buy](used-thin-client.md), [every model already running it](../hardware.md)).
+
+## Three ways to set it up
+
+1. **At home, one PC:** choose Workgroup, write the name of your PC, sign in. The free OpenThinRDP Assistant turns
+   on Remote Desktop on the PC and writes the USB stick already pointed at it ([at home](home.md)).
+2. **An office:** a shared folder with the settings and the free Windows manager; every new device sets itself up
+   from the domain with one domain account ([getting started](getting-started.md)).
+3. **Replacing a commercial thin client OS:** the same devices, the same broker, no licence per device
+   ([from Dell ThinOS](replace-dell-thinos.md), [compared with the others](../alternatives.md)).
+
+## Questions
+
+### Do I still need Windows Remote Desktop licences?
+
+Yes, as with any other thin client: Microsoft licenses the access, not the client. Session hosts and desktops behind
+an RD Connection Broker need RDS CALs (per user or per device), and Windows 10/11 virtual desktops also need the
+Windows virtual desktop rights (VDA, or Enterprise E3/E5 per user). A single Windows Pro PC reached by its own user
+needs nothing more.
+
+### Can a Windows Home PC be reached?
+
+Windows Home cannot accept Remote Desktop connections; Pro, Enterprise and Windows Server can
+([can't connect?](cant-connect.md)).
+
+### Is it free for a company?
+
+Yes, for any number of devices: no licence, no subscription, no account. The thin client is GPLv3 and the manager
+free for any use.
+
+### What about Citrix, Horizon, Azure Virtual Desktop?
+
+OpenThinRDP is built for RDP. Citrix and Omnissa Horizon have their own protocols. Azure Virtual Desktop and Windows
+365 sign in through Microsoft's own gateway and broker, and they are on the list of what comes next.
+
+---
+
+<!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/freerdp-kiosk.md -->
+
+# FreeRDP kiosk: a Linux RDP kiosk, ready instead of hand-built
+
+**You want a Linux box that boots straight into a Windows Remote Desktop session, and nothing else.** The usual
+recipe is a minimal Linux, automatic sign-in and FreeRDP started in a loop. It works for a demo. OpenThinRDP is
+the same idea finished for daily use: Debian 13, FreeRDP with RDP over UDP switched on, a sign-in form,
+reconnection and signed updates. It is free and open source, and it is a USB stick away.
+
+- [The do-it-yourself FreeRDP kiosk](#the-do-it-yourself-freerdp-kiosk)
+- [What the loop does not handle](#what-the-loop-does-not-handle)
+- [The same kiosk, ready: OpenThinRDP](#the-same-kiosk-ready-openthinrdp)
+- [Try it in ten minutes](#try-it-in-ten-minutes)
+- [Questions](#questions)
+
+## The do-it-yourself FreeRDP kiosk
+
+On Debian 13 the pieces are a user that signs in by itself, a minimal X session and `xfreerdp3` (package
+`freerdp3-x11`) started again whenever it ends:
+
+```sh
+# /etc/systemd/system/getty@tty1.service.d/autologin.conf
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin kiosk --noclear %I $TERM
+
+# ~kiosk/.bash_profile: start X on the first console
+[ "$(tty)" = /dev/tty1 ] && exec startx
+
+# ~kiosk/.xinitrc: the remote desktop, again and again
+while true; do
+  xfreerdp3 /v:rdsh.example.com /d:EXAMPLE /f /cert:tofu /network:auto +auto-reconnect
+  sleep 2
+done
+```
+
+That is a kiosk in three files, and for one PC on a desk it may be all you need.
+
+## What the loop does not handle
+
+Every line below is something a real office runs into within weeks. Each was built and tested in OpenThinRDP.
+
+- **The password.** With `/u:` and `/p:` in a file, anyone with the box has the account. Without them, FreeRDP asks
+  in a plain dialog, and a wrong password typed again and again **locks the Windows account**. OpenThinRDP has a
+  sign-in form that never retries a wrong password, and keeps a remembered one sealed in the TPM.
+- **Sign out means sign out.** The loop reconnects after the user signed out, after an administrator disconnected
+  the session and after the VM was shut down. OpenThinRDP reconnects only after a network drop, and shows the end of
+  the session otherwise.
+- **The broker.** An RD Connection Broker with a collection needs its `loadbalanceinfo`, fallback brokers and
+  Kerberos behind a shared name. A VM that is restarting needs *Waiting for Windows*, not an error every 2 seconds.
+- **RDP over UDP.** The FreeRDP of the distributions is built with the UDP transport switched off, so the session
+  runs over TCP and freezes on a lossy Wi-Fi or a VPN. OpenThinRDP ships FreeRDP with UDP on
+  ([measurements](../udp.md)).
+- **USB.** Which devices go to Windows whole (signature keys, instruments) and which as drives, also when plugged in
+  during the session; webcams at 1080p through the RDP camera channel, so Teams sees them; smart card readers.
+- **Locking it down.** The other text consoles (Ctrl+Alt+F2) and whatever runs when the loop breaks are ways out of
+  the kiosk. OpenThinRDP has no desktop, no menus and no text consoles.
+- **Updates.** A distribution upgrade can change FreeRDP under every box at once. OpenThinRDP updates are one signed
+  package: try it on a few devices first, and go back in one click if something breaks.
+- **More than one box.** Each one is set up by hand, and nobody sees which ones are off. OpenThinRDP boxes read their
+  settings from a shared folder, and a free Windows manager shows the whole fleet and the screen of any device.
+
+## The same kiosk, ready: OpenThinRDP
+
+| | Do-it-yourself loop | OpenThinRDP |
+|---|---|---|
+| Boots into the remote desktop | yes | yes, a sign-in form with your logo first |
+| RDP over UDP | no (FreeRDP built without it) | yes, on by default, TCP when UDP is blocked |
+| Wrong password | retried until the account locks | never retried |
+| Reconnect | always, even after a sign out | after a network drop only |
+| RD Connection Broker, collections, fallback | by hand | settings: `BROKER`, `LOAD_BALANCE_INFO`, `BROKER_FALLBACK` |
+| RD Gateway, VPN, 802.1X, Wi-Fi | by hand | settings |
+| USB, webcams, smart cards | partly | device by device, 1080p webcam channel |
+| Updates | the distribution's | signed, pilot devices, rollback |
+| Many devices | one by one | shared folder and a Windows manager |
+
+The kiosk is still Linux you can read: Debian 13 underneath, and the whole client side a few shell scripts in
+`rootfs/opt/openthinrdp`. A setting it does not have yet can go through `RDP_EXTRA`, extra `xfreerdp3` options
+([every setting](../configuration.md)).
+
+## Try it in ten minutes
+
+1. Write the ISO to a USB stick and boot the box from it: it runs live, nothing is installed, and a hardware test
+   checks it first.
+2. Fill in the broker or the PC, and sign in.
+3. Happy with it: install it from the live system, or keep running it live.
+
+The whole path, up to a managed fleet: [getting started](getting-started.md).
+
+## Questions
+
+### Is it really free?
+
+Yes, for any number of devices, with no account and nothing to register. The thin client is GPLv3; the Windows
+manager is free for any use.
+
+### Can I use my own FreeRDP options?
+
+Yes: `RDP_EXTRA` adds `xfreerdp3` options to every session, and a device can keep its FreeRDP as it is with
+`/etc/openthinrdp/freerdp-pinned`.
+
+### Does it run on a Raspberry Pi?
+
+On a Raspberry Pi 4, with a new SD card image ([Raspberry Pi thin client](raspberry-pi-thin-client.md)). On x86 it
+runs on any 64-bit PC or thin client with 2 GB of RAM ([hardware](../hardware.md)).
+
+### Does it do Citrix or Horizon?
+
+It is built for RDP: Windows Remote Desktop, RDS, VDI and single PCs. Citrix and Omnissa Horizon have their own
+protocols and clients.
+
+---
+
 <!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/old-pc-thin-client.md -->
 
 # Turning an old PC into a thin client for Windows Remote Desktop
@@ -2321,15 +2870,34 @@ Questions: [FAQ](../faq.md). Compared with ThinOS and the others: [alternatives]
 **Your old PCs aren't old. Their licence was. Turn them into terminals that boot in seconds, for free.**
 
 An office PC that cannot run Windows 11 now that Windows 10 support has ended
-([what to do with it](windows-10-end-of-support.md)), or a used thin client bought for little
+([below](#windows-10-end-of-support)), or a used thin client bought for little
 ([which one](used-thin-client.md)), makes a good Remote Desktop client. OpenThinRDP turns it into a kiosk that starts straight into a sign-in form and opens the user's Windows
 desktop in full screen. Nothing is installed on the Windows side and there is no licence per device.
 
+- [Windows 10 end of support](#windows-10-end-of-support)
 - [What the PC needs](#what-the-pc-needs)
 - [What it connects to](#what-it-connects-to)
 - [Step by step](#step-by-step)
 - [Making it a good thin client](#making-it-a-good-thin-client)
 - [When it is not the right choice](#when-it-is-not-the-right-choice)
+
+## Windows 10 end of support
+
+Windows 10 support ended on 14 October 2025, and the extended security updates for home users a year later. Many PCs
+cannot run Windows 11 (no TPM 2.0, a CPU older than the list): they still work, but online without security updates
+they are a risk. The third way between throwing them away and keeping them unpatched: **terminals for a Windows that
+is up to date**. OpenThinRDP replaces Windows 10 with a small, locked-down system that updates itself, and opens a
+Windows 11 or Windows Server desktop over Remote Desktop; programs and data stay on the up-to-date computer.
+
+| You have | Connect the old PCs to |
+|---|---|
+| **At home**: one newer PC with Windows 11 Pro, and an old laptop | that PC, from another room or from outside ([at home](home.md)) |
+| **A small office**: a Windows Server or a few Windows 11 Pro PCs | Remote Desktop Services on the server, or each user's PC |
+| **A company with a domain**: RDS or VDI on Hyper-V, Proxmox or VMware | the RD Connection Broker: a managed fleet of thin clients ([getting started](getting-started.md)) |
+
+What it saves: new hardware (a terminal needs far less than a Windows PC), updates on every PC (Windows, programs and
+antivirus are updated in one place; the terminals update themselves, signed, with a way back), and licences (no cost
+per device). On a laptop with room to spare, *Install alongside Windows* keeps Windows 10 next to it.
 
 ## What the PC needs
 
@@ -2456,128 +3024,6 @@ PC rather than a thin client: [turning an old PC into a thin client](old-pc-thin
 - **For video calls, video and two large monitors**: a newer CPU helps (HP t640, Wyse 5070 Pentium, OptiPlex 3000).
 - **Wi-Fi**: many used thin clients come without the Wi-Fi card. A USB Wi-Fi adapter that works on Debian works here.
 - **Storage**: 4 GB is enough to install (since 0.4.3); 8 GB or more leaves room for updates and the way back.
-
----
-
-<!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/windows-10-end-of-support.md -->
-
-# Windows 10 end of support: keep the old PCs as Remote Desktop terminals
-
-**Don't throw away PCs that still work. Give them a second life as terminals for a Windows that is up to date.**
-
-Windows 10 support ended on 14 October 2025, and the extended security updates for home users ended a year later.
-Many PCs cannot run Windows 11 (no TPM 2.0, a CPU older than the list). They still work, but connecting them to the
-Internet without security updates is a risk.
-
-There is a third way between throwing them away and keeping them unpatched: turn them into **terminals for a
-Windows that is up to date**. OpenThinRDP replaces Windows 10 on the old PC with a small, locked-down system that is
-kept up to date by itself and opens a Windows 11 or Windows Server desktop over Remote Desktop. The work, the
-programs and the data stay on the up-to-date computer; the old PC only shows the screen.
-
-- [Does it fit my case?](#does-it-fit-my-case)
-- [What you need](#what-you-need)
-- [How to do it](#how-to-do-it)
-- [What it saves](#what-it-saves)
-
-## Does it fit my case?
-
-| You have | Connect the old PCs to |
-|---|---|
-| **At home**: one newer PC with Windows 11 Pro, and an old laptop | that PC: the laptop becomes a second screen of it, in another room or from outside ([at home](home.md)) |
-| **A small office**: one Windows Server or a few Windows 11 Pro PCs | Remote Desktop Services on the server, or each user's PC |
-| **A company with a domain**: RDS or VDI on Hyper-V, Proxmox or VMware | the RD Connection Broker: the old PCs become a managed fleet of thin clients ([getting started](getting-started.md)) |
-
-It does not fit when the old PC must run programs on its own with no other Windows to connect to: then the
-options are Windows 11 on supported hardware, or a Linux desktop.
-
-## What you need
-
-- The old PC: 64-bit x86, 2 GB of RAM, 4 GB of disk; nearly every PC that ran Windows 10 qualifies
-  ([hardware](../hardware.md)).
-- A Windows that accepts Remote Desktop: Windows 11 Pro, Enterprise or Education, Windows Server, or a Windows
-  virtual machine. Windows Home cannot be connected to.
-- In a company: the Remote Desktop licences (RDS CALs) your server already needs for any client; OpenThinRDP adds
-  no licence of its own.
-
-## How to do it
-
-1. Write the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) to a USB stick and start the old
-   PC from it. It runs live: nothing is written to the disk.
-2. Choose your language and keyboard, then *Workgroup* (home, small office) or *Domain*; set the computer or the
-   broker to connect to, and sign in.
-3. Happy with it? *Install* replaces Windows 10 on the disk, or *Install alongside Windows* keeps it on a laptop
-   that still has room.
-
-Step by step: [turning an old PC into a thin client](old-pc-thin-client.md).
-
-## What it saves
-
-- **New hardware**: the old PCs keep working for years; a terminal needs far less than a full Windows PC.
-- **Updates on every PC**: Windows, programs and antivirus are updated in one place, on the server or the main PC.
-  The terminals update themselves, with signed packages and a way back.
-- **Licences**: no cost per device, no subscription, no account ([is it free?](../faq.md#is-it-free)).
-
----
-
-<!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/linux-rdp-client.md -->
-
-# Remote Desktop from Linux to Windows: FreeRDP, Remmina or a thin client OS
-
-To open a Windows desktop from a Linux computer there are three ways. They share the same engine, FreeRDP; what
-changes is how much is done for you.
-
-- [FreeRDP, Remmina or a thin client OS?](#freerdp-remmina-or-a-thin-client-os)
-- [Why is Remote Desktop slow from Linux?](#why-is-remote-desktop-slow-from-linux)
-- [Can I connect to Windows Home?](#can-i-connect-to-windows-home)
-- [Two monitors, sound, webcam, USB](#two-monitors-sound-webcam-usb)
-
-## FreeRDP, Remmina or a thin client OS?
-
-| | FreeRDP (`xfreerdp`, `sdl-freerdp`) | Remmina | OpenThinRDP |
-|---|---|---|---|
-| What it is | the RDP client itself, from the command line | a desktop application with saved connections, on FreeRDP | a whole system that starts straight into the Windows sign-in, on FreeRDP |
-| For | one Linux user who wants control | a Linux desktop that sometimes opens Windows | computers whose only job is Windows: terminals, thin clients, old PCs |
-| RDP over UDP | not in the released versions (merged on 20 October 2026, see [UDP](../udp.md)) | as its FreeRDP | built in, falls back to TCP |
-| RD Connection Broker, RDS, VDI | by hand, with options | partly | built in: broker, collections, Kerberos, RD Gateway |
-| Locked down for users | no | no | kiosk: no desktop, no terminal |
-| Many computers | set up one by one | set up one by one | one shared folder, signed updates with pilot devices and a way back |
-
-On a Linux PC you use for other things too, **Remmina** is the simple choice. On a computer that should only open
-Windows, a desktop with Remmina has to be locked down and kept up to date by hand; that is what OpenThinRDP does
-for you ([the alternatives](../alternatives.md#linux-mint-ubuntu-or-debian-with-remmina)).
-
-## Why is Remote Desktop slow from Linux?
-
-The most common causes, in order:
-
-1. **TCP on a line that loses packets** (Wi-Fi, VPN, a busy link). Windows' own client switches to UDP; Linux clients
-   based on a released FreeRDP stay on TCP, and TCP stops at every lost packet. With UDP, on a line losing 50% of
-   its packets we measured 19-21 frames per second, where TCP was down to 0.6 at 20% ([measurements](../udp.md#on-a-lossy-line)).
-2. **Graphics mode**: without the GFX pipeline (`/gfx`) the screen is sent as plain bitmaps. OpenThinRDP uses it by
-   default, with the progressive codec that keeps text sharp on servers without a GPU (`RDP_GFX`).
-3. **The packaging**: a Flatpak or Snap of Remmina can be slower than the native package on some systems.
-4. **The server**: a busy session host or VM is slow from any client; the
-   [manager's health check](https://openthinrdp.com/hyper-v-rds-health-check.html) shows it.
-
-## Can I connect to Windows Home?
-
-No: Windows Home can connect to others but cannot be connected to with Remote Desktop, from any client. Windows
-Pro, Enterprise, Education and Windows Server can (*Settings > System > Remote Desktop*). A Windows virtual machine
-on Hyper-V, Proxmox or VMware usually runs Pro or Server and can. Upgrading Home to Pro is done from *Settings >
-System > Activation*.
-
-## Two monitors, sound, webcam, USB
-
-With OpenThinRDP:
-
-- **Several monitors** become one Windows desktop across all of them.
-- **Sound and microphone** through the RDP audio channels; **webcams** through the RDP camera channel, seen by
-  Teams, Zoom and the browser in the session.
-- **USB sticks** appear in Windows as drives; signature keys and special devices are passed whole; **smart card
-  readers** through the smart card channel.
-- **Printers**: a network printer is used by Windows directly; a USB printer can be passed whole to Windows.
-
-Try it from a USB stick, live, without touching the disk: [getting started](getting-started.md).
 
 ---
 

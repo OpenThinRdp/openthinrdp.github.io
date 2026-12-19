@@ -117,9 +117,8 @@ devices or put anything in <code>updates\</code>.</p>
 </tbody>
 </table>
 <p>With PowerShell on the file server (example account <code>EXAMPLE\svc-thinclients</code>, folder <code>D:\thinclients</code>):</p>
-<pre lang="powershell"><code>icacls D:\thinclients /grant "EXAMPLE\svc-thinclients:(OI)(CI)RX"
-icacls D:\thinclients\status /grant "EXAMPLE\svc-thinclients:(OI)(CI)M"
-</code></pre>
+<div class="highlight highlight-source-powershell"><pre>icacls D:\thinclients <span class="pl-k">/</span>grant <span class="pl-s"><span class="pl-pds">"</span>EXAMPLE\svc-thinclients:(OI)(CI)RX<span class="pl-pds">"</span></span>
+icacls D:\thinclients\status <span class="pl-k">/</span>grant <span class="pl-s"><span class="pl-pds">"</span>EXAMPLE\svc-thinclients:(OI)(CI)M<span class="pl-pds">"</span></span></pre></div>
 <p>The icacls lines only add rights: whatever the folder inherits stays, and a group such as Users or Domain
 Users with write access inherited from above still lets the devices, or every user, change the settings.
 <strong>Check permissions</strong> in the Windows manager reads the permissions of the folder for the account the devices

@@ -1,29 +1,40 @@
-/* Documentation pages: the document rendered by GitHub (github-markdown-css) in the frame of the home page
+/* Documentation pages: the document rendered by GitHub (github-markdown-css, dark) in the frame of the home page
    (landing.css gives the menu, buttons, footer and colours; this file only what a document page adds). */
-body.doc { background: radial-gradient(900px 420px at 80% 0%, rgba(31, 107, 255, .18), transparent 70%), var(--bg); }
+body.doc { background: radial-gradient(900px 420px at 80% 0%, rgba(26, 163, 255, .16), transparent 70%), var(--bg); }
 .crumbs { margin: 26px auto 0; font-size: 14px; color: var(--muted); max-width: 980px; }
 .crumbs a { color: var(--muted); }
 .crumbs a:hover { color: var(--text); }
 .crumbs span { margin: 0 4px; }
-.markdown-body { max-width: 980px; margin: 14px auto 64px; padding: 44px 52px; border-radius: 18px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, .35); font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 16.5px; line-height: 1.65; }
+/* the dark style of GitHub (github-markdown-dark.css) in the colours of the site: black, the azure of the logo, white */
+.markdown-body { --fgColor-default: #f2f6fb; --fgColor-muted: var(--muted); --fgColor-accent: var(--cyan); --bgColor-default: var(--card);
+  --bgColor-muted: #111a24; --borderColor-default: var(--line); --borderColor-muted: var(--line);
+  color: #f2f6fb; background: var(--card); border: 1px solid var(--line);
+  max-width: 980px; margin: 14px auto 64px; padding: 44px 52px; border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5); font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 16.5px; line-height: 1.65; }
 .markdown-body h1 { font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -0.02em; font-weight: 800; border: 0; padding-bottom: 0; line-height: 1.2; }
 .markdown-body h2 { letter-spacing: -0.015em; font-weight: 800; margin-top: 40px; }
 .markdown-body h3 { font-weight: 700; margin-top: 28px; }
 .markdown-body img { max-width: 100%; height: auto; border-radius: 10px; display: inline; }
 .markdown-body table { display: table; width: 100%; min-width: 0; font-size: 15px; }
-.markdown-body th, .markdown-body td { padding: 8px 13px; border: 1px solid var(--borderColor-default, #d0d7de); color: inherit; }
-.markdown-body th { background: var(--bgColor-muted, #f6f8fa); font-weight: 600; }
+.markdown-body a { color: var(--cyan); }
+.markdown-body table tr { background: transparent; border-top-color: var(--line); }
+.markdown-body table tr:nth-child(2n) { background: #0a1017; }
+.markdown-body th, .markdown-body td { padding: 8px 13px; border: 1px solid var(--line); color: inherit; }
+.markdown-body th { background: #111a24; font-weight: 600; }
+.markdown-body pre, .markdown-body .highlight pre { background: #070b10; border: 1px solid var(--line); }
+.markdown-body code { background: rgba(26, 163, 255, .12); }
+.markdown-body pre code { background: transparent; }
+.markdown-body hr { background: var(--line); }
 .markdown-body td:first-child { color: inherit; font-weight: inherit; }
-.markdown-body tr:last-child td { border-bottom: 1px solid var(--borderColor-default, #d0d7de); }
-.markdown-body .source { margin-top: 40px; padding-top: 16px; border-top: 1px solid #d0d7de; font-size: 13px; color: #656d76; }
+.markdown-body tr:last-child td { border-bottom: 1px solid var(--line); }
+.markdown-body .source { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
 /* read next */
 .related { padding: 0 0 56px; }
 .related .eyebrow { max-width: 980px; margin: 0 auto 14px; }
 .rel { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .rel a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; color: var(--text); transition: border-color .2s, transform .2s; }
-.rel a:hover { text-decoration: none; border-color: #2f4f8f; transform: translateY(-3px); }
+.rel a:hover { text-decoration: none; border-color: var(--blue); transform: translateY(-3px); }
 .rel b { display: block; font-size: 17px; line-height: 1.3; margin-bottom: 8px; }
 .rel span { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 .doc .final { padding: 64px 0; border-top: 1px solid var(--line); background: var(--bg2); }
@@ -37,22 +48,22 @@ body.doc { background: radial-gradient(900px 420px at 80% 0%, rgba(31, 107, 255,
 /* the search box of the models (hardware.html) */
 .markdown-body [hidden] { display: none !important; }
 .find { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 18px 0 8px; }
-.find input { flex: 1 1 320px; max-width: 520px; font: inherit; font-size: 16px; padding: 10px 14px; color: #1f2328; background: #fff; border: 1px solid #d0d7de; border-radius: 10px; }
-.find input:focus { outline: 2px solid #0969da; outline-offset: 1px; border-color: #0969da; }
-#find-n { color: #59636e; font-size: 14px; }
+.find input { flex: 1 1 320px; max-width: 520px; font: inherit; font-size: 16px; padding: 10px 14px; color: #fff; background: #070b10; border: 1px solid var(--line); border-radius: 10px; }
+.find input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+#find-n { color: var(--muted); font-size: 14px; }
 /* the form of the stories (stories.html) */
-.story { margin: 18px 0 8px; padding: 22px; border: 1px solid #d0d7de; border-radius: 14px; background: #f6f8fa; }
-.story label { display: block; margin: 0 0 14px; font-weight: 600; font-size: 15px; color: #1f2328; }
-.story textarea, .story input:not([type=checkbox]), .story select { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; font-weight: 400; font-size: 16px; padding: 10px 12px; color: #1f2328; background: #fff; border: 1px solid #d0d7de; border-radius: 10px; }
-.story textarea:focus, .story input:focus, .story select:focus { outline: 2px solid #0969da; outline-offset: 1px; }
+.story { margin: 18px 0 8px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: #0a1017; }
+.story label { display: block; margin: 0 0 14px; font-weight: 600; font-size: 15px; color: #fff; }
+.story textarea, .story input:not([type=checkbox]), .story select { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; font-weight: 400; font-size: 16px; padding: 10px 12px; color: #fff; background: #070b10; border: 1px solid var(--line); border-radius: 10px; }
+.story textarea:focus, .story input:focus, .story select:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 .story .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 .story .check { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; }
 .story .check input { margin-top: 4px; }
 .story .hp { position: absolute; left: -9999px; }
-.story .need { color: #cf222e; }
+.story .need { color: #ff7b72; }
 .story .thanks { margin: 0; font-size: 17px; }
 @media (max-width: 640px) { .story .row2 { grid-template-columns: 1fr; } }
-/* a quote inside a page: the dark quote of the home (landing.css) is for the home only */
-.markdown-body blockquote { margin: 0 0 16px; padding: 4px 18px; background: #f6f8fa; color: #1f2328; border: 0; border-left: 4px solid #0969da; border-radius: 0 10px 10px 0; font-style: normal; }
-.markdown-body blockquote p, .markdown-body blockquote li { font-size: 16px; font-style: normal; color: #1f2328; }
+/* a quote inside a page: the big quote of the home (landing.css) is for the home only */
+.markdown-body blockquote { margin: 0 0 16px; padding: 4px 18px; background: #0a1017; color: #f2f6fb; border: 0; border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; font-style: normal; }
+.markdown-body blockquote p, .markdown-body blockquote li { font-size: 16px; font-style: normal; color: #f2f6fb; }
 .story button { font-family: inherit; }

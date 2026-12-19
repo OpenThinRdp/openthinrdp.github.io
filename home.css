@@ -1,0 +1,65 @@
+/* The home (19/12/2026): the colours, fonts, menu and buttons of the whole site come from landing.css; here what only
+   the home has. A video of the start, sections that slide in once seen. Only the home loads it. */
+
+/* hero: the text, and the video of the start in a screen */
+.home .hero { padding: 72px 0 64px; background: radial-gradient(760px 460px at 80% 30%, rgba(26, 163, 255, .22), transparent 70%), radial-gradient(600px 360px at 0% 100%, rgba(26, 163, 255, .08), transparent 70%); }
+.home .hero-in { grid-template-columns: 1fr 1.15fr; }
+.home .hero h1 { font-size: clamp(36px, 4.6vw, 58px); }
+.home .ctas { display: flex; gap: 14px; flex-wrap: wrap; margin: 26px 0 14px; }
+.hero-shot { position: relative; }
+.screen { border-radius: 16px; padding: 10px; background: #0a1630; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .8), 0 0 70px rgba(26, 163, 255, .35); border: 1px solid #1d3a55; }
+.screen video { display: block; width: 100%; height: auto; border-radius: 8px; background: #000; }
+.stand { width: 26%; height: 18px; margin: 0 auto; background: linear-gradient(#1b2633, #0d131b); border-radius: 0 0 10px 10px; }
+.badge { position: absolute; padding: 8px 14px; border-radius: 999px; background: #0d131b; color: #fff; border: 1px solid #1aa3ff; font-weight: 700; font-size: 14px; box-shadow: 0 0 22px -4px rgba(26, 163, 255, .6); animation: float 4s ease-in-out infinite; }
+.badge.b1 { left: -18px; top: 18%; } .badge.b2 { right: -14px; bottom: 26%; animation-delay: -2s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* the numbers */
+.numbers { padding: 8px 0 32px; }
+.numbers-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.numbers-in div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-align: center; backdrop-filter: blur(6px); }
+.numbers-in b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.numbers-in span { color: var(--muted); font-size: 15px; }
+
+/* the blocks: text on one side, a picture or a chart on the other */
+.block { padding: 72px 0; }
+.block.alt { background: var(--bg2); }
+.block-in { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+.block.alt .block-in { grid-template-columns: 1.2fr 1fr; }
+.block.alt .block-text { order: 2; }
+.block-text p:not(.eyebrow) { color: var(--muted); font-size: 18px; }
+.block-text a { font-weight: 700; }
+.shot img { border-radius: 14px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8), 0 0 50px -10px rgba(26, 163, 255, .35); }
+.hchart { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+.hchart-title { margin: 0 0 18px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.hbar { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 14px; margin: 14px 0; font-size: 15px; }
+.hbar i { display: block; height: 22px; border-radius: 6px; width: 0; transition: width 1.6s cubic-bezier(.2, .8, .2, 1) .2s; }
+.hbar.tcp i { background: #3a4656; } .hbar.udp i { background: var(--grad); box-shadow: 0 0 18px rgba(26, 163, 255, .55); }
+.hbar b { font-weight: 800; }
+.reveal.in .hbar i { width: var(--w); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips span { padding: 10px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 15px; opacity: 0; transform: scale(.9); transition: opacity .4s, transform .4s; }
+.reveal.in .chips span { opacity: 1; transform: none; }
+.chips span:nth-child(2) { transition-delay: .05s; } .chips span:nth-child(3) { transition-delay: .1s; } .chips span:nth-child(4) { transition-delay: .15s; }
+.chips span:nth-child(5) { transition-delay: .2s; } .chips span:nth-child(6) { transition-delay: .25s; } .chips span:nth-child(7) { transition-delay: .3s; }
+.chips span:nth-child(8) { transition-delay: .35s; } .chips span:nth-child(9) { transition-delay: .4s; } .chips span:nth-child(10) { transition-delay: .45s; } .chips span:nth-child(11) { transition-delay: .5s; }
+
+/* who we are, the download */
+.home .who { padding: 72px 0; }
+.who p:not(.eyebrow) { color: var(--muted); font-size: 18px; }
+.home .download { padding: 72px 0 80px; background: var(--bg2); }
+.home .download .cards { margin-top: 28px; }
+.home .download article { background: var(--card); border: 1px solid var(--line); }
+.home .download article p { margin-bottom: 18px; color: var(--muted); }
+
+/* slide in once seen */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal, .chips span { opacity: 1; transform: none; transition: none; } .badge { animation: none; } .hbar i { transition: none; } }
+@media (max-width: 900px) {
+  .home .hero-in, .block-in, .block.alt .block-in { grid-template-columns: 1fr; }
+  .block.alt .block-text { order: 0; }
+  .numbers-in { grid-template-columns: 1fr 1fr; }
+  .badge.b1 { left: 8px; } .badge.b2 { right: 8px; }
+}
+.block-text a, .who a { text-decoration: none; }

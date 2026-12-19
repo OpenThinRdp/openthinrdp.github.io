@@ -365,7 +365,7 @@ $footHtml = @"
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="$site"><img src="${site}img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
-      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release $ver.</p></div>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. Release $ver.</p></div>
     <div class="foot-cols">
       <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}stories.html">Stories</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">Old PC after Windows 10</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>

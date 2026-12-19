@@ -40,3 +40,19 @@ body.doc { background: radial-gradient(900px 420px at 80% 0%, rgba(31, 107, 255,
 .find input { flex: 1 1 320px; max-width: 520px; font: inherit; font-size: 16px; padding: 10px 14px; color: #1f2328; background: #fff; border: 1px solid #d0d7de; border-radius: 10px; }
 .find input:focus { outline: 2px solid #0969da; outline-offset: 1px; border-color: #0969da; }
 #find-n { color: #59636e; font-size: 14px; }
+/* the form of the stories (stories.html) */
+.story { margin: 18px 0 8px; padding: 22px; border: 1px solid #d0d7de; border-radius: 14px; background: #f6f8fa; }
+.story label { display: block; margin: 0 0 14px; font-weight: 600; font-size: 15px; color: #1f2328; }
+.story textarea, .story input:not([type=checkbox]), .story select { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; font-weight: 400; font-size: 16px; padding: 10px 12px; color: #1f2328; background: #fff; border: 1px solid #d0d7de; border-radius: 10px; }
+.story textarea:focus, .story input:focus, .story select:focus { outline: 2px solid #0969da; outline-offset: 1px; }
+.story .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.story .check { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; }
+.story .check input { margin-top: 4px; }
+.story .hp { position: absolute; left: -9999px; }
+.story .need { color: #cf222e; }
+.story .thanks { margin: 0; font-size: 17px; }
+@media (max-width: 640px) { .story .row2 { grid-template-columns: 1fr; } }
+/* a quote inside a page: the dark quote of the home (landing.css) is for the home only */
+.markdown-body blockquote { margin: 0 0 16px; padding: 4px 18px; background: #f6f8fa; color: #1f2328; border: 0; border-left: 4px solid #0969da; border-radius: 0 10px 10px 0; font-style: normal; }
+.markdown-body blockquote p, .markdown-body blockquote li { font-size: 16px; font-style: normal; color: #1f2328; }
+.story button { font-family: inherit; }

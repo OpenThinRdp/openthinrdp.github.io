@@ -257,6 +257,9 @@ $site_pages = @(
   @{ Doc = 'docs/guides/proxmox-vmware-thin-client.md'; Url = 'proxmox-vmware-thin-client.html'; Lang = 'en'
      Title = "Free thin client for Proxmox, VMware and Nutanix VMs"
      Desc = 'Free thin client OS for Windows VMs on Proxmox VE, VMware ESXi, Nutanix AHV, XCP-ng and KVM: RDP over UDP, USB, webcams, fleet management, no fees.' }
+  @{ Doc = 'docs/stories.md'; Url = 'stories.html'; Lang = 'en'
+     Title = "OpenThinRDP stories: who runs it, and how it went"; Name = "Stories"
+     Desc = 'A factory that left IGEL for OpenThinRDP after 6 years, the fleet where it started, and the models and USB devices they run. Tell yours: no account.' }
   @{ Doc = 'docs/privacy.md'; Url = 'privacy.html'; Lang = 'en'
      Title = "OpenThinRDP privacy: the anonymous data, and opt-out"; Name = "OpenThinRDP privacy"
      Desc = 'What OpenThinRDP and its manager send: anonymous data at three levels (full, errors, off), never names or users, PostHog EU, no IP kept. Your choice.' }
@@ -338,6 +341,7 @@ $related = @{
   'manager.html' = 'manager-guide.html', 'business.html', 'getting-started.html'
   'manager-guide.html' = 'manager.html', 'getting-started.html', 'business.html'
   'privacy.html' = 'faq.html', 'features.html', 'business.html'
+  'stories.html' = 'igel-alternative.html', 'hardware.html', 'business.html'
   'changelog.html' = 'features.html', 'faq.html', 'getting-started.html'
   'guides.html' = 'getting-started.html', 'settings.html', 'management.html'
   'settings.html' = 'management.html', 'getting-started.html', 'guides.html'
@@ -363,8 +367,8 @@ $footHtml = @"
     <div><a class="brand" href="$site"><img src="${site}img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
       <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release $ver.</p></div>
     <div class="foot-cols">
-      <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}old-pc-thin-client.html#windows-10-end-of-support">Windows 10 end of support</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">Old PC as a thin client</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
-      <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}alternatives.html">Compare</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}stories.html">Stories</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">Old PC after Windows 10</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
       <nav aria-label="Alternatives"><b>Alternatives</b><a href="${site}alternatives.html">Compare</a><a href="${site}igel-alternative.html">IGEL OS alternative</a><a href="${site}replace-dell-thinos.html">Dell ThinOS alternative</a><a href="${site}hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="${site}linux-thin-client.html">Linux thin client</a><a href="${site}rdp-thin-client.html">RDP thin client</a><a href="${site}freerdp-kiosk.html">FreeRDP kiosk</a><a href="${site}zero-client.html">Zero client</a></nav>
       <nav aria-label="Manager"><b>Manager</b><a href="${site}manager.html">The manager</a><a href="${site}manager-guide.html">Manager guide</a></nav>
       <nav aria-label="Resources"><b>Resources</b><a href="${site}guides.html">Guides</a><a href="${site}getting-started.html">Getting started</a><a href="${site}settings.html">Every setting</a><a href="${site}management.html">Managing the fleet</a><a href="${site}faq.html">FAQ</a><a href="${site}privacy.html">Privacy</a><a href="${site}changelog.html">Changelog</a></nav>
@@ -381,7 +385,7 @@ $fullDocs = 'README.md', 'docs/guides.md', 'docs/guides/business.md', 'docs/guid
   'docs/guides/igel-alternative.md', 'docs/guides/replace-dell-thinos.md', 'docs/guides/hp-thinpro-alternative.md', 'docs/guides/zero-client.md',
   'docs/guides/linux-thin-client.md', 'docs/guides/rdp-thin-client.md', 'docs/guides/freerdp-kiosk.md',
   'docs/guides/old-pc-thin-client.md', 'docs/guides/used-thin-client.md', 'docs/guides/raspberry-pi-thin-client.md','docs/guides/proxmox-vmware-thin-client.md', 'docs/configuration.md', 'docs/management.md',
-  'docs/udp.md', 'docs/post-quantum.md', 'docs/security.md', 'docs/privacy.md', 'docs/maturity.md'
+  'docs/udp.md', 'docs/post-quantum.md', 'docs/security.md', 'docs/privacy.md', 'docs/stories.md', 'docs/maturity.md'
 # the texts of the page around the document
 $ui = @{
   en = @{ Download = "Download $ver"; Manager = 'Manager'; Hardware = 'Hardware'; Compare = 'Compare'; Faq = 'FAQ'; FaqUrl = 'faq.html'; Changelog = 'Changelog'
@@ -411,6 +415,45 @@ function Get-FaqJson([string]$md) {
   }
   ConvertTo-Json ([ordered]@{ '@context' = 'https://schema.org'; '@type' = 'FAQPage'; mainEntity = @($items) }) -Depth 6 -Compress
 }
+
+# the form of the stories (stories.html): sent only by its button, as one event of the website (count.js) to PostHog,
+# where we read them; published by hand, and only with the yes of the box. No account and no e-mail asked. A field
+# no person sees and a send in less than 5 s after the page opened are taken for a robot: thanked, never sent.
+$storyHtml = @'
+<form class="story" id="story" autocomplete="off">
+<label>Your story <span class="need">*</span><textarea name="story" required minlength="30" maxlength="3000" rows="7" placeholder="What you run it on, what for, how it went, what you would change"></textarea></label>
+<div class="row2">
+<label>Name, if you want it shown<input name="name" maxlength="60"></label>
+<label>Company or role, if you want it shown<input name="company" maxlength="80"></label>
+</div>
+<div class="row2">
+<label>How many devices<select name="devices"><option value="">-</option><option>1</option><option>2-10</option><option>11-50</option><option>51-200</option><option>more than 200</option></select></label>
+<label>What they replace<select name="replacing"><option value="">-</option><option>IGEL OS</option><option>Dell ThinOS</option><option>HP ThinPro</option><option>Windows on the PC</option><option>another thin client OS</option><option>nothing, new devices</option></select></label>
+</div>
+<label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1"></label>
+<label class="check"><input type="checkbox" name="publish"> You may publish it on this page, with the name and company I wrote</label>
+<button class="btn" type="submit">Send the story</button>
+<p class="fine" id="story-note"></p>
+</form>
+<script>
+document.getElementById('story').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, note = document.getElementById('story-note'), v = function (n) { return (f.elements[n].value || '').trim(); };
+  if (v('story').length < 30) { note.textContent = 'A few more words, please (30 characters at least).'; return; }
+  var done = function () { f.innerHTML = '<p class="thanks">Thank you: your story reached us. We read every one; it appears here only if you ticked the box.</p>'; };
+  if (v('website') || performance.now() < 5000) { done(); return; }
+  var p = { $lib: 'openthinrdp-site', $process_person_profile: false, $current_url: location.origin + location.pathname,
+    story: v('story'), name: v('name'), company: v('company'), devices: v('devices'), replacing: v('replacing'),
+    publish: f.elements.publish.checked ? 'yes' : 'no' };
+  if (location.hostname !== 'openthinrdp.com') { note.textContent = 'Not sent: this copy is not the website.'; return; }
+  f.querySelector('button').disabled = true;
+  fetch('https://eu.i.posthog.com/i/v0/e/', { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ api_key: 'phc_BEG5o8qxzJmJpuRfKbA9EZ6TvTy35NeDUFGWfbQx2cFx', event: 'site_story', distinct_id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), properties: p, timestamp: new Date().toISOString() }) })
+    .then(function (r) { if (!r.ok) throw r; done(); })
+    .catch(function () { f.querySelector('button').disabled = false; note.textContent = 'It did not go through: try again in a moment, or write it in the discussions on GitHub.'; });
+});
+</script>
+'@
 
 # the search box of the models (hardware.html): every word typed must be in the row or in its brand; brands with no row
 # left are hidden, and how many rows are shown is said
@@ -473,6 +516,12 @@ function Build-Page($p) {
     if ($seen.ContainsKey($s)) { $seen[$s]++; $s = "$s-$($seen[$s])" } else { $seen[$s] = 0 }
     "<h$($m.Groups[1].Value) id=`"$s`" dir=`"auto`">$($m.Groups[2].Value)</h$($m.Groups[1].Value)>" }, 'Singleline')
   # the models by brand: a search box over every table of the section, before its first brand
+  # the stories: their form under "Tell your story"
+  if ($p.Url -eq 'stories.html') {
+    $re = [regex]'(id="tell-your-story"[\s\S]*?</div>[\s\S]*?</p>)'
+    if (-not $re.IsMatch($body)) { throw 'stories.html: no "Tell your story" section with its paragraph' }
+    $body = $re.Replace($body, { param($m) $m.Groups[1].Value + $storyHtml }, 1)
+  }
   if ($p.Url -eq 'hardware.html') {
     $re = [regex]'(id="models-by-brand"[\s\S]*?)(<div class="markdown-heading"><h3)'
     if (-not $re.IsMatch($body)) { throw 'hardware.html: no brand table after "Models by brand"' }

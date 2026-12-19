@@ -83,7 +83,12 @@ jobs:
           # minutes after a push, and the first build of 24/11 read the README of before
           age=$(( $(date +%s) - $(date -d "$(gh api repos/OpenThinRdp/openthinrdp/commits/main --jq .commit.committer.date)" +%s) ))
           if [ "$age" -lt 360 ] && [ "$now" != "$(cat .built-from 2>/dev/null)" ]; then
-            echo "the last change is $age s old: next round"; echo "build=no" >> "$GITHUB_OUTPUT"; exit 0
+            # started by hand or by the repository of OpenThinRDP right after a push: wait the 6 minutes here
+            if [ "${{ github.event_name }}" = schedule ]; then
+              echo "the last change is $age s old: next round"; echo "build=no" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            echo "the last change is $age s old: waiting $((360 - age)) s"; sleep $((360 - age))
+            now="$(gh api repos/OpenThinRdp/openthinrdp/commits/main --jq .sha) $(gh api repos/OpenThinRdp/openthinrdp/releases/latest --jq .tag_name) $(gh api repos/OpenThinRdp/openthinrdp-manager/commits/main --jq .sha) $(gh api repos/OpenThinRdp/openthinrdp-manager/releases/latest --jq .tag_name)"
           fi
           if [ "$now" = "$(cat .built-from 2>/dev/null)" ] && [ "${{ github.event_name }}" = schedule ] && [ "${{ steps.models.outputs.changed }}" != yes ]; then
             echo "build=no" >> "$GITHUB_OUTPUT"

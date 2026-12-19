@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenThinRDP Manager guide &#8211; the Health Center, certificates, platforms and the thin client fleet</title>
 <meta name="description" content="The complete guide of the OpenThinRDP Manager: Home, the Health Center for Hyper-V, Proxmox, vSphere, RDS, Citrix, SQL and Veeam, certificates and the enterprise CA, updates of the thin clients, scheduled jobs, the vault and the command line.">
-<link rel="canonical" href="https://openthinrdp.github.io/manager-guide.html">
+<link rel="canonical" href="https://openthinrdp.com/manager-guide.html">
 
-<link rel="icon" href="https://openthinrdp.github.io/img/icon.png">
-<link rel="alternate" type="text/plain" href="https://openthinrdp.github.io/llms-full.txt" title="The documentation in one text file">
-<link rel="alternate" type="application/atom+xml" href="https://openthinrdp.github.io/feed.xml" title="OpenThinRDP: releases and pages">
+<link rel="icon" href="https://openthinrdp.com/img/icon.png">
+<link rel="alternate" type="text/plain" href="https://openthinrdp.com/llms-full.txt" title="The documentation in one text file">
+<link rel="alternate" type="application/atom+xml" href="https://openthinrdp.com/feed.xml" title="OpenThinRDP: releases and pages">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenThinRDP">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="OpenThinRDP Manager guide &#8211; the Health Center, certificates, platforms and the thin client fleet">
 <meta property="og:description" content="The complete guide of the OpenThinRDP Manager: Home, the Health Center for Hyper-V, Proxmox, vSphere, RDS, Citrix, SQL and Veeam, certificates and the enterprise CA, updates of the thin clients, scheduled jobs, the vault and the command line.">
-<meta property="og:url" content="https://openthinrdp.github.io/manager-guide.html">
-<meta property="og:image" content="https://openthinrdp.github.io/img/social.png">
+<meta property="og:url" content="https://openthinrdp.com/manager-guide.html">
+<meta property="og:image" content="https://openthinrdp.com/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://openthinrdp.github.io/landing.css">
-<link rel="stylesheet" href="https://openthinrdp.github.io/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.github.io/"},{"@type":"ListItem","position":2,"name":"Manager","item":"https://openthinrdp.github.io/manager.html"},{"@type":"ListItem","position":3,"name":"OpenThinRDP Manager guide","item":"https://openthinrdp.github.io/manager-guide.html"}]}</script>
+<link rel="stylesheet" href="https://openthinrdp.com/landing.css">
+<link rel="stylesheet" href="https://openthinrdp.com/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.com/"},{"@type":"ListItem","position":2,"name":"Manager","item":"https://openthinrdp.com/manager.html"},{"@type":"ListItem","position":3,"name":"OpenThinRDP Manager guide","item":"https://openthinrdp.com/manager-guide.html"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenThinRDP","applicationCategory":"OperatingSystem",
  "operatingSystem":"Debian 13 (Linux)","softwareVersion":"0.4.7","license":"https://github.com/OpenThinRdp/openthinrdp/blob/main/LICENSE",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.github.io/",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://openthinrdp.com/",
  "downloadUrl":"https://github.com/OpenThinRdp/openthinrdp/releases/latest","codeRepository":"https://github.com/OpenThinRdp/openthinrdp"}
 </script>
 
@@ -35,13 +35,13 @@
 <body class="doc">
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
-    <nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
-    <a class="btn btn-sm" href="https://openthinrdp.github.io/#download">Download</a>
-    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/manager.html">Free manager</a><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.github.io/#download">Download</a></nav></details>
+    <a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
+    <nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
+    <a class="btn btn-sm" href="https://openthinrdp.com/#download">Download</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.com/#download">Download</a></nav></details>
   </div>
 </header>
-<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.github.io/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.github.io/manager.html">Manager</a> <span>&#8250;</span> <span>OpenThinRDP Manager guide</span></nav></div>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/manager.html">Manager</a> <span>&#8250;</span> <span>OpenThinRDP Manager guide</span></nav></div>
 <main class="markdown-body">
 <div class="markdown-heading"><h1 class="heading-element">The OpenThinRDP manager</h1><a id="the-openthinrdp-manager" class="anchor" aria-label="Permalink: The OpenThinRDP manager" href="#the-openthinrdp-manager"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The OpenThinRDP Manager is a free program for Windows, in English and Italian, with nothing to install. It is two
@@ -51,7 +51,7 @@ things in one window:</p>
 <strong>A health center for your Windows infrastructure</strong>, also without any OpenThinRDP device: Hyper-V hosts and failover
 clusters, Remote Desktop Services, domain controllers and DNS, SQL Server AlwaysOn, the backups of the VMs and Dell
 iDRAC. It finds what is wrong, says it in one sentence and repairs it when you confirm. No agent, no server, no
-database; what it runs on your servers is shown before it runs. See <a href="https://openthinrdp.github.io/hyper-v-rds-health-check.html">a health check for Hyper-V and Remote Desktop</a>.</li>
+database; what it runs on your servers is shown before it runs. See <a href="https://openthinrdp.com/hyper-v-rds-health-check.html">a health check for Hyper-V and Remote Desktop</a>.</li>
 <li>
 <strong>The one place where you run a fleet of OpenThinRDP devices</strong>. It works on the shared folder the devices report
 to: what you see is the files in that folder, and everything you change is a file in that folder too, with a backup
@@ -82,7 +82,7 @@ release of OpenThinRDP). Free for any use: <a href="https://github.com/OpenThinR
 <div class="markdown-heading"><h2 class="heading-element">What you need</h2><a id="what-you-need" class="anchor" aria-label="Permalink: What you need" href="#what-you-need"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>A <strong>shared folder</strong> (SMB) that the devices can read and write their status to: <code>\\fileserver\thinclients</code>. How
-to create it, its account and its permissions: <a href="https://openthinrdp.github.io/management.html#account">management.md</a>.</li>
+to create it, its account and its permissions: <a href="https://openthinrdp.com/management.html#account">management.md</a>.</li>
 <li>A <strong>Windows 10 or 11 PC</strong> of an administrator, with PowerShell 5.1 (it is part of Windows). For the remote screen,
 also the OpenSSH client of Windows (<code>ssh.exe</code>, usually there) and a browser.</li>
 <li>
@@ -197,7 +197,7 @@ common settings it lists the devices that would refuse them. Every save keeps a 
 <p align="center">
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-common.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-common.png" alt="Common settings: every setting with its value and the help of the selected one" width="100%" style="max-width: 100%;"></a>
 </p>
-<p>All the settings: <a href="https://openthinrdp.github.io/settings.html">configuration.md</a>.</p>
+<p>All the settings: <a href="https://openthinrdp.com/settings.html">configuration.md</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Versions: compare and go back</h3><a id="versions-compare-and-go-back" class="anchor" aria-label="Permalink: Versions: compare and go back" href="#versions-compare-and-go-back"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Versions</strong> on the settings page lists every state of the central configuration: a new version at every change
 (the settings, groups, languages, pictures, CAs, the update a device follows), and one copy of the day before kept
@@ -226,7 +226,7 @@ renews the certificate of a desktop from it.</li>
 <strong>WireGuard post-quantum key...</strong> (on a device with <code>VPN=wireguard</code>): a pre-shared key for that device, with the
 lines to add to the server.</li>
 </ul>
-<p>What is post-quantum and how it was measured: <a href="https://openthinrdp.github.io/post-quantum.html">post-quantum.md</a>.</p>
+<p>What is post-quantum and how it was measured: <a href="https://openthinrdp.com/post-quantum.html">post-quantum.md</a>.</p>
 <div class="markdown-heading"><h2 class="heading-element">Updates: a few devices first, then all, and back when something breaks</h2><a id="updates-a-few-devices-first-then-all-and-back-when-something-breaks" class="anchor" aria-label="Permalink: Updates: a few devices first, then all, and back when something breaks" href="#updates-a-few-devices-first-then-all-and-back-when-something-breaks"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The <strong>Updates</strong> page shows the newest version in the folder, the version all devices are on, the pilot devices,
 the devices kept on a version of their own, the versions you can choose, and what the devices run now.</p>
@@ -306,7 +306,7 @@ installs one by itself, also when it updates straight from GitHub: only once the
 device. <strong>Release from GitHub...</strong> says so above the notes and asks a second time, <em>No</em> by default, before it goes
 to all devices or to the groups ticked; then it writes <code>UPDATE_MAJOR</code> in <code>common.conf</code> or in their <code>_group.conf</code>.
 <strong>Release to all devices</strong> and <strong>Version for all devices...</strong> ask the same before the rest of the fleet gets it.
-A device without a management folder asks on its own screen instead (<a href="https://openthinrdp.github.io/management.html#signed-updates">management.md</a>).</p>
+A device without a management folder asks on its own screen instead (<a href="https://openthinrdp.com/management.html#signed-updates">management.md</a>).</p>
 <div class="markdown-heading"><h3 class="heading-element">Release it to the whole fleet</h3><a id="release-it-to-the-whole-fleet" class="anchor" aria-label="Permalink: Release it to the whole fleet" href="#release-it-to-the-whole-fleet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>When the pilot group is fine: <strong>Updates &gt; Release to all devices</strong>. <code>common.conf</code> goes back to <code>UPDATE_TO=latest</code>
 and every device takes the new version within 5 minutes, each one when its session is over.</p>
@@ -331,7 +331,7 @@ devices first.</li>
 <li>With <code>UPDATE_FROM=github</code> (no management folder for updates) the same setting works: the devices fetch the release
 <code>v&lt;version&gt;</code> from GitHub.</li>
 <li>Every published version keeps its signed index in <code>updates\versions\</code>; the newest 3 packages stay in the folder,
-plus every version a device is kept on. Details: <a href="https://openthinrdp.github.io/management.html#pilot-devices-and-going-back">management.md</a>.</li>
+plus every version a device is kept on. Details: <a href="https://openthinrdp.com/management.html#pilot-devices-and-going-back">management.md</a>.</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">Remote screen</h2><a id="remote-screen" class="anchor" aria-label="Permalink: Remote screen" href="#remote-screen"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Remote screen</strong>, in the header of a device, shows its screen in your browser and lets you use it: to see what a
@@ -344,7 +344,7 @@ the network, and nothing is installed on your PC. The device shows <em>Remote as
 records it in its events; it ends when you close the small window, or by itself after 2 hours. <code>REMOTE_SCREEN=off</code>
 turns it off. With <code>REMOTE_CONSENT=ask</code> the device first asks its user, at the top of the screen and over the session
 too; without <em>Allow</em> within a minute it does not start, and the manager says so. How it works:
-<a href="https://openthinrdp.github.io/management.html#remote-screen">management.md</a>.</p>
+<a href="https://openthinrdp.com/management.html#remote-screen">management.md</a>.</p>
 <div class="markdown-heading"><h2 class="heading-element">History: problems across the fleet, and every change</h2><a id="history-problems-across-the-fleet-and-every-change" class="anchor" aria-label="Permalink: History: problems across the fleet, and every change" href="#history-problems-across-the-fleet-and-every-change"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The <strong>History</strong> page reads the event logs of every device together, for today, 24 hours, 7 or 30 days, and groups
 what went wrong: failed sign-ins (by broker), desktops that did not start, sessions dropped (by cause), sessions
@@ -948,7 +948,7 @@ one per line, with <strong>Save</strong>, <strong>Undo changes</strong>, <strong
 <p><strong>A fleet on its own key.</strong> With <code>UPDATE_KEY=site</code> your devices accept only updates signed by the key of your site,
 which exists only in your vault. The manager checks each GitHub release (project signature and hash) and signs it
 again with your key: a stolen project key installs nothing on your fleet. Set it up step by step:
-<a href="https://openthinrdp.github.io/management.html#a-fleet-on-its-own-key">management.md</a>.</p>
+<a href="https://openthinrdp.com/management.html#a-fleet-on-its-own-key">management.md</a>.</p>
 <div class="markdown-heading"><h2 class="heading-element">Logo, background, SSH keys, permissions</h2><a id="logo-background-ssh-keys-permissions" class="anchor" aria-label="Permalink: Logo, background, SSH keys, permissions" href="#logo-background-ssh-keys-permissions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
@@ -972,7 +972,7 @@ replaces in <code>previous\</code>, and starts again. Your <code>vault.otr</code
 manager stay as they are; if anything fails, the previous files come back.</p>
 <p>Update the copy the administrators start (on a share, from a PC that can write there): everybody who starts it gets
 the new version. The <strong>Updates</strong> page shows the manager's version and has <strong>Check again</strong>. Details:
-<a href="https://openthinrdp.github.io/management.html#the-manager-updates-itself">management.md</a>.</p>
+<a href="https://openthinrdp.com/management.html#the-manager-updates-itself">management.md</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Files as the release signed them</h3><a id="files-as-the-release-signed-them" class="anchor" aria-label="Permalink: Files as the release signed them" href="#files-as-the-release-signed-them"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Whoever can write in the folder of the manager could change it to work on your servers with your credentials. From
 0.2.23 the manager of a release carries <code>MANIFEST.txt</code>, the SHA-256 of each of its files, signed with the project
@@ -1044,7 +1044,7 @@ COPY)</em>: what is changed there stays there and does not reach the file server
 <li>
 <code>OpenThinRDP-Manager.exe</code> starts it: the access window at once, the manager loading behind it.
 <code>OpenThinRDP-Manager.exe -Install [-Name &lt;name&gt;] [-Folder &lt;folder&gt;] [-Language en|it]</code> puts a copy on this PC with a
-shortcut on the desktop, that starts the manager on the share (<a href="https://openthinrdp.github.io/management.html#central-settings">details</a>). An
+shortcut on the desktop, that starts the manager on the share (<a href="https://openthinrdp.com/management.html#central-settings">details</a>). An
 update brings a newer launcher in place of the older ones by itself; the <code>.cmd</code> and <code>.vbs</code> of the releases before
 0.2.23 go.</li>
 <li>
@@ -1052,7 +1052,7 @@ update brings a newer launcher in place of the older ones by itself; the <code>.
 the Windows display language).</li>
 <li>
 <code>OpenThinRDP-Manager.exe -Sign &lt;folder&gt;\LATEST.txt</code>: signs an update package you built with <code>make-update.sh</code>, with
-the key in the vault (<a href="https://openthinrdp.github.io/management.html#signed-updates">Signed updates</a>).</li>
+the key in the vault (<a href="https://openthinrdp.com/management.html#signed-updates">Signed updates</a>).</li>
 <li>
 <code>OpenThinRDP-Manager.exe -UpdateManager</code>: updates the manager without a window (exit code 0 = updated, 1 = error,
 2 = nothing to do).</li>
@@ -1063,20 +1063,20 @@ and gives back its exit code and its output, for Task Scheduler and scripts.</li
 <li>The manager is free for any use, under <a href="https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md">its own license</a>; its releases and issues
 are on <a href="https://github.com/OpenThinRdp/openthinrdp-manager">its project</a>.</li>
 </ul>
-<p>What is in the folder, file by file, and how the devices use it: <a href="https://openthinrdp.github.io/management.html">management.md</a>.</p>
+<p>What is in the folder, file by file, and how the devices use it: <a href="https://openthinrdp.com/management.html">management.md</a>.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/manager.md">docs/manager.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
-<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.github.io/manager.html"><b>Free Hyper-V, Proxmox and Remote Desktop health check</b><span>Find what is broken in your Hyper-V cluster, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before your users call.</span></a><a href="https://openthinrdp.github.io/hyper-v-rds-health-check.html"><b>Free Hyper-V cluster and Remote Desktop health check</b><span>A free health check for Hyper-V hosts, failover clusters and S2D, Remote Desktop Services brokers and session hosts, Active Directory, SQL AlwaysOn...</span></a><a href="https://openthinrdp.github.io/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Step by step:</span></a></div></div></section>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/manager.html"><b>Free Hyper-V, Proxmox and Remote Desktop health check</b><span>Find what is broken in your Hyper-V cluster, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before your users call.</span></a><a href="https://openthinrdp.com/hyper-v-rds-health-check.html"><b>Free Hyper-V cluster and Remote Desktop health check</b><span>A free health check for Hyper-V hosts, failover clusters and S2D, Remote Desktop Services brokers and session hosts, Active Directory, SQL AlwaysOn...</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Step by step:</span></a></div></div></section>
 <section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div><a class="brand" href="https://openthinrdp.github.io/"><img src="https://openthinrdp.github.io/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
+    <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
       <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. GPLv3 &middot; release 0.4.7.</p></div>
     <div class="foot-cols">
-      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.github.io/home.html">At home</a><a href="https://openthinrdp.github.io/business.html">For companies</a><a href="https://openthinrdp.github.io/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.github.io/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.github.io/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.github.io/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
-      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.github.io/features.html">Features</a><a href="https://openthinrdp.github.io/udp.html">RDP over UDP</a><a href="https://openthinrdp.github.io/hardware.html">Hardware</a><a href="https://openthinrdp.github.io/alternatives.html">Compare</a><a href="https://openthinrdp.github.io/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.github.io/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
-      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.github.io/manager.html">The manager</a><a href="https://openthinrdp.github.io/hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="https://openthinrdp.github.io/manager-guide.html">Manager guide</a><a href="https://openthinrdp.github.io/replace-dell-thinos.html">Replace Dell ThinOS</a></nav>
-      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.github.io/guides.html">Guides</a><a href="https://openthinrdp.github.io/getting-started.html">Getting started</a><a href="https://openthinrdp.github.io/settings.html">Every setting</a><a href="https://openthinrdp.github.io/management.html">Managing the fleet</a><a href="https://openthinrdp.github.io/faq.html">FAQ</a><a href="https://openthinrdp.github.io/maturity.html">Production readiness</a><a href="https://openthinrdp.github.io/privacy.html">Privacy</a><a href="https://openthinrdp.github.io/changelog.html">Changelog</a></nav>
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/windows-10-end-of-support.html">Windows 10 end of support</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC as a thin client</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/linux-rdp-client.html">RDP from Linux</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/hyper-v-rds-health-check.html">Hyper-V and RDS health check</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a><a href="https://openthinrdp.com/replace-dell-thinos.html">Replace Dell ThinOS</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/maturity.html">Production readiness</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
       <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:openthinrdp@gmail.com">openthinrdp@gmail.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
     </div>
     <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>

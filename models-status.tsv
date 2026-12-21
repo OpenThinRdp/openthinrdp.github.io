@@ -20,6 +20,7 @@ Dell Inc. Wyse 3040 Thin Client	1	0	1
 Dell Inc. Wyse 5070 Thin Client	1	1	1
 FUJITSU ESPRIMO Q558	0	0	0
 FUJITSU FUTRO S700	0	0	1
+FUJITSU FUTRO S740	0	0	1
 Gigabyte Technology Co. Ltd. H110N	0	0	1
 Gigabyte Technology Co. Ltd. H97-HD3	1	0	2
 H3C C101	0	0	1
@@ -37,7 +38,7 @@ HP HP t530 Thin Client	1	0	1
 HP HP ZBook Firefly 16 inch G9 Mobile Workstation PC	0	0	0
 HUAWEI BOM-WXX9	0	1	1
 IGEL Technology GmbH IGEL-D220	0	0	1
-IGEL Technology GmbH M250C	0	0	1
+IGEL Technology GmbH M250C	1	0	1
 IGEL Technology GmbH M340C	1	0	1
 innotek GmbH VirtualBox	1	0	1
 Intel(R) Client Systems NUC8CCHK	1	1	1

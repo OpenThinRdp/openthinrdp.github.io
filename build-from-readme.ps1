@@ -616,13 +616,13 @@ foreach ($p in $site_pages) {
   Build-Page $p
   if ($p.ContainsKey('Repo')) { $script:repo, $script:blob, $script:raw, $script:ver = $keep }
 }
-# the home page is the designed landing (landing.html + landing.css), with the facts of the README; the README itself
+# the home page is the designed landing (landing.template + landing.css), with the facts of the README; the README itself
 # stays the source of every other page
 $script:otherRepo = $false
-# landing.html is served too, as it is: it says noindex, and only the home it becomes leaves that line out (with CRLF
-# too: the checkout of the Windows runner); its title and description are those of the README in $site_pages
+# not named .html: GitHub Pages would serve it as a second home page full of {{...}}. Its title and description are
+# those of the README in $site_pages
 $homePage = $site_pages | Where-Object { $_.Url -eq '' }
-$land = ([IO.File]::ReadAllText((Join-Path $here 'landing.html')) -replace '<meta name="robots" content="noindex">\r?\n', '').Replace('{{TITLE}}', $homePage.Title).Replace('{{DESC}}', $homePage.Desc).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
+$land = [IO.File]::ReadAllText((Join-Path $here 'landing.template')).Replace('{{TITLE}}', $homePage.Title).Replace('{{DESC}}', $homePage.Desc).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
 if ($land -match 'noindex|\{\{[A-Z]+\}\}') { throw "index.html: noindex or a {{...}} left: $($Matches[0])" }
 [IO.File]::WriteAllText((Join-Path $here 'index.html'), $land, $utf8); "index.html: landing, release $ver"
 # 404.html: GitHub Pages shows it for any address that does not exist; the menu and the ways in, not a dead end
@@ -688,19 +688,18 @@ $urls = foreach ($p in $site_pages) {
   $x = ''; if ($p.ContainsKey('Alt')) { $o = $site_pages | Where-Object { $_.Url -eq $p.Alt } | Select-Object -First 1
     if ($o) { $x = "<xhtml:link rel=`"alternate`" hreflang=`"$($p.Lang)`" href=`"$site$($p.Url)`"/><xhtml:link rel=`"alternate`" hreflang=`"$($o.Lang)`" href=`"$site$($o.Url)`"/>" } }
   # the video of the home (Google's video sitemap): the start of an installed device at real speed, 10 seconds
-  $v = if ($p.Url -eq '') { "<video:video><video:thumbnail_loc>${site}img/start-installed.jpg</video:thumbnail_loc><video:title>OpenThinRDP starting on an installed thin client, at real speed</video:title><video:description>An installed OpenThinRDP thin client from its boot logo to the Windows Remote Desktop sign-in form, at real speed, not sped up.</video:description><video:content_loc>${site}img/start-installed.mp4</video:content_loc><video:duration>10</video:duration><video:publication_date>2026-12-19</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>" } else { '' }
+  $v = if ($p.Url -eq '') { "<video:video><video:thumbnail_loc>${site}img/start-installed.jpg</video:thumbnail_loc><video:title>OpenThinRDP starting on an installed thin client, at real speed</video:title><video:description>An installed OpenThinRDP thin client from its boot logo to the Windows Remote Desktop sign-in form, at real speed, not sped up.</video:description><video:content_loc>${site}img/start-installed.mp4</video:content_loc><video:duration>10</video:duration><video:publication_date>2026-12-19T12:00:00+01:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>" } else { '' }
   "  <url><loc>$site$($p.Url)</loc>$x<lastmod>$($pageDate[$p.Url])</lastmod><priority>$pr</priority>$v</url>"
 }
-$urls += "  <url><loc>${site}llms-full.txt</loc><lastmod>$today</lastmod><priority>0.3</priority></url>"
 $sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`" xmlns:xhtml=`"http://www.w3.org/1999/xhtml`" xmlns:video=`"http://www.google.com/schemas/sitemap-video/1.1`">`n" + ($urls -join "`n") + "`n</urlset>`n"
-# addresses that moved (pages merged on 19/12/2026, compare.html before): a page that sends there, never indexed, so
-# links and bookmarks keep working
+# addresses that moved (pages merged on 19/12/2026, compare.html before): a page that sends there at once, which Google
+# reads as a permanent redirect. No noindex: beside a canonical it says the opposite, and the new page gets nothing
 $moved = [ordered]@{ 'compare.html' = 'alternatives.html'; 'hyper-v-rds-health-check.html' = 'manager.html'
   'windows-10-end-of-support.html' = 'old-pc-thin-client.html#windows-10-end-of-support'; 'linux-rdp-client.html' = 'linux-thin-client.html'
   'maturity.html' = 'business.html' }
 foreach ($m in $moved.Keys) {
   $to = $site + $moved[$m]
-  $stub = "<!doctype html>`n<html lang=`"en`">`n<head>`n<meta charset=`"utf-8`">`n<title>OpenThinRDP</title>`n<meta name=`"robots`" content=`"noindex`">`n<link rel=`"canonical`" href=`"$($to -replace '#.*$', '')`">`n<meta http-equiv=`"refresh`" content=`"0; url=$to`">`n</head>`n<body><p><a href=`"$to`">This page has moved</a></p></body>`n</html>`n"
+  $stub = "<!doctype html>`n<html lang=`"en`">`n<head>`n<meta charset=`"utf-8`">`n<title>OpenThinRDP</title>`n<link rel=`"canonical`" href=`"$($to -replace '#.*$', '')`">`n<meta http-equiv=`"refresh`" content=`"0; url=$to`">`n</head>`n<body><p><a href=`"$to`">This page has moved</a></p></body>`n</html>`n"
   [IO.File]::WriteAllText((Join-Path $here $m), $stub, $utf8)
 }
 "moved: $($moved.Count) addresses send to their new page"

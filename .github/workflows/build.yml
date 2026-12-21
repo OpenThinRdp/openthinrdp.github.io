@@ -14,7 +14,7 @@ on:
   push:
     branches: [main]
     paths:
-      - landing.html
+      - landing.template
       - landing.css
       - build-from-readme.ps1
 
@@ -114,7 +114,12 @@ jobs:
           feed=$(git diff --cached --name-only -- feed.xml)
           if git diff --cached --quiet; then echo "no change in the pages"; exit 0; fi
           git commit -q -m "Rebuilt from the documents and releases ($(date -u +%Y-%m-%d))"
-          git push -q
+          # somebody published while this one was building: nothing of this round is kept, and .built-from says so to the next
+          if ! git push -q; then
+            git fetch -q origin main
+            [ "$(git rev-parse HEAD~1)" != "$(git rev-parse origin/main)" ] || exit 1
+            echo "::notice::main moved during the build: the next round publishes"; exit 0
+          fi
           # Google: the hub (WebSub) makes Googlebot read the feed, and the release feed of GitHub, which Google kept
           # weeks old; Search Console cannot fetch the sitemap of a site on GitHub Pages. After Pages published the push
           if [ -n "$feed" ]; then

@@ -13,8 +13,10 @@ Dell Inc. Inspiron 5770
 Dell Inc. Latitude 7380
 Dell Inc. OptiPlex 3000 Thin Client
 Dell Inc. OptiPlex 3050
+Dell Inc. OptiPlex 3080
 Dell Inc. OptiPlex 9020M
 Dell Inc. OptiPlex Micro 7020
+Dell Inc. Vostro 230
 Dell Inc. Vostro 260s
 Dell Inc. Wyse 3040 Thin Client
 Dell Inc. Wyse 5070 Thin Client

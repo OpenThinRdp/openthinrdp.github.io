@@ -24,6 +24,7 @@ FUJITSU FUTRO S740
 Gigabyte Technology Co. Ltd. H110N
 Gigabyte Technology Co. Ltd. H97-HD3
 H3C C101
+Hewlett-Packard HP t620 Quad Core TC
 HP HP 290 G3 MT Business PC
 HP HP Elite t655 Thin Client
 HP HP EliteBook x360 1030 G2
@@ -45,6 +46,7 @@ IGEL Technology GmbH M340C
 innotek GmbH VirtualBox
 Intel(R) Client Systems NUC8CCHK
 LENOVO 10BV000CFN
+LENOVO 10T700ARMH
 LENOVO 10YM004QUS
 LENOVO 20CMS0A200
 LENOVO 20F9003VPB

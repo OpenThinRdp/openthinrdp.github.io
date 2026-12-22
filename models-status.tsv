@@ -24,6 +24,7 @@ FUJITSU FUTRO S740	1	0	1
 Gigabyte Technology Co. Ltd. H110N	0	0	1
 Gigabyte Technology Co. Ltd. H97-HD3	1	0	2
 H3C C101	1	0	1
+Hewlett-Packard HP t620 Quad Core TC	0	0	1
 HP HP 290 G3 MT Business PC	0	0	1
 HP HP Elite t655 Thin Client	1	0	2
 HP HP EliteBook x360 1030 G2	0	1	1
@@ -43,6 +44,7 @@ IGEL Technology GmbH M340C	1	0	1
 innotek GmbH VirtualBox	1	0	1
 Intel(R) Client Systems NUC8CCHK	1	1	1
 LENOVO 10BV000CFN	1	0	1
+LENOVO 10T700ARMH	1	0	1
 LENOVO 10YM004QUS	1	0	1
 LENOVO 20CMS0A200	1	1	1
 LENOVO 20F9003VPB	1	1	1
@@ -56,7 +58,7 @@ LENOVO 81A5	1	1	1
 LENOVO 9728AA3	1	0	1
 Maxtang EHL30	1	0	1
 Medion P6634	0	1	2
-Microsoft Corporation Virtual Machine	0	0	1
+Microsoft Corporation Virtual Machine	1	0	1
 NA ZBOX-CI327NANO-GS-01	1	1	1
 NEC PC-GN276U1GA	1	1	1
 Parallels International GmbH. Parallels Virtual Platform	0	0	1

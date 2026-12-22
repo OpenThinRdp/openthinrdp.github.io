@@ -14,6 +14,7 @@ Dell Inc. Latitude 7380
 Dell Inc. OptiPlex 3000 Thin Client
 Dell Inc. OptiPlex 3050
 Dell Inc. OptiPlex 3080
+Dell Inc. OptiPlex 390
 Dell Inc. OptiPlex 9020M
 Dell Inc. OptiPlex Micro 7020
 Dell Inc. Vostro 230
@@ -26,6 +27,7 @@ FUJITSU FUTRO S740
 Gigabyte Technology Co. Ltd. H110N
 Gigabyte Technology Co. Ltd. H97-HD3
 H3C C101
+Hewlett-Packard HP Compaq 6000 Pro SFF PC
 Hewlett-Packard HP t620 Quad Core TC
 HP HP 290 G3 MT Business PC
 HP HP Elite t655 Thin Client

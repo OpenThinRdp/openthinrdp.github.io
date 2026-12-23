@@ -29,6 +29,7 @@ Gigabyte Technology Co. Ltd. H110N
 Gigabyte Technology Co. Ltd. H97-HD3
 H3C C101
 Hewlett-Packard HP Compaq 6000 Pro SFF PC
+Hewlett-Packard HP t420 Thin Client
 Hewlett-Packard HP t620 Quad Core TC
 HP HP 290 G3 MT Business PC
 HP HP Elite t655 Thin Client

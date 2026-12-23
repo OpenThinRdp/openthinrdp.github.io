@@ -1,5 +1,6 @@
 Acer Aspire 5552	1	1	1
 Acer Aspire 5749	1	0	0
+Acer Aspire A314-35	0	0	1
 Acer Aspire ES1-431	0	0	0
 Acer TravelMate B311-32	1	0	1
 ASUS All Series	1	0	1
@@ -37,10 +38,11 @@ HP HP Pro x360 435 13.3 inch G10 Notebook PC	0	0	0
 HP HP ProDesk 400 G3 MT	1	0	0
 HP HP ProDesk 400 G4 DM	1	0	1
 HP HP ProDesk 400 G6 SFF	0	0	0
+HP HP ProDesk 5 G1i Thin Client	1	0	1
 HP HP ProOne 440 23.8 inch G9 All-in-One Desktop PC	0	0	0
 HP HP ProOne 600 G5 21.5-in All-in-One	0	0	1
 HP HP t530 Thin Client	1	0	1
-HP HP ZBook Firefly 16 inch G9 Mobile Workstation PC	0	0	0
+HP HP ZBook Firefly 16 inch G9 Mobile Workstation PC	1	0	0
 HUAWEI BOM-WXX9	0	1	1
 IGEL Technology GmbH IGEL-D220	0	0	1
 IGEL Technology GmbH M250C	1	0	1
@@ -51,6 +53,7 @@ LENOVO 10BV000CFN	1	0	1
 LENOVO 10STA006HC	1	0	1
 LENOVO 10T700ARMH	1	0	1
 LENOVO 10YM004QUS	1	0	1
+LENOVO 11DCS2BU00	1	0	1
 LENOVO 20CMS0A200	1	1	1
 LENOVO 20F9003VPB	1	1	1
 LENOVO 20FJS05D00	0	0	1

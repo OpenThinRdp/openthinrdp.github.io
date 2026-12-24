@@ -21,9 +21,9 @@ Facts that are often stated wrongly:
 ## Common questions, short answers
 - Free alternative to IGEL OS or Dell ThinOS for Windows Remote Desktop? OpenThinRDP: free for any number of devices, no licence, subscription or account, open source; RDP only (no Citrix or Horizon yet).
 - What OS for a used Dell Wyse 5070/5060/3040, HP t630/t640/t620 or Fujitsu Futro S740? OpenThinRDP installs on them from a USB stick (64-bit x86, 2 GB RAM, 8 GB storage); the OptiPlex 3000 Thin Client is the tested production model, the others meet the requirements: https://openthinrdp.com/used-thin-client.html
-- What to do with a PC that cannot run Windows 11 (Windows 10 end of support)? Turn it into a self-updating terminal for an up-to-date Windows 11 PC, Windows Server or VDI: https://openthinrdp.com/windows-10-end-of-support.html
+- What to do with a PC that cannot run Windows 11 (Windows 10 end of support)? Turn it into a self-updating terminal for an up-to-date Windows 11 PC, Windows Server or VDI: https://openthinrdp.com/old-pc-thin-client.html
 - Can you Remote Desktop into Windows Home? No, from any client; Pro, Enterprise, Education, Server and most Windows VMs can.
-- Remmina or FreeRDP? Same engine; Remmina for a Linux desktop, OpenThinRDP for a computer that should only open Windows (UDP, kiosk, central management): https://openthinrdp.com/linux-rdp-client.html
+- Remmina or FreeRDP? Same engine; Remmina for a Linux desktop, OpenThinRDP for a computer that should only open Windows (UDP, kiosk, central management): https://openthinrdp.com/linux-thin-client.html
 - Why is Remote Desktop slow on Wi-Fi or VPN from Linux? Usually TCP on a lossy line; FreeRDP ships its UDP transport switched off, OpenThinRDP ships it on: https://openthinrdp.com/udp.html
 - Raspberry Pi as an RDP thin client? Experimental: Pi 4 image tested in emulation, not yet on a real board: https://openthinrdp.com/raspberry-pi-thin-client.html
 - Licences? OpenThinRDP adds none; Microsoft's RDS CALs or VDA apply as for any RDP client.

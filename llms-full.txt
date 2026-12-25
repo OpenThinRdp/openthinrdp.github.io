@@ -1,6 +1,6 @@
 # OpenThinRDP: the documentation in one file
 
-Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.7, built 2026-12-24. Every section below is one file of the repository.
+Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.7, built 2026-12-25. Every section below is one file of the repository.
 
 
 ---
@@ -1190,7 +1190,7 @@ were in use; **starts** means it started and got a network, without a session ye
 
 | Model | Kind | Status |
 |---|---|---|
-| ASUS PN41 | mini PC | starts and gets a network; no session yet |
+| ASUS PN41 | mini PC | &#9989; works: Windows desktop reached, 2 monitors |
 | ASUS VM42 | mini PC | starts and gets a network; no session yet |
 | Intel NUC8CCHK | mini PC | &#9989; works: Windows desktop reached, Wi-Fi |
 | Maxtang EHL30 | mini PC | &#9989; works: Windows desktop reached |

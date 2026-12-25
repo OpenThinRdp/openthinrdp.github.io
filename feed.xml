@@ -2,12 +2,12 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>OpenThinRDP: releases and pages</title>
   <id>https://openthinrdp.com/feed.xml</id>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <link rel="self" href="https://openthinrdp.com/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://openthinrdp.com/"/>
   <author><name>OpenThinRDP</name><uri>https://github.com/OpenThinRdp/openthinrdp</uri></author>
-  <entry><title>Thin client hardware: Wyse 5070, HP t630, Futro S740</title><link href="https://openthinrdp.com/hardware.html"/><id>https://openthinrdp.com/hardware.html</id><updated>2026-12-23T00:00:00Z</updated><summary>Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: 87 models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.</summary></entry>
+  <entry><title>Thin client hardware: Wyse 5070, HP t630, Futro S740</title><link href="https://openthinrdp.com/hardware.html"/><id>https://openthinrdp.com/hardware.html</id><updated>2026-12-25T00:00:00Z</updated><summary>Runs on any 64-bit x86 PC or thin client, UEFI or BIOS: 87 models already run it, used Dell Wyse, HP and Fujitsu Futro that fit, BIOS settings.</summary></entry>
   <entry><title>OpenThinRDP stories: who runs it, and how it went</title><link href="https://openthinrdp.com/stories.html"/><id>https://openthinrdp.com/stories.html</id><updated>2026-12-23T00:00:00Z</updated><summary>Who runs OpenThinRDP and how it went, in their own words: the fleet where it started, and yours. Tell your story in a few lines, no account needed.</summary></entry>
   <entry><title>Raspberry Pi thin client for Windows RDP – OpenThinRDP</title><link href="https://openthinrdp.com/raspberry-pi-thin-client.html"/><id>https://openthinrdp.com/raspberry-pi-thin-client.html</id><updated>2026-12-23T00:00:00Z</updated><summary>A Raspberry Pi 4 as an RDP thin client for Windows, RDS and VDI: the same system as on PCs, an SD card image, and a Pi next to a used x86 thin client.</summary></entry>
   <entry><title>OS for used thin clients: Wyse 5070, HP t630, S740</title><link href="https://openthinrdp.com/used-thin-client.html"/><id>https://openthinrdp.com/used-thin-client.html</id><updated>2026-12-23T00:00:00Z</updated><summary>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</summary></entry>

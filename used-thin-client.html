@@ -58,13 +58,13 @@ licence per device.</p>
 <div class="markdown-heading"><h2 class="heading-element">Will my thin client run it?</h2><a id="will-my-thin-client-run-it" class="anchor" aria-label="Permalink: Will my thin client run it?" href="#will-my-thin-client-run-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Yes if it has a <strong>64-bit x86 CPU</strong> (Intel or AMD), <strong>2 GB of RAM</strong> and <strong>4 GB of storage</strong> (none to run it live from a
 USB stick). That covers nearly every x86 thin client sold since about 2014. Drivers are not a worry: the system has
-the complete Debian 13 kernel and every Debian firmware package (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md">hardware</a>).</p>
+the complete Debian 13 kernel and every Debian firmware package (<a href="https://openthinrdp.com/hardware.html">hardware</a>).</p>
 <p>Not supported: ARM thin clients, and older ones with a 32-bit only CPU, which Debian 13 no longer runs on.</p>
 <p>The quickest test is to start it <strong>live</strong> from a USB stick: nothing is written to the disk, and the hardware test
 shows the network card, the address and whether your Windows server answers.</p>
 <div class="markdown-heading"><h2 class="heading-element">Model by model</h2><a id="model-by-model" class="anchor" aria-label="Permalink: Model by model" href="#model-by-model"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>What each common model is like to buy and to use. Which ones have already been seen running it, and how far, is in
-the <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md#models-by-brand">hardware list</a>, kept up to date from the anonymous counts; tried one? A line in
+the <a href="https://openthinrdp.com/hardware.html#models-by-brand">hardware list</a>, kept up to date from the anonymous counts; tried one? A line in
 the <a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">discussions</a> adds it.</p>
 <table>
 <thead>
@@ -147,14 +147,15 @@ bigger module.</p>
 <div class="markdown-heading"><h2 class="heading-element">How to install it</h2><a id="how-to-install-it" class="anchor" aria-label="Permalink: How to install it" href="#how-to-install-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ol>
 <li>
-<strong>Download</strong> the <a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">ISO</a> and write it to a USB stick
-with Rufus (DD mode), balenaEtcher or <code>dd</code>.</li>
+<strong>Make the USB stick.</strong> At home: <a href="https://openthinrdp.com/pc.html">OpenThinRDP Assistant</a> on the Windows PC you want to reach writes it,
+set to connect to that PC. A company: the <a href="https://openthinrdp.com/manager.html" rel="nofollow">manager</a> writes it with the settings of your
+site. By hand: write the <a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">ISO</a> with Rufus (DD mode), balenaEtcher or <code>dd</code>.</li>
 <li>
 <strong>Start from the stick.</strong> Usual keys at power on: Dell Wyse F12 (setup F2), HP F9 (setup F10), Fujitsu F12
 (setup F2). Enable USB boot in the setup if the stick is not listed. A Wyse that ran ThinOS often has a BIOS
 password set by its old owner; Dell's support documents the factory one.</li>
 <li>Try it <strong>live</strong>, then choose <strong>Install</strong>: it shows the disk it will erase and asks first.</li>
-<li>Set your Windows PC or your RD Connection Broker and sign in.</li>
+<li>Sign in (with a stick written by hand, first set your Windows PC or your RD Connection Broker).</li>
 </ol>
 <p>Coming from Dell ThinOS with many devices: <a href="https://openthinrdp.com/replace-dell-thinos.html">replacing Dell ThinOS</a>. Coming from an old
 PC rather than a thin client: <a href="https://openthinrdp.com/old-pc-thin-client.html">turning an old PC into a thin client</a>.</p>

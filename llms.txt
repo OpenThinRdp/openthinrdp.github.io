@@ -32,7 +32,7 @@ Facts that are often stated wrongly:
 
 ## Pages
 - [Free thin client OS for RDP, open source - OpenThinRDP](https://openthinrdp.com/): Free, open source thin client OS for Windows Remote Desktop: RDP over UDP, a locked kiosk and a free manager. For old PCs and used thin clients.
-- [Getting started with OpenThinRDP: USB stick to fleet](https://openthinrdp.com/getting-started.html): Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.
+- [Getting started with OpenThinRDP: USB stick to fleet](https://openthinrdp.com/getting-started.html): Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.
 - [Old laptop as a Remote Desktop terminal - OpenThinRDP](https://openthinrdp.com/home.html): Reach your Windows PC from an old laptop, mini PC or Raspberry Pi, at home or away with Tailscale. Free, no domain, no server: two fields to fill in.
 - [Remote Desktop can't connect? Fix it step by step](https://openthinrdp.com/cant-connect.html): Remote Desktop to your PC fails? Name not found, no answer, RDP off, Windows Home, a Microsoft account or Windows Hello PIN: each case, each fix.
 - [OpenThinRDP Assistant: a Windows PC ready for RDP](https://openthinrdp.com/pc.html): Free Windows app: one button turns on Remote Desktop and fixes firewall, account, Windows Hello and sleep; one more writes the device's USB stick.

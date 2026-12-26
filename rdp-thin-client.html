@@ -97,7 +97,7 @@ client with RDP over UDP.</p>
 <td>
 <strong>In the cloud</strong> (RDS on Azure, AWS, any cloud)</td>
 <td>a gateway or a VPN, as above</td>
-<td>the same settings (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/configuration.md">cloud desktops</a>)</td>
+<td>the same settings (<a href="https://openthinrdp.com/settings.html">cloud desktops</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -107,7 +107,7 @@ client with RDP over UDP.</p>
 <strong>RDP over UDP.</strong> Over TCP every lost packet stops the screen until it is sent again: a busy Wi-Fi or a VPN is
 enough to freeze it. Over UDP Windows lowers the quality instead and the desktop keeps moving. On a line losing 20%
 of its packets TCP gave 0.6 frames per second; OpenThinRDP over UDP kept 19-21 at 50% loss
-(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/udp.md">the measurements</a>).</li>
+(<a href="https://openthinrdp.com/udp.html">the measurements</a>).</li>
 <li>
 <strong>A sign-in that cannot lock accounts.</strong> A wrong password is never retried by itself.</li>
 <li>
@@ -127,7 +127,7 @@ Windows manager, and signed updates that try a version on a few devices first an
 <p>Any 64-bit x86 PC or thin client with 2 GB of RAM and 4 GB of storage, UEFI or legacy BIOS: an old office PC or
 laptop, a mini PC, a used Dell Wyse 5070, HP t630 or t640, a Fujitsu Futro S740, a Dell OptiPlex Thin Client, and a
 Raspberry Pi 4 with a new SD card image. A used thin client costs little, uses a few watts and has no fan
-(<a href="https://openthinrdp.com/used-thin-client.html">which one to buy</a>, <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md">every model already running it</a>).</p>
+(<a href="https://openthinrdp.com/used-thin-client.html">which one to buy</a>, <a href="https://openthinrdp.com/hardware.html">every model already running it</a>).</p>
 <div class="markdown-heading"><h2 class="heading-element">Three ways to set it up</h2><a id="three-ways-to-set-it-up" class="anchor" aria-label="Permalink: Three ways to set it up" href="#three-ways-to-set-it-up"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ol>
 <li>
@@ -138,14 +138,14 @@ on Remote Desktop on the PC and writes the USB stick already pointed at it (<a h
 from the domain with one domain account (<a href="https://openthinrdp.com/getting-started.html">getting started</a>).</li>
 <li>
 <strong>Replacing a commercial thin client OS:</strong> the same devices, the same broker, no licence per device
-(<a href="https://openthinrdp.com/replace-dell-thinos.html">from Dell ThinOS</a>, <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/alternatives.md">compared with the others</a>).</li>
+(<a href="https://openthinrdp.com/replace-dell-thinos.html">from Dell ThinOS</a>, <a href="https://openthinrdp.com/alternatives.html">compared with the others</a>).</li>
 </ol>
 <div class="markdown-heading"><h2 class="heading-element">More questions</h2><a id="more-questions" class="anchor" aria-label="Permalink: More questions" href="#more-questions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Free for a company, Windows Home, Microsoft licences, Citrix and Horizon, which hardware: the
-<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/faq.md">FAQ</a> answers them once for every page.</p>
+<a href="https://openthinrdp.com/faq.html">FAQ</a> answers them once for every page.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/rdp-thin-client.md">docs/guides/rdp-thin-client.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
-<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/udp.html"><b>Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux</b><span>Remote Desktop laggy on Wi-Fi or VPN? RDP over UDP on Linux with FreeRDP (MS-RDPEUDP), shipped by OpenThinRDP and measured against TCP with loss.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a></div></div></section>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/udp.html"><b>Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux</b><span>Remote Desktop laggy on Wi-Fi or VPN? RDP over UDP on Linux with FreeRDP (MS-RDPEUDP), shipped by OpenThinRDP and measured against TCP with loss.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.</span></a></div></div></section>
 <section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">

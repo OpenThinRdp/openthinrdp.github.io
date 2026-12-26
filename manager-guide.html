@@ -43,7 +43,7 @@
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/manager.html">Manager</a> <span>&#8250;</span> <span>OpenThinRDP Manager guide</span></nav></div>
 <main class="markdown-body">
 <div class="markdown-heading"><h1 class="heading-element">The OpenThinRDP manager</h1><a id="the-openthinrdp-manager" class="anchor" aria-label="Permalink: The OpenThinRDP manager" href="#the-openthinrdp-manager"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>The OpenThinRDP Manager is a free program for Windows, in English and Italian, with nothing to install. It is two
+<p>The OpenThinRDP Manager is a free program for Windows, in English, Italian, German, French, Spanish and Chinese, with nothing to install. It is two
 things in one window:</p>
 <ul>
 <li>
@@ -56,14 +56,14 @@ database; what it runs on your servers is shown before it runs. See <a href="htt
 to: what you see is the files in that folder, and everything you change is a file in that folder too, with a backup
 and a line in the change log.</li>
 </ul>
-<p>Download: <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">its releases</a> (or the zip in every
-release of OpenThinRDP). Free for any use: <a href="https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md">its license</a>.</p>
+<p>Download: <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">its releases</a>. Free for any use: <a href="https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md">its license</a>.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-devices.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-devices.png" alt="Devices page: every device with its state, user, version and last report; the selected device with its settings" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-devices.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-devices.png" alt="Devices page: every device with its state, user, version and last report; the selected device with its settings" width="100%" style="max-width: 100%;"></a>
 </p>
 <ul>
 <li><a href="#what-you-need">What you need</a></li>
 <li><a href="#home-everything-at-a-glance">Home: everything at a glance</a></li>
+<li><a href="#the-installation-stick-of-the-site">The installation stick of the site</a></li>
 <li><a href="#devices-the-whole-fleet-at-a-glance">Devices: the whole fleet at a glance</a></li>
 <li><a href="#peripherals-and-inventory">Peripherals and inventory</a></li>
 <li><a href="#settings-for-all-devices-or-one">Settings for all devices or one</a></li>
@@ -100,7 +100,7 @@ with a device is in its page, what you do with a server is in its page, and the 
 <div class="markdown-heading"><h2 class="heading-element">Home: everything at a glance</h2><a id="home-everything-at-a-glance" class="anchor" aria-label="Permalink: Home: everything at a glance" href="#home-everything-at-a-glance"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Home</strong> is the first page: the whole fleet in cards, and one list of what to look at.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-home.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-home.png" alt="Home: the health of the infrastructure, the cluster, the desktops, the hardware; the devices; what to look at, the worst first; the sign-ins of today in their phases" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-home.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-home.png" alt="Home: the health of the infrastructure, the cluster, the desktops, the hardware; the devices; what to look at, the worst first; the sign-ins of today in their phases" width="100%" style="max-width: 100%;"></a>
 </p>
 <ul>
 <li>On top, when the Health Center reads the infrastructure: its health, the cluster and each host, the desktops, the
@@ -121,6 +121,12 @@ desktop), the latency of the sessions, dropped and frozen sessions, the slowest 
 with its time on top (<em>Data from 13:36, the last this PC read: being updated...</em>), and changes by itself when the new
 one comes. The last readings are kept in your profile on this PC (<code>%LOCALAPPDATA%\OpenThinRDP</code>), never on the share,
 and not shown when older than 3 days.</p>
+<div class="markdown-heading"><h2 class="heading-element">The installation stick of the site</h2><a id="the-installation-stick-of-the-site" class="anchor" aria-label="Permalink: The installation stick of the site" href="#the-installation-stick-of-the-site"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The page <strong>Tools</strong> (and the last step of the welcome, the first time) writes the USB stick for new devices: the
+official signed image of the newest release that has one, checked, with the settings of your site after it (the
+management folder and its account, the site, SSH keys, certificates). A device started from it reaches the
+management folder by itself: nothing to type. Everything on the stick is erased; at least 2 GB, and Windows asks for
+an administrator.</p>
 <div class="markdown-heading"><h2 class="heading-element">Devices: the whole fleet at a glance</h2><a id="devices-the-whole-fleet-at-a-glance" class="anchor" aria-label="Permalink: Devices: the whole fleet at a glance" href="#devices-the-whole-fleet-at-a-glance"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The <strong>Devices</strong> page lists every device that reports to the folder, with a coloured dot for its state, the user
 signed in, the version it runs and its last report; the search box finds a device by name, address or user. Devices
@@ -174,7 +180,7 @@ device that does not have it connected is on Home and in the notices ("TM-T88V n
 peripherals are kept in <code>health\peripherals.json</code> of the folder, the fields of the inventory in
 <code>health\inventory.json</code>: every manager sees the same.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-pilot.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-pilot.png" alt="A pilot device: the list marks it (pilot), its summary says it installs the newest version" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-pilot.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-pilot.png" alt="A pilot device: the list marks it (pilot), its summary says it installs the newest version" width="100%" style="max-width: 100%;"></a>
 </p>
 <div class="markdown-heading"><h2 class="heading-element">Settings for all devices or one</h2><a id="settings-for-all-devices-or-one" class="anchor" aria-label="Permalink: Settings for all devices or one" href="#settings-for-all-devices-or-one"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Settings &gt; Devices</strong> holds the settings for every device (<code>config\common.conf</code>); in a device's <strong>Settings</strong> tab, tick <em>Exception</em>
@@ -194,7 +200,7 @@ same rules as the devices (a device refuses a whole configuration with one wrong
 common settings it lists the devices that would refuse them. Every save keeps a copy of the file in
 <code>config\backup\</code> and adds a line to <code>config\changes.log</code>.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-common.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-common.png" alt="Common settings: every setting with its value and the help of the selected one" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-common.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-common.png" alt="Common settings: every setting with its value and the help of the selected one" width="100%" style="max-width: 100%;"></a>
 </p>
 <p>All the settings: <a href="https://openthinrdp.com/settings.html">configuration.md</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Versions: compare and go back</h3><a id="versions-compare-and-go-back" class="anchor" aria-label="Permalink: Versions: compare and go back" href="#versions-compare-and-go-back"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -230,7 +236,7 @@ lines to add to the server.</li>
 <p>The <strong>Updates</strong> page shows the newest version in the folder, the version all devices are on, the pilot devices,
 the devices kept on a version of their own, the versions you can choose, and what the devices run now.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-updates.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-updates.png" alt="Updates page: newest published version, all devices on 0.2.0, one pilot device on the newest, the versions that can be chosen" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-updates.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-updates.png" alt="Updates page: newest published version, all devices on 0.2.0, one pilot device on the newest, the versions that can be chosen" width="100%" style="max-width: 100%;"></a>
 </p>
 <p>Everything here is one setting, <code>UPDATE_TO</code>, written for you in the right file:</p>
 <table>
@@ -278,7 +284,7 @@ read within 5 minutes). For each job the page shows the next time and, for the l
 done, waiting for the session to end, not done because the session stayed open for 3 hours, cancelled by its
 user, off at the time, or no answer.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-jobs.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-jobs.png" alt="Scheduled: a night restart, a closing message for the shop, the updates on Sunday; each with its next time and what the devices did the last time" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-jobs.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-jobs.png" alt="Scheduled: a night restart, a closing message for the shop, the updates on Sunday; each with its next time and what the devices did the last time" width="100%" style="max-width: 100%;"></a>
 </p>
 <p>A restart or a power off waits while a remote session is open (at most 3 hours), unless the job says <em>also with a
 session open</em>: then the user sees a 60 s warning and can cancel it. A device that was off at the time does not do it
@@ -300,7 +306,7 @@ and only then the new version goes into the folder. A device follows its own fil
 <strong>Watch the pilots</strong> for a few days: their <strong>Summary</strong> and <strong>Events</strong>, and the <strong>History</strong> page.</li>
 </ol>
 <p><strong>Major updates.</strong> We mark in the release the ones that change how a session connects or runs (<strong>Major update</strong> in
-the <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/CHANGELOG.md">CHANGELOG</a>, <code>major=</code> in the signed <code>LATEST.txt</code>). A device with a management folder never
+the <a href="https://openthinrdp.com/changelog.html">CHANGELOG</a>, <code>major=</code> in the signed <code>LATEST.txt</code>). A device with a management folder never
 installs one by itself, also when it updates straight from GitHub: only once the manager released it to that
 device. <strong>Release from GitHub...</strong> says so above the notes and asks a second time, <em>No</em> by default, before it goes
 to all devices or to the groups ticked; then it writes <code>UPDATE_MAJOR</code> in <code>common.conf</code> or in their <code>_group.conf</code>.
@@ -336,7 +342,7 @@ plus every version a device is kept on. Details: <a href="https://openthinrdp.co
 <p><strong>Remote screen</strong>, in the header of a device, shows its screen in your browser and lets you use it: to see what a
 user sees, or to sign in once to a web page on a screen with no keyboard.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/remote-screen.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/remote-screen.png" alt="The screen of a device in the browser, with the notice the device shows" width="80%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/remote-screen.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/remote-screen.png" alt="The screen of a device in the browser, with the notice the device shows" width="80%" style="max-width: 100%;"></a>
 </p>
 <p>It goes <strong>through SSH only</strong>, with the key of the manager's vault and a one-time password: nothing new listens on
 the network, and nothing is installed on your PC. The device shows <em>Remote assistance active</em> while it lasts and
@@ -362,7 +368,7 @@ the last 30 days against the limit, the slowest sign-ins of today, each user ove
 Infrastructure &gt; Experience of the users</em>, 60 s and 50 ms by default) a sign-in or a session is on Home and in the
 notices.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-experience.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-experience.png" alt="Experience: today in four figures, the median sign-in of 30 days against the limit of 60 s, the slowest sign-ins of today in their phases" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-experience.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-experience.png" alt="Experience: today in four figures, the median sign-in of 30 days against the limit of 60 s, the slowest sign-ins of today in their phases" width="100%" style="max-width: 100%;"></a>
 </p>
 <p><strong>Sessions</strong> is who works where:
 When a user cannot sign in, the cause is often on the Windows side: a broker that fails every request, a host whose
@@ -373,10 +379,10 @@ the Windows session, the last sign-in and the thin client, with the actions on t
 table, searchable: user, device, desktop, host, state of the VM, session, last sign-in. It works with Remote Desktop Services and Hyper-V (personal
 desktops, and session hosts when there are some).</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-health-vm.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health-vm.png" alt="Health Center, a personal desktop selected: the user, the Windows session, the last sign-in, the thin client, every check with OK, and the session actions" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health-vm.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health-vm.png" alt="Health Center, a personal desktop selected: the user, the Windows session, the last sign-in, the thin client, every check with OK, and the session actions" width="100%" style="max-width: 100%;"></a>
 </p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-desktops.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-desktops.png" alt="Health Center, Distribution: one row per user with the device, the desktop, its host, the state of the VM, the session and the last sign-in" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-desktops.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-desktops.png" alt="Health Center, Distribution: one row per user with the device, the desktop, its host, the state of the VM, the session and the last sign-in" width="100%" style="max-width: 100%;"></a>
 </p>
 <ul>
 <li>
@@ -496,7 +502,7 @@ menu) looks one step further, at what all of it stands on: the Hyper-V hosts and
 domain controllers, DNS, an SQL AlwaysOn group, the NAS or the witness, the backups. One page instead of Failover
 Cluster Manager, Hyper-V Manager, Server Manager, SQL Server Management Studio and the event logs.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-health.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health.png" alt="Health Center: on the left the tree of the infrastructure with a dot for each item, on the right the selected host with its facts, its checks and their Fix buttons" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health.png" alt="Health Center: on the left the tree of the infrastructure with a dot for each item, on the right the selected host with its facts, its checks and their Fix buttons" width="100%" style="max-width: 100%;"></a>
 </p>
 <ul>
 <li>
@@ -520,7 +526,7 @@ way); a broker or a host has the actions of the desktops too (restart its servic
 self-repair, unblock the RDVH agent, repair the permissions of the brokers).</li>
 </ul>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-health-cluster.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health-cluster.png" alt="Health Center, the cluster selected: nodes, witness, shared volume, storage pool, live migration, the VMs with a vTPM it would save and the room left if a node fails" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health-cluster.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health-cluster.png" alt="Health Center, the cluster selected: nodes, witness, shared volume, storage pool, live migration, the VMs with a vTPM it would save and the room left if a node fails" width="100%" style="max-width: 100%;"></a>
 </p>
 <div class="markdown-heading"><h3 class="heading-element">What it checks</h3><a id="what-it-checks" class="anchor" aria-label="Permalink: What it checks" href="#what-it-checks"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
@@ -869,7 +875,7 @@ signature does not run, and the Health Center says which. The signature is check
 with a file of the folder; with the vault closed none runs. A manager without a site key runs them unsigned and says
 so.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-settings-custom.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-settings-custom.png" alt="Settings, Custom checks: the list with where each check runs, how often, how its repair runs, and the buttons New check, Change, Open folder, Delete" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-settings-custom.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-settings-custom.png" alt="Settings, Custom checks: the list with where each check runs, how often, how its repair runs, and the buttons New check, Change, Open folder, Delete" width="100%" style="max-width: 100%;"></a>
 </p>
 <ul>
 <li>a <strong>name</strong>, <strong>where</strong> it runs (<code>hosts</code>, <code>dcs</code>, <code>brokers</code>, <code>sql</code>, <code>servers</code>, or names of servers), <strong>every</strong> how many
@@ -936,13 +942,13 @@ longer: 2, 4, 8, 16, then 30 seconds); <strong>Exit</strong> or the close box en
 open for the session: the remote screen and signing do not ask again. A copy without a vault starts as before and offers
 to create one.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-access-code.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-access-code.png" alt="The access code asked at the start, in a window of its own with the name and the icon of the manager" width="45%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-access-code.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-access-code.png" alt="The access code asked at the start, in a window of its own with the name and the icon of the manager" width="45%" style="max-width: 100%;"></a>
 </p>
 <p>The <strong>Vault</strong> page has the vault itself, the key that signs the updates, the SSH key of the manager and, under them,
 the <strong>SSH keys of the devices</strong>: the public keys <code>otradmin</code> accepts on the devices with <code>SSH=on</code> (<code>config\authorized_keys</code>),
 one per line, with <strong>Save</strong>, <strong>Undo changes</strong>, <strong>Add the key of the manager</strong> and <strong>Add a key from a file...</strong>.</p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/screenshots/manager-vault.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-vault.png" alt="Vault page: the vault, the key that signs the updates, the SSH key of the manager, and under them the SSH keys of the devices" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-vault.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-vault.png" alt="Vault page: the vault, the key that signs the updates, the SSH key of the manager, and under them the SSH keys of the devices" width="100%" style="max-width: 100%;"></a>
 </p>
 <p><strong>A fleet on its own key.</strong> With <code>UPDATE_KEY=site</code> your devices accept only updates signed by the key of your site,
 which exists only in your vault. The manager checks each GitHub release (project signature and hash) and signs it
@@ -1065,7 +1071,7 @@ are on <a href="https://github.com/OpenThinRdp/openthinrdp-manager">its project<
 <p>What is in the folder, file by file, and how the devices use it: <a href="https://openthinrdp.com/management.html">management.md</a>.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/manager.md">docs/manager.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
-<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/manager.html"><b>Free Hyper-V, Proxmox and Remote Desktop health check</b><span>Find what is broken in Hyper-V, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before users call. Free, no agent, no server.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a><a href="https://openthinrdp.com/business.html"><b>Free thin clients for Remote Desktop Services and VDI</b><span>Free thin client OS for RDS, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch, signed updates, no fees.</span></a></div></div></section>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/manager.html"><b>Free Hyper-V, Proxmox and Remote Desktop health check</b><span>Find what is broken in Hyper-V, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before users call. Free, no agent, no server.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.</span></a><a href="https://openthinrdp.com/business.html"><b>Free thin clients for Remote Desktop Services and VDI</b><span>Free thin client OS for RDS, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch, signed updates, no fees.</span></a></div></div></section>
 <section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">

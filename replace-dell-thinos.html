@@ -111,7 +111,7 @@ where OpenThinRDP does its best work. Citrix or Omnissa Horizon? <a href="https:
 </tr>
 </tbody>
 </table>
-<p>Everything else (network, time, power schedule, logo) is set the same way: <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/configuration.md">all the settings</a>.</p>
+<p>Everything else (network, time, power schedule, logo) is set the same way: <a href="https://openthinrdp.com/settings.html">all the settings</a>.</p>
 <div class="markdown-heading"><h2 class="heading-element">2. Firmware settings</h2><a id="2-firmware-settings" class="anchor" aria-label="Permalink: 2. Firmware settings" href="#2-firmware-settings"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Open the firmware setup (F2 at power on on Dell devices). On devices that came with ThinOS it is often protected
 by an administrator password: Dell documents a default one for its thin clients, and ThinOS or Wyse Management Suite
@@ -127,14 +127,15 @@ the one-time boot menu.</li>
 the magic packet never arrives, and the alarm of the power schedule cannot switch the device on either.</li>
 </ul>
 <p>Once OpenThinRDP runs, these settings can also be read and changed from Linux through <code>dell-wmi-sysman</code>, without the
-setup screen (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md#firmware-settings-dell">hardware</a>).</p>
+setup screen (<a href="https://openthinrdp.com/hardware.html#firmware-settings-dell">hardware</a>).</p>
 <div class="markdown-heading"><h2 class="heading-element">3. Try it live, nothing installed</h2><a id="3-try-it-live-nothing-installed" class="anchor" aria-label="Permalink: 3. Try it live, nothing installed" href="#3-try-it-live-nothing-installed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ol>
-<li>Write the <a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">ISO</a> to a USB stick (Rufus in DD mode,
-balenaEtcher or <code>dd</code>).</li>
+<li>Make the USB stick. For a fleet, let the <a href="https://openthinrdp.com/manager.html" rel="nofollow">manager</a> write it with the settings of your site
+(page <strong>Tools</strong>, after <a href="#5-many-devices-the-management-folder">the management folder</a>). To try one device first, write
+the <a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">ISO</a> yourself (Rufus in DD mode, balenaEtcher or <code>dd</code>).</li>
 <li>Start the thin client from the stick (F12). The live system starts by itself after 10 seconds and <strong>never writes
 to the internal disk</strong>: ThinOS is still there when you remove the stick.</li>
-<li>In the settings dialog set the broker, the collection and the domain, save, and sign in as a user.</li>
+<li>Sign in as a user (with the plain ISO, first set the broker, the collection and the domain in the settings dialog).</li>
 </ol>
 <p>Check what matters to you before installing: the monitors, the USB devices your users plug in, the webcam and
 headset in Teams, smart cards, sound. The diagnostics (ℹ on the sign-in screen) show the network, the brokers and the
@@ -149,11 +150,11 @@ question.</p>
 <p>Instead of Wyse Management Suite, OpenThinRDP uses a shared folder (SMB) and a Windows tool, with no server:</p>
 <ol>
 <li>Create the folder, e.g. <code>\\fileserver\thinclients</code>, with an account the devices use to write their status
-(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/management.md#account">management</a>).</li>
+(<a href="https://openthinrdp.com/management.html#account">management</a>).</li>
 <li>Put the common settings in <code>config\common.conf</code> (broker, collection, domain...), and the settings of a single
 device in <code>config\&lt;hostname&gt;.conf</code>.</li>
-<li>Set <code>MGMT_SHARE</code> on each device, or build your own image with it (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/building.md">building</a>).</li>
-<li>Run the <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/manager.md">manager</a>: the state of every device, settings for all or one, the screen of any device,
+<li>Set <code>MGMT_SHARE</code> on each device, or build your own image with it (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/building.md">building</a>).</li>
+<li>Run the <a href="https://openthinrdp.com/manager-guide.html">manager</a>: the state of every device, settings for all or one, the screen of any device,
 updates that go to a few pilot devices first, and going back to the version before when something breaks.</li>
 </ol>
 <div class="markdown-heading"><h2 class="heading-element">6. What changes for the users</h2><a id="6-what-changes-for-the-users" class="anchor" aria-label="Permalink: 6. What changes for the users" href="#6-what-changes-for-the-users"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -161,12 +162,12 @@ updates that go to a few pilot devices first, and going back to the version befo
 <li>They see a sign-in form with your logo, type their user and password, and get their desktop in full screen. At
 the end of the session the device can switch itself off.</li>
 <li>Sessions use <strong>RDP over UDP</strong>: on Wi-Fi, a VPN or a busy server, the screen keeps moving instead of freezing
-(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/udp.md">udp</a>).</li>
+(<a href="https://openthinrdp.com/udp.html">udp</a>).</li>
 <li>USB sticks appear in Windows as drives, or go whole to Windows. Signature keys and special devices are passed
 whole. Webcams and headsets work in Teams through the RDP channels.</li>
 <li>Nothing runs on the device but the remote desktop: no local desktop, no browser unless you enable the web button.</li>
 </ul>
-<p>Questions: <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/faq.md">FAQ</a>. Compared with ThinOS and the others: <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/alternatives.md#dell-thinos">alternatives</a>.</p>
+<p>Questions: <a href="https://openthinrdp.com/faq.html">FAQ</a>. Compared with ThinOS and the others: <a href="https://openthinrdp.com/alternatives.html#dell-thinos">alternatives</a>.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/replace-dell-thinos.md">docs/guides/replace-dell-thinos.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/igel-alternative.html"><b>IGEL OS alternative</b><span>IGEL is subscription-only since 2026 and OS 11 lost its updates. OpenThinRDP runs on the same x86 devices for free, with RDP over UDP and no server.</span></a><a href="https://openthinrdp.com/hp-thinpro-alternative.html"><b>HP ThinPro alternative</b><span>Free open source OS for HP t-series thin clients, tested on t620, t630 and t730: RDP over UDP, two monitors, webcams, Jabra headsets, a free manager.</span></a><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a></div></div></section>

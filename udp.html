@@ -49,7 +49,7 @@ TCP. Windows' own client switches to UDP; the Linux clients based on a released 
 server or a lossy line makes the screen fall behind: every lost packet holds up everything after it. Over UDP
 the server measures the line and lowers frame rate and quality instead, so the session stays responsive.</p>
 <p>The UDP transport is part of FreeRDP since <a href="https://github.com/FreeRDP/FreeRDP/pull/13608">pull request #13608</a>,
-which came out of this project, but upstream ships it switched off. OpenThinRDP ships FreeRDP with it switched on,
+which our tests helped fix; FreeRDP itself ships it switched off. OpenThinRDP ships FreeRDP with it switched on,
 so it works out of the box.</p>
 <div class="markdown-heading"><h2 class="heading-element">What travels over UDP</h2><a id="what-travels-over-udp" class="anchor" aria-label="Permalink: What travels over UDP" href="#what-travels-over-udp"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>With the UDP transport Windows moves the dynamic virtual channels onto the reliable UDP tunnel (with Soft-Sync):
@@ -171,39 +171,20 @@ before). At 70% the first thing to give up is the TCP connection that RDP keeps 
 already bad is set up over UDP too.</p>
 <p><strong>Measure it on your network:</strong> these numbers come from one environment (Dell OptiPlex 3000 Thin Client, Windows 11 VDI on Hyper-V behind an
 RD Connection Broker), one kind of load, loss emulated with netem on the client. The method and the scripts are
-in <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/tests/udp-bench/README.md">tests/udp-bench</a>: numbers from other networks and servers are very welcome.</p>
+in <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/tests/udp-bench/README.md">tests/udp-bench</a>: numbers from other networks and servers are very welcome.</p>
 <p>Over TCP every lost packet holds up everything behind it until it is resent; over UDP the lost packets are resent
 while the rest of the stream goes on. Getting there took a fix to the UDP transport: after the channel sequence
 wrapped, an unsigned difference went below zero, the client believed the stream had been stuck for ages and
 ended the connection within 1-25 seconds of the loss starting. We reported it with a fix in the pull request; its
 author fixed the root cause there (the client now skips channel sequence 0 like Windows does).</p>
 <div class="markdown-heading"><h2 class="heading-element">The FreeRDP in the image</h2><a id="the-freerdp-in-the-image" class="anchor" aria-label="Permalink: The FreeRDP in the image" href="#the-freerdp-in-the-image"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><code>image/freerdp/freerdp.conf</code> names the exact source: commit <code>dda5414</code> on branch
-<a href="https://github.com/Ceschi-ops/FreeRDP/tree/openthinrdp-udp-3.32.2-pr58"><code>openthinrdp-udp-3.32.2-pr58</code></a> of a
-FreeRDP fork, which is the <strong>FreeRDP 3.32.2</strong> release (the security release of 2026-10-12) with the 58 commits of pull
-request #13608, the UDP transport, at its head <code>f54ad1d36</code>, applied unchanged. Several of those commits came from our
-tests: no false "stream is stuck" on lossy lines (see above), ten SYN attempts instead of four (SYN and SYN+ACK are
-padded to the MTU, the first packets a bad line loses), run-length ACK vectors, reconnecting through the broker after
-its one-time token, and UDP declined only when the connection really goes through an RD Gateway.</p>
-<p>On top, nine commits of FreeRDP master that came after 3.32.2:</p>
-<ul>
-<li>The header of bandwidth measure payloads is counted, as mstsc does. With <code>/network:auto</code>, which the kiosk passes
-with UDP, Windows otherwise reported a bandwidth of 0 and started every session <strong>5 seconds late</strong>: from the
-broker's redirect to the desktop took 5.1 s, now 0.13–0.18 s.</li>
-<li>
-<code>/network</code> is applied before the other options (ours, <a href="https://github.com/FreeRDP/FreeRDP/pull/13748">#13748</a>).
-Without it <code>/network:auto</code> turned on the H.264 codecs that <code>RDP_GFX</code> turns off, and the server encoded the whole
-desktop with AVC444 (0.1.12).</li>
-<li>The microphone keeps capturing when the server changes only the bit rate (ours,
-<a href="https://github.com/FreeRDP/FreeRDP/pull/13751">#13751</a>). Windows 11 switches between AAC entries several times a
-second, and every switch closed and reopened the capture: the other end of a call heard gaps.</li>
-<li>RD Gateway: a possible out-of-bounds read, RDG packet handling, a partly read header (five commits).</li>
-<li>USB: a failed kernel driver detach no longer stops the redirection (two commits).</li>
-</ul>
-<p>FreeRDP 3.32.2 already contains the USB fixes found while building OpenThinRDP: #13674 (deadlock between USB hotplug
-and the closing of the USB channel) and #13679 (from our #13677: no hang on disconnect with a USB transfer pending),
-plus #13618 (no real USB device reset). When the UDP transport reaches a FreeRDP release, the image goes back to
-Debian's packages.</p>
+<p><code>image/freerdp/freerdp.conf</code> names the exact source, a commit of a FreeRDP fork: the <strong>FreeRDP 3.34.1</strong> release with
+the commits of ours on top, listed in that file (the webcam options, barcode scanners, the start of a sound). The UDP
+transport is in FreeRDP itself since 3.33, switched off by default; the packages of OpenThinRDP switch it on.</p>
+<p>What came out of our tests is in it too: no false "stream is stuck" on lossy lines (see above), ten SYN attempts
+instead of four, reconnecting through the broker after its one-time token, <code>/network</code> applied before the other options
+(<a href="https://github.com/FreeRDP/FreeRDP/pull/13748">#13748</a>), the microphone that keeps capturing when only the bit rate
+changes (<a href="https://github.com/FreeRDP/FreeRDP/pull/13751">#13751</a>) and the USB fixes #13674 and #13679.</p>
 <p>The packages are built by <code>image/freerdp/build-debs.sh</code> (Debian's trixie-backports packaging, with
 <code>-DWITH_RDPEUDP=ON</code>). The image build downloads the prebuilt ones from the release named in <code>freerdp.conf</code>
 and checks them against <code>image/freerdp/SHA256SUMS</code>, or builds them when that file is missing. To use Debian's

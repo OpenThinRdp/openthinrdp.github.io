@@ -48,12 +48,12 @@ to them today. Remote Desktop is spoken by Windows inside the VM, so the hypervi
 same client, the same features, the same five-minute setup as on Hyper-V.</p>
 <p><strong>Your VMware renewal just doubled?</strong> If you run Windows VMs, you most likely already pay for Windows Server
 Datacenter, and Hyper-V comes with it. Move the VMs with Microsoft's free conversion tools, and OpenThinRDP with
-its <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/manager.md">free manager</a> takes it from there: the cluster, the virtual desktops and every thin client in one
+its <a href="https://openthinrdp.com/manager-guide.html">free manager</a> takes it from there: the cluster, the virtual desktops and every thin client in one
 window. Staying on Proxmox or VMware works the same.</p>
 <ul>
 <li>
 <p><strong>RDP over UDP</strong>: the desktop keeps moving on a lossy Wi-Fi or VPN where TCP freezes
-(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/udp.md#on-a-lossy-line">the numbers</a>).</p>
+(<a href="https://openthinrdp.com/udp.html#on-a-lossy-line">the numbers</a>).</p>
 </li>
 <li>
 <p><strong>Everything a desk needs</strong>: USB sticks and signature keys, webcams and headsets for Teams, smart cards, serial
@@ -112,7 +112,7 @@ backups, failing disks) and vSphere (hosts, datastores) next to your Windows sid
 <td>
 <strong>A Windows PC or server</strong> anywhere, also in a cloud</td>
 <td>
-<code>BROKER</code> = its name, with the <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/configuration.md#rd-gateway">RD Gateway</a> or a <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/configuration.md#vpn">VPN</a> from outside</td>
+<code>BROKER</code> = its name, with the <a href="https://openthinrdp.com/settings.html#rd-gateway">RD Gateway</a> or a <a href="https://openthinrdp.com/settings.html#vpn">VPN</a> from outside</td>
 <td>the same</td>
 </tr>
 </tbody>
@@ -121,16 +121,17 @@ backups, failing disks) and vSphere (hosts, datastores) next to your Windows sid
 Server) and the users in <em>Remote Desktop Users</em>. Nothing to install on Proxmox, vCenter or in the VM.</p>
 <div class="markdown-heading"><h2 class="heading-element">Step by step</h2><a id="step-by-step" class="anchor" aria-label="Permalink: Step by step" href="#step-by-step"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ol>
-<li>
-<a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">Download the ISO</a>, write it to a USB stick and start
-the device from it: try it live, nothing is installed (<a href="https://openthinrdp.com/getting-started.html">getting started</a>).</li>
-<li>In the settings of the device (the gear on the sign-in form): the name of the VM or the broker, the domain, the
-keyboard. Sign in: the desktop opens.</li>
+<li>Start the device from a USB stick: try it live, nothing is installed. For a company the
+<a href="https://openthinrdp.com/manager.html" rel="nofollow">manager</a> writes the stick with your site's settings
+(<a href="https://openthinrdp.com/getting-started.html">getting started</a>); to try one device, write the
+<a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">ISO</a> yourself.</li>
+<li>With the plain ISO, set in the device (the gear on the sign-in form) the name of the VM or the broker, the domain,
+the keyboard. Sign in: the desktop opens.</li>
 <li>Install it on the device from the boot menu when you like what you see.</li>
 <li>For a fleet, one file each: the management folder holds <code>config\common.conf</code> for what all devices share and
 <code>config\&lt;device&gt;.conf</code> with <code>BROKER=&lt;its VM&gt;</code> for each desk; the
 <a href="https://openthinrdp.com/manager.html" rel="nofollow">manager</a> writes them for you
-(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/management.md">management</a>).</li>
+(<a href="https://openthinrdp.com/management.html">management</a>).</li>
 </ol>
 <div class="markdown-heading"><h2 class="heading-element">Linux desktops through xrdp</h2><a id="linux-desktops-through-xrdp" class="anchor" aria-label="Permalink: Linux desktops through xrdp" href="#linux-desktops-through-xrdp"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>A Linux VM with <a href="https://www.xrdp.org/" rel="nofollow">xrdp</a> is a Remote Desktop server too: set its name as <code>BROKER</code> and the
@@ -142,7 +143,7 @@ Linux VMs and the VM console included, and <strong>VNC</strong>. Want it first, 
 <a href="https://github.com/OpenThinRdp/openthinrdp/issues">Open an issue</a>: what users ask for comes first.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/proxmox-vmware-thin-client.md">docs/guides/proxmox-vmware-thin-client.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
-<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/business.html"><b>Free thin clients for Remote Desktop Services and VDI</b><span>Free thin client OS for RDS, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch, signed updates, no fees.</span></a><a href="https://openthinrdp.com/manager.html"><b>Free Hyper-V, Proxmox and Remote Desktop health check</b><span>Find what is broken in Hyper-V, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before users call. Free, no agent, no server.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a></div></div></section>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/business.html"><b>Free thin clients for Remote Desktop Services and VDI</b><span>Free thin client OS for RDS, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch, signed updates, no fees.</span></a><a href="https://openthinrdp.com/manager.html"><b>Free Hyper-V, Proxmox and Remote Desktop health check</b><span>Find what is broken in Hyper-V, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before users call. Free, no agent, no server.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.</span></a></div></div></section>
 <section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">

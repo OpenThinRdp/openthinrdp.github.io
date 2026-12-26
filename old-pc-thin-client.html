@@ -122,7 +122,7 @@ per device). On a laptop with room to spare, <em>Install alongside Windows</em> 
 </tbody>
 </table>
 <p>Drivers are not a worry: the system is Debian 13 with its complete kernel and every firmware package
-(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md">hardware</a>). The quickest test is to start it live from a stick: if the settings dialog shows an
+(<a href="https://openthinrdp.com/hardware.html">hardware</a>). The quickest test is to start it live from a stick: if the settings dialog shows an
 address, the network works.</p>
 <div class="markdown-heading"><h2 class="heading-element">What it connects to</h2><a id="what-it-connects-to" class="anchor" aria-label="Permalink: What it connects to" href="#what-it-connects-to"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
@@ -134,31 +134,33 @@ Remote Desktop host). Set its name as the broker.</li>
 Broker. Set the broker and the collection.</li>
 <li>
 <strong>The same, in the cloud</strong> (Azure, AWS or any provider), through an RD Gateway or a VPN
-(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/configuration.md#desktops-in-the-cloud">desktops in the cloud</a>).</li>
+(<a href="https://openthinrdp.com/settings.html#desktops-in-the-cloud">desktops in the cloud</a>).</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">Step by step</h2><a id="step-by-step" class="anchor" aria-label="Permalink: Step by step" href="#step-by-step"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ol>
 <li>
-<strong>Download</strong> the <a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">ISO</a> and write it to a USB stick
-with Rufus (DD mode), balenaEtcher or <code>dd</code>.</li>
+<strong>Make the USB stick.</strong> One Windows PC to reach: <a href="https://openthinrdp.com/pc.html">OpenThinRDP Assistant</a> on that PC writes it, set to
+connect to it. A company: the <a href="https://openthinrdp.com/manager.html" rel="nofollow">manager</a> writes it with the settings of your site
+(<a href="https://openthinrdp.com/getting-started.html">getting started</a>). By hand: write the <a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">ISO</a> with Rufus
+(DD mode), balenaEtcher or <code>dd</code>.</li>
 <li>
 <strong>Start the PC from the stick.</strong> It is usually F12, F11, F9 or Esc at power on; enable USB boot in the firmware
 setup if the stick is not in the list. Turn off "fast boot" if the PC never shows the boot menu.</li>
 <li>The <strong>live system</strong> starts by itself after 10 seconds. It runs from the stick and writes nothing to the disk.</li>
-<li>In the <strong>settings dialog</strong> set the broker (or the name of the Windows PC) and the domain. Save, then sign in with
-a Windows account.</li>
+<li>Sign in with a Windows account. With a stick written by hand, first set the broker (or the name of the Windows PC)
+and the domain in the <strong>settings dialog</strong>.</li>
 <li>Happy with it? Restart from the stick and choose <strong>Install</strong>. It shows the disk it is going to erase and asks,
 then takes about three minutes. From then on the PC starts straight into the sign-in form, in a few seconds.</li>
 </ol>
 <div class="markdown-heading"><h2 class="heading-element">Making it a good thin client</h2><a id="making-it-a-good-thin-client" class="anchor" aria-label="Permalink: Making it a good thin client" href="#making-it-a-good-thin-client"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
-<strong>One place for all devices.</strong> Put the settings in a shared folder and use the <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/manager.md">manager</a>, with
+<strong>One place for all devices.</strong> Put the settings in a shared folder and use the <a href="https://openthinrdp.com/manager-guide.html">manager</a>, with
 updates for a few pilot devices first and a way back.</li>
 <li>
 <strong>Power.</strong> Set a schedule (<code>POWER_ON_TIME</code>, <code>POWER_OFF_TIME</code>, <code>POWER_ON_DAYS</code>), and set the device to switch off
 when the session ends (<code>SHUTDOWN_SECS</code>). Wake-on-LAN needs the firmware option on
-(<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/configuration.md">configuration</a>).</li>
+(<a href="https://openthinrdp.com/settings.html">configuration</a>).</li>
 <li>
 <strong>The PIN.</strong> A PIN on the settings dialog (⚙) keeps users out of the settings.</li>
 <li>
@@ -174,13 +176,13 @@ headsets work in Teams.</li>
 <li>
 <strong>Citrix or Omnissa Horizon</strong>: OpenThinRDP does RDP only.</li>
 <li>
-<strong>Azure Virtual Desktop or Windows 365</strong>: not supported yet.</li>
+<strong>Azure Virtual Desktop or Windows 365</strong>: their sign-in comes next.</li>
 </ul>
-<p>Questions: <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/faq.md">FAQ</a>. Compared with Linux Mint + Remmina and the thin client systems:
-<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/alternatives.md">alternatives</a>.</p>
+<p>Questions: <a href="https://openthinrdp.com/faq.html">FAQ</a>. Compared with Linux Mint + Remmina and the thin client systems:
+<a href="https://openthinrdp.com/alternatives.html">alternatives</a>.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/old-pc-thin-client.md">docs/guides/old-pc-thin-client.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
-<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/home.html"><b>OpenThinRDP at home</b><span>Reach your Windows PC from an old laptop, mini PC or Raspberry Pi, at home or away with Tailscale. Free, no domain, no server: two fields to fill in.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a></div></div></section>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/home.html"><b>OpenThinRDP at home</b><span>Reach your Windows PC from an old laptop, mini PC or Raspberry Pi, at home or away with Tailscale. Free, no domain, no server: two fields to fill in.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.</span></a></div></div></section>
 <section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">

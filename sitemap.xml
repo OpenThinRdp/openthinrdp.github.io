@@ -2,33 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://openthinrdp.com/</loc><lastmod>2026-12-26</lastmod><priority>1.0</priority><video:video><video:thumbnail_loc>https://openthinrdp.com/img/start-installed.jpg</video:thumbnail_loc><video:title>OpenThinRDP starting on an installed thin client, at real speed</video:title><video:description>An installed OpenThinRDP thin client from its boot logo to the Windows Remote Desktop sign-in form, at real speed, not sped up.</video:description><video:content_loc>https://openthinrdp.com/img/start-installed.mp4</video:content_loc><video:duration>10</video:duration><video:publication_date>2026-12-19T12:00:00+01:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video></url>
   <url><loc>https://openthinrdp.com/getting-started.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/home.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/home.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://openthinrdp.com/cant-connect.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/pc.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/manager.html</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
-  <url><loc>https://openthinrdp.com/manager-guide.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/faq.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/alternatives.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/pc.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/manager.html</loc><lastmod>2026-12-26</lastmod><priority>1.0</priority></url>
+  <url><loc>https://openthinrdp.com/manager-guide.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/faq.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/alternatives.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://openthinrdp.com/hardware.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/udp.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/udp.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://openthinrdp.com/post-quantum.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/replace-dell-thinos.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/old-pc-thin-client.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/replace-dell-thinos.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/old-pc-thin-client.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://openthinrdp.com/used-thin-client.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://openthinrdp.com/raspberry-pi-thin-client.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/proxmox-vmware-thin-client.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/proxmox-vmware-thin-client.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://openthinrdp.com/stories.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://openthinrdp.com/privacy.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/changelog.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/business.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/features.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/guides.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/settings.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/management.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/igel-alternative.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/hp-thinpro-alternative.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/linux-thin-client.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/rdp-thin-client.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/freerdp-kiosk.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://openthinrdp.com/zero-client.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/changelog.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/business.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/features.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/guides.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/settings.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/management.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/igel-alternative.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/hp-thinpro-alternative.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/linux-thin-client.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/rdp-thin-client.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/freerdp-kiosk.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://openthinrdp.com/zero-client.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
 </urlset>

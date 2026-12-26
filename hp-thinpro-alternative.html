@@ -58,7 +58,7 @@ Windows Server 2022 RDS broker over UDP: two monitors, webcams, Jabra headsets w
 the remote screen, a barcode scanner and a SafeNet eToken passed whole
 (<a href="https://github.com/OpenThinRdp/openthinrdp/discussions/3">the reports</a>). The Realtek network card of these models
 needs no manual step: its firmware is in the system. Every HP model seen so far, with what works:
-<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hardware.md#hp">hardware</a>. Older 32-bit HP models do not run it.</p>
+<a href="https://openthinrdp.com/hardware.html#hp">hardware</a>. Older 32-bit HP models do not run it.</p>
 <div class="markdown-heading"><h2 class="heading-element">HP ThinPro and OpenThinRDP side by side</h2><a id="hp-thinpro-and-openthinrdp-side-by-side" class="anchor" aria-label="Permalink: HP ThinPro and OpenThinRDP side by side" href="#hp-thinpro-and-openthinrdp-side-by-side"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>HP ThinPro is still sold (version 8.1), and HP thin clients also ship with Windows IoT or IGEL OS depending on the
 model (<a href="https://www.hp.com/us-en/tech-takes/business/glossary/thin-clients.html" rel="nofollow">HP</a>, checked December 2026).</p>
@@ -116,8 +116,10 @@ managed together.</p>
 <li>
 <strong>Firmware:</strong> with F10 at power on, allow booting from USB and set UEFI boot; Secure Boot can stay on.</li>
 <li>
-<strong>Try it live:</strong> write the ISO to a USB stick and boot it (F9 for the boot menu). Nothing is written to the
-device, and a hardware test checks it first.</li>
+<strong>Try it live:</strong> boot the device from a USB stick (F9 for the boot menu) written by the
+<a href="https://openthinrdp.com/manager.html" rel="nofollow">manager</a> with your site's settings, or with the
+<a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">ISO</a> written by hand. Nothing is written to the device, and a hardware
+test checks it first.</li>
 <li>
 <strong>Install</strong> from the live system. Storage of 4 GB or more is needed: the smallest modules of some models are
 smaller, so run those live or fit a bigger M.2 or mSATA module.</li>
@@ -128,12 +130,12 @@ smaller, so run those live or fit a bigger M.2 or mSATA module.</li>
 <div class="markdown-heading"><h2 class="heading-element">Questions</h2><a id="questions" class="anchor" aria-label="Permalink: Questions" href="#questions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h3 class="heading-element">Does it replace HP Device Manager?</h3><a id="does-it-replace-hp-device-manager" class="anchor" aria-label="Permalink: Does it replace HP Device Manager?" href="#does-it-replace-hp-device-manager"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>For RDP fleets, yes: settings for all devices, a group or one, signed updates and the screen of any device, from a
-shared folder and a Windows app (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/manager.md">the manager</a>).</p>
+shared folder and a Windows app (<a href="https://openthinrdp.com/manager-guide.html">the manager</a>).</p>
 <p><em>The facts about HP ThinPro are from HP's public pages, checked on 19 December 2026; corrections are welcome in the
 <a href="https://github.com/OpenThinRdp/openthinrdp/discussions">discussions</a>.</em></p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/hp-thinpro-alternative.md">docs/guides/hp-thinpro-alternative.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
-<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/igel-alternative.html"><b>IGEL OS alternative</b><span>IGEL is subscription-only since 2026 and OS 11 lost its updates. OpenThinRDP runs on the same x86 devices for free, with RDP over UDP and no server.</span></a><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.</span></a></div></div></section>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/igel-alternative.html"><b>IGEL OS alternative</b><span>IGEL is subscription-only since 2026 and OS 11 lost its updates. OpenThinRDP runs on the same x86 devices for free, with RDP over UDP and no server.</span></a><a href="https://openthinrdp.com/used-thin-client.html"><b>Which OS for a used thin client? Dell Wyse 5070, HP t630, t640, Fujitsu Futro S740</b><span>Free OS for used Dell Wyse 5070, 5060, 3040, HP t630, t640, t620 and Fujitsu Futro S740: model by model, USB install, and which to buy for RDP.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.</span></a></div></div></section>
 <section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">

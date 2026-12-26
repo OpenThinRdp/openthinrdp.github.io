@@ -208,7 +208,7 @@ $site_pages = @(
      Desc = 'Free, open source thin client OS for Windows Remote Desktop: RDP over UDP, a locked kiosk and a free manager. For old PCs and used thin clients.' }
   @{ Doc = 'docs/guides/getting-started.md'; Url = 'getting-started.html'; Lang = 'en'
      Title = "Getting started with OpenThinRDP: USB stick to fleet"; Name = "Getting started with OpenThinRDP"
-     Desc = 'Try OpenThinRDP live from a USB stick, install it, set up the shared folder and the free Windows manager, then add thin clients with a domain account.' }
+     Desc = 'Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.' }
   @{ Doc = 'docs/guides/home.md'; Url = 'home.html'; Lang = 'en'
      Title = "Old laptop as a Remote Desktop terminal $dash OpenThinRDP"; Name = "OpenThinRDP at home"
      Desc = 'Reach your Windows PC from an old laptop, mini PC or Raspberry Pi, at home or away with Tailscale. Free, no domain, no server: two fields to fill in.' }
@@ -401,7 +401,7 @@ function Get-Doc([string]$doc) { if ($doc -eq 'docs/hardware.md' -and -not $scri
 # a path relative to the folder of the document, as a path of the repository
 function Resolve-RepoPath([string]$dir, [string]$p) {
   $parts = [System.Collections.Generic.List[string]]::new()
-  foreach ($s in (($(if ($dir) { "$dir/" } else { '' }) + $p.TrimStart('./')) -split '/')) {
+  foreach ($s in (($(if ($dir) { "$dir/" } else { '' }) + $p) -split '/')) {
     if ($s -eq '..') { if ($parts.Count) { $parts.RemoveAt($parts.Count - 1) } } elseif ($s -and $s -ne '.') { $parts.Add($s) }
   }
   $parts -join '/'
@@ -498,12 +498,15 @@ function Build-Page($p) {
   $body = (& $gh api markdown -f mode=markdown -F "text=@$tmp") -join "`n"
   Remove-Item $tmp
   $doc = $p.Doc; $dir = if ($doc.Contains('/')) { $doc.Substring(0, $doc.LastIndexOf('/')) } else { '' }
-  # relative links -> the page of the site when there is one, else the repository on GitHub (anchors inside stay)
+  # relative links -> the page of the site when there is one, else the repository on GitHub (anchors inside stay); the
+  # files of another repository (the manager) stay there: its CHANGELOG.md is not the one of changelog.html
   $body = [regex]::Replace($body, 'href="(?!https?:|#|mailto:)([^"#]*)(#[^"]*)?"', {
     param($m) $r = Resolve-RepoPath $dir $m.Groups[1].Value; $a = $m.Groups[2].Value
-    if ($pages.ContainsKey($r)) { 'href="' + $site + $pages[$r] + $a + '"' } else { 'href="' + "$blob/$r$a" + '"' } })
+    if (-not $script:otherRepo -and $pages.ContainsKey($r)) { 'href="' + $site + $pages[$r] + $a + '"' }
+    elseif ($r -match '\.(png|jpe?g|webp|gif)$') { 'href="' + "$raw/$r" + '"' }   # a click on a screenshot: the picture, not its page on GitHub
+    else { 'href="' + "$blob/$r$a" + '"' } })
   # ?from=readme... marks the visits a README sends from GitHub (count.js): inside the site the tag must go
-  $body = [regex]::Replace($body, '(href="https://openthinrdp\.github\.io/[^"?#]*)\?from=[^"#]*', '$1')
+  $body = [regex]::Replace($body, '(href="https://openthinrdp\.(?:com|github\.io)/[^"?#]*)\?from=[^"#]*', '$1')
   $body = [regex]::Replace($body, 'src="(?!https?:|data:)([^"]+)"', { param($m) 'src="' + "$raw/" + (Resolve-RepoPath $dir $m.Groups[1].Value) + '"' })
   # the API gives the headings no id (GitHub's own page adds them with a script): the same ids as on GitHub, so
   # that #anchors inside the page and from other pages work

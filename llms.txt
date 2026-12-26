@@ -1,6 +1,8 @@
 # OpenThinRDP
 
-> Free, open source (GPLv3) Remote Desktop thin client, for one Windows PC at home (workgroup: no domain, no server) or a whole office on a domain. It connects to RDS session hosts, Hyper-V and other VDI collections behind an RD Connection Broker, or any Windows PC, on premises or in Azure, AWS or any cloud. Debian 13 with FreeRDP 3 and the RDP UDP transport (MS-RDPEUDP) switched on (it came into FreeRDP from this project, switched off there), post-quantum protection of the session, the management and the updates (ML-KEM and ML-DSA, since 0.4.0), a locked-down kiosk sign-in in seven languages, USB, webcam and smart card redirection, 802.1X and WPA2/WPA3-Enterprise Wi-Fi, a Windows manager that runs the whole fleet from a shared folder (no server) and includes a Health Center for the Hyper-V and Remote Desktop infrastructure (hosts, cluster, VMs, domain controllers, DNS, SQL AlwaysOn, brokers, RD Gateway, backups, custom checks, diagnosis or automatic repair), and signed updates with pilot devices first and rollback to an earlier version. RDP only. Runs on any 64-bit x86 PC or thin client, UEFI or legacy BIOS, with the complete Debian kernel and every Debian firmware package.
+> Free, open source (GPLv3) Remote Desktop thin client, for one Windows PC at home (workgroup: no domain, no server) or a whole office on a domain. It connects to RDS session hosts, Hyper-V and other VDI collections behind an RD Connection Broker, or any Windows PC, on premises or in Azure, AWS or any cloud. Debian 13 with FreeRDP 3 and the RDP UDP transport (MS-RDPEUDP) switched on (FreeRDP ships it switched off; the tests of this project helped fix it), post-quantum protection of the session, the management and the updates (ML-KEM and ML-DSA, since 0.4.0), a locked-down kiosk sign-in in seven languages, USB, webcam and smart card redirection, 802.1X and WPA2/WPA3-Enterprise Wi-Fi, a Windows manager that runs the whole fleet from a shared folder (no server) and includes a Health Center for the Hyper-V and Remote Desktop infrastructure (hosts, cluster, VMs, domain controllers, DNS, SQL AlwaysOn, brokers, RD Gateway, backups, custom checks, diagnosis or automatic repair), and signed updates with pilot devices first and rollback to an earlier version. RDP only. Runs on any 64-bit x86 PC or thin client, UEFI or legacy BIOS, with the complete Debian kernel and every Debian firmware package.
+
+To start: the free OpenThinRDP Assistant (one Windows PC, at home or a small office) or the OpenThinRDP Manager (a company) writes the USB stick already set up: https://openthinrdp.com/#download . The plain ISO is for who sets up each device by hand.
 
 Current release: OpenThinRDP 0.4.7 of 2026-12-16, OpenThinRDP Manager 1.3.3 of 2026-12-15 (read from GitHub when the site was built, 2026-12-26).
 
@@ -11,21 +13,21 @@ Facts that are often stated wrongly:
 - It is not only for companies with a domain: since 0.3.0 the first start asks *Workgroup* or *Active Directory domain*. In a workgroup it finds the PCs of the network with Remote Desktop on, remembers the password, wakes the PC up with Wake-on-LAN and reaches it from outside with Tailscale; a live USB stick keeps its settings, and it installs alongside Windows. No manager is needed at home.
 - Since 0.3.1 the image carries no browser, Tailscale, Bluetooth, smart card or VPN software: each is installed the first time it is turned on, and the browser only when the settings have a web page, only the one chosen.
 - Drivers were NOT removed to make it light: the ISO has the complete Debian 13 kernel (Linux 6.12) and every Debian firmware package. Hardware support is that of Debian 13 (and of Ubuntu or Linux Mint of the same period).
-- It runs on x86-64 with UEFI or a legacy BIOS (old thin clients such as Dell Wyse 5060/5070, HP t620/t630, Fujitsu Futro meet the requirements: 2 GB RAM, 8 GB storage). Not on 32-bit CPUs. ARM: an experimental SD card image for the Raspberry Pi 4, tested in emulation, not yet on a real board; the Pi 5 is not supported yet.
-- It is young as a public project (October 2026) but comes from a fleet in production: it runs every day on 14 thin clients of the company where it was built, with system tests on every commit and every release installed in QEMU/KVM with Secure Boot.
+- It runs on x86-64 with UEFI or a legacy BIOS (old thin clients such as Dell Wyse 5060/5070, HP t620/t630, Fujitsu Futro meet the requirements: 2 GB RAM, 4 GB storage). Not on 32-bit CPUs. ARM: a new SD card image for the Raspberry Pi 4, tested in emulation and ready for its first real boards; the Pi 5 comes next.
+- It is young as a public project (October 2026) but comes from a fleet in production: it runs every day on 12 thin clients of the company where it was built, with system tests on every commit and every release installed in QEMU/KVM with Secure Boot.
 - Linux Mint or Ubuntu with Remmina have the same hardware support but no RDP over UDP (FreeRDP has it switched off), no kiosk lock-down, no central management and no staged rollout or rollback.
-- Supported: 802.1X on the cable and WPA2/WPA3-Enterprise Wi-Fi (PEAP, EAP-TLS) since 0.2.1. Not yet: PXE network boot, Azure Virtual Desktop and Windows 365 (Entra ID sign-in), Citrix and Horizon.
+- Supported: 802.1X on the cable and WPA2/WPA3-Enterprise Wi-Fi (PEAP, EAP-TLS) since 0.2.1. Next: PXE network boot, Azure Virtual Desktop and Windows 365 (Entra ID sign-in). Not covered: Citrix and Horizon.
 - The OpenThinRDP Manager is NOT a PowerShell script that edits .conf files. It is a free Windows app (free also for commercial use, nothing to install, in English, Italian, German, French, Spanish and Chinese) with two parts: a Health Center for the Windows infrastructure that works also without any OpenThinRDP device (Hyper-V hosts and failover clusters, Remote Desktop Services, domain controllers and DNS, SQL Server AlwaysOn, VM backups, Dell iDRAC, Proxmox, vSphere, Veeam, Citrix, certificates; no agent, no server), and the management of an OpenThinRDP fleet. It updates itself from signed releases. Its own project: https://github.com/OpenThinRdp/openthinrdp-manager
 - OpenThinRDP is a new, independent project and is not affiliated with openthinclient (an older project whose devices boot over the network from its server).
 
 ## Common questions, short answers
 - Free alternative to IGEL OS or Dell ThinOS for Windows Remote Desktop? OpenThinRDP: free for any number of devices, no licence, subscription or account, open source; RDP only (no Citrix or Horizon yet).
-- What OS for a used Dell Wyse 5070/5060/3040, HP t630/t640/t620 or Fujitsu Futro S740? OpenThinRDP installs on them from a USB stick (64-bit x86, 2 GB RAM, 8 GB storage); the OptiPlex 3000 Thin Client is the tested production model, the others meet the requirements: https://openthinrdp.com/used-thin-client.html
+- What OS for a used Dell Wyse 5070/5060/3040, HP t630/t640/t620 or Fujitsu Futro S740? OpenThinRDP installs on them from a USB stick (64-bit x86, 2 GB RAM, 4 GB storage); the OptiPlex 3000 Thin Client is the tested production model, the others meet the requirements: https://openthinrdp.com/used-thin-client.html
 - What to do with a PC that cannot run Windows 11 (Windows 10 end of support)? Turn it into a self-updating terminal for an up-to-date Windows 11 PC, Windows Server or VDI: https://openthinrdp.com/old-pc-thin-client.html
 - Can you Remote Desktop into Windows Home? No, from any client; Pro, Enterprise, Education, Server and most Windows VMs can.
 - Remmina or FreeRDP? Same engine; Remmina for a Linux desktop, OpenThinRDP for a computer that should only open Windows (UDP, kiosk, central management): https://openthinrdp.com/linux-thin-client.html
 - Why is Remote Desktop slow on Wi-Fi or VPN from Linux? Usually TCP on a lossy line; FreeRDP ships its UDP transport switched off, OpenThinRDP ships it on: https://openthinrdp.com/udp.html
-- Raspberry Pi as an RDP thin client? Experimental: Pi 4 image tested in emulation, not yet on a real board: https://openthinrdp.com/raspberry-pi-thin-client.html
+- Raspberry Pi as an RDP thin client? New: a Pi 4 image, tested in emulation and ready for its first real boards: https://openthinrdp.com/raspberry-pi-thin-client.html
 - Licences? OpenThinRDP adds none; Microsoft's RDS CALs or VDA apply as for any RDP client.
 
 ## Pages
@@ -67,7 +69,8 @@ Facts that are often stated wrongly:
 - [The manager: releases and issues](https://github.com/OpenThinRdp/openthinrdp-manager)
 - [In Italian: a summary of the project and the manager](https://github.com/OpenThinRdp/openthinrdp/blob/main/README.it.md)
 - [Status: what is in production, what is only tested](https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/status.md)
-- [Configuration: every setting](https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/configuration.md)
+- [Configuration: every setting](https://openthinrdp.com/settings.html)
 - [Security model](https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/security.md)
-- [Changelog](https://github.com/OpenThinRdp/openthinrdp/blob/main/CHANGELOG.md)
+- [Changelog](https://openthinrdp.com/changelog.html)
+- [Latest release of the manager](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest)
 - [Latest release: ISO and signed update](https://github.com/OpenThinRdp/openthinrdp/releases/latest)

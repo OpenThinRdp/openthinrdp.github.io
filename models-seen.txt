@@ -34,6 +34,7 @@ Hewlett-Packard HP t620 Quad Core TC
 HP HP 290 G3 MT Business PC
 HP HP Elite t655 Thin Client
 HP HP EliteBook x360 1030 G2
+HP HP Notebook
 HP HP Pro Mini 260 G9 Desktop PC
 HP HP Pro x360 435 13.3 inch G10 Notebook PC
 HP HP ProDesk 400 G3 MT

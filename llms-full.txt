@@ -61,7 +61,7 @@ client, a mini PC or any PC from 2 GB of RAM. The first start asks your language
 | **Free** | no cost per device, no subscription, no account: the client is open source, the [Windows manager](https://github.com/OpenThinRdp/openthinrdp-manager) free for any use |
 
 > **In production every day.** OpenThinRDP runs the whole thin client fleet of the company it was built for:
-> 15 Dell OptiPlex 3000 Thin Clients at desks, tills, a laboratory, weighing stations and a wall screen on Wi-Fi,
+> 12 Dell OptiPlex 3000 Thin Clients at desks, tills, a laboratory, weighing stations and a wall screen on Wi-Fi,
 > on a Windows 11 VDI on Hyper-V behind two RD Connection Brokers. Every release reaches them and installs while
 > people work. FreeRDP security releases reach OpenThinRDP [within 7 days](SECURITY.md#freerdp-security-fixes); the
 > system tests run on every commit ([CI](https://github.com/OpenThinRdp/openthinrdp/actions/workflows/tests.yml)).
@@ -223,8 +223,8 @@ Every guide of OpenThinRDP, by what you want to do. Each link opens the page at 
 
 ## Start
 
-- **[Getting started](guides/getting-started.md)**: from a USB stick to a managed fleet in seven steps: try it live,
-  install it, the Windows side, the management folder, the manager, every new device.
+- **[Getting started](guides/getting-started.md)**: from a USB stick to a managed fleet in six steps: the management folder,
+  the manager that writes the stick, try it and install it, the Windows side, every new device.
 - **[At home](guides/home.md)**: your Windows PC from a laptop or a mini PC in two minutes, from anywhere with
   Tailscale.
 - **[Will my computer work?](hardware.md)**: the requirements, the models already running it, firmware settings.
@@ -279,8 +279,6 @@ The management folder, one shared folder that runs every device: **[managing the
 - **[The manager](https://openthinrdp.com/manager.html)**: a free health center for Hyper-V, Proxmox, vSphere,
   Remote Desktop, SQL, Veeam and certificates, and the fleet in the same window.
 - **[The manager, page by page](manager.md)**.
-- **[A free health check for Hyper-V and Remote Desktop](https://openthinrdp.com/manager.html)**: the manager alone,
-  in five minutes.
 
 ## Under the hood
 
@@ -376,10 +374,11 @@ area.
 
 ## Rolling it out
 
-1. Try it **live** from a USB stick on one device: nothing is written to the disk.
-2. Create the management folder and run the manager ([getting started](getting-started.md)).
-3. Name the folder in the domain: every new device then sets itself up with a domain account.
-4. Install with *Unattended install* from a stick, device by device; updates and settings arrive from the folder.
+1. Create the management folder and run the [manager](https://openthinrdp.com/manager.html) ([getting started](getting-started.md)).
+2. Let the manager write the USB stick with your site's settings, and try it **live** on one device: nothing is written
+   to the disk.
+3. Name the folder in the domain: a device installed from the plain ISO then sets itself up with a domain account.
+4. Install with *Unattended install* from the stick, device by device; updates and settings arrive from the folder.
 
 ---
 
@@ -405,16 +404,19 @@ fill in two fields.
 
 ## Set up in two minutes
 
-1. [Download the ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest), write it to a USB stick (Rufus,
-   balenaEtcher or `dd`) and start the old computer from it.
-2. Choose **Workgroup (no domain)**.
-3. Pick your PC from the list: OpenThinRDP finds the computers of your network with Remote Desktop on.
+1. On the Windows PC you want to reach, download **[OpenThinRDP Assistant](pc-setup.md)** and open it (nothing to
+   install). **Fix everything** turns on Remote Desktop and what it needs (Windows Pro, Enterprise or Education).
+2. Plug in a USB stick and press **Create the stick**: it is written already set to connect to this PC.
+3. Start the old computer from the stick.
 4. Sign in with your Windows user. With a Microsoft account: its email address and password (the Windows Hello PIN
    is not accepted by Remote Desktop).
 
-Remote Desktop must be on in Windows: *Settings > System > Remote Desktop* (Windows Pro, Enterprise or Education).
-The easiest way: **[OpenThinRDP Assistant](pc-setup.md)**, a small program for your Windows PC, checks and fixes it in one
-click, shows what to type on the device and writes its USB stick. Not connecting? [Can't connect?](cant-connect.md) goes through every case.
+**Without the Assistant** (for example the desktop is a virtual machine): turn on Remote Desktop in Windows
+(*Settings > System > Remote Desktop*), write the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) to a USB stick (Rufus,
+balenaEtcher or `dd`), start the old computer from it, choose **Workgroup (no domain)** and pick your PC from the
+list: OpenThinRDP finds the computers of your network with Remote Desktop on.
+
+Not connecting? [Can't connect?](cant-connect.md) goes through every case.
 
 ## It feels like a computer of your own
 
@@ -604,9 +606,9 @@ that you can read: the whole client side is a few shell scripts in `rootfs/opt/o
 
 # Getting started: from a USB stick to a managed fleet
 
-Step by step, in the order that works: try it on one device, install it, then set up the management folder and the
-manager, and from then on every new device needs only a domain account. About an hour for the whole path, most of
-it on the Windows side.
+Step by step, in the order that works: the management folder, then the free manager, which writes the USB stick for
+the devices; try one, install it, and from then on every new device is ready from the stick, or needs only a domain
+account. About an hour for the whole path, most of it on the Windows side.
 
 **One computer at home?** You do not need this path: [OpenThinRDP at home](home.md) takes two minutes and no domain.
 
@@ -614,66 +616,66 @@ it on the Windows side.
 collection, or a single Windows PC or server), a domain account to sign in with, one 64-bit x86 PC or thin client
 with 2 GB of RAM, and a USB stick.
 
-## 1. Try it live (10 minutes, nothing installed)
+## 1. The management folder (once)
 
-1. Download `openthinrdp-<version>.iso` from the [latest release](https://github.com/OpenThinRdp/openthinrdp/releases/latest)
-   and write it to a USB stick (Rufus in DD mode, balenaEtcher or `dd`).
-2. Boot the device from the stick. The menu starts the live system after 10 seconds; it never writes to the disk.
-3. The **hardware test** runs by itself: processor, memory, disk, graphics, firmware, network, sound, USB, TPM.
+1. Create a share on any file server, e.g. `\\fileserver\thinclients`.
+2. Create a **domain account only for the devices**, e.g. `svc-thinclient`, never a person's account: every device
+   keeps its password.
+3. Permissions: the account reads the folder and writes only in `status\`; administrators have full control. The
+   manager checks this and, after asking, sets it (step 2). The rules and why: [management.md](../management.md#account).
+
+## 2. The manager and the stick (on your Windows PC)
+
+1. Download `openthinrdp-manager-<version>.zip` from the
+   [latest release of the manager](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest) and unpack it where only
+   administrators can write (a share works: everybody starts the same copy). It updates itself from then on.
+2. Start `OpenThinRDP-Manager.exe` and follow the three steps of its welcome: the **management folder**, the **site**
+   (at least the broker or Windows PC and the domain, with its full DNS name) and the **installation stick**.
+   `OpenThinRDP-Manager.exe -Install` on each PC puts a shortcut with the icon on its desktop.
+3. The **stick** is written by the manager (page **Tools**, *Installation stick of the site*): it downloads the official
+   signed image, checks it and writes it with the settings of your site. A device started from it needs nothing
+   typed: it knows its broker and reaches the management folder by itself.
+4. **Check permissions** (top bar): it lists what is wrong for the devices' account and offers to correct it.
+5. **Settings > Manager > Management folder > Name it in the domain**: as a domain administrator, this writes the
+   folder for the devices' account in `\\<domain>\NETLOGON\OpenThinRDP\folders.conf`.
+6. Optional: the **vault** (the key for the remote screen and for signing updates with your own key), logo and
+   background, the **Health Center** for the servers behind the desktops ([manager.md](../manager.md)).
+
+## 3. Try it on one device, then install
+
+1. Start the device from the stick. The menu starts the live system after 10 seconds; it never writes to the disk.
+2. The **hardware test** runs by itself: processor, memory, disk, graphics, firmware, network, sound, USB, TPM.
    Read it, and if you like, *Send to the OpenThinRDP project* opens a ready-made hardware report on GitHub that you
    send with your own account (nothing in it identifies the device or the network).
-4. The settings open: set the **broker** (or the Windows PC) and the **domain** (its full DNS name, e.g.
-   `example.local`). If your DHCP does not hand out the DNS servers of the domain, put your domain controllers in
-   **Primary DNS** and **Secondary DNS**. Save, sign in with your own account: your Windows desktop opens.
+3. Sign in with your own account: your Windows desktop opens.
+4. Happy with it? Restart from the stick and choose **Install**: it shows the disk it will erase and asks before
+   writing. It installs on the first internal disk, never on a USB disk. For many devices, *Unattended install* skips
+   the question.
 
 Not working? *Diagnostics* (the ℹ button on the sign-in screen) shows what the device sees; the
 [FAQ](../faq.md) has the common cases.
 
-## 2. Install it (3 minutes)
+**Only trying, with no folder and no manager yet?** Write the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) to a stick yourself
+(Rufus in DD mode, balenaEtcher or `dd`), start the device from it and set the **broker** (or the Windows PC) and the
+**domain** in the settings that open. If your DHCP does not hand out the DNS servers of the domain, put your domain
+controllers in **Primary DNS** and **Secondary DNS**.
 
-Restart from the stick and choose **Install**: it shows the disk it will erase and asks before writing. It
-installs on the first internal disk, never on a USB disk. For many devices, *Unattended install* skips the question.
-
-## 3. The Windows side (once)
+## 4. The Windows side (once)
 
 - **UDP**: nothing to install. The session hosts accept RDP over UDP by default; keep the Group Policy *Select RDP
   transport protocols* not configured or on "Use both UDP and TCP", and UDP port 3389 open towards the session hosts
   ([details](../udp.md#server-side)).
 - **Outside the office**: an RD Gateway or a VPN ([configuration](../configuration.md#rd-gateway)).
 
-## 4. The management folder (once)
+## 5. Every new device from now on
 
-1. Create a share on any file server, e.g. `\\fileserver\thinclients`.
-2. Create a **domain account only for the devices**, e.g. `svc-thinclient`, never a person's account: every device
-   keeps its password.
-3. Permissions: the account reads the folder and writes only in `status\`; administrators have full control. The
-   manager checks this and, after asking, sets it (step 5). The rules and why: [management.md](../management.md#account).
+With the stick of the site: start the device from it and install. Without it (the plain ISO), install and, in the
+settings at the first start, leave the **management folder empty** and fill in only the **domain**, the **devices'
+account** and its **password** (and the DNS servers if your DHCP does not hand them out): within five minutes the
+device finds its folder in the domain. In both cases it takes the broker and every other setting from `common.conf`
+and appears in the manager.
 
-## 5. The manager (on your Windows PC)
-
-1. Download `openthinrdp-manager-<version>.zip` from the
-   [latest release of the manager](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest) and unpack it where only
-   administrators can write (a share works: everybody starts the same copy). It updates itself from then on.
-2. Start
-   `OpenThinRDP-Manager.exe` and choose the management folder. `OpenThinRDP-Manager.exe -Install` on each PC puts a
-   shortcut with the icon on its desktop.
-3. **Check permissions** (top bar): it lists what is wrong for the devices' account and offers to correct it.
-4. **Settings > Devices**: the settings for every device, at least the **broker** and the **domain** (and the DNS
-   servers if your DHCP does not give the domain's). Each one is checked before it is saved; *Edit as text...*
-   shows the same file as plain text.
-5. **Settings > Manager > Management folder > Name it in the domain**: as a domain administrator, this writes the
-   folder for the devices' account in `\\<domain>\NETLOGON\OpenThinRDP\folders.conf`.
-6. Optional: the **vault** (the key for the remote screen and for signing updates with your own key), logo and
-   background, the **Health Center** for the servers behind the desktops ([manager.md](../manager.md)).
-
-## 6. Every new device from now on
-
-Install it (step 2). In the settings at the first start leave the **management folder empty** and fill in only the
-**domain**, the **devices' account** and its **password** (and the DNS servers if your DHCP does not hand them out).
-Within five minutes the device finds its folder in the domain, takes the broker and every other setting from
-`common.conf`, and appears in the manager. Its event log says `management folder from the domain`.
-
-## 7. Run it
+## 6. Run it
 
 - **Updates**: *Release from GitHub* in the manager, first on **pilot devices**, then *Release to all devices*;
   something broke, *go back* to the previous version in one click ([manager.md](../manager.md#updates-a-few-devices-first-then-all-and-back-when-something-breaks)).
@@ -719,7 +721,7 @@ either a thin client or a mini PC (or an old PC) into a thin client for Windows 
 
 ### What is the OpenThinRDP Manager?
 
-A free Windows application (Windows 10/11 and Windows Server, English and Italian, nothing to install) with two parts
+A free Windows application (Windows 10/11 and Windows Server, English, Italian, German, French, Spanish and Chinese, nothing to install) with two parts
 in one window: a **health center for the Windows infrastructure**, also without any OpenThinRDP device (Hyper-V hosts
 and failover clusters, Remote Desktop, domain controllers and DNS, SQL Server AlwaysOn, backups, Dell iDRAC and other
 Redfish controllers, Proxmox, vSphere, Veeam, Citrix, certificates: what is wrong, in a sentence, and the repair after
@@ -731,7 +733,7 @@ the project key, and it updates itself. One computer at home does not need it. I
 
 ### Is it free?
 
-Yes. The client is open source and the [Windows manager](https://github.com/OpenThinRdp/openthinrdp-manager) is free for any use (the commands it
+Yes. The client is open source and the [Windows manager](https://openthinrdp.com/manager.html) is free for any use (the commands it
 runs on your servers can be read in it before they run): no cost per device, no subscription, no account. The ISO and the signed updates are on
 [GitHub](https://github.com/OpenThinRdp/openthinrdp/releases/latest).
 
@@ -741,7 +743,7 @@ It is young as a public project (October 2026), but not as a system. It comes fr
 company, where it replaced a commercial thin client OS. It runs there every day on 12 devices at desks, tills, a
 laboratory and weighing stations, and every release reaches that fleet. On top of that:
 
-- 170+ system tests run on every commit;
+- about 240 system checks run on every commit;
 - every release is installed in QEMU/KVM with Secure Boot;
 - UDP was tested for hours with packet loss, cut networks and killed clients.
 
@@ -918,8 +920,11 @@ locked down and set up PC by PC ([FreeRDP, Remmina or a thin client OS](guides/l
 
 ### How do I try it?
 
-Write the ISO to a USB stick and start a PC from it: the live system writes nothing to the disk. Set the broker and
-the domain, and sign in ([five minutes](../README.md#try-it-in-five-minutes)).
+At home, download [OpenThinRDP Assistant](guides/pc-setup.md) on your Windows PC: it writes the USB stick already set
+to connect to it. A company downloads the [manager](https://openthinrdp.com/manager.html), which writes the stick
+with the settings of the site ([getting started](guides/getting-started.md)). By hand, write the
+[ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) to a stick. In every case the live system writes
+nothing to the disk.
 
 ---
 
@@ -1041,7 +1046,7 @@ protocols other than RDP.
   if you want.
 - **Built from a fleet in production.** It runs every day on 12 thin clients at desks, tills, a laboratory and
   weighing stations ([status](status.md)), a fleet that left a commercial thin client OS for it.
-- **Free**: the client open source, the [manager](https://github.com/OpenThinRdp/openthinrdp-manager) free for any use, no cost per device.
+- **Free**: the client open source, the [manager](https://openthinrdp.com/manager.html) free for any use, no cost per device.
 
 ---
 
@@ -1293,8 +1298,8 @@ Is it ready for your production? Area by area, with the evidence and what is sti
 
 ## The production fleet
 
-- **15 Dell OptiPlex 3000 Thin Clients** (BIOS 1.19 to 1.37) in offices, at the tills, in a laboratory and at
-  weighing stations: 14 wired, one on **Wi-Fi** (a wall screen that shows a web page all day).
+- **12 Dell OptiPlex 3000 Thin Clients** (BIOS 1.19 to 1.37) in offices, at the tills, in a laboratory and at
+  weighing stations: 11 wired, one on **Wi-Fi** (a wall screen that shows a web page all day).
 - **Windows 11 VDI on Hyper-V**: personal desktops behind two RD Connection Brokers (DNS round robin), plus a
   handful of session hosts.
 - Every device was **converted in place** from the system it ran before, by an update package, with its settings
@@ -1344,7 +1349,7 @@ production fleet does not use them, so test them in your environment first:
   FreeRADIUS, new in 0.2.1; not yet on a real switch or with Windows NPS.
 - **Desktops in the cloud** (Azure, AWS, any provider): the same RDP, through an RD Gateway or a VPN, but we have
   no cloud deployment to test on ([what to know](configuration.md#desktops-in-the-cloud)).
-- **Raspberry Pi 4** (arm64), experimental: an SD card image
+- **Raspberry Pi 4** (arm64), new: an SD card image
   ([pre-release](https://github.com/OpenThinRdp/openthinrdp/releases/tag/rpi-test-1)), tested only in QEMU arm64
   emulation, not yet on a real board ([what to check](arm.md)).
 - **Since 0.2.23**, in the tests of the manager and of the device:
@@ -1370,7 +1375,7 @@ production fleet does not use them, so test them in your environment first:
   a PIN keep their password.
 - **Next: Microsoft Entra ID and Microsoft 365** sign-in, then Windows 365 and Azure Virtual Desktop.
 
-## Not available yet
+## Next, and out of scope
 
 - **Network boot (PXE)**: planned.
 
@@ -1383,7 +1388,7 @@ Tell us what you need first in the [discussions](https://github.com/OpenThinRdp/
 
 ## Tested setups (23 October 2026)
 
-Known sites: **1 in production** (the fleet above), **1 testing** (Netherlands, HP and Intel NUC devices).
+Known sites: **1 in production** (the fleet above), one moving its factory from IGEL OS (above), others testing.
 
 | Part | Tested |
 |---|---|
@@ -1402,7 +1407,7 @@ Other versions should work: tell us what you run.
 |---|---|
 | Dell OptiPlex 3000 Thin Client | production (12 devices, one of them on its built-in Wi-Fi) |
 | QEMU/KVM, UEFI with Secure Boot | tested at every release |
-| HP t520 Flexible Thin Client, Intel NUC | used by a second organisation, in testing (October 2026) |
+| HP t520 Flexible Thin Client, Intel NUC | used by another organisation, in testing (October 2026) |
 | Raspberry Pi 4 (arm64) | QEMU only |
 
 Other x86-64 PCs and thin clients with UEFI should work: reports in the
@@ -1416,8 +1421,8 @@ Other x86-64 PCs and thin clients with UEFI should work: reports in the
 - **An update is interrupted.** A package is checked (signature, hash, syntax of every script) before anything
   is touched; Shut down waits for a running install. If the power goes in the middle, the device installs the
   same package again at its next check, because its version is still the old one.
-- **Going back.** Devices never install an older version. To go back, publish the older package again under a
-  higher version number, or reinstall the device from the ISO: its settings come back from the management folder.
+- **Going back.** Set the version that worked (`UPDATE_TO`, or **Version for all devices...** in the manager): the
+  devices go back to it, FreeRDP included ([how](management.md#pilot-devices-and-going-back)).
 - **A device is stolen.** Rotate the management folder password (`MGMT_PASSWORD` in the central settings) and,
   if it had one, the password of the session user. See [security.md](security.md).
 
@@ -1427,7 +1432,7 @@ Other x86-64 PCs and thin clients with UEFI should work: reports in the
 
 # The OpenThinRDP manager
 
-The OpenThinRDP Manager is a free program for Windows, in English and Italian, with nothing to install. It is two
+The OpenThinRDP Manager is a free program for Windows, in English, Italian, German, French, Spanish and Chinese, with nothing to install. It is two
 things in one window:
 
 - **A health center for your Windows infrastructure**, also without any OpenThinRDP device: Hyper-V hosts and failover
@@ -1438,8 +1443,7 @@ things in one window:
   to: what you see is the files in that folder, and everything you change is a file in that folder too, with a backup
   and a line in the change log.
 
-Download: [its releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest) (or the zip in every
-release of OpenThinRDP). Free for any use: [its license](https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md).
+Download: [its releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest). Free for any use: [its license](https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/LICENSE.md).
 
 <p align="center">
 <img src="screenshots/manager-devices.png" alt="Devices page: every device with its state, user, version and last report; the selected device with its settings" width="100%">
@@ -1447,6 +1451,7 @@ release of OpenThinRDP). Free for any use: [its license](https://github.com/Open
 
 - [What you need](#what-you-need)
 - [Home: everything at a glance](#home-everything-at-a-glance)
+- [The installation stick of the site](#the-installation-stick-of-the-site)
 - [Devices: the whole fleet at a glance](#devices-the-whole-fleet-at-a-glance)
 - [Peripherals and inventory](#peripherals-and-inventory)
 - [Settings for all devices or one](#settings-for-all-devices-or-one)
@@ -1505,6 +1510,14 @@ The infrastructure takes about half a minute to read. Meanwhile **Home** shows t
 with its time on top (*Data from 13:36, the last this PC read: being updated...*), and changes by itself when the new
 one comes. The last readings are kept in your profile on this PC (`%LOCALAPPDATA%\OpenThinRDP`), never on the share,
 and not shown when older than 3 days.
+
+## The installation stick of the site
+
+The page **Tools** (and the last step of the welcome, the first time) writes the USB stick for new devices: the
+official signed image of the newest release that has one, checked, with the settings of your site after it (the
+management folder and its account, the site, SSH keys, certificates). A device started from it reaches the
+management folder by itself: nothing to type. Everything on the stick is erased; at least 2 GB, and Windows asks for
+an administrator.
 
 ## Devices: the whole fleet at a glance
 
@@ -2365,8 +2378,9 @@ a French keyboard, the remote screen ([test reports](https://github.com/OpenThin
 
 1. **Write down the RDP settings** of an IGEL profile: broker, collection (`loadbalanceinfo`), domain, gateway.
    They become `BROKER`, `LOAD_BALANCE_INFO`, `DOMAIN` and `RDP_GATEWAY` ([every setting](../configuration.md)).
-2. **Try one device live** from a USB stick: nothing is written to its disk, so it goes back to IGEL by removing the
-   stick. A hardware test checks it first.
+2. **Try one device live** from a USB stick, written by the [manager](https://openthinrdp.com/manager.html) with your site's settings (or
+   with the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) by hand): nothing is written to its disk, so it goes back to IGEL by
+   removing the stick. A hardware test checks it first.
 3. **Set up the shared folder and the manager** in place of UMS: settings for all devices, a group or one device,
    your logo, the remote screen ([getting started](getting-started.md)).
 4. **Install group by group.** New devices set themselves up from the domain with one account.
@@ -2463,11 +2477,12 @@ setup screen ([hardware](../hardware.md#firmware-settings-dell)).
 
 ## 3. Try it live, nothing installed
 
-1. Write the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) to a USB stick (Rufus in DD mode,
-   balenaEtcher or `dd`).
+1. Make the USB stick. For a fleet, let the [manager](https://openthinrdp.com/manager.html) write it with the settings of your site
+   (page **Tools**, after [the management folder](#5-many-devices-the-management-folder)). To try one device first, write
+   the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) yourself (Rufus in DD mode, balenaEtcher or `dd`).
 2. Start the thin client from the stick (F12). The live system starts by itself after 10 seconds and **never writes
    to the internal disk**: ThinOS is still there when you remove the stick.
-3. In the settings dialog set the broker, the collection and the domain, save, and sign in as a user.
+3. Sign in as a user (with the plain ISO, first set the broker, the collection and the domain in the settings dialog).
 
 Check what matters to you before installing: the monitors, the USB devices your users plug in, the webcam and
 headset in Teams, smart cards, sound. The diagnostics (ℹ on the sign-in screen) show the network, the brokers and the
@@ -2552,8 +2567,10 @@ managed together.
 ## Install it on an HP t-series
 
 1. **Firmware:** with F10 at power on, allow booting from USB and set UEFI boot; Secure Boot can stay on.
-2. **Try it live:** write the ISO to a USB stick and boot it (F9 for the boot menu). Nothing is written to the
-   device, and a hardware test checks it first.
+2. **Try it live:** boot the device from a USB stick (F9 for the boot menu) written by the
+   [manager](https://openthinrdp.com/manager.html) with your site's settings, or with the
+   [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) written by hand. Nothing is written to the device, and a hardware
+   test checks it first.
 3. **Install** from the live system. Storage of 4 GB or more is needed: the smallest modules of some models are
    smaller, so run those live or fit a bigger M.2 or mSATA module.
 4. **Many devices:** a shared folder with the settings and the free Windows manager
@@ -2876,9 +2893,11 @@ The kiosk is still Linux you can read: Debian 13 underneath, and the whole clien
 
 ## Try it in ten minutes
 
-1. Write the ISO to a USB stick and boot the box from it: it runs live, nothing is installed, and a hardware test
-   checks it first.
-2. Fill in the broker or the PC, and sign in.
+1. Make the USB stick: [OpenThinRDP Assistant](pc-setup.md) (one Windows PC to reach) or the
+   [manager](https://openthinrdp.com/manager.html) (a company) writes it already set; by hand, write the
+   [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest). Boot the box from it: it runs live, nothing is installed, and a hardware
+   test checks it first.
+2. Sign in (with the plain ISO, fill in the broker or the PC first).
 3. Happy with it: install it from the live system, or keep running it live.
 
 The whole path, up to a managed fleet: [getting started](getting-started.md).
@@ -2954,13 +2973,15 @@ address, the network works.
 
 ## Step by step
 
-1. **Download** the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) and write it to a USB stick
-   with Rufus (DD mode), balenaEtcher or `dd`.
+1. **Make the USB stick.** One Windows PC to reach: [OpenThinRDP Assistant](pc-setup.md) on that PC writes it, set to
+   connect to it. A company: the [manager](https://openthinrdp.com/manager.html) writes it with the settings of your site
+   ([getting started](getting-started.md)). By hand: write the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) with Rufus
+   (DD mode), balenaEtcher or `dd`.
 2. **Start the PC from the stick.** It is usually F12, F11, F9 or Esc at power on; enable USB boot in the firmware
    setup if the stick is not in the list. Turn off "fast boot" if the PC never shows the boot menu.
 3. The **live system** starts by itself after 10 seconds. It runs from the stick and writes nothing to the disk.
-4. In the **settings dialog** set the broker (or the name of the Windows PC) and the domain. Save, then sign in with
-   a Windows account.
+4. Sign in with a Windows account. With a stick written by hand, first set the broker (or the name of the Windows PC)
+   and the domain in the **settings dialog**.
 5. Happy with it? Restart from the stick and choose **Install**. It shows the disk it is going to erase and asks,
    then takes about three minutes. From then on the PC starts straight into the sign-in form, in a few seconds.
 
@@ -2980,7 +3001,7 @@ address, the network works.
 
 - **The user also needs local programs**: a normal Linux desktop with a Remote Desktop client is better.
 - **Citrix or Omnissa Horizon**: OpenThinRDP does RDP only.
-- **Azure Virtual Desktop or Windows 365**: not supported yet.
+- **Azure Virtual Desktop or Windows 365**: their sign-in comes next.
 
 Questions: [FAQ](../faq.md). Compared with Linux Mint + Remmina and the thin client systems:
 [alternatives](../alternatives.md).
@@ -3042,13 +3063,14 @@ bigger module.
 
 ## How to install it
 
-1. **Download** the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) and write it to a USB stick
-   with Rufus (DD mode), balenaEtcher or `dd`.
+1. **Make the USB stick.** At home: [OpenThinRDP Assistant](pc-setup.md) on the Windows PC you want to reach writes it,
+   set to connect to that PC. A company: the [manager](https://openthinrdp.com/manager.html) writes it with the settings of your
+   site. By hand: write the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) with Rufus (DD mode), balenaEtcher or `dd`.
 2. **Start from the stick.** Usual keys at power on: Dell Wyse F12 (setup F2), HP F9 (setup F10), Fujitsu F12
    (setup F2). Enable USB boot in the setup if the stick is not listed. A Wyse that ran ThinOS often has a BIOS
    password set by its old owner; Dell's support documents the factory one.
 3. Try it **live**, then choose **Install**: it shows the disk it will erase and asks first.
-4. Set your Windows PC or your RD Connection Broker and sign in.
+4. Sign in (with a stick written by hand, first set your Windows PC or your RD Connection Broker).
 
 Coming from Dell ThinOS with many devices: [replacing Dell ThinOS](replace-dell-thinos.md). Coming from an old
 PC rather than a thin client: [turning an old PC into a thin client](old-pc-thin-client.md).
@@ -3090,7 +3112,7 @@ Be among the first to run it on a real board: your report puts it in the table b
 
 ## Try it
 
-1. Download the image from the [pre-release](https://github.com/OpenThinRdp/openthinrdp/releases/tag/rpi-test-1).
+1. Download the first test image (version 0.2.1) from the [pre-release](https://github.com/OpenThinRdp/openthinrdp/releases/tag/rpi-test-1).
 2. Write it to an SD card with Raspberry Pi Imager (*Use custom*), balenaEtcher or `dd`.
 3. Start the Pi, set your Windows PC or your RD Connection Broker, sign in.
 4. Tell us what worked in the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).
@@ -3151,10 +3173,12 @@ Server) and the users in *Remote Desktop Users*. Nothing to install on Proxmox, 
 
 ## Step by step
 
-1. [Download the ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest), write it to a USB stick and start
-   the device from it: try it live, nothing is installed ([getting started](getting-started.md)).
-2. In the settings of the device (the gear on the sign-in form): the name of the VM or the broker, the domain, the
-   keyboard. Sign in: the desktop opens.
+1. Start the device from a USB stick: try it live, nothing is installed. For a company the
+   [manager](https://openthinrdp.com/manager.html) writes the stick with your site's settings
+   ([getting started](getting-started.md)); to try one device, write the
+   [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) yourself.
+2. With the plain ISO, set in the device (the gear on the sign-in form) the name of the VM or the broker, the domain,
+   the keyboard. Sign in: the desktop opens.
 3. Install it on the device from the boot menu when you like what you see.
 4. For a fleet, one file each: the management folder holds `config\common.conf` for what all devices share and
    `config\<device>.conf` with `BROKER=<its VM>` for each desk; the
@@ -3744,7 +3768,8 @@ settings and follows `site.conf` or the project defaults again, like a device in
 would not be valid (e.g. removing `WEB_URL` while `WEB_BUTTON=app` stays), the key is kept, the event is logged
 once and the release is retried at every run.
 
-The [Windows manager](https://github.com/OpenThinRdp/openthinrdp-manager) (`OpenThinRDP-Manager.exe`, in the zip of every release) shows the devices, their status and events,
+The [Windows manager](https://openthinrdp.com/manager.html) (`OpenThinRDP-Manager.exe`, from
+[its own releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest)) shows the devices, their status and events,
 and edits these files with the same validation, a backup of every file it overwrites and a change log.
 Before saving `common.conf` it lists the devices that would reject it.
 
@@ -3756,8 +3781,8 @@ the value in use on the device, where it comes from (*the device itself*, *commo
 exception) and *on its way* when a saved value has not reached the device yet (it reads the folder every 5 minutes;
 if it stays, the device has probably rejected the configuration: see its state). The help of the selected setting is
 under the list; the search box finds a setting by name, key or help text.
-It is available in English and Italian: it follows the Windows display language (English for any language
-without a file in `lang\` of the manager), or `-Language en` / `-Language it` chooses one.
+It is available in English, Italian, German, French, Spanish and Chinese: it follows the Windows display language (English for any language
+without a file in `lang\` of the manager), or `-Language`, e.g. `-Language it`, chooses one.
 
 The window opens at 85% of the screen (at least 1440×880, maximized on a smaller screen) and works down to 860×560:
 the columns of every list and grid share the width instead of hiding behind a scroll bar, the rows of buttons wrap,
@@ -4139,7 +4164,7 @@ server or a lossy line makes the screen fall behind: every lost packet holds up 
 the server measures the line and lowers frame rate and quality instead, so the session stays responsive.
 
 The UDP transport is part of FreeRDP since [pull request #13608](https://github.com/FreeRDP/FreeRDP/pull/13608),
-which came out of this project, but upstream ships it switched off. OpenThinRDP ships FreeRDP with it switched on,
+which our tests helped fix; FreeRDP itself ships it switched off. OpenThinRDP ships FreeRDP with it switched on,
 so it works out of the box.
 
 ## What travels over UDP
@@ -4218,32 +4243,14 @@ author fixed the root cause there (the client now skips channel sequence 0 like 
 
 ## The FreeRDP in the image
 
-`image/freerdp/freerdp.conf` names the exact source: commit `dda5414` on branch
-[`openthinrdp-udp-3.32.2-pr58`](https://github.com/Ceschi-ops/FreeRDP/tree/openthinrdp-udp-3.32.2-pr58) of a
-FreeRDP fork, which is the **FreeRDP 3.32.2** release (the security release of 2026-10-12) with the 58 commits of pull
-request #13608, the UDP transport, at its head `f54ad1d36`, applied unchanged. Several of those commits came from our
-tests: no false "stream is stuck" on lossy lines (see above), ten SYN attempts instead of four (SYN and SYN+ACK are
-padded to the MTU, the first packets a bad line loses), run-length ACK vectors, reconnecting through the broker after
-its one-time token, and UDP declined only when the connection really goes through an RD Gateway.
+`image/freerdp/freerdp.conf` names the exact source, a commit of a FreeRDP fork: the **FreeRDP 3.34.1** release with
+the commits of ours on top, listed in that file (the webcam options, barcode scanners, the start of a sound). The UDP
+transport is in FreeRDP itself since 3.33, switched off by default; the packages of OpenThinRDP switch it on.
 
-On top, nine commits of FreeRDP master that came after 3.32.2:
-
-- The header of bandwidth measure payloads is counted, as mstsc does. With `/network:auto`, which the kiosk passes
-  with UDP, Windows otherwise reported a bandwidth of 0 and started every session **5 seconds late**: from the
-  broker's redirect to the desktop took 5.1 s, now 0.13–0.18 s.
-- `/network` is applied before the other options (ours, [#13748](https://github.com/FreeRDP/FreeRDP/pull/13748)).
-  Without it `/network:auto` turned on the H.264 codecs that `RDP_GFX` turns off, and the server encoded the whole
-  desktop with AVC444 (0.1.12).
-- The microphone keeps capturing when the server changes only the bit rate (ours,
-  [#13751](https://github.com/FreeRDP/FreeRDP/pull/13751)). Windows 11 switches between AAC entries several times a
-  second, and every switch closed and reopened the capture: the other end of a call heard gaps.
-- RD Gateway: a possible out-of-bounds read, RDG packet handling, a partly read header (five commits).
-- USB: a failed kernel driver detach no longer stops the redirection (two commits).
-
-FreeRDP 3.32.2 already contains the USB fixes found while building OpenThinRDP: #13674 (deadlock between USB hotplug
-and the closing of the USB channel) and #13679 (from our #13677: no hang on disconnect with a USB transfer pending),
-plus #13618 (no real USB device reset). When the UDP transport reaches a FreeRDP release, the image goes back to
-Debian's packages.
+What came out of our tests is in it too: no false "stream is stuck" on lossy lines (see above), ten SYN attempts
+instead of four, reconnecting through the broker after its one-time token, `/network` applied before the other options
+([#13748](https://github.com/FreeRDP/FreeRDP/pull/13748)), the microphone that keeps capturing when only the bit rate
+changes ([#13751](https://github.com/FreeRDP/FreeRDP/pull/13751)) and the USB fixes #13674 and #13679.
 
 The packages are built by `image/freerdp/build-debs.sh` (Debian's trixie-backports packaging, with
 `-DWITH_RDPEUDP=ON`). The image build downloads the prebuilt ones from the release named in `freerdp.conf`
@@ -4361,7 +4368,7 @@ keyboard is untrusted and that the management folder is readable by the devices 
   `build.conf`; SSH is off by default and accepts only keys.
 - **Signed updates.** A package is installed only with a valid signature (verified with `sqv`): the
   project key, or with `UPDATE_FROM=share` also your own key ([management.md](management.md#signed-updates)),
-  and a matching hash; never an older version.
+  and a matching hash; an older version only when `UPDATE_TO` asks for it.
 - **Credentials.** The user's password goes to FreeRDP on its command line, which FreeRDP overwrites with `*`
   right after start (visible to the local `kiosk` account for a moment at most); it is never stored. The Wi-Fi
   key and the management folder password are never reported or printed back (`save-config.sh --print` shows
@@ -4673,7 +4680,7 @@ and what comes next. It is updated when something changes. What runs where: [sta
 
 ## Reliability in the field
 
-**Covered**: one production fleet since October 2026, 15 Dell OptiPlex 3000 Thin Clients (desks, tills, a
+**Covered**: one production fleet since October 2026, today 12 Dell OptiPlex 3000 Thin Clients (desks, tills, a
 laboratory, weighing stations, a wall screen on Wi-Fi). Since the first release (11 October - 24 November 2026):
 
 | | |
@@ -4685,7 +4692,7 @@ laboratory, weighing stations, a wall screen on Wi-Fi). Since the first release 
 | sessions dropped by a lost network, reopened by themselves within 10 minutes (to 16 November) | 63 of 66 |
 | starts of the kiosk | 767 |
 
-**Outside our fleet**: 1,700+ downloads (the ISO, the manager and the Assistant), about 70 different models already running it ([the list, by brand](hardware.md#models-by-brand):
+**Outside our fleet**: 1,900+ downloads (the ISO, the manager and the Assistant), more than 80 different models already running it ([the list, by brand](hardware.md#models-by-brand):
 Dell, HP, Lenovo, Fujitsu and IGEL thin clients, mini PCs, laptops, virtual machines), and 7 devices in
 regular use outside our fleet. From 0.3.7 the devices also count, once, their first desktop: how many new devices get
 to a working session, and how long it takes.

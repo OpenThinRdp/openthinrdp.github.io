@@ -43,7 +43,8 @@
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/manager.html">Manager</a> <span>&#8250;</span> <span>OpenThinRDP Manager guide</span></nav></div>
 <main class="markdown-body">
 <div class="markdown-heading"><h1 class="heading-element">The OpenThinRDP manager</h1><a id="the-openthinrdp-manager" class="anchor" aria-label="Permalink: The OpenThinRDP manager" href="#the-openthinrdp-manager"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>The OpenThinRDP Manager is a free program for Windows, in English, Italian, German, French, Spanish and Chinese, with nothing to install. It is two
+<p>The OpenThinRDP Manager is a free program for Windows, with nothing to install, in English, German, Spanish,
+French, Italian, Dutch and Chinese. It is two
 things in one window:</p>
 <ul>
 <li>
@@ -73,9 +74,14 @@ and a line in the change log.</li>
 <li><a href="#history-problems-across-the-fleet-and-every-change">History: problems across the fleet, and every change</a></li>
 <li><a href="#users-and-desktops-sessions-and-experience">Users and desktops: sessions and experience</a></li>
 <li><a href="#health-center-the-whole-infrastructure">Health Center: the whole infrastructure</a></li>
+<li><a href="#security-post-quantum-and-the-certificates-of-the-desktops">Security: post-quantum and the certificates of the desktops</a></li>
+<li><a href="#access-by-account-and-levels">Access by account and levels</a></li>
 <li><a href="#vault-keys-and-the-site-key">Vault, keys and the site key</a></li>
 <li><a href="#logo-background-ssh-keys-permissions">Logo, background, SSH keys, permissions</a></li>
 <li><a href="#the-manager-updates-itself">The manager updates itself</a></li>
+<li><a href="#power-and-commands-of-a-device">Power and commands of a device</a></li>
+<li><a href="#signing-the-domain-name-and-moving-the-folder">Signing, the domain name and moving the folder</a></li>
+<li><a href="#settings--manager-language-and-local-copy">Settings &gt; Manager: language and local copy</a></li>
 <li><a href="#starting-it-and-the-command-line">Starting it, and the command line</a></li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">What you need</h2><a id="what-you-need" class="anchor" aria-label="Permalink: What you need" href="#what-you-need"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -94,9 +100,11 @@ From then on it <a href="#the-manager-updates-itself">updates itself</a>.</li>
 screen at once; the manager loads behind it. The first time without a folder it offers the servers alone, without
 devices: the Health Center, the desktops, the cluster and the backups work the same.</p>
 <p>The menu on the left, top to bottom: <strong>Home</strong>, <strong>Devices</strong>, <strong>Users</strong> (sessions and experience), <strong>Infrastructure</strong>
-(the Health Center), <strong>Scheduled</strong>, <strong>Updates</strong>, <strong>History</strong>, <strong>Settings</strong>. Each item opens one page; what you do
-with a device is in its page, what you do with a server is in its page, and the settings of all of it are in
-<strong>Settings</strong> (tabs Infrastructure, Manager, Security, Custom checks).</p>
+(the Health Center), <strong>Scheduled</strong>, <strong>Updates</strong>, <strong>Log</strong> (who changed what), <strong>Settings</strong>. Each item opens one page; what you do
+with a device is in its page, what you do with a server is in its page. The settings are next to what they are
+about: those of the devices in <strong>Devices</strong>, those of the servers in <strong>Infrastructure &gt; Settings</strong> (tabs
+<em>Infrastructure and servers</em>, <em>Checks and notices</em>, <em>Custom checks</em>, <em>Desktop certificates</em>), those of the manager
+in <strong>Settings</strong> (tabs <em>Manager</em>, <em>Security</em>).</p>
 <div class="markdown-heading"><h2 class="heading-element">Home: everything at a glance</h2><a id="home-everything-at-a-glance" class="anchor" aria-label="Permalink: Home: everything at a glance" href="#home-everything-at-a-glance"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Home</strong> is the first page: the whole fleet in cards, and one list of what to look at.</p>
 <p align="center">
@@ -133,7 +141,7 @@ signed in, the version it runs and its last report; the search box finds a devic
 report every 5 minutes and at boot, and the list refreshes itself every minute. A device that stopped reporting,
 rejected the central settings or has a failed service stands out in its colour.</p>
 <p>Select a device and its header shows its address, version, last report and user, with its actions: <strong>Remote
-screen</strong>, <strong>Logo and background...</strong>, <strong>Software version...</strong>. Under it:</p>
+screen</strong>, <strong>Terminal</strong>, <strong>Power and commands</strong>, <strong>Group...</strong>. Under it:</p>
 <table>
 <thead>
 <tr>
@@ -166,10 +174,18 @@ screen</strong>, <strong>Logo and background...</strong>, <strong>Software versi
 <td>Full report</td>
 <td>the status file as the device wrote it</td>
 </tr>
+<tr>
+<td>Activity</td>
+<td>what the managers did on this device, from the change log</td>
+</tr>
+<tr>
+<td>Configuration history</td>
+<td>the versions of its settings, to compare and go back to</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Export...</strong> over the list writes every device with its state, addresses, hardware, peripherals and inventory to a
-CSV file Excel opens as a table (UTF-8, the list separator of your PC). <strong>Manage groups... &gt; Rules...</strong> places the
+CSV file Excel opens as a table (UTF-8, the list separator of your PC). <strong>Rules...</strong> (right-click on the site) places the
 new devices by themselves: a device that is in no group goes to the group of the first rule it matches, by its
 network (<code>192.168.5.0/24</code>), its name (<code>SHOP*</code>) or its model (<code>*OptiPlex 3000*</code>). A device you moved by hand stays
 where it is. The rules are applied by the manager of an administrator, and each move goes to the change log.</p>
@@ -183,7 +199,8 @@ peripherals are kept in <code>health\peripherals.json</code> of the folder, the 
 <a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-pilot.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-pilot.png" alt="A pilot device: the list marks it (pilot), its summary says it installs the newest version" width="100%" style="max-width: 100%;"></a>
 </p>
 <div class="markdown-heading"><h2 class="heading-element">Settings for all devices or one</h2><a id="settings-for-all-devices-or-one" class="anchor" aria-label="Permalink: Settings for all devices or one" href="#settings-for-all-devices-or-one"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Settings &gt; Devices</strong> holds the settings for every device (<code>config\common.conf</code>); in a device's <strong>Settings</strong> tab, tick <em>Exception</em>
+<p>The <strong>Settings</strong> tab of the whole site on <strong>Devices</strong> holds the settings for every device (<code>config\common.conf</code>); in a
+device's own <strong>Settings</strong> tab, tick <em>Exception</em>
 to give that device a value of its own (<code>config\&lt;hostname&gt;.conf</code>), which wins over the common one. <strong>Edit as text...</strong>
 opens the same file as plain text, comments included: it is saved only after the same checks as the page, in the form
 the page would write (a Wi-Fi passphrase becomes its key, a PIN its hash), with the previous file in <code>config\backup\</code>.
@@ -204,7 +221,7 @@ common settings it lists the devices that would refuse them. Every save keeps a 
 </p>
 <p>All the settings: <a href="https://openthinrdp.com/settings.html">configuration.md</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Versions: compare and go back</h3><a id="versions-compare-and-go-back" class="anchor" aria-label="Permalink: Versions: compare and go back" href="#versions-compare-and-go-back"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Versions</strong> on the settings page lists every state of the central configuration: a new version at every change
+<p><strong>Configuration history</strong>, a tab of the site on <strong>Devices</strong> (of each group and device too), lists every state of the central configuration: a new version at every change
 (the settings, groups, languages, pictures, CAs, the update a device follows), and one copy of the day before kept
 whatever happens. Select one to see what differs from now, file by file and line by line; <strong>Restore...</strong> puts the whole
 <code>config\</code> of then back, and, if you tick it, the version of OpenThinRDP the devices followed then: almost a snapshot
@@ -212,7 +229,8 @@ of the fleet. The history is encrypted and kept outside the management folder (a
 you want one), so a folder deleted by mistake can be made again from it, or from a device that still has the last
 configuration.</p>
 <div class="markdown-heading"><h2 class="heading-element">Security: post-quantum and the certificates of the desktops</h2><a id="security-post-quantum-and-the-certificates-of-the-desktops" class="anchor" aria-label="Permalink: Security: post-quantum and the certificates of the desktops" href="#security-post-quantum-and-the-certificates-of-the-desktops"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Settings &gt; Security</strong> holds what protects the way to the desktops:</p>
+<p><strong>Settings &gt; Security</strong> holds the SSH to the devices and <strong>Infrastructure &gt; Settings &gt; Desktop certificates</strong> the rest
+of what protects the way to the desktops:</p>
 <ul>
 <li>
 <strong>SSH to the devices</strong>: the line says whether the manager reaches the devices with a post-quantum key exchange.
@@ -278,11 +296,11 @@ applied when the session is over.</p>
 version when it comes, and install it only in those hours. A scheduled job <em>Install updates</em> installs at once.</p>
 <div class="markdown-heading"><h2 class="heading-element">Scheduled jobs</h2><a id="scheduled-jobs" class="anchor" aria-label="Permalink: Scheduled jobs" href="#scheduled-jobs"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Scheduled</strong> lists what the devices do at a time: <strong>restart</strong>, <strong>switch off</strong>, show a <strong>message</strong>, <strong>install
-updates</strong>; once, every day or on some days of the week; for all devices, groups or single devices. The devices run
+updates</strong>, <strong>run a script</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/scripts.md">scripts</a>); once, every day or on some days of the week; for all devices, groups or single devices. The devices run
 them by themselves, with the manager closed too (<code>config\jobs.conf</code>, signed with the site key as the settings are;
 read within 5 minutes). For each job the page shows the next time and, for the last one, what each device did:
 done, waiting for the session to end, not done because the session stayed open for 3 hours, cancelled by its
-user, off at the time, or no answer.</p>
+user, off at the time, failed, or no answer.</p>
 <p align="center">
 <a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-jobs.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-jobs.png" alt="Scheduled: a night restart, a closing message for the shop, the updates on Sunday; each with its next time and what the devices did the last time" width="100%" style="max-width: 100%;"></a>
 </p>
@@ -303,7 +321,7 @@ groups ticked</strong></em> (one or more). With some groups, all the other devic
 and only then the new version goes into the folder. A device follows its own file first, then its group, then
 <code>common.conf</code>; a group left on the newest by an earlier release follows <code>common.conf</code> again.</li>
 <li>
-<strong>Watch the pilots</strong> for a few days: their <strong>Summary</strong> and <strong>Events</strong>, and the <strong>History</strong> page.</li>
+<strong>Watch the pilots</strong> for a few days: their <strong>Summary</strong> and <strong>Events</strong>, and the <strong>Problems</strong> tab of the group.</li>
 </ol>
 <p><strong>Major updates.</strong> We mark in the release the ones that change how a session connects or runs (<strong>Major update</strong> in
 the <a href="https://openthinrdp.com/changelog.html">CHANGELOG</a>, <code>major=</code> in the signed <code>LATEST.txt</code>). A device with a management folder never
@@ -311,7 +329,11 @@ installs one by itself, also when it updates straight from GitHub: only once the
 device. <strong>Release from GitHub...</strong> says so above the notes and asks a second time, <em>No</em> by default, before it goes
 to all devices or to the groups ticked; then it writes <code>UPDATE_MAJOR</code> in <code>common.conf</code> or in their <code>_group.conf</code>.
 <strong>Release to all devices</strong> and <strong>Version for all devices...</strong> ask the same before the rest of the fleet gets it.
-A device without a management folder asks on its own screen instead (<a href="https://openthinrdp.com/management.html#signed-updates">management.md</a>).</p>
+A device without a management folder installs every update by itself instead (<a href="https://openthinrdp.com/management.html#signed-updates">management.md</a>).</p>
+<p><strong>A newer release.</strong> When the project publishes a version newer than some of your devices, Home says so in a white
+message, with how many devices are on an older one, and the devices show a small band at their sign-in screen (ask
+your IT). It stays until they have it or you press <strong>Ignore this version</strong>; a release with security fixes shows in
+red and cannot be ignored. Nothing is installed by itself.</p>
 <div class="markdown-heading"><h3 class="heading-element">Release it to the whole fleet</h3><a id="release-it-to-the-whole-fleet" class="anchor" aria-label="Permalink: Release it to the whole fleet" href="#release-it-to-the-whole-fleet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>When the pilot group is fine: <strong>Updates &gt; Release to all devices</strong>. <code>common.conf</code> goes back to <code>UPDATE_TO=latest</code>
 and every device takes the new version within 5 minutes, each one when its session is over.</p>
@@ -321,7 +343,7 @@ and every device takes the new version within 5 minutes, each one when its sessi
 <strong>The whole fleet:</strong> <strong>Updates &gt; Version for all devices...</strong>, choose the version that worked (newest first, from
 <code>updates\versions\</code>). Every device goes back to it, FreeRDP included, and stays there.</li>
 <li>
-<strong>One device:</strong> <strong>Software version...</strong> in its header &gt; <em>its own version</em>.</li>
+<strong>One device:</strong> <strong>Software version...</strong> on its row of <strong>Updates</strong> &gt; <em>its own version</em>.</li>
 <li>
 <strong>A version that is no longer in the folder:</strong> <strong>Version from GitHub...</strong> fetches it (the release <code>v&lt;version&gt;</code>,
 with the same checks) into the folder, without changing what the others get.</li>
@@ -338,6 +360,76 @@ devices first.</li>
 <li>Every published version keeps its signed index in <code>updates\versions\</code>; the newest 3 packages stay in the folder,
 plus every version a device is kept on. Details: <a href="https://openthinrdp.com/management.html#pilot-devices-and-going-back">management.md</a>.</li>
 </ul>
+<div class="markdown-heading"><h2 class="heading-element">Access: PIN and badge instead of the Windows password</h2><a id="access-pin-and-badge-instead-of-the-windows-password" class="anchor" aria-label="Permalink: Access: PIN and badge instead of the Windows password" href="#access-pin-and-badge-instead-of-the-windows-password"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Access</strong> lets people sign in at the devices with a <strong>PIN</strong>, a <strong>badge</strong>, a <strong>QR card</strong> or <strong>badge and PIN</strong>, instead
+of typing the Windows password. A device signs in so when its setting <strong>Sign in with</strong> (Access section of the settings
+of the device, a group or the site) says <code>pin</code>, <code>badge</code> or <code>badge-pin</code>, and it has a TPM 2.0 (without one it stays on
+the password, and the page says so).</p>
+<p><strong>The operating mode comes first</strong> (the card at the top of the page): whose Windows account the PIN or the badge
+opens (<code>SIGNIN_DESKTOP</code>). <strong>Where and how they sign in...</strong> chooses the way (<code>SIGNIN</code>: the Windows password, PIN, badge,
+badge and PIN) and where: the whole site, some groups or some devices, ticked in a list as an update is installed;
+After a PIN or a badge it asks whether the Windows password stays as a way out (<code>SIGNIN_PASSWORD</code>, off by
+default: a link on the sign-in screen, for one sign-in, said in the access log). <strong>Operating mode, and where...</strong> does the same for the mode. Right click on a device in the list of the devices does it
+for that device alone. The list shows every device: how its settings say it signs in, its TPM, who it has, and what it
+still waits for (its next report, or OpenThinRDP 0.5.0).</p>
+<ul>
+<li>
+<strong>Desktop of the station</strong> (<code>station</code>, the default): the Windows account is the one of the device (its default
+user), the same for everybody who works there. Every person allowed there opens it with their own PIN or badge; the
+access log says who it was.</li>
+<li>
+<strong>Desktop of the person</strong> (<code>personal</code>): the person types their Windows user (a badge alone says it), and their PIN
+or badge opens their own desktop, from every device they are allowed at.</li>
+</ul>
+<p>Below it, the people of each mode in their own list: a person belongs to one mode and signs in only at the devices of
+that mode. For each person: a name, a PIN (made by the manager, or written by you; not 1111 or 1234), a badge, where
+they may sign in (every device, groups, devices) and, for the desktop of the person, their Windows user. PINs and badges
+are kept in the vault only: <strong>Show the PIN</strong> tells it again to somebody who forgot it, and a device whose TPM was cleared
+gets everybody back by itself. A change goes to the devices at once over SSH (the device needs SSH on and the SSH key of
+the vault); a device that is off takes it when it reports again (the manager tries every 5 minutes: the service when
+there is one, else the window). Switch off or remove a person: their keys leave every device.</p>
+<p><strong>QR card.</strong> Right click on a person, <strong>QR card</strong>: the manager makes a code of 32 random digits, keeps it as the
+person's badge and saves a card the size of a credit card (PNG at 300 dpi) to print at actual size. The devices read it
+with a USB QR reader set as their badge reader: write its USB id in <strong>Badge readers</strong> (<code>BADGE_READER</code>); a barcode reader
+is never taken by its name, so the one of a till keeps typing into Windows. Printing the same card again keeps the code;
+a new code makes the old card worthless at every device. A QR card can be copied with a photo: where that matters, sign
+in with <strong>badge and PIN</strong>.</p>
+<p><strong>How long a PIN has to be.</strong> 4 to 12 digits where something else says who the person is: the badge, or the Windows user
+typed. At a station with the PIN alone, 6 at least: there the PIN also says who the person is.</p>
+<p><strong>Wrong ones.</strong> The device keeps two counts, for every way of signing in. <strong>In a row</strong>: from 5 on a wait of 1 minute that
+doubles each time (a day at most), until somebody gets in. <strong>In all</strong>: getting in does not clear it, so knowing one good
+PIN buys no endless tries at the others; one is forgiven every hour, and at 20 the device takes no more until the manager
+unblocks it (<strong>Unblock</strong> on the device, which clears both). The errors the manager shows are those in all. The TPM counts
+too, and nobody at the device can clear it: its lockout has a password of the manager, kept in the vault. After 28 it
+takes one more an hour.</p>
+<p><strong>A device that is stolen.</strong> The disk alone, read elsewhere, opens nothing: the credentials open in that TPM only. Who has
+the whole device and starts a system of their own on it is held by the TPM, one try an hour: with <strong>badge and PIN</strong>, or
+with the user typed, a PIN of 4 digits lasts for months. A <strong>PIN alone at a station</strong> is weaker: which PIN is somebody's
+can be asked without a limit, so 6 digits last about a day and every digit more ten times as long. Where devices can be
+taken away choose badge and PIN, set a password on the firmware setup and start from the disk only. In any case change the
+passwords of the accounts it had, or revoke their certificates.</p>
+<p><strong>Two ways to sign in Windows</strong>, chosen by the manager:</p>
+<ul>
+<li>
+<strong>With certificates</strong> (recommended, needs the company's certificate authority): each person gets on each device a
+key made in its TPM, which never leaves it, and a certificate for the Windows user, issued by your authority on behalf
+of that user (the manager signs the request as an <em>enrollment agent</em>). Windows sees a smart card sign-in; no Windows
+password is on the device or on the network. Set it under <strong>What the sign-in needs</strong>: the authority (<code>server\name</code> as
+certutil shows it; the manager proposes the one Active Directory publishes), the template (a smart card logon template that accepts an enrollment agent) and the certificate of
+the enrollment agent (a PFX, kept in the vault). The devices need the authority certificate in <code>ca\</code> of the
+management folder, as for the other certificates.</li>
+<li>
+<strong>Without certificates</strong>: the Windows password of the desktop user, written once in the manager (kept in the vault),
+is sealed in the TPM of each device under each person's PIN or badge. Simpler, works without a domain too; honestly
+weaker: the password exists and is in the memory of the device while it signs in. When the password changes in Windows,
+write it again in the manager and the devices take the new one.</li>
+</ul>
+<p><strong>Access log.</strong> Who signed in where and when, the wrong PINs, a device blocked or unblocked, a session that left the
+device (a badge shown, or minutes without use: setting <strong>Leave the session after</strong>), and what the administrators did
+(a person added, changed, switched off; with their name). The devices send their part with their reports; the manager
+keeps it in <code>health\signin\</code> of the folder for 1 year (or 6 months), each entry chained to the one before: an entry taken
+away or changed by hand shows as such on the page.</p>
+<p>Needs OpenThinRDP 0.5.0 on the devices.</p>
 <div class="markdown-heading"><h2 class="heading-element">Remote screen</h2><a id="remote-screen" class="anchor" aria-label="Permalink: Remote screen" href="#remote-screen"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Remote screen</strong>, in the header of a device, shows its screen in your browser and lets you use it: to see what a
 user sees, or to sign in once to a web page on a screen with no keyboard.</p>
@@ -351,29 +443,29 @@ turns it off. With <code>REMOTE_CONSENT=ask</code> the device first asks its use
 too; without <em>Allow</em> within a minute it does not start, and the manager says so. How it works:
 <a href="https://openthinrdp.com/management.html#remote-screen">management.md</a>.</p>
 <div class="markdown-heading"><h2 class="heading-element">History: problems across the fleet, and every change</h2><a id="history-problems-across-the-fleet-and-every-change" class="anchor" aria-label="Permalink: History: problems across the fleet, and every change" href="#history-problems-across-the-fleet-and-every-change"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>The <strong>History</strong> page reads the event logs of every device together, for today, 24 hours, 7 or 30 days, and groups
-what went wrong: failed sign-ins (by broker), desktops that did not start, sessions dropped (by cause), sessions
-taken over, UDP blocked, failed updates, rejected settings. Each line says how many times, on which devices, for
-which users, first and last time. A line is orange when 3 or more devices had the same problem: that points at a
-server or the network, not at a device. "Six devices could not reach the broker this morning" is one line instead
-of six logs.</p>
-<p>The tab <strong>Changes</strong> is the change log of the managers (<code>config\changes.log</code>): who changed what and when, newest first,
+<p>The <strong>Problems</strong> tab of the site and of each group on <strong>Devices</strong> reads the event logs of its devices together, for
+today, 24 hours, 7 or 30 days, and groups what went wrong: failed sign-ins (by broker), desktops that did not start,
+sessions dropped (by cause), sessions taken over, UDP blocked, failed updates, rejected settings. Each line says how
+many times, on which devices, for which users, first and last time. A line is orange when 3 or more devices had the same
+problem: that points at a server or the network, not at a device. "Six devices could not reach the broker this morning"
+is one line instead of six logs.</p>
+<p>The <strong>Log</strong> page is the change log of the managers (<code>config\changes.log</code>): who changed what and when, newest first,
 searchable, with <strong>Export...</strong>.</p>
 <div class="markdown-heading"><h2 class="heading-element">Users and desktops: sessions and experience</h2><a id="users-and-desktops-sessions-and-experience" class="anchor" aria-label="Permalink: Users and desktops: sessions and experience" href="#users-and-desktops-sessions-and-experience"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Users</strong> in the menu has two tabs. <strong>Experience</strong> says how the users live the fleet: how long each sign-in takes,
 split into its phases (the broker, the VM made ready, often started; Windows until the desktop), and how the sessions
 go (the latency to the VM, the bandwidth, drops and frozen sessions). Today in four figures, the median sign-in of
 the last 30 days against the limit, the slowest sign-ins of today, each user over 30 days. The devices measure it
-(0.2.23 and later), the manager keeps it 40 days in <code>health\experience\</code>. Over the limits (<em>Settings &gt;
-Infrastructure &gt; Experience of the users</em>, 60 s and 50 ms by default) a sign-in or a session is on Home and in the
+(0.2.23 and later), the manager keeps it 40 days in <code>health\experience\</code>. Over the limits (60 s and 50 ms by
+default, <strong>Change</strong> on the page) a sign-in or a session is on Home and in the
 notices.</p>
 <p align="center">
 <a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-experience.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-experience.png" alt="Experience: today in four figures, the median sign-in of 30 days against the limit of 60 s, the slowest sign-ins of today in their phases" width="100%" style="max-width: 100%;"></a>
 </p>
-<p><strong>Sessions</strong> is who works where:
-When a user cannot sign in, the cause is often on the Windows side: a broker that fails every request, a host whose
-RDVH agent is stuck, a desktop that is saved or off, a session left disconnected. The desktops are part of the
-<strong>Health Center</strong>: <em>who cannot sign in now</em> opens its headline, each personal desktop (VM) in its tree shows the user,
+<p><strong>Sessions</strong> is who works where. When a user cannot sign in, the cause is often on the Windows side: a broker that
+fails every request, a host whose RDVH agent is stuck, a desktop that is saved or off, a session left disconnected.
+The desktops are part of the <strong>Health Center</strong>: <em>Cannot sign in now</em> opens its headline, each personal desktop (VM) in
+its tree shows the user,
 the Windows session, the last sign-in and the thin client, with the actions on the session (<em>Shadow</em>, <em>Message</em>,
 <em>Disconnect</em>, <em>Log off</em>) and <em>Personal desktop of the user</em>. <strong>Users &gt; Sessions</strong> shows the whole deployment as one
 table, searchable: user, device, desktop, host, state of the VM, session, last sign-in. It works with Remote Desktop Services and Hyper-V (personal
@@ -382,7 +474,7 @@ desktops, and session hosts when there are some).</p>
 <a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health-vm.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-health-vm.png" alt="Health Center, a personal desktop selected: the user, the Windows session, the last sign-in, the thin client, every check with OK, and the session actions" width="100%" style="max-width: 100%;"></a>
 </p>
 <p align="center">
-<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-desktops.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-desktops.png" alt="Health Center, Distribution: one row per user with the device, the desktop, its host, the state of the VM, the session and the last sign-in" width="100%" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-desktops.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-desktops.png" alt="Sessions: one row per user with the device, the desktop, its host, the state of the VM, the session and the last sign-in" width="100%" style="max-width: 100%;"></a>
 </p>
 <ul>
 <li>
@@ -408,7 +500,7 @@ host that does not answer never holds the window.</li>
 <div class="markdown-heading"><h3 class="heading-element">Brokers and hosts</h3><a id="brokers-and-hosts" class="anchor" aria-label="Permalink: Brokers and hosts" href="#brokers-and-hosts"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The brokers, the shared name the devices use, and the Hyper-V hosts are items of the Health Center tree: one line per
 problem, in one sentence and, when a safe fix exists, with its button; <strong>Show all</strong> adds the healthy ones. When all is
-well it is one green line, <em>Brokers and hosts: all OK</em>. A right click on a broker or a host gives all its actions.</p>
+well there is nothing to do there. A right click on a broker or a host gives all its actions.</p>
 <table>
 <thead>
 <tr>
@@ -467,7 +559,9 @@ well it is one green line, <em>Brokers and hosts: all OK</em>. A right click on 
 <div class="markdown-heading"><h3 class="heading-element">Safe by design</h3><a id="safe-by-design" class="anchor" aria-label="Permalink: Safe by design" href="#safe-by-design"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>Every action asks first, saying exactly what will happen and to whom (<em>Signed in there: alice. Her open programs
-close without saving</em>; for those, <em>No</em> is the default), and goes into <code>config\changes.log</code> like every other change.</li>
+close without saving</em>; for those, <em>No</em> is the default, and also when who is signed in was not read: the question
+says so), and goes into <code>config\changes.log</code> like every other change. Two VMs with the same name on one host are
+left alone by the actions that find a VM by its name: rename one first.</li>
 <li>A broker is restarted only while another one is healthy, and never two at once; one action at a time.</li>
 <li>VMs are shut down (Windows closes inside them), <strong>never saved</strong> and never switched off; a VM of the cluster starts as
 a cluster role.</li>
@@ -481,11 +575,11 @@ a cluster role.</li>
 open from the PC to them. The sessions are read from the desktops as <code>quser</code> reads them (remote RPC, allowed on a
 Windows 10/11 desktop by <code>AllowRemoteRPC</code>); log off, disconnect and message fall back to WinRM on the desktop.
 Without the rights, the page says so in one sentence and the rest of the manager works as before.</li>
-<li>Nothing to configure in most cases: the brokers come from <code>BROKER</code> and <code>BROKER_FALLBACK</code> of the devices, the active
-management server of the deployment names the other brokers, the hosts and the desktops, the clusters name their
-nodes. <strong>Settings...</strong> on the page (kept for your account on your PC, not in the folder): the <strong>AD group of the
-brokers</strong> (the hosts give their permissions to it, never to single computers), more brokers or hosts if they are not
-found, or the page turned off.</li>
+<li>Nothing to configure for the desktops in most cases: the brokers come from <code>BROKER</code> and <code>BROKER_FALLBACK</code> of the
+devices, the active management server of the deployment names the other brokers, the hosts and the desktops, the
+clusters name their nodes. In <strong>Infrastructure &gt; Settings</strong>, area <em>Remote desktops</em>: the <strong>AD group of the brokers</strong>
+(the hosts give their permissions to it, never to single computers), more brokers if they are not found, or the
+desktops turned off.</li>
 <li>How it reads them, and why not the RemoteDesktop cmdlets (blind on any server but the active management server):
 the probe of the Desktops page (<code>vdi-probe.ps1</code>), sealed with the manager like every command it runs on servers.</li>
 </ul>
@@ -511,12 +605,13 @@ DCs and DNS; the SQL listener with its replicas; <em>Remote Desktop</em> with th
 item has a dot and a word (<em>Saved with a vTPM</em>, <em>Free memory</em>, <em>to see: 3</em>), never the colour alone.</li>
 <li>
 <strong>On the right the selected item</strong>: what is wrong in one sentence, then <strong>every check it ran with its result</strong>
-(<em>OK</em>, <em>Warning</em>, <em>Problem</em>, each with one short line: <em>Memory: 41% free</em>, <em>Clock: 0.2 s from the domain time</em>), its facts (up since, Windows, memory, disks,
-clock, addresses, VMs...), its checks (each: what is wrong, with its numbers, and what it means in plain words) with a
-<strong>Fix</strong> button where a fix exists, and its actions (<em>Drain the node</em>, <em>Resume the node</em>, <em>Start VM</em>, <em>Restart VM</em>,
-<em>Shut down VM</em>, <em>Move all VMs to the other node</em>, <em>Restart the server</em>, <em>Shut down the server</em>, <em>Resynchronise the
-clock</em>, <em>Replicate now</em>, <em>Wake up</em>, <em>Local administrator password (LAPS)</em>, and on a personal desktop the session
-actions...). A button that cannot be used now is grey and its tooltip says why.</li>
+(<em>OK</em>, <em>Warning</em>, <em>Problem</em>, each with one short line: <em>Memory: 41% free</em>, <em>Clock: 0.2 s from the domain time</em>). A
+check that found a problem says what is wrong, with its numbers, and what it means in plain words, with a <strong>Fix</strong>
+button where a fix exists. Then its facts (up since, Windows, memory, disks, clock, addresses, VMs...) and its
+actions (<em>Drain the node</em>, <em>Resume the node</em>, <em>Start VM</em>, <em>Restart VM</em>, <em>Shut down VM</em>, <em>Move all VMs to the other
+node</em>, <em>Restart the server</em>, <em>Shut down the server</em>, <em>Resynchronise the clock</em>, <em>Replicate now</em>, <em>Wake up</em>, <em>Local
+administrator password (LAPS)</em>, and on a personal desktop the session actions...). A button that cannot be used now
+is grey and its tooltip says why.</li>
 <li>
 <strong>On top</strong> the headline (<em>Everything OK: 2 hosts, 16 VMs, 2 domain controllers</em>, or the problems), when it was read,
 and the mode. Read in the background every 3 minutes from the start: the menu shows the count of problems on any page.</li>
@@ -549,7 +644,7 @@ self-repair, unblock the RDVH agent, repair the permissions of the brokers).</li
 </tr>
 <tr>
 <td><strong>Cluster</strong></td>
-<td>nodes up, the witness online (and its share answering), roles and resources failed, CSVs online and their free space, the storage pool, virtual and physical disks (disks in maintenance while a node is paused are said so), storage repair jobs, cluster networks and the ones live migration may use, <em>DrainOnShutdown</em>, VMs with a vTPM it would <strong>save</strong> (<code>OfflineAction</code> 1), room on the other nodes for the VMs of each node</td>
+<td>nodes up, the witness online (and its share answering), roles and resources failed, CSVs online and their free space, the health of the storage pool and of the virtual disks as the cluster keeps it (only a warning while a node is paused), cluster networks and the ones live migration may use, <em>DrainOnShutdown</em>, VMs with a vTPM it would <strong>save</strong> (<code>OfflineAction</code> 1), room on the other nodes for the VMs of each node</td>
 </tr>
 <tr>
 <td><strong>VM</strong></td>
@@ -602,7 +697,8 @@ self-repair, unblock the RDVH agent, repair the permissions of the brokers).</li
 its hosts, the domain and its DCs). In <em>Diagnosis only</em> nothing is changed without a click and a confirmation. In
 <em>Diagnosis and repair</em> the <strong>safe</strong> repairs of the items in that mode run by themselves after each reading, one after
 the other, and each goes into <code>config\changes.log</code> (<code>health: automatic repair: ...: done</code>); the headline says what was
-repaired last. A repair that was tried waits 30 minutes before it is tried again. Turning repair mode on, for the page
+repaired last. A repair that was tried waits 30 minutes before it is tried again, also by the other managers of the
+same folder (the service, the window of another PC): each one is run by one of them only. Turning repair mode on, for the page
 or for an item, first lists what it would repair right now, with <em>No</em> as the default.</p>
 <table>
 <thead>
@@ -645,15 +741,17 @@ or for an item, first lists what it would repair right now, with <em>No</em> as 
 </tbody>
 </table>
 <p>Never, by hand or by itself: a VM saved or switched off (a VM is shut down, Windows closes inside it), two DCs, two SQL
-replicas or two brokers acted on within 10 minutes, SQL Server ended or failed over, a server restarted. <strong>Drain the
-node</strong> refuses while another node is not up, the witness is not online (or a two-node cluster has none), a storage
-repair runs, or the other nodes have not the memory for its VMs: then it moves them live and pauses the node, which can
+replicas or two brokers acted on within 10 minutes, SQL Server ended. By itself it also never restarts a server nor
+fails SQL over: those are done only when you ask (restarting the primary replica fails over first). <strong>Drain the
+node</strong> refuses while another node is not up, the witness is not online (or a two-node cluster has none), the pool or a
+virtual disk is not healthy, or the other nodes have not the memory for its VMs: then it moves them live and pauses the node, which can
 be restarted; <strong>Resume</strong> puts it back with its VMs. One action at a time on both pages; what stops something is not
 offered on data older than 5 minutes; <code>OTR_MANAGER_VDI_DRYRUN=1</code> makes every action say what it would run.</p>
 <div class="markdown-heading"><h3 class="heading-element">Settings and what it needs</h3><a id="settings-and-what-it-needs" class="anchor" aria-label="Permalink: Settings and what it needs" href="#settings-and-what-it-needs"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Settings &gt; Health Center</strong> (the menu entry <em>Settings</em>), kept for your account on your PC (<code>%APPDATA%\OpenThinRDP\manager.json</code>), not in the
-folder. <strong>Nothing is found by itself</strong>: servers can be on other networks or anywhere, so every server is entered by its
-role, one list each, with a note for you (a name, a full name or an IPv4 address; a new line at the bottom of a list
+<p><strong>Infrastructure &gt; Settings</strong>, tab <em>Infrastructure and servers</em>: the same for every administrator
+(<code>config\manager-shared.json</code> of the management folder, without passwords: those are in the vault). Apart from the
+desktops above, <strong>nothing is found by itself</strong>: servers can be on other networks or anywhere, so every server is
+entered by its role, one list each, with a note for you (a name, a full name or an IPv4 address; a new line at the bottom of a list
 adds, <em>Remove</em> removes):</p>
 <ul>
 <li>
@@ -677,11 +775,11 @@ age in hours) and the <strong>thresholds</strong> to change, e.g. <code>DiskPct=
 <p>A part with nothing in its list says <em>not configured</em> in the tree, with a button to this tab. The settings of before
 (hosts, DNS servers, servers, devices, and the hosts and brokers of the desktops) move into these lists by themselves,
 the first time. Servers given by IP address need WinRM over HTTPS or the address in the WinRM <em>TrustedHosts</em>.</p>
-<p>The settings of the desktops (collections, the group of the brokers) are in the same tab, <em>Desktops (brokers)</em>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Notices, and the Health Center without the window</h3><a id="notices-and-the-health-center-without-the-window" class="anchor" aria-label="Permalink: Notices, and the Health Center without the window" href="#notices-and-the-health-center-without-the-window"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><em>Settings &gt; Health Center &gt; Notices</em>: when the problems change, a message with what came and what went to a webhook (or, ticked, structured JSON)
-(an incoming webhook of Teams or Slack, anything that takes <code>{"text": ...}</code>) and/or a mail through an SMTP relay
-without a password. The last state is kept on the PC (<code>%LOCALAPPDATA%\OpenThinRDP\health-notice.txt</code>): the window and
+<p><em>Infrastructure &gt; Settings &gt; Checks and notices &gt; Notices</em>: when the problems change, a message says what came and
+what went, on each channel set: mail (SMTP; with an account only over an encrypted connection), Teams, Slack, Google
+Chat, Discord, Telegram, ntfy, Gotify, a webhook (<code>{"text": ...}</code>; with the box ticked, structured JSON instead), the
+events of Windows, syslog, the browser. Passwords, tokens and webhook addresses are kept in the vault. The last state is kept on the PC (<code>%LOCALAPPDATA%\OpenThinRDP\health-notice.txt</code>): the window and
 a scheduled run on the same PC do not repeat each other.</p>
 <p><code>OpenThinRDP-Manager.exe -HealthReport -Json C:\otr\health.json</code> reads the infrastructure once with the settings of
 your account and writes the problems as JSON: the time, the state, the counts, each problem with its check, where,
@@ -689,7 +787,7 @@ title and text, and the devices with problems in the last 7 days. The exit code 
 2 = errors, 3 = the reading failed: for Task Scheduler, Zabbix or Prometheus. The notices go from there too. Custom
 checks need the vault (their signature), so they wait for the window. <strong>Export...</strong> on top of the page writes the
 servers with their state to a CSV file.</p>
-<p><strong>Status page</strong> (<em>Settings &gt; Infrastructure</em>): an HTML file with the state of everything, for a phone. Choose where
+<p><strong>Status page</strong> (<em>Infrastructure &gt; Settings &gt; Checks and notices</em>): an HTML file with the state of everything, for a phone. Choose where
 (a folder that IIS or another web server publishes); the window writes it every 5 minutes and <code>-HealthReport</code> at
 each run. It holds no script and nothing from outside, refreshes itself every 5 minutes, and says what to look at
 first, the devices on, the sign-ins and the servers.</p>
@@ -714,13 +812,14 @@ Center says when a disk, a shared volume or the memory of a host will be full (<
 <em>Warn when full within (days)</em>, 30 by default). The charts of the summary come from there: a new installation shows
 <em>Collecting</em> for its first days.</p>
 <div class="markdown-heading"><h3 class="heading-element">Services, as their users reach them</h3><a id="services-as-their-users-reach-them" class="anchor" aria-label="Permalink: Services, as their users reach them" href="#services-as-their-users-reach-them"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><em>Settings &gt; Health Center &gt; Services</em>: a web address (<code>https://...</code>, with a text the page must contain), a TCP port
+<p><em>Infrastructure &gt; Settings</em>, the list of the services: a web address (<code>https://...</code>, with a text the page must contain), a TCP port
 (<code>host:port</code>) or a database (<code>sql://server/database</code>, it connects and runs <code>SELECT 1</code>), read from this PC: <em>Not
 answering</em>, <em>Wrong page</em>, <em>Slow</em> (over <em>Service slow over (ms)</em>, 3000 by default) and the certificate that expires
 within 30 days (an error within 7).</p>
 <div class="markdown-heading"><h3 class="heading-element">Hardware (Redfish: iDRAC, iLO, XClarity)</h3><a id="hardware-redfish-idrac-ilo-xclarity" class="anchor" aria-label="Permalink: Hardware (Redfish: iDRAC, iLO, XClarity)" href="#hardware-redfish-idrac-ilo-xclarity"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><em>Settings &gt; Health Center &gt; Hyper-V</em>: the controller of each host (Dell iDRAC, HPE iLO, Lenovo XClarity, Supermicro:
-anything that speaks Redfish); <em>Settings &gt; Manager &gt; Accounts</em>: one account, read only is enough, kept in the vault. The Health Center reads the power supplies and their redundancy,
+<p><em>Infrastructure &gt; Settings</em>, area <em>Hyper-V and cluster</em>: the controller of each host (Dell iDRAC, HPE iLO, Lenovo
+XClarity, Supermicro: anything that speaks Redfish) with its account on the same line, read only is enough, kept in
+the vault. The Health Center reads the power supplies and their redundancy,
 the fans, the temperatures, memory, processors and storage, and the power drawn. The certificate of an iDRAC is trusted
 the first time it answers and only that one after: another one refuses the connection before the password is sent.
 Without the vault open the hardware is not read, and the host says so.</p>
@@ -733,17 +832,17 @@ until when they are valid, and their revocation list: a list past its next updat
 fail where revocation is checked.</p>
 <p>The Health Center also asks every broker and every running Windows desktop for the certificate it presents on RDP,
 without signing in: whether it comes from a CA this PC trusts and is for its name.</p>
-<p><strong>Settings &gt; Security &gt; Enterprise CA</strong>:</p>
+<p>The buttons of the enterprise CA are where they act:</p>
 <ul>
 <li>
-<em>Request the signing certificate</em>: a code signing certificate from a template of your CA, into your personal store;
+<em>Request the signing certificate</em> (<strong>Settings &gt; Security</strong>): a code signing certificate from a template of your CA, into your personal store;
 the manager signs its launcher with it now, after every update, and when the CA renews it (it follows the new one).
 AppLocker and WDAC can then allow the manager by its publisher.</li>
 <li>
-<em>Send the CA to the devices</em>: the certificates of the CAs of your forest go to <code>config\ca</code> of the management folder,
+<em>Send the CA to the devices</em> (<strong>Devices</strong>, tab <em>Keys and certificates</em>): the certificates of the CAs of your forest go to <code>config\ca</code> of the management folder,
 signed as the settings; the devices (0.2.23 and later) add them to the CAs they trust at their next report.</li>
 <li>
-<em>RDP certificates of the VMs</em>: the way of Microsoft, each step shown before it is done. You choose the template: one
+<em>RDP certificates of the VMs</em> (<strong>Infrastructure &gt; Settings &gt; Desktop certificates</strong>): the way of Microsoft, each step shown before it is done. You choose the template: one
 your CA issues already and fits (Server Authentication, the name from Active Directory, the computers of the domain
 may enroll; <em>Computer</em> first, so nothing new is made in Active Directory), or the template <code>OpenThinRDP-RDP</code> the
 manager creates and publishes on your CA. Then it sets <em>Server authentication certificate template</em> in the GPO of
@@ -753,9 +852,10 @@ template).</li>
 <li>
 <em>Bind the RDP certificates</em>: Windows desktops receive the certificate by auto-enrolment but keep their own
 self-signed one for RDP. On every desktop not ready the manager binds the certificate of the CA to its RDP (over
-WinRM, <code>commands\rdp-bind.ps1</code>); again after a renewal, when the Health Center shows it not ready.</li>
+WinRM, <code>commands\rdp-bind.ps1</code>) and can install a task on the desktop that binds the new one by itself after every
+renewal; without the task, bind again when the Health Center shows the desktop not ready.</li>
 <li>
-<em>RDP_CERT=verify</em>: on the groups you choose (the pilot ones first), on every device, or back to what it was; it says
+<em>RDP_CERT=verify</em> (<strong>Devices</strong>, tab <em>Keys and certificates</em>): on the groups you choose (the pilot ones first), on every device, or back to what it was; it says
 which servers are not ready before.</li>
 <li>What it says: the CA, the signing certificate, whether the devices have the CA, and how many RDP servers are ready
 for <code>RDP_CERT=verify</code> (with the ones that are not, and why: a self-signed certificate, an unknown CA, another name).
@@ -764,7 +864,7 @@ prove who it is. For the desktops, the GPO <em>Server authentication certificate
 Remote Desktop Session Host &gt; Security) with a template of your CA.</li>
 </ul>
 <div class="markdown-heading"><h3 class="heading-element">Other platforms: Proxmox VE, VMware vSphere, Veeam, Citrix</h3><a id="other-platforms-proxmox-ve-vmware-vsphere-veeam-citrix" class="anchor" aria-label="Permalink: Other platforms: Proxmox VE, VMware vSphere, Veeam, Citrix" href="#other-platforms-proxmox-ve-vmware-vsphere-veeam-citrix"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>New in 0.2.23, each an area of <em>Settings &gt; Health Center</em> with its own list, and a group of the tree:</p>
+<p>New in 0.2.23, each an area of <em>Infrastructure &gt; Settings</em> with its own list, and a group of the tree:</p>
 <table>
 <thead>
 <tr>
@@ -796,7 +896,7 @@ Remote Desktop Session Host &gt; Security) with a template of your CA.</li>
 </tr>
 </tbody>
 </table>
-<p>The accounts of Proxmox, vCenter and Veeam are kept in the vault (<em>Settings &gt; Manager &gt; Accounts</em>); the certificate of
+<p>The account of each Proxmox, vCenter and Veeam server is on its line there and kept in the vault; the certificate of
 each is trusted the first time it answers and only that one after. Nothing is changed on them: read only. These four
 were built against their documented APIs; if you run one of them, <a href="https://github.com/OpenThinRdp/openthinrdp-manager/issues">tell us how it reads</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Leftovers</h3><a id="leftovers" class="anchor" aria-label="Permalink: Leftovers" href="#leftovers"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -811,7 +911,7 @@ vTPM and clustering of each VM; the time source and the DNS order of a domain co
 as they are (<code>health\baseline.json</code>); a value that changes is <em>Changed</em>, with before and now: <strong>Put it back</strong> (the
 offline action, the stop action, the drain on shutdown, the enhanced session) or <strong>Approve as it is</strong>.</p>
 <div class="markdown-heading"><h3 class="heading-element">Custom commands</h3><a id="custom-commands" class="anchor" aria-label="Permalink: Custom commands" href="#custom-commands"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><em>Settings &gt; Health Center &gt; Custom commands</em>: your own actions in the <strong>Commands</strong> menu of the items they are for
+<p><em>Infrastructure &gt; Settings &gt; Checks and notices &gt; Custom commands</em>: your own actions in the <strong>Commands</strong> menu of the items they are for
 (hosts, DCs, brokers, SQL, servers, VMs, or names): a script run on the server of the item with your rights (it may
 ask one question first, the answer in <code>$Param</code>; what it writes is shown), or a <strong>guide</strong> that is only shown (<code>{name}</code>
 = the name of the item). Each says who may run it (operator or admin). Kept in <code>config\health-commands</code>, signed with
@@ -821,8 +921,8 @@ the key of the site like the custom checks (changed after = it does not run), ne
 accounts of the hosts may write. Every host copies its own VMs where they are, none is moved, in a task of its own
 (the copy goes on with the window closed): without their memory first (each VM stops for about a second, a session
 sees <em>Connection lost</em> and comes back), with it when that fails. With them: the settings of the VMs, the certificates
-of their vTPM (the password you give is written next to them: whoever has the share has the disks in clear anyway),
-and <code>README-RESTORE.txt</code> with the four traps of a restore. <em>Logs of the backup</em> shows how far it got. A Linux VM
+of their vTPM (the password you give is never written next to them: the manager shows it and keeps it in its vault,
+when there is one), and <code>README-RESTORE.txt</code> with the four traps of a restore. <em>Logs of the backup</em> shows how far it got. A Linux VM
 cannot give a copy consistent for its applications (no VSS inside): it is copied with its memory, and the log says
 so; before starting it from that copy, <code>Remove-VMSavedState</code>.</p>
 <div class="markdown-heading"><h3 class="heading-element">The witness and the FSMO roles</h3><a id="the-witness-and-the-fsmo-roles" class="anchor" aria-label="Permalink: The witness and the FSMO roles" href="#the-witness-and-the-fsmo-roles"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -832,7 +932,7 @@ witness is not online. On the domain, <em>FSMO roles: what to do</em> shows who 
 to take them when their owner is lost for good, with what to do after.</p>
 <div class="markdown-heading"><h3 class="heading-element">Without administrator rights on the servers (JEA)</h3><a id="without-administrator-rights-on-the-servers-jea" class="anchor" aria-label="Permalink: Without administrator rights on the servers (JEA)" href="#without-administrator-rights-on-the-servers-jea"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>By default the Health Center and the Desktops reach the servers over WinRM with your own account, which must be an
-administrator of each. <em>Settings &gt; Health Center &gt; JEA</em> makes an endpoint called <code>OpenThinRDP</code> instead
+administrator of each. <em>Infrastructure &gt; Settings &gt; Checks and notices &gt; JEA</em> makes an endpoint called <code>OpenThinRDP</code> instead
 (<a href="https://learn.microsoft.com/powershell/scripting/security/remoting/jea/overview" rel="nofollow">Just Enough Administration</a>):
 it runs only the readings and actions of this manager, copied into it and named by the fingerprint of their text, as
 a virtual account of the server. Two roles, for accounts or groups of the domain:</p>
@@ -867,7 +967,7 @@ the endpoint runs as a Domain Admin too: the roles above are what keeps it narro
 your servers, the domain, your user and the addresses replaced (<code>host1</code>, <code>dc1</code>, <code>domain</code>, <code>ip</code>), are shown to read and
 change; <em>Open on GitHub</em> puts them in a new issue, which you still send yourself.</p>
 <div class="markdown-heading"><h3 class="heading-element">Custom checks</h3><a id="custom-checks" class="anchor" aria-label="Permalink: Custom checks" href="#custom-checks"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Settings &gt; Custom checks</strong> adds your own checks, shown in the tree like the others, on the server they ran on.</p>
+<p><strong>Infrastructure &gt; Settings &gt; Custom checks</strong> adds your own checks, shown in the tree like the others, on the server they ran on.</p>
 <p><strong>Signed.</strong> A custom check runs on the servers with administrator rights, so whoever could change its scripts in
 the folder could run anything there. With a site key in the vault, a check runs only once an administrator signed it:
 saving it here signs it, and <em>Sign</em> signs one after you read its scripts. A script changed in the folder after the
@@ -899,7 +999,6 @@ someone other than the administrators can write in that folder. Two examples:</p
   <span class="pl-smi">$r</span> <span class="pl-k">=</span> <span class="pl-c1">Invoke-WebRequest</span> <span class="pl-k">-</span>Uri <span class="pl-s"><span class="pl-pds">'</span>https://localhost:5001/healthz<span class="pl-pds">'</span></span> <span class="pl-k">-</span>UseBasicParsing <span class="pl-k">-</span>TimeoutSec <span class="pl-c1">10</span>
   <span class="pl-k">if</span> (<span class="pl-smi">$r<span class="pl-smi">.StatusCode</span></span> <span class="pl-k">-eq</span> <span class="pl-c1">200</span>) { <span class="pl-k">@</span>{ <span class="pl-smi">State</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>ok<span class="pl-pds">'</span></span>; <span class="pl-smi">Text</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>answers<span class="pl-pds">'</span></span> } } <span class="pl-k">else</span> { <span class="pl-k">@</span>{ <span class="pl-smi">State</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>warn<span class="pl-pds">'</span></span>; <span class="pl-smi">Text</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>HTTP <span class="pl-k"><span class="pl-pse">$</span></span><span class="pl-pse">(</span><span class="pl-smi">$r<span class="pl-smi">.StatusCode</span></span><span class="pl-pse">)</span><span class="pl-pds">"</span></span> } }
 } <span class="pl-k">catch</span> { <span class="pl-k">@</span>{ <span class="pl-smi">State</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>error<span class="pl-pds">'</span></span>; <span class="pl-smi">Text</span> <span class="pl-k">=</span> <span class="pl-c1">$_<span class="pl-smi">.Exception.Message</span></span> } }</pre></div>
-<p>Which check of the original runbook script is where: <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/health-center-coverage.md">health-center-coverage.md</a>.</p>
 <p>The manager runs as an account that administers the servers, with <strong>WinRM</strong> (5985) to the hosts, DCs, brokers and SQL
 replicas, NTP (UDP 123) from them to the PDC emulator, and a login on every SQL replica (Windows authentication). The
 probe only reads: <code>Get-*</code> commands, <code>repadmin /showrepl</code>, <code>w32tm /query</code>, <code>SELECT</code> on SQL; how it reads and why:
@@ -908,7 +1007,7 @@ commands</strong> in its confirmation gives each step, the server, its arguments
 Without rights on a server the item says so in one
 sentence and the rest goes on.</p>
 <div class="markdown-heading"><h2 class="heading-element">Access by account and levels</h2><a id="access-by-account-and-levels" class="anchor" aria-label="Permalink: Access by account and levels" href="#access-by-account-and-levels"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><em>Settings &gt; Manager &gt; Access</em> replaces the one code for everybody with one access per person or group:</p>
+<p><em>Settings &gt; Security &gt; Who can open the manager</em> replaces the one code for everybody with one access per person or group:</p>
 <ul>
 <li>
 <strong>A user or a group of the domain</strong>: its members open the manager with their Windows account, nothing to type
@@ -929,7 +1028,9 @@ for an account of the manager, that account.</p>
 <code>config\</code>, <code>updates\</code> and <code>diag\</code>, the others read. Rights from other groups stay as they are: a level is real only
 when nobody below <em>Administrator</em> can write <code>config\</code> some other way.</p>
 <div class="markdown-heading"><h2 class="heading-element">Vault, keys and the site key</h2><a id="vault-keys-and-the-site-key" class="anchor" aria-label="Permalink: Vault, keys and the site key" href="#vault-keys-and-the-site-key"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>All of this is in <strong>Settings &gt; Security</strong>, with who opens the manager and at which level. The access window at the
+<p>The vault and the SSH key of the manager are in <strong>Settings &gt; Security</strong>, with who opens the manager and at which level;
+the key that signs the updates is on <strong>Updates</strong>; the SSH keys of the devices are in <strong>Devices</strong>, tab <em>Keys and
+certificates</em>. The access window at the
 start opens the vault: once in, it stays open. <strong>Lock</strong> in the top bar closes it and asks for the access again,
 for when you leave the PC; with Windows accounts locking Windows does that, and the button is not there.</p>
 <p>Two keys rule the fleet: the SSH key that opens the screen of any device, and the key that signs the update packages
@@ -944,8 +1045,7 @@ to create one.</p>
 <p align="center">
 <a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-access-code.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-access-code.png" alt="The access code asked at the start, in a window of its own with the name and the icon of the manager" width="45%" style="max-width: 100%;"></a>
 </p>
-<p>The <strong>Vault</strong> page has the vault itself, the key that signs the updates, the SSH key of the manager and, under them,
-the <strong>SSH keys of the devices</strong>: the public keys <code>otradmin</code> accepts on the devices with <code>SSH=on</code> (<code>config\authorized_keys</code>),
+<p>The <strong>SSH keys of the devices</strong> are the public keys <code>otradmin</code> accepts on the devices with <code>SSH=on</code> (<code>config\authorized_keys</code>),
 one per line, with <strong>Save</strong>, <strong>Undo changes</strong>, <strong>Add the key of the manager</strong> and <strong>Add a key from a file...</strong>.</p>
 <p align="center">
 <a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-vault.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-vault.png" alt="Vault page: the vault, the key that signs the updates, the SSH key of the manager, and under them the SSH keys of the devices" width="100%" style="max-width: 100%;"></a>
@@ -960,7 +1060,7 @@ again with your key: a stolen project key installs nothing on your fleet. Set it
 <strong>Logo and background...</strong> (common settings, or a device): any picture, scaled and saved as PNG, for every device
 or one.</li>
 <li>
-<strong>SSH keys of the devices</strong> (on the Vault page): the keys of the administrators, sent to every device (<code>SSH=on</code>);
+<strong>SSH keys of the devices</strong> (<strong>Devices</strong>, tab <em>Keys and certificates</em>): the keys of the administrators, sent to every device (<code>SSH=on</code>);
 <strong>Add the key of the manager</strong> puts the vault's key there for the remote screen.</li>
 <li>
 <strong>Check permissions</strong> tells you what the account of the devices can do in the folder: it needs to write only its
@@ -973,8 +1073,16 @@ numbered apart from the devices and signed with the same project key (up to 0.2.
 devices, with their number). At start, in the background, the manager checks its latest release; when there is a
 newer manager, the top bar shows
 <em><strong>Manager X available</strong></em>. <strong>Update the manager</strong> downloads it, checks signature and hash, keeps the files it
-replaces in <code>previous\</code>, and starts again. Your <code>vault.otr</code>, the launcher and anything that is not part of the
-manager stay as they are; if anything fails, the previous files come back.</p>
+replaces in <code>previous\</code>, and starts again. Your <code>vault.otr</code>, the arguments of the launcher and anything that is not
+part of the manager stay as they are; if anything fails, the previous files come back. A window open updates the
+manager by itself, as soon as nothing is left unsaved: there is no switch to turn it off.</p>
+<p>The manager installed on a PC (in <code>C:\Program Files\OpenThinRDP Manager</code>) also updates when no window is open: its
+installation adds the task <strong>OpenThinRDP\Manager update</strong> of Windows, run by the system every 6 hours (with a random
+delay of up to an hour) and 15 minutes after Windows starts. It runs the installed manager and nothing else, with the
+same signature checks as the window, and installs a newer signed release the way the installer does (the service
+started again); the result is in the event log of Windows (source <em>OpenThinRDP Manager</em>). While a window of the manager
+is doing something it waits for the next run; a window left open starts again on the new version when nobody is using
+it. Removing the manager removes the task.</p>
 <p>Update the copy the administrators start (on a share, from a PC that can write there): everybody who starts it gets
 the new version. The <strong>Updates</strong> page shows the manager's version and has <strong>Check again</strong>. Details:
 <a href="https://openthinrdp.com/management.html#the-manager-updates-itself">management.md</a>.</p>
@@ -1008,10 +1116,10 @@ enables it on its network card at every start.</li>
 the vault (SSH on for the device). Restart and switch off warn when someone is working on the device; a command
 shows its output and exit code (<code>sudo</code> in front for root). Every action goes to the change log.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">Settings &gt; Manager: language and local copy</h2><a id="settings--manager-language-and-local-copy" class="anchor" aria-label="Permalink: Settings &gt; Manager: language and local copy" href="#settings--manager-language-and-local-copy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element">Signing, the domain name and moving the folder</h2><a id="signing-the-domain-name-and-moving-the-folder" class="anchor" aria-label="Permalink: Signing, the domain name and moving the folder" href="#signing-the-domain-name-and-moving-the-folder"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
-<p><strong>Code signing</strong>: where only signed programs run (AppLocker, WDAC), <em>Sign the manager</em> signs its launcher with a code
+<p><strong>Code signing</strong> (tab <em>Security</em>): where only signed programs run (AppLocker, WDAC), <em>Sign the manager</em> signs its launcher with a code
 signing certificate of yours (Current user &gt; Personal, from the CA of the site), again after every update. The
 manager does not run from script files, so AllSigned does not stop it.</p>
 </li>
@@ -1029,31 +1137,30 @@ every <code>.conf</code> of both copies (and adds it to the old <code>common.con
 goes on working on the new folder. Every device moves at its next report, those switched off when they start; the
 old folder stays until no device reports there any more.</p>
 </li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Settings &gt; Manager: language and local copy</h2><a id="settings--manager-language-and-local-copy" class="anchor" aria-label="Permalink: Settings &gt; Manager: language and local copy" href="#settings--manager-language-and-local-copy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
 <li>
-<p><strong>Language</strong>: the language of the window for your Windows user (<em>Language of Windows</em> = as today); it applies from
-the next start. <code>-Language</code> on the command line still wins.</p>
-</li>
+<strong>Language</strong>: the language of the window for your Windows user (<em>Language of Windows</em> = as today); it applies from
+the next start. <code>-Language</code> on the command line still wins.</li>
 <li>
-<p><strong>Local copy of the management folder</strong>: choose a folder on this PC and the manager mirrors the management folder
+<strong>Local copy of the management folder</strong>: choose a folder on this PC and the manager mirrors the management folder
 there in the background at every start (and with <em>Update the copy now</em>), without the packages of the old versions.
 When the file server is down, the manager offers to open the local copy, so the Health Center works when it is
 needed most; <em>Open the local copy</em> opens it by hand, or start with <code>-Folder &lt;local copy&gt;</code>. The title says <em>(LOCAL
-COPY)</em>: what is changed there stays there and does not reach the file server.</p>
-</li>
+COPY)</em>: what is changed there stays there and does not reach the file server.</li>
 <li>
-<p><strong>The manager updates itself</strong>: its block is on the Updates page, under the updates of the devices.</p>
-</li>
+<strong>The manager updates itself</strong>: its block is on the Updates page, under the updates of the devices.</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">Starting it, and the command line</h2><a id="starting-it-and-the-command-line" class="anchor" aria-label="Permalink: Starting it, and the command line" href="#starting-it-and-the-command-line"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <code>OpenThinRDP-Manager.exe</code> starts it: the access window at once, the manager loading behind it.
-<code>OpenThinRDP-Manager.exe -Install [-Name &lt;name&gt;] [-Folder &lt;folder&gt;] [-Language en|it]</code> puts a copy on this PC with a
-shortcut on the desktop, that starts the manager on the share (<a href="https://openthinrdp.com/management.html#central-settings">details</a>). An
-update brings a newer launcher in place of the older ones by itself; the <code>.cmd</code> and <code>.vbs</code> of the releases before
-0.2.23 go.</li>
+<code>OpenThinRDP-Manager.exe -Install [-Name &lt;name&gt;] [-Folder &lt;folder&gt;] [-Language &lt;code&gt;]</code> installs it in Program Files,
+with shortcuts that start it there (<a href="https://openthinrdp.com/management.html#central-settings">details</a>). An update brings a newer launcher in
+place of the older one by itself.</li>
 <li>
-<code>OpenThinRDP-Manager.exe -Folder \\fileserver\thinclients -Language en|it</code>: the folder and the language (by default
+<code>OpenThinRDP-Manager.exe -Folder \\fileserver\thinclients -Language &lt;code&gt;</code>: the folder and the language (by default
 the Windows display language).</li>
 <li>
 <code>OpenThinRDP-Manager.exe -Sign &lt;folder&gt;\LATEST.txt</code>: signs an update package you built with <code>make-update.sh</code>, with
@@ -1072,7 +1179,7 @@ are on <a href="https://github.com/OpenThinRdp/openthinrdp-manager">its project<
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/manager.md">docs/manager.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/manager.html"><b>Free Hyper-V, Proxmox and Remote Desktop health check</b><span>Find what is broken in Hyper-V, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before users call. Free, no agent, no server.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.</span></a><a href="https://openthinrdp.com/business.html"><b>Free thin clients for Remote Desktop Services and VDI</b><span>Free thin client OS for RDS, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch, signed updates, no fees.</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>

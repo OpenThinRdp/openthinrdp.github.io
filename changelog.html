@@ -45,8 +45,321 @@
 <div class="markdown-heading"><h1 class="heading-element">Changelog</h1><a id="changelog" class="anchor" aria-label="Permalink: Changelog" href="#changelog"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Every release, newest first. <strong>Security</strong> marks what every device should get at once. A <em>Major update</em> (in bold at
 the start of an entry, and in the file MAJOR of the repository) changes how a session connects or runs: a device
-with a management folder installs it only once the manager released it, one without asks on its screen.
+with a management folder installs it only once the manager released it, one without installs it by itself
+(versions before 0.5.0 ask on their screen).
 Downloads and signed update packages: <a href="https://github.com/OpenThinRdp/openthinrdp/releases">releases</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">0.5.0 (2026-12-24)</h2><a id="050-2026-12-24" class="anchor" aria-label="Permalink: 0.5.0 (2026-12-24)" href="#050-2026-12-24"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Beta.</strong> With this many changes we mark it as a beta, so that you know something may not work as it should.</p>
+<p>OpenThinRDP 0.5.0 brings sign-in with PIN, badge or QR card and protected sign-in (both beta), UDP through an RD
+Gateway, FreeRDP 3.35.0, one program for the screen of the device, our own installer, scripts of the site and the card
+of the Raspberry Pi 4.</p>
+<div class="markdown-heading"><h3 class="heading-element">What to do</h3><a id="what-to-do" class="anchor" aria-label="Permalink: What to do" href="#what-to-do"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>A Raspberry Pi card with the first test image (0.2.1)</strong> is written again, not updated.</li>
+<li>
+<strong>Managers up to 0.2.27 no longer update themselves from here</strong>: download the current one by hand from the releases
+of the manager. Devices are not concerned.</li>
+<li>
+<strong>The management folder is no longer looked for in the domain</strong> (<code>folders.conf</code> in NETLOGON). A device that had
+found its folder that way keeps it as its own setting. For a new device, set the folder in the settings of the
+device, in the image, or on a stick written by the manager.</li>
+<li>
+<strong>If you set <code>SESSION_CLOSE_KEY</code></strong>: the key has the name X gives it (<code>escape</code>, not <code>esc</code>).</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">New</h3><a id="new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Sign in with a PIN, a badge or a QR card</strong> instead of the Windows password (<code>SIGNIN</code>, <code>SIGNIN_DESKTOP</code>,
+<code>SIGNIN_PASSWORD</code>, <code>BADGE_READER</code>; beta). The credentials open in the TPM 2.0 of that device only, which judges
+the PIN and counts the wrong ones, on a stolen device too; with the certificate authority of the site each person's
+key is made in the TPM and never leaves it, otherwise the Windows password is sealed there. Wrong PINs make
+the device wait, then block it until the manager unblocks it: getting in with a good one does not clear the count,
+one is forgiven every hour. People are enrolled from the manager.
+<ul>
+<li>A badge is 4 to 64 digits and lower case letters, a PIN 4 to 12 digits (with <code>badge-pin</code>, the badge then the
+PIN); a badge alone, or a PIN alone at a station, 6 at least, since it also says who the person is. One rule on
+the device and in the manager.</li>
+<li>With a badge on a personal desktop the badge says who signs in, never the name left in the field, so another
+person's badge is not refused. With <code>badge-pin</code> the PIN field appears after the badge.</li>
+<li>A TPM that was cleared, or a new one after a repair, is said by the report (<code>SIGNIN_FP=lost</code>), and the manager
+enrols everybody again. A change of Secure Boot asks for nothing.</li>
+<li>Unblocking a device without a lockout password of the manager does not lock the TPM for a day.</li>
+<li>A badge reader another program holds does not leave a file open behind it; it is tried again later.</li>
+</ul>
+</li>
+<li>
+<strong>Protected sign-in (beta)</strong>: with <code>RDP_REMOTE_GUARD=on</code> the password or the PIN does not reach the Windows computer
+(Remote Credential Guard). Only straight to a PC or server of the domain, Kerberos only. That computer must allow it:
+<code>DisableRestrictedAdmin</code> = <code>0</code> among the rest (<a href="https://openthinrdp.com/settings.html">configuration.md</a>).</li>
+<li>
+<strong>UDP through an RD Gateway</strong> too, when the gateway offers it (UDP port 3391).</li>
+<li>
+<strong>FreeRDP 3.35.0</strong> with our changes.</li>
+<li>
+<strong>Keyboard and mouse can go over UDP</strong>: with <code>TRANSPORT</code> <code>auto</code> or <code>udp</code>, FreeRDP loads the new channels of 3.35.0
+for input and for the pointer (RDPECI and RDPEMSC), which can travel in UDP when the Windows computer offers them.</li>
+<li>
+<strong>Kerberos of MIT for the sign-in with a certificate</strong>: MIT Kerberos 1.22.5, built from MIT's signed release, comes
+with our FreeRDP in place of Debian's for this only. A sign-in with a certificate of your site (PIN, badge or QR
+card), protected or not, needs it with domain controllers on Windows Server 2025. The system keeps Debian's.</li>
+<li>
+<strong>The screen of the device is one program</strong>: the sign-in, the settings, the Wi-Fi, the messages and the session were
+many scripts that passed files to one another. It is told by FreeRDP itself (3.35.0) when the desktop is up and why
+a session ended, instead of guessing it from its log.</li>
+<li>
+<strong>No separate window manager</strong>: the kiosk looks after the windows itself, with what it needs of Openbox's
+behaviour, and Openbox with the libraries only it used (about 75 MB) is no longer installed.</li>
+<li>
+<strong>New installations: the installer is our own</strong> and asks only what it needs. It erases only a disk that is surely
+inside the PC and asks which one when there are more. Devices already installed do not change.</li>
+<li>
+<strong>Scripts of the site</strong> (#295): a script of yours when the device is ready, when a session opens, when it is over
+(<code>SCRIPT_START</code>, <code>SCRIPT_SESSION</code>, <code>SCRIPT_END</code>) or when a job says so. From the management folder only with signed
+configuration; run as the kiosk account unless the script asks for root (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/scripts.md">scripts</a>).</li>
+<li>
+<strong>Raspberry Pi 4: the card is written by the manager or by OpenThinRDP Assistant</strong>, with the settings on it (#61). The
+image is now a <code>.img.gz</code>.</li>
+<li>
+<strong>A clock of 12 or 24 hours</strong> on the sign-in screen (<code>CLOCK</code>, 24 as before), asked by @DKirk-ADS.</li>
+<li>
+<strong>A page left open goes back by itself</strong>: after 5 minutes without keyboard and mouse the settings, their PIN, the
+diagnostics, the Wi-Fi, Bluetooth and screens pages answer as Esc, and so does a message with one button; what was
+typed and not saved is lost. Never while something is at work, during an update or at the first start of a new
+device. A settings page left open no longer keeps the kiosk page and a new version away for ever. The Terminal of
+the settings closes after 15 minutes without keyboard and mouse (the events say so).</li>
+<li>
+<strong>Said while it happens, and when it fails</strong>: the wait for the network before the kiosk page (with a Cancel button),
+the collection of the diagnostics and the check of a new address show what they are doing; a switch off the device
+refuses and a management folder that could not be tried are said.</li>
+<li>
+<strong>What fails is said</strong>: a service or a unit that could not be changed, a VPN that did not go down, a Bluetooth
+device that could not be trusted, a remote screen that could not be stopped are in the events; a file that cannot be
+read at that moment is no longer written over, and a program of the TPM that does not answer is given up.</li>
+<li>
+<strong>The report says the Deep Sleep Control of a Dell</strong> (<code>FW_DEEP_SLEEP</code>), which keeps <code>POWER_ON_TIME</code> from waking it.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Fixed</h3><a id="fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Sessions, sound and USB:</p>
+<ul>
+<li>
+<strong>A virtual machine that the broker starts is waited for</strong> from the first attempt: <em>Waiting for Windows</em> instead of
+attempts tried again. The events say that it is starting, once, and after how long it was ready; no failed attempt
+is written or counted. One still not ready after 5 minutes counts as a failed connection. The screens of the waits
+(this one, the VPN, Wake-on-LAN, the RD Gateway, a broker at work) count the time in minutes and seconds. While the broker works on the
+computer the screen also says what it is doing (looking for it, preparing, loading, waking or starting the virtual
+machine).</li>
+<li>
+<strong>The waits of a sign-in come from what is heard.</strong> A broker that says it is at work is waited for (up to 5
+minutes), one that accepts the sign-in and then stays silent is left for the fallback broker, and what a broker says
+is wrong (no free computer, unknown collection, virtual machine waking) is told or waited for, no longer counted as
+generic failed attempts. Through an RD Gateway no Wake-on-LAN and no direct check of the computer is tried (they
+cost two minutes); a computer the gateway cannot reach is asked again for 3 minutes. A PC woken with Wake-on-LAN gets
+its packet 3 times, up to 3 minutes (<code>WAKE_WAIT</code> is 180 by default) and time for Windows to take the sign-in. A PC
+without a MAC that does not answer is checked once. The VPN tunnel is waited for before the first attempt.</li>
+<li>
+<strong>After a network drop a computer that stays silent is not started again by the broker on its own</strong>: the device asks
+with <em>Reconnect</em>.</li>
+<li>
+<strong>A failure names the phase it stopped in and why</strong>, on the screen and in the events, never only "connection
+failed". A locked or disabled account that Kerberos refuses is no longer tried again.</li>
+<li>
+<strong>Windows shut down by the person is no longer started again</strong>: the session is over, as after a sign out. A restart
+of Windows is waited for and is not a drop.</li>
+<li>
+<strong>The average traffic of a session is no longer above its peak</strong>: what arrived before the first measure was counted
+in the average.</li>
+<li>
+<strong>A webcam plugged in or out during a session reaches Windows by itself</strong>: the session is no longer reconnected.</li>
+<li>
+<strong>A cable out for a moment no longer turns UDP off.</strong> The session came back over TCP and stayed there until the
+device restarted; now UDP is given up only when the desktop still answers without it.</li>
+<li>
+<strong>A session opened again on purpose is not a drop</strong> (the clock changed): its event no longer says <code>DROPPED</code> with
+code 137, and it does not count towards the 20 drops in a row.</li>
+<li>
+<strong>A user who signed out while FreeRDP got stuck closing</strong> is no longer signed in again; an older FreeRDP is no longer
+given an option it does not know.</li>
+<li>
+<code>USB_REDIRECT</code> and <code>USB_LOCAL</code> may be written with commas too.</li>
+<li>
+<strong>The microphone of a USB headset is the one recorded</strong> (#291, reported by @arnlav-dev with a Jabra SPEAK 510 on a
+ThinkCentre M900). Speaker and microphone had the same priority, and WirePlumber counts a speaker among the
+microphones too: when the speaker came up first, the session recorded what it played instead of the voice.</li>
+<li>
+<strong>A stick that could not be removed is no longer said safe to take out</strong>, and a hardware test or diagnostics that did
+not run are no longer shown as done.</li>
+</ul>
+<p>Screens, pages and start:</p>
+<ul>
+<li>
+<strong>Screens: bits per colour left to the driver</strong> (<code>DISPLAY_MAX_BPC=auto</code>, the new default): 0.4.5 asked 8 of every
+monitor, the drivers start at 12, so every start set the mode again and the monitor went dark until the sign-in
+screen. 8 stays for the adapters and monitors that need it (#278).</li>
+<li>
+<strong>Broadcom Wi-Fi survives the security updates.</strong> Debian's kernel updates bring a new kernel, and Broadcom's driver
+(<code>wl</code>) stayed built for the old one: after the next restart the Wi-Fi was gone. A device whose card runs with <code>wl</code>
+now builds it for each new kernel right after the updates (a few minutes, the compiler removed again); a start on
+a kernel without it says so in the events. A PC without a Broadcom card no longer waits for the hardware at start.</li>
+<li>
+<strong>A TPM or a program that does not answer no longer holds up a start</strong>, and with it the network and SSH; a secret
+sealed in the TPM is on the disk before its plain file goes, and <code>TPM_SECRETS</code> is read as the settings read it, the
+group's file of the management folder included.</li>
+<li>
+<strong>A TPM that does not answer for once loses nothing</strong>: the WireGuard key is kept, not made again, and the Wi-Fi
+networks of the device are not written over.</li>
+<li>
+<strong>The journal no longer fills with "No such file" errors</strong> of files that are simply not there yet (#294, found and
+explained by @arnlav-dev).</li>
+<li>
+<strong>A full disk</strong> no longer stops the scheduled jobs and power off, or ends a session in error; the events are written
+also while another account holds their log.</li>
+<li>
+<strong>Ctrl+Alt+Del on the text console</strong> no longer restarts the device.</li>
+<li>A Wi-Fi name that is not ASCII is shown as it is; a Bluetooth name cannot turn the line around and a mute Bluetooth
+service no longer freezes its page; the keyboard tried at the first start is taken off when the settings are refused;
+<code>KIOSK_URL</code> without <code>WEB_BUTTON=kiosk</code> no longer installs a browser.</li>
+<li>
+<strong>"Send to the project" of the hardware test opens a browser that stays</strong> until it is closed (it closed at once). Not
+offered with <code>WEB_BUTTON=app</code>, where only the sites of the company open.</li>
+<li>The download of Tailscale gives up after two minutes instead of holding the VPN page.</li>
+<li>The sign-in screen and the Wi-Fi page set their exit code again (a typo of the sign-in work).</li>
+</ul>
+<p>Installation, live stick and power cuts:</p>
+<ul>
+<li>
+<strong>A power cut in the middle of an installation or of a stick</strong>: the partition of the settings of a live stick left
+without a file system is formatted at the next start, and a first copy cut short is never used; an installation beside
+Windows formats its EFI partition only when it is surely empty, and stops when a new file system cannot be read back.
+A broken log of apt, a full disk during the build of the Wi-Fi driver or a clock that was wrong no longer stop what
+comes after; four steps of the start have a time limit. A damaged file on a live stick no longer stops the rest of
+what an installation takes from it, an installation beside Windows cut at the start frees its partition at the next
+try, and an old device still steps through 0.4.4 when its clock was wrong.</li>
+<li>The installer says when the two passwords typed are not the same, and takes a time zone only by its name.</li>
+<li>A power cut no longer leaves behind the build tools of the Broadcom driver (the next round removes them), nor,
+after an update that waited for a restart, the leftovers of the step through 0.4.4.</li>
+</ul>
+<p>Updates:</p>
+<ul>
+<li>
+<strong>An update cut off by a power cut is finished at the next start</strong>, before the screen of the kiosk; files are
+replaced whole, never half written.</li>
+<li>
+<strong>A failed copy ends an update with an error.</strong> The files of a package were copied unchecked and <code>VERSION</code> written
+after them: a full or read-only disk still recorded the release as installed. <code>VERSION</code> is now the last file written.</li>
+<li>A package that waits (its hours, a major update, an answer on the screen) is unpacked once, when it installs, no
+longer at every check every 5 minutes (flash wear); an install systemd could not start uses up no attempt; a download
+stuck for 30 minutes gives up; the version installed is read from one place.</li>
+<li>A try cut while it unpacks keeps the package that the next start finishes with; a failed install from GitHub is tried
+again after ten minutes, not hours; where the TPM provider of this project could not be installed, Debian's (without
+the change PIN and badge need) is never installed in its place; the new kiosk of an update never closes a session
+opened meanwhile.</li>
+<li>An update removes the kernel pin of the builds between 0.4.6 and 0.4.7.</li>
+</ul>
+<p>Settings and management folder:</p>
+<ul>
+<li>
+<strong>A file of the management folder that is refused takes nothing away.</strong> The keys the folder no longer set went back
+to their defaults before the new files were checked: a mistake in a file could leave a device without its broker.</li>
+<li>
+<strong>Nothing put in the management folder stops a report or the updates</strong>: what is read there has a size limit, and a
+part of the report that breaks no longer stops the ones after it. A huge status file of one device stopped the
+reports of all, and with them their updates.</li>
+<li>
+<strong>Central settings</strong>: a group that has only its own file of settings is applied (it waited for a common file);
+a secret that changed is said <code>(hidden)</code> by its name only, also <code>WIFI_PSK_2</code> and the like.</li>
+<li>
+<strong>Saving with the PIN after a repair of the settings</strong> keeps the changes waiting for the manager.</li>
+<li>A key the management folder sets is never healed back to its default by the settings dialog; a password with a tab at
+either end is remembered as typed.</li>
+<li>
+<strong>Files written whole</strong>: the DNS servers, the status file and the copies in the management folder are written
+aside and moved in place; no line of the events is lost while the report shortens the log.</li>
+<li>An answer of the network cut short is a failed try, not a crash; a management folder left mounted is mounted
+again at the next report.</li>
+</ul>
+<p>Network:</p>
+<ul>
+<li>A WireGuard server with an IPv6 address only; a Wi-Fi name with accents is preferred like any other; while 802.1X of
+the main Wi-Fi is not complete the other networks are written; a Wi-Fi page ended by its time limit starts the Wi-Fi
+of before again; an OpenVPN profile too big is refused instead of cut; a site key file with more than one public key
+is refused; <code>sk-ecdsa</code> SSH keys are taken; a full disk leaves <code>/etc/hosts</code> as it was.</li>
+<li>
+<strong>IPv6 addresses</strong> in <code>BROKER</code>, Wake-on-LAN and the WireGuard server: <code>[fd00::1]:3389</code> and a bare address no
+longer lose their last part as if it were a port.</li>
+<li>
+<strong>Addresses written with zeros in front</strong> (<code>192.000.002.010</code>) are saved without them, and a network setting that
+fails no longer stops 802.1X and the VPN. The manager is answered <code>OK</code> for a password, a key or a profile only
+once it is written.</li>
+<li>
+<strong>Wi-Fi names and passphrases are measured in bytes</strong> (32, and 8 to 63), not characters: 17 accented letters passed as
+a name. The try of the Wi-Fi page no longer leaves its lock to the supplicant it starts.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Changed</h3><a id="changed" class="anchor" aria-label="Permalink: Changed" href="#changed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Only the FreeRDP of OpenThinRDP</strong>: the key that closes a session, the breakdown of UDP, the address of the computer
+and the wait of the USB devices until the desktop are now in FreeRDP itself; the hub ports are no longer switched off.
+An update whose FreeRDP cannot be installed is not installed at all.</li>
+<li>
+<strong>Less running at rest, less left on the disk</strong>: no accessibility service behind the screen, Debian's shutdown
+helper runs only while its updates are installed (a shutdown waits for them as before), and what old kernels
+left behind is removed.</li>
+<li>
+<strong>A release with security fixes stays one</strong>: devices without the fix are told so also after later releases
+(<code>security_since=</code>, in place of the <code>-S</code> option of <code>make-update.sh</code>).</li>
+<li><strong>Going back below 0.5.0 keeps the PIN of the settings.</strong></li>
+<li>Inside: one function each for reading <code>KEY=value</code> files, checking a signature, trusting the authorities of the
+site, mounting a folder of the site, the account of the folder, Secure Boot, forgetting a secret, the USB id of a
+device; the scheduled power off asks through the same window as the jobs.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Removed</h3><a id="removed" class="anchor" aria-label="Permalink: Removed" href="#removed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<code>FREERDP_FROM</code> in <code>build.conf</code> and <code>/etc/openthinrdp/freerdp-pinned</code> are no longer read.</li>
+<li>The search of the management folder in the domain (see <em>What to do</em>).</li>
+<li>Code nobody called.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Security</h3><a id="security" class="anchor" aria-label="Permalink: Security" href="#security"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>A badge signs in only while the sign-in screen that asks for it is up.</strong> A badge read before, during a session with
+the Windows password or while another screen was shown, stayed on the device and opened its person's desktop when
+the screen came back. With a badge and a PIN, another badge takes the place of the one read, and after 30 seconds
+without the PIN it is forgotten.</li>
+<li>
+<strong>The remote screen</strong> takes its viewer page only from itself, starts only when its two ports are its own, and a web
+page open on the administrator's PC can no longer end it. What it says stays in the journal.</li>
+<li>
+<strong>The PIN of the settings cannot be guessed offline.</strong> Its hash was in a settings file every account of the device
+reads, so whoever sat at the kiosk could try a 4 to 6 digit PIN against it at leisure. It now lives in a file of
+root; the dialog asks root to check what is typed (with the lockout of five wrong PINs). The plain SHA-256 of the
+oldest settings is no longer taken on a save; one already on a device is replaced by the salted form the first time
+the right PIN is typed. A clock put back no longer keeps the PIN locked until it gets there again.</li>
+<li>
+<strong>The test of the management folder asks the PIN of the settings</strong>, as saving does. It could be run without the
+settings screen and sent the saved password of the folder, as NTLM, to any server named.</li>
+<li>
+<strong>The kiosk account cannot hold up root.</strong> It could open the lock files of the settings and keep them.</li>
+<li>
+<strong>The limit of new SSH connections is for each address.</strong> One device of the network opening them over and over no
+longer keeps the manager out. The UDP port of Tailscale is open only while Tailscale is used.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Anonymous data</h3><a id="anonymous-data" class="anchor" aria-label="Permalink: Anonymous data" href="#anonymous-data"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Each access is told</strong> (<code>otr_access</code>): the way (broker, direct, gateway, VPN), the phase reached and the seconds
+in each, how it ended and why, by the name of the code; never a name or an address. With <em>Errors only</em>, only the
+failed ones. It replaces the <code>connect-failed</code> counts (<a href="https://openthinrdp.com/privacy.html">privacy</a>).</li>
+<li>
+<strong>The site and the country.</strong> A device managed from a folder sends the random id of its site (<code>SITE_ID</code>, written once
+by the manager in the common settings; never which site), so the project can tell which devices belong together; the
+country and city are kept, worked out by the analytics service from the connection, never the address itself
+(<a href="https://openthinrdp.com/privacy.html">privacy</a>).</li>
+<li>
+<strong>While a beta is on, the anonymous data are sent in full</strong>: sign-in with a PIN, a badge or a QR card, and the
+protected sign-in, send <em>Full</em> whatever is chosen, so that the project sees how they behave.</li>
+</ul>
 <div class="markdown-heading"><h2 class="heading-element">0.4.7 (2026-12-16)</h2><a id="047-2026-12-16" class="anchor" aria-label="Permalink: 0.4.7 (2026-12-16)" href="#047-2026-12-16"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
@@ -249,7 +562,7 @@ are not asked.</li>
 desktop showed and the device asked for the password again. It now waits for the computer and signs in again by
 itself (three times at most), and keeps to the broker that answered instead of trying another one for nothing.</li>
 <li>The status of each device says the keyboard X really uses: the manager shows a device whose keys are not the ones
-set (<a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases">manager 1.2.3</a>).</li>
+set (<a href="https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/CHANGELOG.md#123-2026-12-10">manager 1.2.3</a>).</li>
 <li>
 <strong>A shorter, closed start of the screen</strong>: X, Openbox and the sign-in screen are now one systemd service
 (<code>openthinrdp-session.service</code>) instead of an automatic login on tty1 that went through the shell profile,
@@ -362,7 +675,7 @@ firmware stays an issue.</li>
 <ul>
 <li>
 <strong>Spanish interface</strong> (<code>LANGUAGE=es</code>): every screen, message and setting, with the date of the sign-in screen in
-Spanish. Seven languages now, and the manager speaks Spanish, French and Chinese too (<a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases">manager 1.2.1</a>).</li>
+Spanish. Seven languages now, and the manager speaks Spanish, French and Chinese too (<a href="https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/CHANGELOG.md#121-2026-12-06">manager 1.2.1</a>).</li>
 <li>
 <strong>One file per language</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/translations">translations/</a>): every text of the devices and of the manager in one
 <code>.txt</code>, to translate and send in one go (a <em>Translation</em> issue takes it as it is). The manager adds it with
@@ -1306,7 +1619,7 @@ line; new checks: RD Gateway and RD Web (service, certificate, policies, port 44
 adapters and their drivers, UPS, the cluster volumes from each node, the witness on its device; new actions: move all
 VMs to the other node, restart or shut down a server with its guards, the LAPS password (read only), and on a
 personal desktop the session actions. Which check of the original runbook script is where:
-<a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/health-center-coverage.md">docs/health-center-coverage.md</a>.</li>
+<code>docs/health-center-coverage.md</code>.</li>
 <li>
 <strong>Health Center: every server entered by its role, nothing found by itself.</strong> Settings &gt; Health Center has one list
 per role (Hyper-V hosts with or without a cluster, DCs, DNS, brokers, RD Gateway, RD Web, SQL listener and replicas or
@@ -1352,7 +1665,7 @@ backup log); hosts, cluster nodes, VMs, DCs and brokers are found by themselves.
 </li>
 <li>
 <strong>Manager: the Windows side of the desktops</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/issues/74">#74</a>).
-For Remote Desktop Services with Hyper-V; details in <a href="https://openthinrdp.com/manager-guide.html#brokers-and-hosts">docs/manager.md</a>.
+For Remote Desktop Services with Hyper-V; details in <a href="https://openthinrdp.com/manager-guide.html#users-and-desktops-sessions-and-experience">docs/manager.md</a>.
 <ul>
 <li>A <strong>Desktops</strong> page: each user with the device, the personal desktop, its Hyper-V host, the state of the VM, the
 Windows session (active, idle, disconnected) and the last sign-in (which broker, ok or failed, second try). Who
@@ -1827,7 +2140,7 @@ installation.</li>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/CHANGELOG.md">CHANGELOG.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/features.html"><b>OpenThinRDP features</b><span>RDP over UDP, sign-in kiosk, reconnection, USB, webcams and smart cards, shared-folder management, signed updates with rollback, web page screens.</span></a><a href="https://openthinrdp.com/faq.html"><b>Thin client FAQ</b><span>Free IGEL or Dell ThinOS alternative? Which OS for a used Wyse 5070 or HP t630? Old PCs after Windows 10, slow RDP, Remmina or FreeRDP: answered.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>

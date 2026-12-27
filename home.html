@@ -42,10 +42,9 @@
 </header>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <span>OpenThinRDP at home</span></nav></div>
 <main class="markdown-body">
-<div class="markdown-heading"><h1 class="heading-element">OpenThinRDP at home: an old laptop as a terminal for your Windows PC</h1><a id="openthinrdp-at-home-an-old-laptop-as-a-terminal-for-your-windows-pc" class="anchor" aria-label="Permalink: OpenThinRDP at home: an old laptop as a terminal for your Windows PC" href="#openthinrdp-at-home-an-old-laptop-as-a-terminal-for-your-windows-pc"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><strong>Your old laptop is not old: it just can't run the latest Windows. Make it the screen and keyboard of the PC you
-already have, set up by itself in two clicks with the <a href="https://openthinrdp.com/pc.html">OpenThinRDP Assistant</a>.</strong></p>
-<p>OpenThinRDP turns an old laptop, a mini PC or a Raspberry Pi into a terminal for the Windows computer you already
+<div class="markdown-heading"><h1 class="heading-element">OpenThinRDP at home: any computer as a terminal for your Windows PC</h1><a id="openthinrdp-at-home-any-computer-as-a-terminal-for-your-windows-pc" class="anchor" aria-label="Permalink: OpenThinRDP at home: any computer as a terminal for your Windows PC" href="#openthinrdp-at-home-any-computer-as-a-terminal-for-your-windows-pc"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Take any computer, old or new, and make it the screen and keyboard of the PC you already have, set up by itself in two clicks with the <a href="https://openthinrdp.com/pc.html">OpenThinRDP Assistant</a>.</strong></p>
+<p>OpenThinRDP runs on any PC, old or new: a laptop, a desktop, a mini PC or a thin client, and on a Raspberry Pi 4. It turns it into a terminal for the Windows computer you already
 have: a desktop PC in the study, a virtual machine on Hyper-V or Proxmox, the PC at the office. You sign in and get
 your Windows desktop with sound, microphone, webcam and USB keys; nothing is kept on the terminal.</p>
 <p>No domain, no server, no subscription. At the first start choose your language and keyboard, then <strong>Workgroup</strong>, and
@@ -62,13 +61,13 @@ fill in two fields.</p>
 <li>On the Windows PC you want to reach, download <strong><a href="https://openthinrdp.com/pc.html">OpenThinRDP Assistant</a></strong> and open it (nothing to
 install). <strong>Fix everything</strong> turns on Remote Desktop and what it needs (Windows Pro, Enterprise or Education).</li>
 <li>Plug in a USB stick and press <strong>Create the stick</strong>: it is written already set to connect to this PC.</li>
-<li>Start the old computer from the stick.</li>
+<li>Start the computer that will be your terminal from the stick.</li>
 <li>Sign in with your Windows user. With a Microsoft account: its email address and password (the Windows Hello PIN
 is not accepted by Remote Desktop).</li>
 </ol>
 <p><strong>Without the Assistant</strong> (for example the desktop is a virtual machine): turn on Remote Desktop in Windows
 (<em>Settings &gt; System &gt; Remote Desktop</em>), write the <a href="https://github.com/OpenThinRdp/openthinrdp/releases/latest">ISO</a> to a USB stick (Rufus,
-balenaEtcher or <code>dd</code>), start the old computer from it, choose <strong>Workgroup (no domain)</strong> and pick your PC from the
+balenaEtcher or <code>dd</code>), start your terminal computer from it, choose <strong>Workgroup (no domain)</strong> and pick your PC from the
 list: OpenThinRDP finds the computers of your network with Remote Desktop on.</p>
 <p>Not connecting? <a href="https://openthinrdp.com/cant-connect.html">Can't connect?</a> goes through every case.</p>
 <div class="markdown-heading"><h2 class="heading-element">It feels like a computer of your own</h2><a id="it-feels-like-a-computer-of-your-own" class="anchor" aria-label="Permalink: It feels like a computer of your own" href="#it-feels-like-a-computer-of-your-own"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -88,7 +87,7 @@ up with Wake-on-LAN, then connects as soon as Windows answers.</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">From outside, with Tailscale</h2><a id="from-outside-with-tailscale" class="anchor" aria-label="Permalink: From outside, with Tailscale" href="#from-outside-with-tailscale"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Turn on Tailscale in the settings: the terminal shows a link, open it on your phone and sign in with your Tailscale
-account. From then on the laptop reaches your PC at home from anywhere, without opening ports on the router.
+account. From then on the terminal reaches your PC at home from anywhere, without opening ports on the router.
 Tailscale is free for personal use, and it is installed on the terminal only when you turn it on.</p>
 <div class="markdown-heading"><h2 class="heading-element">Try it without touching the disk, keep it if you like it</h2><a id="try-it-without-touching-the-disk-keep-it-if-you-like-it" class="anchor" aria-label="Permalink: Try it without touching the disk, keep it if you like it" href="#try-it-without-touching-the-disk-keep-it-if-you-like-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
@@ -99,10 +98,12 @@ as other live systems do. Updates, Wi-Fi and your settings stay from one start t
 <strong>Install it alongside Windows</strong>: on a laptop that still has Windows, shrink the Windows partition (<em>Disk
 Management &gt; Shrink Volume</em>) and choose <em>Install alongside Windows</em>: the boot menu offers both, nothing is erased.</li>
 <li>
-<strong>Or install it on the whole disk</strong>: an old laptop starts in a few seconds and keeps itself up to date.</li>
+<strong>Or install it on the whole disk</strong>: the computer starts in a few seconds and keeps itself up to date.</li>
 </ul>
 <div class="markdown-heading"><h2 class="heading-element">What you need to know</h2><a id="what-you-need-to-know" class="anchor" aria-label="Permalink: What you need to know" href="#what-you-need-to-know"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
+<li>
+<strong>The computer</strong>: 64-bit (x86) with 2 GB of RAM, or a Raspberry Pi 4; and a USB stick (an SD card for the Raspberry Pi). 32-bit computers do not run it. Installing needs 4 GB of storage, running from the stick none.</li>
 <li>The Windows you connect to must accept Remote Desktop: Windows Home does not (Pro, Enterprise, Education and
 Windows Server do). A virtual machine usually already does.</li>
 <li>Wake-on-LAN works when the PC's network card and BIOS allow it, over a cable. A PC on Wi-Fi can rarely be woken.</li>
@@ -119,7 +120,7 @@ terminal needs the Internet that first time.</li>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/home.md">docs/guides/home.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/pc.html"><b>OpenThinRDP Assistant</b><span>Free Windows app: one button turns on Remote Desktop and fixes firewall, account, Windows Hello and sleep; one more writes the device's USB stick.</span></a><a href="https://openthinrdp.com/cant-connect.html"><b>Can't connect to your Windows PC with Remote Desktop? Step by step</b><span>Remote Desktop to your PC fails? Name not found, no answer, RDP off, Windows Home, a Microsoft account or Windows Hello PIN: each case, each fix.</span></a><a href="https://openthinrdp.com/old-pc-thin-client.html"><b>Old PC as a thin client</b><span>PCs that cannot run Windows 11: make them free, self-updating Remote Desktop thin clients for a Windows PC, RDS or VDI. Requirements, step by step.</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>

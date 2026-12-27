@@ -135,10 +135,11 @@ loss, bandwidth limits, network cuts and killed clients the session stayed on UD
 <strong>Sign-in form, then full screen remote desktop.</strong> Boots in a few seconds with your logo, no desktop, no
 shell. Retries, fallback brokers, clear messages for "no network", "broker not reachable", "the virtual
 machine does not start", wrong password (never retried, so accounts are not locked). A virtual machine that is
-restarting or installing a Windows update gets "Waiting for Windows" (up to 20 minutes) instead of an error.</li>
+starting, restarting or installing a Windows update gets "Waiting for Windows" (up to 5 minutes) instead of an
+error. A failure names the phase it stopped in and the code; a broker that is stuck is left for the fallback one.</li>
 <li>
 <strong>Reconnects by itself</strong> after network drops, stops when the session is ended on purpose (sign out,
-disconnect, VM shut down by an administrator), and warns before taking over a session open on another device.
+disconnect, Windows shut down, VM shut down by an administrator), and warns before taking over a session open on another device.
 A session taken over by another device shows "Session opened elsewhere" with <em>Resume here</em>.</li>
 <li>
 <strong>USB done right for VDI.</strong> Signature keys, tachograph keys and other special devices go to Windows as whole
@@ -165,8 +166,8 @@ management folder and its account, USB mode, web button, power schedule, languag
 from its network card (<code>thinclient-1a2b3c</code>).</li>
 <li>
 <strong>Hardware test</strong>: started by itself on the live system and from Diagnostics on any device, it checks processor,
-memory, disk, graphics driver, missing firmware, network, sound, USB, TPM, Secure Boot and the remote desktop, and
-can open a ready-made hardware report on GitHub (no name, address or serial number in it).</li>
+memory, disk, graphics driver, missing firmware, network, sound, USB, TPM, Secure Boot and the remote desktop; the
+report can be sent to the project from that screen, with no browser (no name, address or serial number in it).</li>
 <li>
 <strong>Diagnostics for the help desk</strong>, no PIN needed (the ℹ button): network, can each broker or PC be reached,
 time, management folder, last events. Read only.</li>
@@ -212,8 +213,8 @@ Ctrl+Shift+W closes the page. The settings can be locked with a PIN.</li>
 OpenThinRDP. First, the image ships its own FreeRDP build with UDP, which Debian's packages would replace with a
 version without it. Second, the remote desktop client is the part users depend on: a new FreeRDP version can
 change how sessions, USB devices, smart cards or the graphics behave, and on a fleet a regression stops everyone
-at the same moment. So FreeRDP comes with OpenThinRDP releases, after testing on real devices, and you can still
-keep it as it is on one device (<code>/etc/openthinrdp/freerdp-pinned</code>).</p>
+at the same moment. So FreeRDP comes with OpenThinRDP releases, after testing on real devices, and an update whose
+FreeRDP cannot be installed is not installed at all.</p>
 <p><strong>Why UDP on by default.</strong> Over TCP, a busy server or a lossy line makes the screen fall behind; over UDP, Windows
 lowers quality instead. The transport is now part of FreeRDP (<a href="https://github.com/FreeRDP/FreeRDP/pull/13608">#13608</a>,
 merged after weeks of tests on our fleet), built switched off there; OpenThinRDP switches it on, and
@@ -223,11 +224,11 @@ someone who can manage permissions on it. The devices only read and write files 
 install, patch or license on the server side, and the settings are plain text files you can read, diff and back
 up.</p>
 <p><strong>Why Debian.</strong> Stable, security updates for years, every driver and firmware package, and a kiosk on top of it
-that you can read: the whole client side is a few shell scripts in <code>rootfs/opt/openthinrdp</code>.</p>
+that you can read: the whole client side is a Python program and a few shell scripts in <code>rootfs/opt/openthinrdp</code>.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/features.md">docs/features.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/udp.html"><b>Remote Desktop slow on Wi-Fi or VPN? RDP over UDP on Linux</b><span>Remote Desktop laggy on Wi-Fi or VPN? RDP over UDP on Linux with FreeRDP (MS-RDPEUDP), shipped by OpenThinRDP and measured against TCP with loss.</span></a><a href="https://openthinrdp.com/manager.html"><b>Free Hyper-V, Proxmox and Remote Desktop health check</b><span>Find what is broken in Hyper-V, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before users call. Free, no agent, no server.</span></a><a href="https://openthinrdp.com/business.html"><b>Free thin clients for Remote Desktop Services and VDI</b><span>Free thin client OS for RDS, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch, signed updates, no fees.</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>

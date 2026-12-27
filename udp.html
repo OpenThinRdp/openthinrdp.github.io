@@ -72,11 +72,11 @@ same SHA-256 at both ends.</p>
 <tr>
 <td>
 <code>auto</code> (default)</td>
-<td>UDP. When UDP is blocked, or fails during the session, FreeRDP goes on over TCP; the next connection tries UDP again</td>
+<td>UDP, TCP when UDP is blocked. When the UDP tunnel breaks down during a session while the computer still answers, the device uses TCP until it restarts</td>
 </tr>
 <tr>
 <td><code>udp</code></td>
-<td>UDP only. A connection that runs without UDP for 30 s is closed and opened again; after 3 in a row the device shows "UDP not available". For networks where UDP is known to work, and for testing</td>
+<td>UDP only. A connection without UDP 10 s after its window is up is closed and opened again; after 3 in a row the device shows "UDP not available". For networks where UDP is known to work, and for testing</td>
 </tr>
 <tr>
 <td><code>tcp</code></td>
@@ -84,7 +84,7 @@ same SHA-256 at both ends.</p>
 </tr>
 </tbody>
 </table>
-<p>The kiosk runs FreeRDP with <code>/network:auto</code> for <code>auto</code> and <code>udp</code>, and with <code>-multitransport</code> for <code>tcp</code>. It does
+<p>The kiosk runs FreeRDP with <code>/network:auto</code> for <code>auto</code> and <code>udp</code>, and with <code>/network:lan -multitransport</code> for <code>tcp</code>. It does
 not use <code>/auto-reconnect</code>: when FreeRDP's own reconnection fails it exits with the same code as an
 administrator disconnect, and the device would stop. The kiosk reopens the session itself instead.</p>
 <p>The <code>status\&lt;hostname&gt;.txt</code> line <code>TRANSPORT=auto (in use: udp)</code> shows what the session really uses.</p>
@@ -178,23 +178,27 @@ wrapped, an unsigned difference went below zero, the client believed the stream 
 ended the connection within 1-25 seconds of the loss starting. We reported it with a fix in the pull request; its
 author fixed the root cause there (the client now skips channel sequence 0 like Windows does).</p>
 <div class="markdown-heading"><h2 class="heading-element">The FreeRDP in the image</h2><a id="the-freerdp-in-the-image" class="anchor" aria-label="Permalink: The FreeRDP in the image" href="#the-freerdp-in-the-image"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><code>image/freerdp/freerdp.conf</code> names the exact source, a commit of a FreeRDP fork: the <strong>FreeRDP 3.34.1</strong> release with
-the commits of ours on top, listed in that file (the webcam options, barcode scanners, the start of a sound). The UDP
-transport is in FreeRDP itself since 3.33, switched off by default; the packages of OpenThinRDP switch it on.</p>
-<p>What came out of our tests is in it too: no false "stream is stuck" on lossy lines (see above), ten SYN attempts
-instead of four, reconnecting through the broker after its one-time token, <code>/network</code> applied before the other options
-(<a href="https://github.com/FreeRDP/FreeRDP/pull/13748">#13748</a>), the microphone that keeps capturing when only the bit rate
-changes (<a href="https://github.com/FreeRDP/FreeRDP/pull/13751">#13751</a>) and the USB fixes #13674 and #13679.</p>
+<p><code>image/freerdp/freerdp.conf</code> names the exact source: branch
+<a href="https://github.com/Ceschi-ops/FreeRDP/tree/otr-3.35.0"><code>otr-3.35.0</code></a> of a FreeRDP fork, which is the
+<strong>FreeRDP 3.35.0</strong> release with commits of ours on top, each with its own description: the options of the webcam channel,
+what signing in with a PIN or a badge needs, how the session goes, told to the kiosk, the key that closes the session and
+the wait before a USB device is taken. The UDP transport is in FreeRDP itself since 3.33, switched off by default; the
+packages of OpenThinRDP switch it on.</p>
+<p>What came out of our tests is in that release too: no false "stream is stuck" on lossy lines (see above), ten SYN
+attempts instead of four, reconnecting through the broker after its one-time token, <code>/network</code> applied before the other
+options (<a href="https://github.com/FreeRDP/FreeRDP/pull/13748">#13748</a>), the microphone that keeps capturing when only the bit
+rate changes (<a href="https://github.com/FreeRDP/FreeRDP/pull/13751">#13751</a>), the USB fixes #13674 and #13679, two quick presses
+of the same key (<a href="https://github.com/FreeRDP/FreeRDP/pull/14380">#14380</a>) and the start of a sound without gaps
+(<a href="https://github.com/FreeRDP/FreeRDP/pull/14379">#14379</a>).</p>
 <p>The packages are built by <code>image/freerdp/build-debs.sh</code> (Debian's trixie-backports packaging, with
 <code>-DWITH_RDPEUDP=ON</code>). The image build downloads the prebuilt ones from the release named in <code>freerdp.conf</code>
-and checks them against <code>image/freerdp/SHA256SUMS</code>, or builds them when that file is missing. To use Debian's
-FreeRDP instead (TCP only), set <code>FREERDP_FROM=backports</code> in <code>build.conf</code>.</p>
+and checks them against <code>image/freerdp/SHA256SUMS</code>, or builds them when that file is missing.</p>
 <div class="markdown-heading"><h2 class="heading-element">Reporting</h2><a id="reporting" class="anchor" aria-label="Permalink: Reporting" href="#reporting"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Problems with UDP itself (a session that freezes, drops, falls back to TCP) are worth reporting upstream,
-in the pull request thread, with:</p>
+<p>Problems with UDP itself (a session that freezes, drops, falls back to TCP) are worth reporting to
+<a href="https://github.com/FreeRDP/FreeRDP/issues">FreeRDP</a>, with:</p>
 <ul>
-<li>the FreeRDP log of the session (<code>/tmp/kiosk.log</code> on the device; for a session that dropped,
-<code>/tmp/kiosk.log.prev</code>) and the events (<code>status\&lt;hostname&gt;-events.log</code> in the management folder: the DROPPED
+<li>the FreeRDP log of the session (<code>/run/openthinrdp/kiosk/kiosk.log</code> on the device; for a session that dropped,
+<code>kiosk.log.prev</code> next to it; after a shutdown <code>/var/log/openthinrdp/last-session.log</code>) and the events (<code>status\&lt;hostname&gt;-events.log</code> in the management folder: the DROPPED
 event ends with FreeRDP's last error);</li>
 <li>what the network was doing (Wi-Fi, VPN, loss), and the Windows version of the session host.</li>
 </ul>
@@ -202,7 +206,7 @@ event ends with FreeRDP's last error);</li>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/udp.md">docs/udp.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/linux-thin-client.html"><b>Linux thin client OS</b><span>OpenThinRDP, openthinclient, IGEL OS, ThinStation, Porteus Kiosk and Remmina compared: cost, protocols, management and status in December 2026.</span></a><a href="https://openthinrdp.com/features.html"><b>OpenThinRDP features</b><span>RDP over UDP, sign-in kiosk, reconnection, USB, webcams and smart cards, shared-folder management, signed updates with rollback, web page screens.</span></a><a href="https://openthinrdp.com/freerdp-kiosk.html"><b>FreeRDP kiosk</b><span>Build a FreeRDP kiosk by hand, or take one ready: OpenThinRDP boots Linux straight into Windows Remote Desktop, with RDP over UDP and reconnection.</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>

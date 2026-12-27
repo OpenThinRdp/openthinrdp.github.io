@@ -25,7 +25,7 @@ OpenThinRDP is the free thin client that sets itself up.</i></p>
 &nbsp;·&nbsp; <a href="README.it.md">Italiano</a>
 </p>
 
-<p align="center"><sub>Current release: <a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">OpenThinRDP 0.4.7</a> (2026-12-16) and <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/v1.3.3">OpenThinRDP Manager 1.3.3</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">What changed</a></sub></p>
+<p align="center"><sub>Current release: <a href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">OpenThinRDP 0.5.0</a> (2026-12-24) and <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/v1.3.4">OpenThinRDP Manager 1.3.4</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">What changed</a></sub></p>
 
 <p align="center">
 <img src="docs/screenshots/boot.png" alt="Boot menu: try it live or install" width="32%">
@@ -61,7 +61,7 @@ client, a mini PC or any PC from 2 GB of RAM. The first start asks your language
 | **Free** | no cost per device, no subscription, no account: the client is open source, the [Windows manager](https://github.com/OpenThinRdp/openthinrdp-manager) free for any use |
 
 > **In production every day.** OpenThinRDP runs the whole thin client fleet of the company it was built for:
-> 12 Dell OptiPlex 3000 Thin Clients at desks, tills, a laboratory, weighing stations and a wall screen on Wi-Fi,
+> Dell OptiPlex 3000 Thin Clients at desks, tills, a laboratory, weighing stations and a wall screen on Wi-Fi,
 > on a Windows 11 VDI on Hyper-V behind two RD Connection Brokers. Every release reaches them and installs while
 > people work. FreeRDP security releases reach OpenThinRDP [within 7 days](SECURITY.md#freerdp-security-fixes); the
 > system tests run on every commit ([CI](https://github.com/OpenThinRdp/openthinrdp/actions/workflows/tests.yml)).
@@ -163,13 +163,12 @@ Every guide by what you want to do, step by step: **[the guides](docs/guides.md)
 
 ## What comes next
 
-**In progress: sign in with a PIN.** Shared workstations without shared passwords: everyone types their own short PIN
-on any thin client they are allowed on, and their desktop opens; walk to another device and the session comes with
-them. It is the smart card sign-in Windows already knows: a certificate from your own certificate authority, issued by
-the manager, its key locked in the TPM of the device, which stops answering after a few wrong PINs. Nothing to install
-on Windows, no extra server, through your RDS broker. Badges as an option, who may sign
-in where set in the manager, a complete access log of who is where, and your choice of what happens when someone walks
-away. Already working in our tests; users without a PIN keep their password.
+**New in 0.5.0, in beta: sign in with a PIN, a badge or a QR card.** Shared workstations without shared passwords:
+everyone signs in on any thin client they are allowed on, and walking to another one takes the session along. With
+your certificate authority it is the smart card sign-in Windows already knows, its key made in the TPM of the device;
+without one, the Windows password is sealed in the TPM. Who may sign in where is set in the manager, with an access log
+and your choice of what happens when someone walks away. Working in our tests; users not enrolled keep their password
+([`SIGNIN`](docs/configuration.md#remote-desktop)).
 
 **Next: Microsoft Entra ID and Microsoft 365** sign-in, then Windows 365 and Azure Virtual Desktop: the cloud PC from
 the computers you already have.
@@ -273,6 +272,7 @@ The management folder, one shared folder that runs every device: **[managing the
 - **[Signed updates](management.md#signed-updates)**, with **[pilot devices and going back](management.md#pilot-devices-and-going-back)**.
 - **[Signed configuration](management.md#signed-configuration)** and **[a fleet on its own key](management.md#a-fleet-on-its-own-key)**.
 - **[The vault](management.md#vault)** and **[SSH keys](management.md#ssh-keys)**.
+- **[Scripts of the site](scripts.md)**: your own, run at the start, at the session, at a time.
 
 ## The manager
 
@@ -316,7 +316,7 @@ already own, is managed from a shared folder you already have, and costs nothing
 - **Power on, sign in, work.** The device starts in seconds into a sign-in form with your logo, then the Windows
   desktop in full screen. No local desktop to get lost in.
 - **Smooth on Wi-Fi, VPNs and busy lines.** RDP over UDP is built in: at 50% packet loss the desktop still runs at
-  19-21 frames per second, where TCP is frozen ([the numbers](../udp.md#on-a-lossy-line)).
+  19-21 frames per second, where TCP was already frozen at 30% ([the numbers](../udp.md#on-a-lossy-line)).
 - **Their devices work.** USB sticks as drives; signature keys, tachograph keys and instruments passed whole, also
   when plugged in during the session; webcams and headsets in Teams and Zoom; smart cards; several monitors; touch.
 - **Clear messages instead of error codes**: "Waiting for Windows" while a VM restarts, "Session opened elsewhere"
@@ -325,7 +325,7 @@ already own, is managed from a shared folder you already have, and costs nothing
 ## What IT gets
 
 - **Zero-touch from the domain.** A new device needs a domain account and nothing else: it finds its management
-  folder in the domain by itself ([how](../manager.md#settings--manager-language-and-local-copy)).
+  folder in the domain by itself ([how](../manager.md#signing-the-domain-name-and-moving-the-folder)).
 - **No management server.** Settings, status and updates live in a shared folder (SMB). No agent, no database,
   nothing to install or license on the server side; the settings are text files you can read and back up.
 - **Updates you control.** Signed packages, installed in the background and applied when the session ends. A new
@@ -351,8 +351,7 @@ The model and its limits: [security](../security.md).
 ## Coming from IGEL OS, Dell ThinOS or another thin client OS
 
 OpenThinRDP installs on the same x86-64 hardware: Dell Wyse and OptiPlex Thin Clients, HP t-series, Fujitsu Futro,
-IGEL x86-64 models, office PCs ([which ones](used-thin-client.md)). It speaks RDP: for Windows Remote Desktop it does
-what they do and adds RDP over UDP; for Citrix or Omnissa Horizon, keep them for now and
+IGEL x86-64 models, office PCs ([which ones](used-thin-client.md)). It speaks RDP: for Windows Remote Desktop it covers sign-in, USB, webcams, smart cards and multiple monitors, and adds RDP over UDP. It has no vendor support contract ([comparison](../alternatives.md)). For Citrix or Omnissa Horizon, keep them for now and
 [tell us](https://github.com/OpenThinRdp/openthinrdp/issues) what you need.
 
 - From Dell ThinOS: [replacing Dell ThinOS](replace-dell-thinos.md), with the settings to copy.
@@ -384,12 +383,11 @@ area.
 
 <!-- https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/guides/home.md -->
 
-# OpenThinRDP at home: an old laptop as a terminal for your Windows PC
+# OpenThinRDP at home: any computer as a terminal for your Windows PC
 
-**Your old laptop is not old: it just can't run the latest Windows. Make it the screen and keyboard of the PC you
-already have, set up by itself in two clicks with the [OpenThinRDP Assistant](pc-setup.md).**
+**Take any computer, old or new, and make it the screen and keyboard of the PC you already have, set up by itself in two clicks with the [OpenThinRDP Assistant](pc-setup.md).**
 
-OpenThinRDP turns an old laptop, a mini PC or a Raspberry Pi into a terminal for the Windows computer you already
+OpenThinRDP runs on any PC, old or new: a laptop, a desktop, a mini PC or a thin client, and on a Raspberry Pi 4. It turns it into a terminal for the Windows computer you already
 have: a desktop PC in the study, a virtual machine on Hyper-V or Proxmox, the PC at the office. You sign in and get
 your Windows desktop with sound, microphone, webcam and USB keys; nothing is kept on the terminal.
 
@@ -407,13 +405,13 @@ fill in two fields.
 1. On the Windows PC you want to reach, download **[OpenThinRDP Assistant](pc-setup.md)** and open it (nothing to
    install). **Fix everything** turns on Remote Desktop and what it needs (Windows Pro, Enterprise or Education).
 2. Plug in a USB stick and press **Create the stick**: it is written already set to connect to this PC.
-3. Start the old computer from the stick.
+3. Start the computer that will be your terminal from the stick.
 4. Sign in with your Windows user. With a Microsoft account: its email address and password (the Windows Hello PIN
    is not accepted by Remote Desktop).
 
 **Without the Assistant** (for example the desktop is a virtual machine): turn on Remote Desktop in Windows
 (*Settings > System > Remote Desktop*), write the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) to a USB stick (Rufus,
-balenaEtcher or `dd`), start the old computer from it, choose **Workgroup (no domain)** and pick your PC from the
+balenaEtcher or `dd`), start your terminal computer from it, choose **Workgroup (no domain)** and pick your PC from the
 list: OpenThinRDP finds the computers of your network with Remote Desktop on.
 
 Not connecting? [Can't connect?](cant-connect.md) goes through every case.
@@ -431,7 +429,7 @@ Not connecting? [Can't connect?](cant-connect.md) goes through every case.
 ## From outside, with Tailscale
 
 Turn on Tailscale in the settings: the terminal shows a link, open it on your phone and sign in with your Tailscale
-account. From then on the laptop reaches your PC at home from anywhere, without opening ports on the router.
+account. From then on the terminal reaches your PC at home from anywhere, without opening ports on the router.
 Tailscale is free for personal use, and it is installed on the terminal only when you turn it on.
 
 ## Try it without touching the disk, keep it if you like it
@@ -440,10 +438,11 @@ Tailscale is free for personal use, and it is installed on the terminal only whe
   as other live systems do. Updates, Wi-Fi and your settings stay from one start to the next.
 - **Install it alongside Windows**: on a laptop that still has Windows, shrink the Windows partition (*Disk
   Management > Shrink Volume*) and choose *Install alongside Windows*: the boot menu offers both, nothing is erased.
-- **Or install it on the whole disk**: an old laptop starts in a few seconds and keeps itself up to date.
+- **Or install it on the whole disk**: the computer starts in a few seconds and keeps itself up to date.
 
 ## What you need to know
 
+- **The computer**: 64-bit (x86) with 2 GB of RAM, or a Raspberry Pi 4; and a USB stick (an SD card for the Raspberry Pi). 32-bit computers do not run it. Installing needs 4 GB of storage, running from the stick none.
 - The Windows you connect to must accept Remote Desktop: Windows Home does not (Pro, Enterprise, Education and
   Windows Server do). A virtual machine usually already does.
 - Wake-on-LAN works when the PC's network card and BIOS allow it, over a cable. A PC on Wi-Fi can rarely be woken.
@@ -514,9 +513,10 @@ on from the first start, with `TRANSPORT=tcp` one setting away.
 - **Sign-in form, then full screen remote desktop.** Boots in a few seconds with your logo, no desktop, no
   shell. Retries, fallback brokers, clear messages for "no network", "broker not reachable", "the virtual
   machine does not start", wrong password (never retried, so accounts are not locked). A virtual machine that is
-  restarting or installing a Windows update gets "Waiting for Windows" (up to 20 minutes) instead of an error.
+  starting, restarting or installing a Windows update gets "Waiting for Windows" (up to 5 minutes) instead of an
+  error. A failure names the phase it stopped in and the code; a broker that is stuck is left for the fallback one.
 - **Reconnects by itself** after network drops, stops when the session is ended on purpose (sign out,
-  disconnect, VM shut down by an administrator), and warns before taking over a session open on another device.
+  disconnect, Windows shut down, VM shut down by an administrator), and warns before taking over a session open on another device.
   A session taken over by another device shows "Session opened elsewhere" with *Resume here*.
 - **USB done right for VDI.** Signature keys, tachograph keys and other special devices go to Windows as whole
   USB devices, also when plugged in during the session. **Webcams that keep up in meetings**: up to 1080p at 30 fps
@@ -538,8 +538,8 @@ on from the first start, with `TRANSPORT=tcp` one setting away.
   management folder and its account, USB mode, web button, power schedule, language. A new device names itself
   from its network card (`thinclient-1a2b3c`).
 - **Hardware test**: started by itself on the live system and from Diagnostics on any device, it checks processor,
-  memory, disk, graphics driver, missing firmware, network, sound, USB, TPM, Secure Boot and the remote desktop, and
-  can open a ready-made hardware report on GitHub (no name, address or serial number in it).
+  memory, disk, graphics driver, missing firmware, network, sound, USB, TPM, Secure Boot and the remote desktop; the
+  report can be sent to the project from that screen, with no browser (no name, address or serial number in it).
 - **Diagnostics for the help desk**, no PIN needed (the ℹ button): network, can each broker or PC be reached,
   time, management folder, last events. Read only.
 - **Locked down**: no desktop, no menus, no text consoles (Ctrl+Alt+F1..F12 do nothing), no password-less
@@ -583,8 +583,8 @@ Settings: [docs/configuration.md](configuration.md#web-button-and-kiosk-page).
 OpenThinRDP. First, the image ships its own FreeRDP build with UDP, which Debian's packages would replace with a
 version without it. Second, the remote desktop client is the part users depend on: a new FreeRDP version can
 change how sessions, USB devices, smart cards or the graphics behave, and on a fleet a regression stops everyone
-at the same moment. So FreeRDP comes with OpenThinRDP releases, after testing on real devices, and you can still
-keep it as it is on one device (`/etc/openthinrdp/freerdp-pinned`).
+at the same moment. So FreeRDP comes with OpenThinRDP releases, after testing on real devices, and an update whose
+FreeRDP cannot be installed is not installed at all.
 
 **Why UDP on by default.** Over TCP, a busy server or a lossy line makes the screen fall behind; over UDP, Windows
 lowers quality instead. The transport is now part of FreeRDP ([#13608](https://github.com/FreeRDP/FreeRDP/pull/13608),
@@ -597,7 +597,7 @@ install, patch or license on the server side, and the settings are plain text fi
 up.
 
 **Why Debian.** Stable, security updates for years, every driver and firmware package, and a kiosk on top of it
-that you can read: the whole client side is a few shell scripts in `rootfs/opt/openthinrdp`.
+that you can read: the whole client side is a Python program and a few shell scripts in `rootfs/opt/openthinrdp`.
 
 
 ---
@@ -606,9 +606,9 @@ that you can read: the whole client side is a few shell scripts in `rootfs/opt/o
 
 # Getting started: from a USB stick to a managed fleet
 
-Step by step, in the order that works: the management folder, then the free manager, which writes the USB stick for
-the devices; try one, install it, and from then on every new device is ready from the stick, or needs only a domain
-account. About an hour for the whole path, most of it on the Windows side.
+Step by step, in the order that works: try it on one device, install it, then set up the management folder and the
+manager, and from then on every new device needs only a domain account. About an hour for the whole path, most of
+it on the Windows side.
 
 **One computer at home?** You do not need this path: [OpenThinRDP at home](home.md) takes two minutes and no domain.
 
@@ -616,66 +616,66 @@ account. About an hour for the whole path, most of it on the Windows side.
 collection, or a single Windows PC or server), a domain account to sign in with, one 64-bit x86 PC or thin client
 with 2 GB of RAM, and a USB stick.
 
-## 1. The management folder (once)
+## 1. Try it live (10 minutes, nothing installed)
 
-1. Create a share on any file server, e.g. `\\fileserver\thinclients`.
-2. Create a **domain account only for the devices**, e.g. `svc-thinclient`, never a person's account: every device
-   keeps its password.
-3. Permissions: the account reads the folder and writes only in `status\`; administrators have full control. The
-   manager checks this and, after asking, sets it (step 2). The rules and why: [management.md](../management.md#account).
-
-## 2. The manager and the stick (on your Windows PC)
-
-1. Download `openthinrdp-manager-<version>.zip` from the
-   [latest release of the manager](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest) and unpack it where only
-   administrators can write (a share works: everybody starts the same copy). It updates itself from then on.
-2. Start `OpenThinRDP-Manager.exe` and follow the three steps of its welcome: the **management folder**, the **site**
-   (at least the broker or Windows PC and the domain, with its full DNS name) and the **installation stick**.
-   `OpenThinRDP-Manager.exe -Install` on each PC puts a shortcut with the icon on its desktop.
-3. The **stick** is written by the manager (page **Tools**, *Installation stick of the site*): it downloads the official
-   signed image, checks it and writes it with the settings of your site. A device started from it needs nothing
-   typed: it knows its broker and reaches the management folder by itself.
-4. **Check permissions** (top bar): it lists what is wrong for the devices' account and offers to correct it.
-5. **Settings > Manager > Management folder > Name it in the domain**: as a domain administrator, this writes the
-   folder for the devices' account in `\\<domain>\NETLOGON\OpenThinRDP\folders.conf`.
-6. Optional: the **vault** (the key for the remote screen and for signing updates with your own key), logo and
-   background, the **Health Center** for the servers behind the desktops ([manager.md](../manager.md)).
-
-## 3. Try it on one device, then install
-
-1. Start the device from the stick. The menu starts the live system after 10 seconds; it never writes to the disk.
-2. The **hardware test** runs by itself: processor, memory, disk, graphics, firmware, network, sound, USB, TPM.
-   Read it, and if you like, *Send to the OpenThinRDP project* opens a ready-made hardware report on GitHub that you
-   send with your own account (nothing in it identifies the device or the network).
-3. Sign in with your own account: your Windows desktop opens.
-4. Happy with it? Restart from the stick and choose **Install**: it shows the disk it will erase and asks before
-   writing. It installs on the first internal disk, never on a USB disk. For many devices, *Unattended install* skips
-   the question.
+1. Download `openthinrdp-<version>.iso` from the [latest release](https://github.com/OpenThinRdp/openthinrdp/releases/latest)
+   and write it to a USB stick (Rufus in DD mode, balenaEtcher or `dd`).
+2. Boot the device from the stick. The menu starts the live system after 10 seconds; it never writes to the disk.
+3. The **hardware test** runs by itself: processor, memory, disk, graphics, firmware, network, sound, USB, TPM.
+   Read it. *Send to the OpenThinRDP project*, under the report, sends it to us as it is, with no browser (nothing in
+   it identifies the device or the network).
+4. The settings open: set the **broker** (or the Windows PC) and the **domain** (its full DNS name, e.g.
+   `example.local`). If your DHCP does not hand out the DNS servers of the domain, put your domain controllers in
+   **Primary DNS** and **Secondary DNS**. Save, sign in with your own account: your Windows desktop opens.
 
 Not working? *Diagnostics* (the ℹ button on the sign-in screen) shows what the device sees; the
 [FAQ](../faq.md) has the common cases.
 
-**Only trying, with no folder and no manager yet?** Write the [ISO](https://github.com/OpenThinRdp/openthinrdp/releases/latest) to a stick yourself
-(Rufus in DD mode, balenaEtcher or `dd`), start the device from it and set the **broker** (or the Windows PC) and the
-**domain** in the settings that open. If your DHCP does not hand out the DNS servers of the domain, put your domain
-controllers in **Primary DNS** and **Secondary DNS**.
+## 2. Install it (3 minutes)
 
-## 4. The Windows side (once)
+Restart from the stick and choose **Install**: it shows the disk it will erase and asks before writing. It
+installs on the internal disk (it asks which one when there are more), never on a USB disk. For many devices, *Unattended install* skips the question.
+
+## 3. The Windows side (once)
 
 - **UDP**: nothing to install. The session hosts accept RDP over UDP by default; keep the Group Policy *Select RDP
   transport protocols* not configured or on "Use both UDP and TCP", and UDP port 3389 open towards the session hosts
   ([details](../udp.md#server-side)).
 - **Outside the office**: an RD Gateway or a VPN ([configuration](../configuration.md#rd-gateway)).
 
-## 5. Every new device from now on
+## 4. The management folder (once)
 
-With the stick of the site: start the device from it and install. Without it (the plain ISO), install and, in the
-settings at the first start, leave the **management folder empty** and fill in only the **domain**, the **devices'
-account** and its **password** (and the DNS servers if your DHCP does not hand them out): within five minutes the
-device finds its folder in the domain. In both cases it takes the broker and every other setting from `common.conf`
-and appears in the manager.
+1. Create a share on any file server, e.g. `\\fileserver\thinclients`.
+2. Create a **domain account only for the devices**, e.g. `svc-thinclient`, never a person's account: every device
+   keeps its password.
+3. Permissions: the account reads the folder and writes only in `status\`; administrators have full control. The
+   manager checks this and, after asking, sets it (step 5). The rules and why: [management.md](../management.md#account).
 
-## 6. Run it
+## 5. The manager (on your Windows PC)
+
+1. Download `openthinrdp-manager-<version>.zip` from the
+   [latest release of the manager](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest) and unpack it where only
+   administrators can write (a share works: everybody starts the same copy). It updates itself from then on.
+2. Start
+   `OpenThinRDP-Manager.exe` and choose the management folder. `OpenThinRDP-Manager.exe -Install` on each PC puts a
+   shortcut with the icon on its desktop.
+3. **Settings > Manager > Check permissions**: it lists what is wrong for the devices' account and offers to correct it.
+4. **Devices**, tab *Settings* of the whole site: the settings for every device, at least the **broker** and the **domain** (and the DNS
+   servers if your DHCP does not give the domain's). Each one is checked before it is saved; *Edit as text...*
+   shows the same file as plain text.
+5. **Settings > Manager > Management folder > Name it in the domain**: as a domain administrator, this writes the
+   folder for the devices' account in `\\<domain>\NETLOGON\OpenThinRDP\folders.conf`.
+6. Optional: the **vault** (the key for the remote screen and for signing updates with your own key), logo and
+   background, the **Health Center** for the servers behind the desktops ([manager.md](../manager.md)).
+
+## 6. Every new device from now on
+
+Install it (step 2). In the settings at the first start leave the **management folder empty** and fill in only the
+**domain**, the **devices' account** and its **password** (and the DNS servers if your DHCP does not hand them out).
+Within five minutes the device finds its folder in the domain, takes the broker and every other setting from
+`common.conf`, and appears in the manager. Its event log says `management folder from the domain`.
+
+## 7. Run it
 
 - **Updates**: *Release from GitHub* in the manager, first on **pilot devices**, then *Release to all devices*;
   something broke, *go back* to the previous version in one click ([manager.md](../manager.md#updates-a-few-devices-first-then-all-and-back-when-something-breaks)).
@@ -721,7 +721,7 @@ either a thin client or a mini PC (or an old PC) into a thin client for Windows 
 
 ### What is the OpenThinRDP Manager?
 
-A free Windows application (Windows 10/11 and Windows Server, English, Italian, German, French, Spanish and Chinese, nothing to install) with two parts
+A free Windows application (Windows 10/11 and Windows Server, seven languages, nothing to install) with two parts
 in one window: a **health center for the Windows infrastructure**, also without any OpenThinRDP device (Hyper-V hosts
 and failover clusters, Remote Desktop, domain controllers and DNS, SQL Server AlwaysOn, backups, Dell iDRAC and other
 Redfish controllers, Proxmox, vSphere, Veeam, Citrix, certificates: what is wrong, in a sentence, and the repair after
@@ -740,10 +740,10 @@ runs on your servers can be read in it before they run): no cost per device, no 
 ### Is it not too young to use in production?
 
 It is young as a public project (October 2026), but not as a system. It comes from the thin client fleet of a
-company, where it replaced a commercial thin client OS. It runs there every day on 12 devices at desks, tills, a
+company, where it replaced a commercial thin client OS. It runs there every day at desks, tills, a
 laboratory and weighing stations, and every release reaches that fleet. On top of that:
 
-- about 240 system checks run on every commit;
+- the system tests run on every commit;
 - every release is installed in QEMU/KVM with Secure Boot;
 - UDP was tested for hours with packet loss, cut networks and killed clients.
 
@@ -751,7 +751,8 @@ What runs in production today and what comes next: [production readiness](maturi
 
 ### Who maintains it?
 
-The IT team of the company where it runs in production, in the open on GitHub. Bug reports, test reports on other
+One maintainer today, for the company that runs it in production, in the open on GitHub
+([MAINTAINERS.md](../MAINTAINERS.md)). Bug reports, test reports on other
 hardware and pull requests are welcome.
 
 ## Hardware
@@ -859,12 +860,13 @@ ask for comes first. Meanwhile, [the alternatives](alternatives.md).
 Yes:
 
 - Webcams through the RDP camera channel, and headsets through the RDP audio channels, so Teams, Zoom and the
-  browser in the session see them. A headset plugged in during the session is used at once; a webcam plugged in
-  during the session makes it reconnect for a few seconds, with the programs left open.
+  browser in the session see them. A headset or a webcam plugged in during the session is used at once, without
+  reconnecting.
 - USB keys go to Windows as drives, or as whole devices: signature keys, tachograph keys and other special devices,
   also when plugged in during the session. Every device plugged in or out is named for a few seconds in the bottom
-  right corner, just above the clock of Windows; while a USB key is there as a drive, a **Remove stick** button stays
-  in that corner: it finishes every write and says when the key can be taken out (or that a file on it is still open).
+  right corner, just above the clock of Windows; while a USB key is there as a drive, a thin tab stays on the edge of the
+  screen and opens under the pointer into a **Remove stick** button: it finishes every write and says when the key can
+  be taken out (or that a file on it is still open).
 - Smart card readers through the smart card channel.
 
 ## Management
@@ -885,7 +887,7 @@ themselves.
 ### Is it secure?
 
 - Updates are signed, and can be signed again with the key of your site only.
-- No desktop, no terminal, no text consoles.
+- No desktop, no text consoles; a terminal only from the settings dialog.
 - SSH with keys only, off by default.
 - The device secrets are sealed in the TPM when there is one.
 - The keys of the fleet are kept in a vault with an access code.
@@ -906,7 +908,7 @@ rollouts. Network boot (PXE) is on the list of what comes next.
 
 ### Does it support 802.1X?
 
-Yes, since 0.2.1: 802.1X on the cable and WPA2/WPA3-Enterprise Wi-Fi, with PEAP (a domain or machine account)
+Yes, since 0.2.1: 802.1X on the cable and WPA2/WPA3-Enterprise Wi-Fi, with PEAP (a domain account)
 or EAP-TLS (a certificate from your CA). The RADIUS server is checked against your CA before any password is sent,
 and on a switch without 802.1X the device goes on by itself. Setup with Windows NPS or FreeRADIUS:
 [802.1X and Wi-Fi Enterprise](configuration.md#8021x-and-wi-fi-enterprise).
@@ -1044,7 +1046,7 @@ protocols other than RDP.
   remote screen over SSH, and the problems of every device read together.
 - **Signed updates with pilot devices and going back**, from GitHub or from your folder, re-signed with your own key
   if you want.
-- **Built from a fleet in production.** It runs every day on 12 thin clients at desks, tills, a laboratory and
+- **Built from a fleet in production.** It runs every day on thin clients at desks, tills, a laboratory and
   weighing stations ([status](status.md)), a fleet that left a commercial thin client OS for it.
 - **Free**: the client open source, the [manager](https://openthinrdp.com/manager.html) free for any use, no cost per device.
 
@@ -1102,7 +1104,7 @@ were in use; **starts** means it started and got a network, without a session ye
 
 | Model | Kind | Status |
 |---|---|---|
-| Dell OptiPlex 3000 Thin Client | thin client | our production fleet: 12 devices, UEFI with Secure Boot, sign-in form about 6 s after the firmware |
+| Dell OptiPlex 3000 Thin Client | thin client | our production fleet: UEFI with Secure Boot, sign-in form about 6 s after the firmware |
 | Dell Wyse 5070 Thin Client | thin client | [report](https://github.com/OpenThinRdp/openthinrdp/discussions/3#discussioncomment-20540787) |
 | Dell Wyse 3040 Thin Client | thin client | &#9989; works: Windows desktop reached |
 | Dell Wyse D class | thin client | &#9989; works: Windows desktop reached |
@@ -1257,7 +1259,7 @@ The Raspberry Pi 5 and ARM thin clients come after the Pi 4. Debian 13 runs on 6
 
 - **Wake-on-LAN**: enable "Wake on LAN" and **disable "Deep Sleep Control"**. With deep sleep in S4/S5 the
   network card is off and the magic packet never arrives. The same setting blocks the RTC alarm used by
-  `POWER_ON_TIME`.
+  `POWER_ON_TIME`. The report of the device says it (`FW_DEEP_SLEEP`).
 - **AC Recovery** (Power Management): **On** for a device with `POWER_ON_TIME`. With Off (the default) a device
   that loses power stays off when it comes back, and the alarm of `POWER_ON_TIME` goes with the power: it does not
   wake the next morning. With On it starts when the power comes back; outside its hours OpenThinRDP warns for 60 s
@@ -1269,7 +1271,8 @@ The Raspberry Pi 5 and ARM thin clients come after the Pi 4. Debian 13 runs on 6
 ## Monitors
 
 - A monitor switched on after the thin client (or a slow HDMI/DisplayPort link) leaves X without an output:
-  the kiosk checks every 2 s and enables it.
+  the kiosk enables it as soon as the system says it is there, and tries a monitor without a picture again every
+  minute.
 - Monitors with a built-in USB hub may expose a "Hub Controller" device: it is kept local.
 - Touch monitors stay local and their touches go to Windows as real touch input (`+multitouch`).
 
@@ -1299,8 +1302,8 @@ Is it ready for your production? Area by area, with the evidence and what is sti
 
 ## The production fleet
 
-- **12 Dell OptiPlex 3000 Thin Clients** (BIOS 1.19 to 1.37) in offices, at the tills, in a laboratory and at
-  weighing stations: 11 wired, one on **Wi-Fi** (a wall screen that shows a web page all day).
+- **A dozen Dell OptiPlex 3000 Thin Clients** (BIOS 1.19 to 1.37) in offices, at the tills, in a laboratory and at
+  weighing stations: all wired but one, on **Wi-Fi** (a wall screen that shows a web page all day).
 - **Windows 11 VDI on Hyper-V**: personal desktops behind two RD Connection Brokers (DNS round robin), plus a
   handful of session hosts.
 - Every device was **converted in place** from the system it ran before, by an update package, with its settings
@@ -1353,6 +1356,11 @@ production fleet does not use them, so test them in your environment first:
 - **Raspberry Pi 4** (arm64), new: an SD card image
   ([pre-release](https://github.com/OpenThinRdp/openthinrdp/releases/tag/rpi-test-1)), tested only in QEMU arm64
   emulation, not yet on a real board ([what to check](arm.md)).
+- **Sign in with a PIN, a badge or a QR card** (`SIGNIN`, beta, new in 0.5.0) instead of the Windows password, on any
+  thin client the user is allowed on: with a certificate authority a smart card sign-in, its key made in the TPM 2.0 of
+  the device; without one the Windows password, sealed there. Wrong PINs make the device wait, then block it. Through
+  the RDS broker (tested with personal desktops), nothing to install on Windows; working in our tests on Windows Server
+  2025. Users not enrolled keep their password.
 - **Since 0.2.23**, in the tests of the manager and of the device:
   - the vault opened by the Windows account, with levels (read, operator, admin) for each account or group
     ([manager.md](manager.md#access-by-account-and-levels));
@@ -1365,22 +1373,11 @@ production fleet does not use them, so test them in your environment first:
   - the JEA endpoint for the Health Center and the Desktops, in the tests only: not yet registered on a real server
     ([manager.md](manager.md#without-administrator-rights-on-the-servers-jea)).
 
-## In progress
+## Not available yet
 
-- **Sign in with a PIN**: a short PIN instead of the password, on any thin client the user is allowed on. A smart
-  card sign-in with a certificate from your certificate authority, issued by the manager, its key locked in the TPM
-  of the device (a few wrong PINs and the TPM stops answering). Through the RDS broker (tested with personal
-  desktops), nothing to install on Windows. Three ways to use it (a shared station, a desktop that belongs to the
-  device, everyone's own desktop), badges as an option, who may sign in where in the manager, a complete access log,
-  and a choice of what happens when someone walks away. Working in our tests on Windows Server 2025; users without
-  a PIN keep their password.
-- **Next: Microsoft Entra ID and Microsoft 365** sign-in, then Windows 365 and Azure Virtual Desktop.
-
-## Next, and out of scope
-
+- **Microsoft Entra ID and Microsoft 365** sign-in, then Windows 365 and Azure Virtual Desktop: next.
 - **Network boot (PXE)**: planned.
-
-- **The Raspberry Pi 4 and 5**: the image exists and runs in QEMU, not tested on a real board yet.
+- **The Raspberry Pi 5**: not supported ([arm.md](arm.md)).
 - **Native Proxmox sessions over SPICE and VNC**: planned.
 - **Citrix, VMware/Omnissa Horizon**: out of scope.
 - Disk encryption.
@@ -1389,7 +1386,7 @@ Tell us what you need first in the [discussions](https://github.com/OpenThinRdp/
 
 ## Tested setups (23 October 2026)
 
-Known sites: **1 in production** (the fleet above), one moving its factory from IGEL OS (above), others testing.
+Known sites: **the two companies above**, and **1 testing** (HP and Intel NUC devices, October 2026).
 
 | Part | Tested |
 |---|---|
@@ -1398,7 +1395,7 @@ Known sites: **1 in production** (the fleet above), one moving its factory from 
 | Gateway | RD Gateway, Windows Server 2025 |
 | Desktops | Windows 11 Enterprise 26H2, personal desktops (VDI); session hosts |
 | Domain | Active Directory, domain controllers on Windows Server 2025 |
-| Manager | Windows Server 2025 and Windows 11, Windows PowerShell 5.1 |
+| Manager | Windows Server 2025 and Windows 11 |
 
 Other versions should work: tell us what you run.
 
@@ -1406,9 +1403,9 @@ Other versions should work: tell us what you run.
 
 | Device | Status |
 |---|---|
-| Dell OptiPlex 3000 Thin Client | production (12 devices, one of them on its built-in Wi-Fi) |
+| Dell OptiPlex 3000 Thin Client | production (the fleet above), also on its built-in Wi-Fi |
 | QEMU/KVM, UEFI with Secure Boot | tested at every release |
-| HP t520 Flexible Thin Client, Intel NUC | used by another organisation, in testing (October 2026) |
+| HP t520 Flexible Thin Client, Intel NUC | tested by another organisation (October 2026) |
 | Raspberry Pi 4 (arm64) | QEMU only |
 
 Other x86-64 PCs and thin clients with UEFI should work: reports in the
@@ -1420,10 +1417,10 @@ Other x86-64 PCs and thin clients with UEFI should work: reports in the
   configuration) and keeps working. The ℹ button of the sign-in screen shows the network and the reachability
   of the folder and of the brokers; the settings dialog (PIN) fixes the folder, user or password on the device.
 - **An update is interrupted.** A package is checked (signature, hash, syntax of every script) before anything
-  is touched; Shut down waits for a running install. If the power goes in the middle, the device installs the
-  same package again at its next check, because its version is still the old one.
-- **Going back.** Set the version that worked (`UPDATE_TO`, or **Version for all devices...** in the manager): the
-  devices go back to it, FreeRDP included ([how](management.md#pilot-devices-and-going-back)).
+  is touched; Shut down waits for a running install. If the power goes in the middle, the device finishes the
+  install at its next start, before the sign-in screen (`openthinrdp-update-resume.service`).
+- **Going back.** A device installs an older version only when `UPDATE_TO=<version>` names it (0.2.0 or later), from
+  the manager. A device reinstalled from the ISO takes its settings back from the management folder.
 - **A device is stolen.** Rotate the management folder password (`MGMT_PASSWORD` in the central settings) and,
   if it had one, the password of the session user. See [security.md](security.md).
 
@@ -1433,7 +1430,8 @@ Other x86-64 PCs and thin clients with UEFI should work: reports in the
 
 # The OpenThinRDP manager
 
-The OpenThinRDP Manager is a free program for Windows, in English, Italian, German, French, Spanish and Chinese, with nothing to install. It is two
+The OpenThinRDP Manager is a free program for Windows, with nothing to install, in English, German, Spanish,
+French, Italian, Dutch and Chinese. It is two
 things in one window:
 
 - **A health center for your Windows infrastructure**, also without any OpenThinRDP device: Hyper-V hosts and failover
@@ -1462,9 +1460,14 @@ Download: [its releases](https://github.com/OpenThinRdp/openthinrdp-manager/rele
 - [History: problems across the fleet, and every change](#history-problems-across-the-fleet-and-every-change)
 - [Users and desktops: sessions and experience](#users-and-desktops-sessions-and-experience)
 - [Health Center: the whole infrastructure](#health-center-the-whole-infrastructure)
+- [Security: post-quantum and the certificates of the desktops](#security-post-quantum-and-the-certificates-of-the-desktops)
+- [Access by account and levels](#access-by-account-and-levels)
 - [Vault, keys and the site key](#vault-keys-and-the-site-key)
 - [Logo, background, SSH keys, permissions](#logo-background-ssh-keys-permissions)
 - [The manager updates itself](#the-manager-updates-itself)
+- [Power and commands of a device](#power-and-commands-of-a-device)
+- [Signing, the domain name and moving the folder](#signing-the-domain-name-and-moving-the-folder)
+- [Settings > Manager: language and local copy](#settings--manager-language-and-local-copy)
 - [Starting it, and the command line](#starting-it-and-the-command-line)
 
 ## What you need
@@ -1483,9 +1486,11 @@ screen at once; the manager loads behind it. The first time without a folder it 
 devices: the Health Center, the desktops, the cluster and the backups work the same.
 
 The menu on the left, top to bottom: **Home**, **Devices**, **Users** (sessions and experience), **Infrastructure**
-(the Health Center), **Scheduled**, **Updates**, **History**, **Settings**. Each item opens one page; what you do
-with a device is in its page, what you do with a server is in its page, and the settings of all of it are in
-**Settings** (tabs Infrastructure, Manager, Security, Custom checks).
+(the Health Center), **Scheduled**, **Updates**, **Log** (who changed what), **Settings**. Each item opens one page; what you do
+with a device is in its page, what you do with a server is in its page. The settings are next to what they are
+about: those of the devices in **Devices**, those of the servers in **Infrastructure > Settings** (tabs
+*Infrastructure and servers*, *Checks and notices*, *Custom checks*, *Desktop certificates*), those of the manager
+in **Settings** (tabs *Manager*, *Security*).
 
 ## Home: everything at a glance
 
@@ -1528,7 +1533,7 @@ report every 5 minutes and at boot, and the list refreshes itself every minute. 
 rejected the central settings or has a failed service stands out in its colour.
 
 Select a device and its header shows its address, version, last report and user, with its actions: **Remote
-screen**, **Logo and background...**, **Software version...**. Under it:
+screen**, **Terminal**, **Power and commands**, **Group...**. Under it:
 
 | Tab | What it shows |
 |---|---|
@@ -1538,9 +1543,11 @@ screen**, **Logo and background...**, **Software version...**. Under it:
 | Peripherals | what is connected now, by kind (printer, scale or serial instrument, card reader, webcam, keyboard...), and which ones are required |
 | Events | the event log of the device: sessions, drops with their cause, updates, settings applied or rejected |
 | Full report | the status file as the device wrote it |
+| Activity | what the managers did on this device, from the change log |
+| Configuration history | the versions of its settings, to compare and go back to |
 
 **Export...** over the list writes every device with its state, addresses, hardware, peripherals and inventory to a
-CSV file Excel opens as a table (UTF-8, the list separator of your PC). **Manage groups... > Rules...** places the
+CSV file Excel opens as a table (UTF-8, the list separator of your PC). **Rules...** (right-click on the site) places the
 new devices by themselves: a device that is in no group goes to the group of the first rule it matches, by its
 network (`192.168.5.0/24`), its name (`SHOP*`) or its model (`*OptiPlex 3000*`). A device you moved by hand stays
 where it is. The rules are applied by the manager of an administrator, and each move goes to the change log.
@@ -1560,7 +1567,8 @@ peripherals are kept in `health\peripherals.json` of the folder, the fields of t
 
 ## Settings for all devices or one
 
-**Settings > Devices** holds the settings for every device (`config\common.conf`); in a device's **Settings** tab, tick *Exception*
+The **Settings** tab of the whole site on **Devices** holds the settings for every device (`config\common.conf`); in a
+device's own **Settings** tab, tick *Exception*
 to give that device a value of its own (`config\<hostname>.conf`), which wins over the common one. **Edit as text...**
 opens the same file as plain text, comments included: it is saved only after the same checks as the page, in the form
 the page would write (a Wi-Fi passphrase becomes its key, a PIN its hash), with the previous file in `config\backup\`.
@@ -1584,7 +1592,7 @@ All the settings: [configuration.md](configuration.md).
 
 ### Versions: compare and go back
 
-**Versions** on the settings page lists every state of the central configuration: a new version at every change
+**Configuration history**, a tab of the site on **Devices** (of each group and device too), lists every state of the central configuration: a new version at every change
 (the settings, groups, languages, pictures, CAs, the update a device follows), and one copy of the day before kept
 whatever happens. Select one to see what differs from now, file by file and line by line; **Restore...** puts the whole
 `config\` of then back, and, if you tick it, the version of OpenThinRDP the devices followed then: almost a snapshot
@@ -1594,7 +1602,8 @@ configuration.
 
 ## Security: post-quantum and the certificates of the desktops
 
-**Settings > Security** holds what protects the way to the desktops:
+**Settings > Security** holds the SSH to the devices and **Infrastructure > Settings > Desktop certificates** the rest
+of what protects the way to the desktops:
 
 - **SSH to the devices**: the line says whether the manager reaches the devices with a post-quantum key exchange.
   When the OpenSSH of Windows is too old for it, **Install post-quantum OpenSSH...** installs Microsoft's OpenSSH 10
@@ -1639,11 +1648,11 @@ version when it comes, and install it only in those hours. A scheduled job *Inst
 ## Scheduled jobs
 
 **Scheduled** lists what the devices do at a time: **restart**, **switch off**, show a **message**, **install
-updates**; once, every day or on some days of the week; for all devices, groups or single devices. The devices run
+updates**, **run a script** ([scripts](scripts.md)); once, every day or on some days of the week; for all devices, groups or single devices. The devices run
 them by themselves, with the manager closed too (`config\jobs.conf`, signed with the site key as the settings are;
 read within 5 minutes). For each job the page shows the next time and, for the last one, what each device did:
 done, waiting for the session to end, not done because the session stayed open for 3 hours, cancelled by its
-user, off at the time, or no answer.
+user, off at the time, failed, or no answer.
 
 <p align="center">
 <img src="screenshots/manager-jobs.png" alt="Scheduled: a night restart, a closing message for the shop, the updates on Sunday; each with its next time and what the devices did the last time" width="100%">
@@ -1664,7 +1673,7 @@ later. **Schedule...** in the power menu of a device opens a new job for it.
    (`UPDATE_TO=<that version>` in `common.conf`), the ticked groups get `UPDATE_TO=latest` in their `_group.conf`,
    and only then the new version goes into the folder. A device follows its own file first, then its group, then
    `common.conf`; a group left on the newest by an earlier release follows `common.conf` again.
-3. **Watch the pilots** for a few days: their **Summary** and **Events**, and the **History** page.
+3. **Watch the pilots** for a few days: their **Summary** and **Events**, and the **Problems** tab of the group.
 
 **Major updates.** We mark in the release the ones that change how a session connects or runs (**Major update** in
 the [CHANGELOG](../CHANGELOG.md), `major=` in the signed `LATEST.txt`). A device with a management folder never
@@ -1672,7 +1681,12 @@ installs one by itself, also when it updates straight from GitHub: only once the
 device. **Release from GitHub...** says so above the notes and asks a second time, *No* by default, before it goes
 to all devices or to the groups ticked; then it writes `UPDATE_MAJOR` in `common.conf` or in their `_group.conf`.
 **Release to all devices** and **Version for all devices...** ask the same before the rest of the fleet gets it.
-A device without a management folder asks on its own screen instead ([management.md](management.md#signed-updates)).
+A device without a management folder installs every update by itself instead ([management.md](management.md#signed-updates)).
+
+**A newer release.** When the project publishes a version newer than some of your devices, Home says so in a white
+message, with how many devices are on an older one, and the devices show a small band at their sign-in screen (ask
+your IT). It stays until they have it or you press **Ignore this version**; a release with security fixes shows in
+red and cannot be ignored. Nothing is installed by itself.
 
 ### Release it to the whole fleet
 
@@ -1683,7 +1697,7 @@ and every device takes the new version within 5 minutes, each one when its sessi
 
 - **The whole fleet:** **Updates > Version for all devices...**, choose the version that worked (newest first, from
   `updates\versions\`). Every device goes back to it, FreeRDP included, and stays there.
-- **One device:** **Software version...** in its header > *its own version*.
+- **One device:** **Software version...** on its row of **Updates** > *its own version*.
 - **A version that is no longer in the folder:** **Version from GitHub...** fetches it (the release `v<version>`,
   with the same checks) into the folder, without changing what the others get.
 
@@ -1699,6 +1713,81 @@ When the fix is out, **Release from GitHub...** again, pilots first, and **Relea
   `v<version>` from GitHub.
 - Every published version keeps its signed index in `updates\versions\`; the newest 3 packages stay in the folder,
   plus every version a device is kept on. Details: [management.md](management.md#pilot-devices-and-going-back).
+
+## Access: PIN and badge instead of the Windows password
+
+**Access** lets people sign in at the devices with a **PIN**, a **badge**, a **QR card** or **badge and PIN**, instead
+of typing the Windows password. A device signs in so when its setting **Sign in with** (Access section of the settings
+of the device, a group or the site) says `pin`, `badge` or `badge-pin`, and it has a TPM 2.0 (without one it stays on
+the password, and the page says so).
+
+**The operating mode comes first** (the card at the top of the page): whose Windows account the PIN or the badge
+opens (`SIGNIN_DESKTOP`). **Where and how they sign in...** chooses the way (`SIGNIN`: the Windows password, PIN, badge,
+badge and PIN) and where: the whole site, some groups or some devices, ticked in a list as an update is installed;
+After a PIN or a badge it asks whether the Windows password stays as a way out (`SIGNIN_PASSWORD`, off by
+default: a link on the sign-in screen, for one sign-in, said in the access log). **Operating mode, and where...** does the same for the mode. Right click on a device in the list of the devices does it
+for that device alone. The list shows every device: how its settings say it signs in, its TPM, who it has, and what it
+still waits for (its next report, or OpenThinRDP 0.5.0).
+
+- **Desktop of the station** (`station`, the default): the Windows account is the one of the device (its default
+  user), the same for everybody who works there. Every person allowed there opens it with their own PIN or badge; the
+  access log says who it was.
+- **Desktop of the person** (`personal`): the person types their Windows user (a badge alone says it), and their PIN
+  or badge opens their own desktop, from every device they are allowed at.
+
+Below it, the people of each mode in their own list: a person belongs to one mode and signs in only at the devices of
+that mode. For each person: a name, a PIN (made by the manager, or written by you; not 1111 or 1234), a badge, where
+they may sign in (every device, groups, devices) and, for the desktop of the person, their Windows user. PINs and badges
+are kept in the vault only: **Show the PIN** tells it again to somebody who forgot it, and a device whose TPM was cleared
+gets everybody back by itself. A change goes to the devices at once over SSH (the device needs SSH on and the SSH key of
+the vault); a device that is off takes it when it reports again (the manager tries every 5 minutes: the service when
+there is one, else the window). Switch off or remove a person: their keys leave every device.
+
+**QR card.** Right click on a person, **QR card**: the manager makes a code of 32 random digits, keeps it as the
+person's badge and saves a card the size of a credit card (PNG at 300 dpi) to print at actual size. The devices read it
+with a USB QR reader set as their badge reader: write its USB id in **Badge readers** (`BADGE_READER`); a barcode reader
+is never taken by its name, so the one of a till keeps typing into Windows. Printing the same card again keeps the code;
+a new code makes the old card worthless at every device. A QR card can be copied with a photo: where that matters, sign
+in with **badge and PIN**.
+
+**How long a PIN has to be.** 4 to 12 digits where something else says who the person is: the badge, or the Windows user
+typed. At a station with the PIN alone, 6 at least: there the PIN also says who the person is.
+
+**Wrong ones.** The device keeps two counts, for every way of signing in. **In a row**: from 5 on a wait of 1 minute that
+doubles each time (a day at most), until somebody gets in. **In all**: getting in does not clear it, so knowing one good
+PIN buys no endless tries at the others; one is forgiven every hour, and at 20 the device takes no more until the manager
+unblocks it (**Unblock** on the device, which clears both). The errors the manager shows are those in all. The TPM counts
+too, and nobody at the device can clear it: its lockout has a password of the manager, kept in the vault. After 28 it
+takes one more an hour.
+
+**A device that is stolen.** The disk alone, read elsewhere, opens nothing: the credentials open in that TPM only. Who has
+the whole device and starts a system of their own on it is held by the TPM, one try an hour: with **badge and PIN**, or
+with the user typed, a PIN of 4 digits lasts for months. A **PIN alone at a station** is weaker: which PIN is somebody's
+can be asked without a limit, so 6 digits last about a day and every digit more ten times as long. Where devices can be
+taken away choose badge and PIN, set a password on the firmware setup and start from the disk only. In any case change the
+passwords of the accounts it had, or revoke their certificates.
+
+**Two ways to sign in Windows**, chosen by the manager:
+
+- **With certificates** (recommended, needs the company's certificate authority): each person gets on each device a
+  key made in its TPM, which never leaves it, and a certificate for the Windows user, issued by your authority on behalf
+  of that user (the manager signs the request as an *enrollment agent*). Windows sees a smart card sign-in; no Windows
+  password is on the device or on the network. Set it under **What the sign-in needs**: the authority (`server\name` as
+  certutil shows it; the manager proposes the one Active Directory publishes), the template (a smart card logon template that accepts an enrollment agent) and the certificate of
+  the enrollment agent (a PFX, kept in the vault). The devices need the authority certificate in `ca\` of the
+  management folder, as for the other certificates.
+- **Without certificates**: the Windows password of the desktop user, written once in the manager (kept in the vault),
+  is sealed in the TPM of each device under each person's PIN or badge. Simpler, works without a domain too; honestly
+  weaker: the password exists and is in the memory of the device while it signs in. When the password changes in Windows,
+  write it again in the manager and the devices take the new one.
+
+**Access log.** Who signed in where and when, the wrong PINs, a device blocked or unblocked, a session that left the
+device (a badge shown, or minutes without use: setting **Leave the session after**), and what the administrators did
+(a person added, changed, switched off; with their name). The devices send their part with their reports; the manager
+keeps it in `health\signin\` of the folder for 1 year (or 6 months), each entry chained to the one before: an entry taken
+away or changed by hand shows as such on the page.
+
+Needs OpenThinRDP 0.5.0 on the devices.
 
 ## Remote screen
 
@@ -1718,14 +1807,14 @@ too; without *Allow* within a minute it does not start, and the manager says so.
 
 ## History: problems across the fleet, and every change
 
-The **History** page reads the event logs of every device together, for today, 24 hours, 7 or 30 days, and groups
-what went wrong: failed sign-ins (by broker), desktops that did not start, sessions dropped (by cause), sessions
-taken over, UDP blocked, failed updates, rejected settings. Each line says how many times, on which devices, for
-which users, first and last time. A line is orange when 3 or more devices had the same problem: that points at a
-server or the network, not at a device. "Six devices could not reach the broker this morning" is one line instead
-of six logs.
+The **Problems** tab of the site and of each group on **Devices** reads the event logs of its devices together, for
+today, 24 hours, 7 or 30 days, and groups what went wrong: failed sign-ins (by broker), desktops that did not start,
+sessions dropped (by cause), sessions taken over, UDP blocked, failed updates, rejected settings. Each line says how
+many times, on which devices, for which users, first and last time. A line is orange when 3 or more devices had the same
+problem: that points at a server or the network, not at a device. "Six devices could not reach the broker this morning"
+is one line instead of six logs.
 
-The tab **Changes** is the change log of the managers (`config\changes.log`): who changed what and when, newest first,
+The **Log** page is the change log of the managers (`config\changes.log`): who changed what and when, newest first,
 searchable, with **Export...**.
 
 ## Users and desktops: sessions and experience
@@ -1734,18 +1823,18 @@ searchable, with **Export...**.
 split into its phases (the broker, the VM made ready, often started; Windows until the desktop), and how the sessions
 go (the latency to the VM, the bandwidth, drops and frozen sessions). Today in four figures, the median sign-in of
 the last 30 days against the limit, the slowest sign-ins of today, each user over 30 days. The devices measure it
-(0.2.23 and later), the manager keeps it 40 days in `health\experience\`. Over the limits (*Settings >
-Infrastructure > Experience of the users*, 60 s and 50 ms by default) a sign-in or a session is on Home and in the
+(0.2.23 and later), the manager keeps it 40 days in `health\experience\`. Over the limits (60 s and 50 ms by
+default, **Change** on the page) a sign-in or a session is on Home and in the
 notices.
 
 <p align="center">
 <img src="screenshots/manager-experience.png" alt="Experience: today in four figures, the median sign-in of 30 days against the limit of 60 s, the slowest sign-ins of today in their phases" width="100%">
 </p>
 
-**Sessions** is who works where:
-When a user cannot sign in, the cause is often on the Windows side: a broker that fails every request, a host whose
-RDVH agent is stuck, a desktop that is saved or off, a session left disconnected. The desktops are part of the
-**Health Center**: *who cannot sign in now* opens its headline, each personal desktop (VM) in its tree shows the user,
+**Sessions** is who works where. When a user cannot sign in, the cause is often on the Windows side: a broker that
+fails every request, a host whose RDVH agent is stuck, a desktop that is saved or off, a session left disconnected.
+The desktops are part of the **Health Center**: *Cannot sign in now* opens its headline, each personal desktop (VM) in
+its tree shows the user,
 the Windows session, the last sign-in and the thin client, with the actions on the session (*Shadow*, *Message*,
 *Disconnect*, *Log off*) and *Personal desktop of the user*. **Users > Sessions** shows the whole deployment as one
 table, searchable: user, device, desktop, host, state of the VM, session, last sign-in. It works with Remote Desktop Services and Hyper-V (personal
@@ -1756,7 +1845,7 @@ desktops, and session hosts when there are some).
 </p>
 
 <p align="center">
-<img src="screenshots/manager-desktops.png" alt="Health Center, Distribution: one row per user with the device, the desktop, its host, the state of the VM, the session and the last sign-in" width="100%">
+<img src="screenshots/manager-desktops.png" alt="Sessions: one row per user with the device, the desktop, its host, the state of the VM, the session and the last sign-in" width="100%">
 </p>
 
 - **One row per user and device**: the device, the personal desktop (VM), its Hyper-V host, the state of the VM
@@ -1778,7 +1867,7 @@ desktops, and session hosts when there are some).
 
 The brokers, the shared name the devices use, and the Hyper-V hosts are items of the Health Center tree: one line per
 problem, in one sentence and, when a safe fix exists, with its button; **Show all** adds the healthy ones. When all is
-well it is one green line, *Brokers and hosts: all OK*. A right click on a broker or a host gives all its actions.
+well there is nothing to do there. A right click on a broker or a host gives all its actions.
 
 | It checks | Fix |
 |---|---|
@@ -1795,7 +1884,9 @@ well it is one green line, *Brokers and hosts: all OK*. A right click on a broke
 ### Safe by design
 
 - Every action asks first, saying exactly what will happen and to whom (*Signed in there: alice. Her open programs
-  close without saving*; for those, *No* is the default), and goes into `config\changes.log` like every other change.
+  close without saving*; for those, *No* is the default, and also when who is signed in was not read: the question
+  says so), and goes into `config\changes.log` like every other change. Two VMs with the same name on one host are
+  left alone by the actions that find a VM by its name: rename one first.
 - A broker is restarted only while another one is healthy, and never two at once; one action at a time.
 - VMs are shut down (Windows closes inside them), **never saved** and never switched off; a VM of the cluster starts as
   a cluster role.
@@ -1808,11 +1899,11 @@ well it is one green line, *Brokers and hosts: all OK*. A right click on a broke
   open from the PC to them. The sessions are read from the desktops as `quser` reads them (remote RPC, allowed on a
   Windows 10/11 desktop by `AllowRemoteRPC`); log off, disconnect and message fall back to WinRM on the desktop.
   Without the rights, the page says so in one sentence and the rest of the manager works as before.
-- Nothing to configure in most cases: the brokers come from `BROKER` and `BROKER_FALLBACK` of the devices, the active
-  management server of the deployment names the other brokers, the hosts and the desktops, the clusters name their
-  nodes. **Settings...** on the page (kept for your account on your PC, not in the folder): the **AD group of the
-  brokers** (the hosts give their permissions to it, never to single computers), more brokers or hosts if they are not
-  found, or the page turned off.
+- Nothing to configure for the desktops in most cases: the brokers come from `BROKER` and `BROKER_FALLBACK` of the
+  devices, the active management server of the deployment names the other brokers, the hosts and the desktops, the
+  clusters name their nodes. In **Infrastructure > Settings**, area *Remote desktops*: the **AD group of the brokers**
+  (the hosts give their permissions to it, never to single computers), more brokers if they are not found, or the
+  desktops turned off.
 - How it reads them, and why not the RemoteDesktop cmdlets (blind on any server but the active management server):
   the probe of the Desktops page (`vdi-probe.ps1`), sealed with the manager like every command it runs on servers.
 
@@ -1840,12 +1931,13 @@ Cluster Manager, Hyper-V Manager, Server Manager, SQL Server Management Studio a
   DCs and DNS; the SQL listener with its replicas; *Remote Desktop* with the brokers; the devices; the backups. Each
   item has a dot and a word (*Saved with a vTPM*, *Free memory*, *to see: 3*), never the colour alone.
 - **On the right the selected item**: what is wrong in one sentence, then **every check it ran with its result**
-  (*OK*, *Warning*, *Problem*, each with one short line: *Memory: 41% free*, *Clock: 0.2 s from the domain time*), its facts (up since, Windows, memory, disks,
-  clock, addresses, VMs...), its checks (each: what is wrong, with its numbers, and what it means in plain words) with a
-  **Fix** button where a fix exists, and its actions (*Drain the node*, *Resume the node*, *Start VM*, *Restart VM*,
-  *Shut down VM*, *Move all VMs to the other node*, *Restart the server*, *Shut down the server*, *Resynchronise the
-  clock*, *Replicate now*, *Wake up*, *Local administrator password (LAPS)*, and on a personal desktop the session
-  actions...). A button that cannot be used now is grey and its tooltip says why.
+  (*OK*, *Warning*, *Problem*, each with one short line: *Memory: 41% free*, *Clock: 0.2 s from the domain time*). A
+  check that found a problem says what is wrong, with its numbers, and what it means in plain words, with a **Fix**
+  button where a fix exists. Then its facts (up since, Windows, memory, disks, clock, addresses, VMs...) and its
+  actions (*Drain the node*, *Resume the node*, *Start VM*, *Restart VM*, *Shut down VM*, *Move all VMs to the other
+  node*, *Restart the server*, *Shut down the server*, *Resynchronise the clock*, *Replicate now*, *Wake up*, *Local
+  administrator password (LAPS)*, and on a personal desktop the session actions...). A button that cannot be used now
+  is grey and its tooltip says why.
 - **On top** the headline (*Everything OK: 2 hosts, 16 VMs, 2 domain controllers*, or the problems), when it was read,
   and the mode. Read in the background every 3 minutes from the start: the menu shows the count of problems on any page.
 - **With the desktops**: the findings of the brokers and hosts show up on the same items (read once, fixed the same
@@ -1862,7 +1954,7 @@ Cluster Manager, Hyper-V Manager, Server Manager, SQL Server Management Studio a
 |---|---|
 | **Every server** (host, DC, broker, SQL replica) | free memory and disk, services stuck in *StopPending*/*StartPending*, automatic services stopped with an error, a restart pending (updates), critical events and errors of the last day, the clock against the PDC emulator (SNTP) and where it takes its time from, the secure channel with the domain, active adapters with a 169.254 address |
 | **Hyper-V host** | `vmms`, the cluster service, the RDVH agent (when the Desktops page does not watch it), its state in the cluster (up, paused, down), the guardian keys a VM with a vTPM needs on every node |
-| **Cluster** | nodes up, the witness online (and its share answering), roles and resources failed, CSVs online and their free space, the storage pool, virtual and physical disks (disks in maintenance while a node is paused are said so), storage repair jobs, cluster networks and the ones live migration may use, *DrainOnShutdown*, VMs with a vTPM it would **save** (`OfflineAction` 1), room on the other nodes for the VMs of each node |
+| **Cluster** | nodes up, the witness online (and its share answering), roles and resources failed, CSVs online and their free space, the health of the storage pool and of the virtual disks as the cluster keeps it (only a warning while a node is paused), cluster networks and the ones live migration may use, *DrainOnShutdown*, VMs with a vTPM it would **save** (`OfflineAction` 1), room on the other nodes for the VMs of each node |
 | **VM** | state, heartbeat (not responding), saved (a problem with a vTPM), paused, a running VM whose cluster role is offline (not watched), not a role of the cluster, checkpoints older than 3 days, the stop action of a VM outside a cluster, the disks inside when it answers WinRM by its name |
 | **Domain and DCs** | the domain ports from this PC (LDAP, Kerberos, DNS, SMB, global catalog, ADWS), the DC services and their start mode (a *disabled* one is said so), SYSVOL and NETLOGON, inbound replication, the owners of the FSMO roles answering, 127.0.0.1 first in the DNS servers of a DC, the DCs alike (services, DNS zones) |
 | **DNS** | every DNS server answers and how fast, every server name resolves to one address of its own and back (a storage or APIPA address registered under the name is the classic way of losing seconds at every connection), reverse lookups that are slow, reverse zones for the networks of the servers |
@@ -1880,7 +1972,8 @@ The **Mode** on top is for the page; **This item** on the right changes one item
 its hosts, the domain and its DCs). In *Diagnosis only* nothing is changed without a click and a confirmation. In
 *Diagnosis and repair* the **safe** repairs of the items in that mode run by themselves after each reading, one after
 the other, and each goes into `config\changes.log` (`health: automatic repair: ...: done`); the headline says what was
-repaired last. A repair that was tried waits 30 minutes before it is tried again. Turning repair mode on, for the page
+repaired last. A repair that was tried waits 30 minutes before it is tried again, also by the other managers of the
+same folder (the service, the window of another PC): each one is run by one of them only. Turning repair mode on, for the page
 or for an item, first lists what it would repair right now, with *No* as the default.
 
 | Safe: runs by itself in repair mode | Always asks |
@@ -1894,17 +1987,19 @@ or for an item, first lists what it would repair right now, with *No* as the def
 | The safe fixes of the Desktops page: restart the services of a broker (only while another broker is healthy), repair the permissions of the brokers on a host, unblock the RDVH agent | Replicate AD now; create a reverse DNS zone; resume the data movement of a database |
 
 Never, by hand or by itself: a VM saved or switched off (a VM is shut down, Windows closes inside it), two DCs, two SQL
-replicas or two brokers acted on within 10 minutes, SQL Server ended or failed over, a server restarted. **Drain the
-node** refuses while another node is not up, the witness is not online (or a two-node cluster has none), a storage
-repair runs, or the other nodes have not the memory for its VMs: then it moves them live and pauses the node, which can
+replicas or two brokers acted on within 10 minutes, SQL Server ended. By itself it also never restarts a server nor
+fails SQL over: those are done only when you ask (restarting the primary replica fails over first). **Drain the
+node** refuses while another node is not up, the witness is not online (or a two-node cluster has none), the pool or a
+virtual disk is not healthy, or the other nodes have not the memory for its VMs: then it moves them live and pauses the node, which can
 be restarted; **Resume** puts it back with its VMs. One action at a time on both pages; what stops something is not
 offered on data older than 5 minutes; `OTR_MANAGER_VDI_DRYRUN=1` makes every action say what it would run.
 
 ### Settings and what it needs
 
-**Settings > Health Center** (the menu entry *Settings*), kept for your account on your PC (`%APPDATA%\OpenThinRDP\manager.json`), not in the
-folder. **Nothing is found by itself**: servers can be on other networks or anywhere, so every server is entered by its
-role, one list each, with a note for you (a name, a full name or an IPv4 address; a new line at the bottom of a list
+**Infrastructure > Settings**, tab *Infrastructure and servers*: the same for every administrator
+(`config\manager-shared.json` of the management folder, without passwords: those are in the vault). Apart from the
+desktops above, **nothing is found by itself**: servers can be on other networks or anywhere, so every server is
+entered by its role, one list each, with a note for you (a name, a full name or an IPv4 address; a new line at the bottom of a list
 adds, *Remove* removes):
 
 - **Hyper-V hosts**, and whether they are in a **failover cluster** (*yes* with the name of the cluster: its other
@@ -1923,13 +2018,12 @@ A part with nothing in its list says *not configured* in the tree, with a button
 (hosts, DNS servers, servers, devices, and the hosts and brokers of the desktops) move into these lists by themselves,
 the first time. Servers given by IP address need WinRM over HTTPS or the address in the WinRM *TrustedHosts*.
 
-The settings of the desktops (collections, the group of the brokers) are in the same tab, *Desktops (brokers)*.
-
 ### Notices, and the Health Center without the window
 
-*Settings > Health Center > Notices*: when the problems change, a message with what came and what went to a webhook (or, ticked, structured JSON)
-(an incoming webhook of Teams or Slack, anything that takes `{"text": ...}`) and/or a mail through an SMTP relay
-without a password. The last state is kept on the PC (`%LOCALAPPDATA%\OpenThinRDP\health-notice.txt`): the window and
+*Infrastructure > Settings > Checks and notices > Notices*: when the problems change, a message says what came and
+what went, on each channel set: mail (SMTP; with an account only over an encrypted connection), Teams, Slack, Google
+Chat, Discord, Telegram, ntfy, Gotify, a webhook (`{"text": ...}`; with the box ticked, structured JSON instead), the
+events of Windows, syslog, the browser. Passwords, tokens and webhook addresses are kept in the vault. The last state is kept on the PC (`%LOCALAPPDATA%\OpenThinRDP\health-notice.txt`): the window and
 a scheduled run on the same PC do not repeat each other.
 
 `OpenThinRDP-Manager.exe -HealthReport -Json C:\otr\health.json` reads the infrastructure once with the settings of
@@ -1939,7 +2033,7 @@ title and text, and the devices with problems in the last 7 days. The exit code 
 checks need the vault (their signature), so they wait for the window. **Export...** on top of the page writes the
 servers with their state to a CSV file.
 
-**Status page** (*Settings > Infrastructure*): an HTML file with the state of everything, for a phone. Choose where
+**Status page** (*Infrastructure > Settings > Checks and notices*): an HTML file with the state of everything, for a phone. Choose where
 (a folder that IIS or another web server publishes); the window writes it every 5 minutes and `-HealthReport` at
 each run. It holds no script and nothing from outside, refreshes itself every 5 minutes, and says what to look at
 first, the devices on, the sign-ins and the servers.
@@ -1972,15 +2066,16 @@ Center says when a disk, a shared volume or the memory of a host will be full (*
 
 ### Services, as their users reach them
 
-*Settings > Health Center > Services*: a web address (`https://...`, with a text the page must contain), a TCP port
+*Infrastructure > Settings*, the list of the services: a web address (`https://...`, with a text the page must contain), a TCP port
 (`host:port`) or a database (`sql://server/database`, it connects and runs `SELECT 1`), read from this PC: *Not
 answering*, *Wrong page*, *Slow* (over *Service slow over (ms)*, 3000 by default) and the certificate that expires
 within 30 days (an error within 7).
 
 ### Hardware (Redfish: iDRAC, iLO, XClarity)
 
-*Settings > Health Center > Hyper-V*: the controller of each host (Dell iDRAC, HPE iLO, Lenovo XClarity, Supermicro:
-anything that speaks Redfish); *Settings > Manager > Accounts*: one account, read only is enough, kept in the vault. The Health Center reads the power supplies and their redundancy,
+*Infrastructure > Settings*, area *Hyper-V and cluster*: the controller of each host (Dell iDRAC, HPE iLO, Lenovo
+XClarity, Supermicro: anything that speaks Redfish) with its account on the same line, read only is enough, kept in
+the vault. The Health Center reads the power supplies and their redundancy,
 the fans, the temperatures, memory, processors and storage, and the power drawn. The certificate of an iDRAC is trusted
 the first time it answers and only that one after: another one refuses the connection before the password is sent.
 Without the vault open the hardware is not read, and the host says so.
@@ -1997,14 +2092,14 @@ fail where revocation is checked.
 The Health Center also asks every broker and every running Windows desktop for the certificate it presents on RDP,
 without signing in: whether it comes from a CA this PC trusts and is for its name.
 
-**Settings > Security > Enterprise CA**:
+The buttons of the enterprise CA are where they act:
 
-- *Request the signing certificate*: a code signing certificate from a template of your CA, into your personal store;
+- *Request the signing certificate* (**Settings > Security**): a code signing certificate from a template of your CA, into your personal store;
   the manager signs its launcher with it now, after every update, and when the CA renews it (it follows the new one).
   AppLocker and WDAC can then allow the manager by its publisher.
-- *Send the CA to the devices*: the certificates of the CAs of your forest go to `config\ca` of the management folder,
+- *Send the CA to the devices* (**Devices**, tab *Keys and certificates*): the certificates of the CAs of your forest go to `config\ca` of the management folder,
   signed as the settings; the devices (0.2.23 and later) add them to the CAs they trust at their next report.
-- *RDP certificates of the VMs*: the way of Microsoft, each step shown before it is done. You choose the template: one
+- *RDP certificates of the VMs* (**Infrastructure > Settings > Desktop certificates**): the way of Microsoft, each step shown before it is done. You choose the template: one
   your CA issues already and fits (Server Authentication, the name from Active Directory, the computers of the domain
   may enroll; *Computer* first, so nothing new is made in Active Directory), or the template `OpenThinRDP-RDP` the
   manager creates and publishes on your CA. Then it sets *Server authentication certificate template* in the GPO of
@@ -2013,8 +2108,9 @@ without signing in: whether it comes from a CA this PC trusts and is for its nam
   template).
 - *Bind the RDP certificates*: Windows desktops receive the certificate by auto-enrolment but keep their own
   self-signed one for RDP. On every desktop not ready the manager binds the certificate of the CA to its RDP (over
-  WinRM, `commands\rdp-bind.ps1`); again after a renewal, when the Health Center shows it not ready.
-- *RDP_CERT=verify*: on the groups you choose (the pilot ones first), on every device, or back to what it was; it says
+  WinRM, `commands\rdp-bind.ps1`) and can install a task on the desktop that binds the new one by itself after every
+  renewal; without the task, bind again when the Health Center shows the desktop not ready.
+- *RDP_CERT=verify* (**Devices**, tab *Keys and certificates*): on the groups you choose (the pilot ones first), on every device, or back to what it was; it says
   which servers are not ready before.
 - What it says: the CA, the signing certificate, whether the devices have the CA, and how many RDP servers are ready
   for `RDP_CERT=verify` (with the ones that are not, and why: a self-signed certificate, an unknown CA, another name).
@@ -2024,7 +2120,7 @@ without signing in: whether it comes from a CA this PC trusts and is for its nam
 
 ### Other platforms: Proxmox VE, VMware vSphere, Veeam, Citrix
 
-New in 0.2.23, each an area of *Settings > Health Center* with its own list, and a group of the tree:
+New in 0.2.23, each an area of *Infrastructure > Settings* with its own list, and a group of the tree:
 
 | Platform | How it is read | What it checks |
 |---|---|---|
@@ -2033,7 +2129,7 @@ New in 0.2.23, each an area of *Settings > Health Center* with its own list, and
 | Veeam Backup & Replication | its REST API, port 9419 (11, 12), an account with the role Veeam Backup Viewer | failed jobs, jobs that stopped running, repositories almost full or offline |
 | Citrix Virtual Apps and Desktops | its PowerShell on a Delivery Controller, over WinRM | controllers, unregistered machines, groups without free desktops, licenses in grace period |
 
-The accounts of Proxmox, vCenter and Veeam are kept in the vault (*Settings > Manager > Accounts*); the certificate of
+The account of each Proxmox, vCenter and Veeam server is on its line there and kept in the vault; the certificate of
 each is trusted the first time it answers and only that one after. Nothing is changed on them: read only. These four
 were built against their documented APIs; if you run one of them, [tell us how it reads](https://github.com/OpenThinRdp/openthinrdp-manager/issues).
 
@@ -2054,7 +2150,7 @@ offline action, the stop action, the drain on shutdown, the enhanced session) or
 
 ### Custom commands
 
-*Settings > Health Center > Custom commands*: your own actions in the **Commands** menu of the items they are for
+*Infrastructure > Settings > Checks and notices > Custom commands*: your own actions in the **Commands** menu of the items they are for
 (hosts, DCs, brokers, SQL, servers, VMs, or names): a script run on the server of the item with your rights (it may
 ask one question first, the answer in `$Param`; what it writes is shown), or a **guide** that is only shown (`{name}`
 = the name of the item). Each says who may run it (operator or admin). Kept in `config\health-commands`, signed with
@@ -2066,8 +2162,8 @@ the key of the site like the custom checks (changed after = it does not run), ne
 accounts of the hosts may write. Every host copies its own VMs where they are, none is moved, in a task of its own
 (the copy goes on with the window closed): without their memory first (each VM stops for about a second, a session
 sees *Connection lost* and comes back), with it when that fails. With them: the settings of the VMs, the certificates
-of their vTPM (the password you give is written next to them: whoever has the share has the disks in clear anyway),
-and `README-RESTORE.txt` with the four traps of a restore. *Logs of the backup* shows how far it got. A Linux VM
+of their vTPM (the password you give is never written next to them: the manager shows it and keeps it in its vault,
+when there is one), and `README-RESTORE.txt` with the four traps of a restore. *Logs of the backup* shows how far it got. A Linux VM
 cannot give a copy consistent for its applications (no VSS inside): it is copied with its memory, and the log says
 so; before starting it from that copy, `Remove-VMSavedState`.
 
@@ -2081,7 +2177,7 @@ to take them when their owner is lost for good, with what to do after.
 ### Without administrator rights on the servers (JEA)
 
 By default the Health Center and the Desktops reach the servers over WinRM with your own account, which must be an
-administrator of each. *Settings > Health Center > JEA* makes an endpoint called `OpenThinRDP` instead
+administrator of each. *Infrastructure > Settings > Checks and notices > JEA* makes an endpoint called `OpenThinRDP` instead
 ([Just Enough Administration](https://learn.microsoft.com/powershell/scripting/security/remoting/jea/overview)):
 it runs only the readings and actions of this manager, copied into it and named by the fingerprint of their text, as
 a virtual account of the server. Two roles, for accounts or groups of the domain:
@@ -2108,7 +2204,7 @@ change; *Open on GitHub* puts them in a new issue, which you still send yourself
 
 ### Custom checks
 
-**Settings > Custom checks** adds your own checks, shown in the tree like the others, on the server they ran on.
+**Infrastructure > Settings > Custom checks** adds your own checks, shown in the tree like the others, on the server they ran on.
 
 **Signed.** A custom check runs on the servers with administrator rights, so whoever could change its scripts in
 the folder could run anything there. With a site key in the vault, a check runs only once an administrator signed it:
@@ -2150,8 +2246,6 @@ try {
 } catch { @{ State = 'error'; Text = $_.Exception.Message } }
 ```
 
-Which check of the original runbook script is where: [health-center-coverage.md](health-center-coverage.md).
-
 The manager runs as an account that administers the servers, with **WinRM** (5985) to the hosts, DCs, brokers and SQL
 replicas, NTP (UDP 123) from them to the PDC emulator, and a login on every SQL replica (Windows authentication). The
 probe only reads: `Get-*` commands, `repadmin /showrepl`, `w32tm /query`, `SELECT` on SQL; how it reads and why:
@@ -2162,7 +2256,7 @@ sentence and the rest goes on.
 
 ## Access by account and levels
 
-*Settings > Manager > Access* replaces the one code for everybody with one access per person or group:
+*Settings > Security > Who can open the manager* replaces the one code for everybody with one access per person or group:
 
 - **A user or a group of the domain**: its members open the manager with their Windows account, nothing to type
   (DPAPI-NG: the domain unlocks the vault for them, on any PC of the domain).
@@ -2183,7 +2277,9 @@ when nobody below *Administrator* can write `config\` some other way.
 
 ## Vault, keys and the site key
 
-All of this is in **Settings > Security**, with who opens the manager and at which level. The access window at the
+The vault and the SSH key of the manager are in **Settings > Security**, with who opens the manager and at which level;
+the key that signs the updates is on **Updates**; the SSH keys of the devices are in **Devices**, tab *Keys and
+certificates*. The access window at the
 start opens the vault: once in, it stays open. **Lock** in the top bar closes it and asks for the access again,
 for when you leave the PC; with Windows accounts locking Windows does that, and the button is not there.
 
@@ -2202,8 +2298,7 @@ to create one.
 <img src="screenshots/manager-access-code.png" alt="The access code asked at the start, in a window of its own with the name and the icon of the manager" width="45%">
 </p>
 
-The **Vault** page has the vault itself, the key that signs the updates, the SSH key of the manager and, under them,
-the **SSH keys of the devices**: the public keys `otradmin` accepts on the devices with `SSH=on` (`config\authorized_keys`),
+The **SSH keys of the devices** are the public keys `otradmin` accepts on the devices with `SSH=on` (`config\authorized_keys`),
 one per line, with **Save**, **Undo changes**, **Add the key of the manager** and **Add a key from a file...**.
 
 <p align="center">
@@ -2219,7 +2314,7 @@ again with your key: a stolen project key installs nothing on your fleet. Set it
 
 - **Logo and background...** (common settings, or a device): any picture, scaled and saved as PNG, for every device
   or one.
-- **SSH keys of the devices** (on the Vault page): the keys of the administrators, sent to every device (`SSH=on`);
+- **SSH keys of the devices** (**Devices**, tab *Keys and certificates*): the keys of the administrators, sent to every device (`SSH=on`);
   **Add the key of the manager** puts the vault's key there for the remote screen.
 - **Check permissions** tells you what the account of the devices can do in the folder: it needs to write only its
   status, never the settings or the updates.
@@ -2232,8 +2327,17 @@ numbered apart from the devices and signed with the same project key (up to 0.2.
 devices, with their number). At start, in the background, the manager checks its latest release; when there is a
 newer manager, the top bar shows
 ***Manager X available***. **Update the manager** downloads it, checks signature and hash, keeps the files it
-replaces in `previous\`, and starts again. Your `vault.otr`, the launcher and anything that is not part of the
-manager stay as they are; if anything fails, the previous files come back.
+replaces in `previous\`, and starts again. Your `vault.otr`, the arguments of the launcher and anything that is not
+part of the manager stay as they are; if anything fails, the previous files come back. A window open updates the
+manager by itself, as soon as nothing is left unsaved: there is no switch to turn it off.
+
+The manager installed on a PC (in `C:\Program Files\OpenThinRDP Manager`) also updates when no window is open: its
+installation adds the task **OpenThinRDP\Manager update** of Windows, run by the system every 6 hours (with a random
+delay of up to an hour) and 15 minutes after Windows starts. It runs the installed manager and nothing else, with the
+same signature checks as the window, and installs a newer signed release the way the installer does (the service
+started again); the result is in the event log of Windows (source *OpenThinRDP Manager*). While a window of the manager
+is doing something it waits for the next run; a window left open starts again on the new version when nobody is using
+it. Removing the manager removes the task.
 
 Update the copy the administrators start (on a share, from a PC that can write there): everybody who starts it gets
 the new version. The **Updates** page shows the manager's version and has **Check again**. Details:
@@ -2269,9 +2373,9 @@ the list of those files. The key is the one written in the launcher, not just an
   the vault (SSH on for the device). Restart and switch off warn when someone is working on the device; a command
   shows its output and exit code (`sudo` in front for root). Every action goes to the change log.
 
-## Settings > Manager: language and local copy
+## Signing, the domain name and moving the folder
 
-- **Code signing**: where only signed programs run (AppLocker, WDAC), *Sign the manager* signs its launcher with a code
+- **Code signing** (tab *Security*): where only signed programs run (AppLocker, WDAC), *Sign the manager* signs its launcher with a code
   signing certificate of yours (Current user > Personal, from the CA of the site), again after every update. The
   manager does not run from script files, so AllSigned does not stop it.
 
@@ -2286,6 +2390,8 @@ the list of those files. The key is the one written in the launcher, not just an
   goes on working on the new folder. Every device moves at its next report, those switched off when they start; the
   old folder stays until no device reports there any more.
 
+## Settings > Manager: language and local copy
+
 - **Language**: the language of the window for your Windows user (*Language of Windows* = as today); it applies from
   the next start. `-Language` on the command line still wins.
 - **Local copy of the management folder**: choose a folder on this PC and the manager mirrors the management folder
@@ -2298,11 +2404,10 @@ the list of those files. The key is the one written in the launcher, not just an
 ## Starting it, and the command line
 
 - `OpenThinRDP-Manager.exe` starts it: the access window at once, the manager loading behind it.
-  `OpenThinRDP-Manager.exe -Install [-Name <name>] [-Folder <folder>] [-Language en|it]` puts a copy on this PC with a
-  shortcut on the desktop, that starts the manager on the share ([details](management.md#central-settings)). An
-  update brings a newer launcher in place of the older ones by itself; the `.cmd` and `.vbs` of the releases before
-  0.2.23 go.
-- `OpenThinRDP-Manager.exe -Folder \\fileserver\thinclients -Language en|it`: the folder and the language (by default
+  `OpenThinRDP-Manager.exe -Install [-Name <name>] [-Folder <folder>] [-Language <code>]` installs it in Program Files,
+  with shortcuts that start it there ([details](management.md#central-settings)). An update brings a newer launcher in
+  place of the older one by itself.
+- `OpenThinRDP-Manager.exe -Folder \\fileserver\thinclients -Language <code>`: the folder and the language (by default
   the Windows display language).
 - `OpenThinRDP-Manager.exe -Sign <folder>\LATEST.txt`: signs an update package you built with `make-update.sh`, with
   the key in the vault ([Signed updates](management.md#signed-updates)).
@@ -2706,7 +2811,7 @@ Remote Desktop, a free OS that does RDP well is usually enough, and it costs not
 ## Why OpenThinRDP is built on Debian
 
 Debian is stable, has security updates for years and every driver and firmware package. On top of it the kiosk is
-a few shell scripts you can read in `rootfs/opt/openthinrdp`. Debian security updates install by themselves; FreeRDP
+a Python program and a few shell scripts you can read in `rootfs/opt/openthinrdp`. Debian security updates install by themselves; FreeRDP
 comes with OpenThinRDP releases, tested on real devices first, so a new FreeRDP version never changes a fleet behind
 its back ([why it is built this way](../features.md#why-it-is-built-this-way)).
 
@@ -2888,8 +2993,8 @@ Every line below is something a real office runs into within weeks. Each was bui
 | Updates | the distribution's | signed, pilot devices, rollback |
 | Many devices | one by one | shared folder and a Windows manager |
 
-The kiosk is still Linux you can read: Debian 13 underneath, and the whole client side a few shell scripts in
-`rootfs/opt/openthinrdp`. A setting it does not have yet can go through `RDP_EXTRA`, extra `xfreerdp3` options
+The kiosk is still Linux you can read: Debian 13 underneath, and the whole client side a Python program and a few
+shell scripts in `rootfs/opt/openthinrdp`. A setting it does not have yet can go through `RDP_EXTRA`, extra `xfreerdp3` options
 ([every setting](../configuration.md)).
 
 ## Try it in ten minutes
@@ -2907,8 +3012,7 @@ The whole path, up to a managed fleet: [getting started](getting-started.md).
 
 ### Can I use my own FreeRDP options?
 
-Yes: `RDP_EXTRA` adds `xfreerdp3` options to every session, and a device can keep its FreeRDP as it is with
-`/etc/openthinrdp/freerdp-pinned`.
+Yes: `RDP_EXTRA` adds `xfreerdp3` options to every session.
 
 
 ---
@@ -3113,9 +3217,12 @@ Be among the first to run it on a real board: your report puts it in the table b
 
 ## Try it
 
-1. Download the first test image (version 0.2.1) from the [pre-release](https://github.com/OpenThinRdp/openthinrdp/releases/tag/rpi-test-1).
-2. Write it to an SD card with Raspberry Pi Imager (*Use custom*), balenaEtcher or `dd`.
-3. Start the Pi, set your Windows PC or your RD Connection Broker, sign in.
+1. Write the SD card (8 GB or more) with OpenThinRDP Assistant, or OpenThinRDP Manager for a whole site: choose
+   *Raspberry Pi 4*. The image is downloaded and checked, and your settings go on the card with it.
+   Or download `openthinrdp-<version>-rpi-arm64.img.gz` from the
+   [releases](https://github.com/OpenThinRdp/openthinrdp/releases) and write it with Raspberry Pi Imager (*Use custom*).
+2. Start the Pi with the card and sign in.
+3. A Pi with the first test image (0.2.1): write its card again, it is not updated from there.
 4. Tell us what worked in the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions).
 
 ## A Pi or a used thin client?
@@ -3216,7 +3323,7 @@ The device file is written by the settings dialog **and** by the central setting
 win: in practice the order is `config\<hostname>.conf` > `config\common.conf` > settings dialog > `site.conf` >
 defaults. A key removed from the central files goes back to `site.conf`/defaults, so all devices stay alike
 (see [management.md](management.md)).
-Values are validated by `save-config.sh` with the same rules wherever they come from (dialog, central
+Values are validated on the device (`otr/settings/`) with the same rules wherever they come from (dialog, central
 settings, manager); invalid central settings are refused as a whole and the previous ones stay.
 
 The reference with comments is [`rootfs/opt/openthinrdp/defaults.conf`](../rootfs/opt/openthinrdp/defaults.conf).
@@ -3232,11 +3339,20 @@ The reference with comments is [`rootfs/opt/openthinrdp/defaults.conf`](../rootf
 | `DEFAULT_USER` | | user name pre-filled in the sign-in form |
 | `SETUP` | | `domain` = an Active Directory domain (brokers, collections, central management); `workgroup` = computers not in a domain (one PC or virtual machine): the settings show only what applies. Empty = guessed: `domain` when a domain, a collection, a fallback broker, 802.1X or a management folder is set, `workgroup` otherwise. Asked at the first start |
 | `REMEMBER_PASSWORD` | `off` | `on` = the password of `DEFAULT_USER` is remembered, kept like the other secrets of the device (sealed in the TPM when there is one); at power on the session opens by itself. A password Windows refuses is forgotten, and asked again |
+| `SIGNIN` | `password` | How people sign in: `password` (as always), `pin`, `badge` or `badge-pin` (the badge, then the PIN). The PIN or the badge opens a credential kept in the TPM 2.0 of the device for the Windows user it is meant for: a key made in the TPM with its certificate (a smart card sign-in; the company's certificate authority issues it, the key never leaves the TPM) or, without a certificate authority, the Windows password sealed in the TPM. The manager enrols the people on the devices where they may sign in (`signin-key.sh`). Whose PIN or badge it is comes from a fingerprint made in the TPM, which works only after the usual start of the device. 5 wrong in a row and the device waits a minute, twice as long after each new one; 20 and it takes no more until the manager unblocks it. A device without a TPM 2.0, or without anybody enrolled, signs in with the password. With `badge` alone the number of the badge is the only secret: a 125 kHz badge can be read or copied with a cheap reader, so use `badge-pin` with those readers. |
+| `SIGNIN_PASSWORD` | `off` | With a PIN or a badge: `on` = the Windows password too, chosen with a link under the field of the sign-in screen, for one sign-in (a person not enrolled yet, a badge forgotten), and said in the access log. It goes around the limit of the wrong PINs. `off` = only the PIN or the badge (the password only on a device without a TPM 2.0 or without anybody enrolled) |
+| `SIGNIN_DESKTOP` | `station` | `station` = the desktop of the station: its Windows user is `DEFAULT_USER`, shown and not changed, and every person allowed here opens it with their own PIN or badge (the manager knows who it was). `personal` = the person's own desktop: the user name is typed (a badge alone says it) |
+| `SIGNIN_LOCK` | `0` | Minutes without keyboard and mouse after which a session signed in with a PIN or a badge leaves the device (it stays open on its server) and the sign-in screen asks again. A badge shown during a session does the same, and the person of that badge signs in. `0` = never |
+| `SIGNIN_KDCS` | | Sign-in with a certificate: the domain controllers whose certificates the device accepts, DNS names separated by spaces. Empty = the ones that answer for the domain name |
+| `SIGNIN_NETBIOS` | | Sign-in with a certificate: the short (NetBIOS) name of the domain, e.g. `CONTOSO` for contoso.com (the broker names the user with it). Empty = the first part of `DOMAIN` |
+| `CLOCK` | `24` | The clock of the sign-in screen: `24` or `12` hours |
+| `BADGE_READER` | | The badge readers, USB ids (`vendor:product`) separated by spaces. The device keeps them for itself (`otr/kiosk/badge.py`): a badge never types into Windows. Empty = the readers that call themselves so (RFID, ID card, IC reader in their name). A QR reader for the QR cards of the manager goes here by its USB id: a barcode reader is never taken by its name, so the one of a till keeps typing into Windows |
 | `CONNECTIONS` | | other computers to connect to, in a workgroup (names or addresses, optionally `:port`, separated by spaces): the sign-in screen then offers `BROKER` and these |
 | `WAKE_MAC` | | wake the PC before connecting: its MAC address, learned by the device at the first connection when the PC is on the same network (or written here). Empty = never woken |
-| `WAKE_WAIT` | `120` | seconds to wait for the PC after the magic packet (10-600) |
+| `WAKE_WAIT` | `180` | seconds to wait for the port of the PC after the magic packet, sent 3 times (10-600) |
 | `TRANSPORT` | `auto` | `auto` = UDP, TCP when UDP is blocked or fails; `udp` = UDP only; `tcp` = TCP only. See [udp.md](udp.md) |
 | `RDP_AUTH` | `negotiate` | `negotiate` = Kerberos, NTLM when Kerberos is not available (`DOMAIN` must be the full DNS name, e.g. `example.local`); `kerberos` = Kerberos only: the sign-in fails instead of falling back to NTLM (for domains that turned NTLM off, and to see a broken Kerberos setup at once); `ntlm` = NTLM only. Behind an alias shared by several brokers the device connects to one of them by its own name, so that the Kerberos ticket is for the server it talks to |
+| `RDP_REMOTE_GUARD` | `off` | `on` = protected sign-in, Remote Credential Guard (beta): the password or the PIN does not reach the Windows computer, which asks the device for what it needs. Only straight to a PC or server of the domain: not through a Connection Broker nor an RD Gateway (a limit of Microsoft). Kerberos only: the device must reach a domain controller; there is no NTLM instead, the sign-in fails. The computer must have *Remote host allows delegation of non-exportable credentials* enabled (Group Policy: *Computer Configuration > Administrative Templates > System > Credentials Delegation*). It must also accept this kind of sign-in: the DWORD value `DisableRestrictedAdmin` = `0` in `HKLM\SYSTEM\CurrentControlSet\Control\Lsa` of that computer ([Microsoft: Remote Credential Guard](https://learn.microsoft.com/en-us/windows/security/identity-protection/remote-credential-guard)); without it Windows refuses the sign-in: *Account restrictions are preventing this user from signing in* |
 | `RDP_CERT` | `tofu` | `ignore`, `tofu` (trust on first use) or `verify` |
 | `RDP_GATEWAY` | | RD Gateway (Remote Desktop Gateway) for devices outside the office: `name[:port]`, 443 when no port. See [RD Gateway](#rd-gateway) |
 | `RDP_GATEWAY_USE` | `always` | `always` = every connection through the gateway; `detect` = a server on the local network straight, the others through the gateway |
@@ -3245,22 +3361,43 @@ The reference with comments is [`rootfs/opt/openthinrdp/defaults.conf`](../rootf
 | `MULTIMON` | `auto` | `auto` = every monitor when more than one is connected (`/multimon`), `off` = only the main one |
 | `DISPLAY_RESOLUTION` | `native` | `native` = what each monitor prefers, or `WIDTHxHEIGHT` (e.g. `1920x1080`) on every monitor that offers it; the others keep their own |
 | `DISPLAY_SCALE` | `auto` | size of text and buttons on the device, on the web page and in the remote desktop (Windows gets it as its display scale): `auto` = 200 on a monitor 3200 pixels wide or more (4K), 100 otherwise; or `100`, `125`, `150`, `175`, `200`. A `/scale` option in `RDP_EXTRA` wins for the remote desktop |
-| `DISPLAY_MAX_BPC` | `8` | most bits per colour on the cable of each monitor (the `max bpc` of the video driver, e.g. amdgpu, i915): `8` works with every monitor and adapter and the remote desktop never sends more; `auto` = what the driver chooses, from the next start; or `10`, `12`, `16`. Since 0.4.5 |
+| `DISPLAY_MAX_BPC` | `auto` | most bits per colour on the cable of each monitor (the `max bpc` of the video driver, e.g. amdgpu, i915): `auto` = what the driver chooses, nothing changed at the start; `8` for a monitor or adapter that shows nothing with more (the remote desktop never sends more); or `10`, `12`, `16`. A change sets the mode again: the monitor loses the picture for a moment at every start. Back to `auto` from the next start. Since 0.4.5 (default `8` until 0.4.7) |
 | `DISPLAY_PRIMARY` | `auto` | the main screen by its number (the place of its video output among the connected ones; the Screens button of the sign-in screen shows each number): Windows puts its taskbar there. `auto` = as the video driver chooses. Since 0.4.5 |
 | `DISPLAY_ORDER` | | the screens from left to right by number, e.g. `2,1` or `2,1,3`; screens not listed follow on the right. Empty = in the order of the video outputs. Since 0.4.5 |
 | `SCREENS_BUTTON` | `on` | with two monitors or more the sign-in screen has a Screens button: anyone chooses the main screen and the order there, without the PIN of the settings. Not shown when the management folder sets `DISPLAY_PRIMARY` or `DISPLAY_ORDER`. `off` = only from the settings. Since 0.4.5 |
 | `RDP_EXTRA` | | extra xfreerdp3 options (letters, digits, `/:+,._=#-` and spaces only) |
-| `SESSION_THRESHOLD` | `10` | no longer used: a session counts as open once its desktop appeared on the screen (0.3.7, #222). Accepted so that older settings stay valid |
 | `SHUTDOWN_SECS` | `10` | after the user disconnects, switch off after these seconds (0 = never) |
 | `SESSION_BAR` | `off` | `on` = FreeRDP's bar at the top of the session, with a button that closes it (as a disconnect from Windows: the session stays open on the computer). Off: the session is left from Windows (Start > user > Disconnect or Sign out) |
 | `SESSION_CLOSE_KEY` | | a key combination that closes the session the same way, e.g. `Ctrl+Alt+Q`: Ctrl, Alt or Win (and Shift) with one key, not sent to Windows. Empty = none |
 
-The device switches off only after a deliberate end (disconnect, sign out, VM shut down by an administrator).
-Every other ending (network drop, crash, server restart) reconnects without asking. A session taken over by
-another device shows "Session opened elsewhere" with *Resume here* instead of reconnecting. When the broker
-answers but the virtual machine refuses the desktop (it is restarting or installing a Windows update), the device
-shows *Waiting for Windows* with a Cancel button and tries again every 20 s, without counting attempts, for up to
-20 minutes.
+The device switches off only after a deliberate end (disconnect, sign out, Windows shut down from the session, VM
+shut down by an administrator): a Windows that was shut down is not started again. Every other ending (network drop,
+crash, server restart) reconnects without asking. A session taken over by another device shows "Session opened
+elsewhere" with *Resume here* instead of reconnecting. When Windows restarts, or the broker answers but the virtual
+machine is not ready (it is starting, restarting or installing a Windows update), the device shows *Waiting for
+Windows* with a Cancel button and tries again, without counting attempts, for up to 5 minutes.
+
+### What the device waits for, and what it says
+
+The waits come from what is heard, not from a fixed time alone:
+
+| What happens | What the device does |
+|---|---|
+| The VPN is not up yet at a sign-in | waits for its tunnel, up to 60 s |
+| The broker says it is at work (status messages) and has not sent the device on | waits and asks again, without counting attempts, up to 5 minutes |
+| The broker accepts the sign-in and then says nothing | goes to `BROKER_FALLBACK`; without one, says that the broker seems stuck |
+| The broker says the virtual machine is waking, booting or being loaded | asks again every 12 s, without counting, within the 5 minutes above |
+| The broker has no free computer, rejects the collection or cancels | says it at once |
+| The broker does not find the computer | asks the fallback broker once, then says it |
+| A PC woken with Wake-on-LAN answers on its port but not yet with a sign-in | tries again after 10, 20, 30 s without counting, for up to 2 minutes |
+| A PC without `WAKE_MAC` does not answer | one connection check, then it says so |
+| The RD Gateway cannot reach the computer | asks again every 15 s for up to 3 minutes; no Wake-on-LAN and no direct check of the computer through a gateway (unless `RDP_GATEWAY_USE=detect`) |
+| The RD Gateway refuses the user or the computer | says it at once |
+| The network cuts a session and the computer behind the broker stays silent for 30 s | asks with *Reconnect* before the broker starts it again |
+| A refused user or password | never tried again |
+
+The screen of a failure ends with the phase it stopped in and the name of the code, e.g. `Phase: broker
+(CB_DESTINATION_POOL_NOT_FREE)`; the events of the device say the same, `[phase: broker, reason: ...]`.
 
 ### RD Gateway
 
@@ -3276,15 +3413,14 @@ RDP_GATEWAY=rdgateway.example.com
 - The broker and, after its redirect, the virtual machine are reached through the gateway with the **credentials of
   the session**: the user signs in once. Who may connect, and to which servers, is decided by the policies of the
   gateway (RD CAP and RD RAP).
-- **TCP through the gateway.** FreeRDP carries no UDP through a gateway (its UDP transport, port 3391, is not
-  implemented). With `detect`, a server reached straight on the local network keeps UDP (since 0.1.15; before, UDP
-  was declined as soon as a gateway was set). `TRANSPORT=udp` is not enforced with a gateway. `/network:auto` stays:
-  the server adapts frame rate and image quality to the line.
+- **UDP through the gateway** (since 0.5.0, FreeRDP 3.35.0): when the gateway offers it (its UDP transport, UDP port
+  3391, to open in the firewall besides TCP 443), the session uses UDP through it; else TCP. `TRANSPORT` holds as
+  without a gateway. `/network:auto` stays: the server adapts frame rate and image quality to the line.
 - **Certificate.** The gateway presents its HTTPS certificate: with `RDP_CERT=verify` it must be trusted by the device
   (a public certificate, or your CA in the `ca/` folder of the site files).
 - **Kerberos** needs the domain controllers: outside the office, with no KDC proxy, use `RDP_AUTH=negotiate` (NTLM
   when Kerberos cannot be reached) or `ntlm`.
-- The diagnostics of the device (settings, *Diagnostics*) test the gateway on its port instead of the brokers on
+- The diagnostics of the device (ℹ on the sign-in screen) test the gateway on its port instead of the brokers on
   3389. A session that the server closes with code 1 counts as ended: through a gateway the device cannot ask the
   virtual machine whether it still runs.
 
@@ -3292,12 +3428,22 @@ RDP_GATEWAY=rdgateway.example.com
 
 | Key | Default | Meaning |
 |---|---|---|
-| `USB_MODE` | `all` | `all` = every device except keyboard, mouse, touch screen, hub, Bluetooth adapter, network adapter, smart card reader, webcam and USB headset goes to Windows as a whole device (RemoteFX USB redirection). `disks` = USB sticks stay on the thin client, are mounted there and appear in Windows as redirected drives (`\\tsclient`), also when plugged in during a session (since 0.1.7). `auto` = device by device: a device that is only storage (every interface mass storage: a stick, a card reader, a disk) as a drive, as with `disks`; a device with storage and something else (an instrument with a serial port, a key with its own Windows driver) whole, as with `all`, so that its driver gets all of it. Plugged in during a session, `auto` works as `disks`: FreeRDP's filter sees a class on any interface `list` (0.3.14) = only the devices listed in `USB_REDIRECT` go to Windows, whole, also when plugged in during a session; nothing else does, and no USB stick appears as a drive unless its `VID:PID` is in `USB_LOCAL`. For sites where USB storage must not reach the session: keyboard, mouse and touch screen keep working on the device, sound devices and webcams through their own channels |
+| `USB_MODE` | `all` | `all` = every device except keyboard, mouse, touch screen, hub, Bluetooth adapter, network adapter, smart card reader, webcam and USB headset goes to Windows as a whole device (RemoteFX USB redirection). `disks` = USB sticks stay on the thin client, are mounted there and appear in Windows as redirected drives (`\\tsclient`), also when plugged in during a session (since 0.1.7). `auto` = device by device: a device that is only storage (every interface mass storage: a stick, a card reader, a disk) as a drive, as with `disks`; a device with storage and something else (an instrument with a serial port, a key with its own Windows driver) whole, as with `all`, so that its driver gets all of it. Plugged in during a session, `auto` works as `disks`: FreeRDP's filter sees a class on any interface, so a device with storage and something else stays here too. `list` (0.3.14) = only the devices listed in `USB_REDIRECT` go to Windows, whole, also when plugged in during a session; nothing else does, and no USB stick appears as a drive unless its `VID:PID` is in `USB_LOCAL`. For sites where USB storage must not reach the session: keyboard, mouse and touch screen keep working on the device, sound devices and webcams through their own channels |
 | `USB_REDIRECT` | | `VID:PID` list always passed whole, in every mode (smart card readers excepted: they always go through the smart card channel) |
-| `USB_LOCAL` | | `VID:PID` list never passed whole, in every mode: their storage appears in Windows as a drive (a stick that should be a drive while `USB_MODE=all`). Wins over `USB_REDIRECT`. The manager sets it from the peripherals of a device |
+| `USB_LOCAL` | | `VID:PID` list never passed whole, in every mode, also plugged in during a session: their storage appears in Windows as a drive (a stick that should be a drive while `USB_MODE=all`). Wins over `USB_REDIRECT`. The manager sets it from the peripherals of a device |
 | `CAMERA_H264` | `off` | `on` = the H.264 a webcam produces itself goes to Windows as it is (no work here, but no frame can be dropped: a late one holds the next); `off` = the webcam is read in MJPEG and encoded here, where a frame that comes late is dropped and the picture keeps up |
 | `CAMERA_HWACCEL` | `on` | the webcam encoded on the video engine of the processor (Intel Quick Sync, VA-API); `off` = on the processor itself. Without a video engine it falls back to the processor |
 | `CAMERA_MAX` | `auto` | the largest resolution of the webcam offered to Windows, which picks the largest it is offered: `auto` = 1080p when the video engine encodes H.264, else 720p; `720p`, `1080p`, `max` (the largest of the webcam, 2K and more) |
+
+What stays here stays also when it is plugged in during a session (0.5.0): the devices of `USB_LOCAL`, smart card
+readers, network adapters (also one the device had not seen before), the touch screens it has seen and the disk the
+system runs from.
+That disk is never mounted, ejected or written as a stick either, and while the device cannot read which disks it
+runs from, no USB storage is touched.
+
+A USB serial adapter is a COM port of the session (COM1, COM2..., the built-in port too) as long as it stays on the
+thin client. One that goes to Windows whole (`USB_MODE=all` or `auto`, `USB_REDIRECT`) is not also a COM port: Windows
+drives it with its own driver. To have it as a COM port instead, put its `VID:PID` in `USB_LOCAL`.
 
 A USB stick passed whole (`USB_MODE=all`) gets its drive letter from Windows inside the session of the user it is
 redirected to, as on a physical PC. That letter is not visible to services or to other sessions, so a tool running
@@ -3311,15 +3457,14 @@ own input is used. A device listed in `USB_REDIRECT` is still passed whole.
 
 Plugged in or out during a session (0.4.5): a headset or speakerphone becomes the speaker and the microphone of the
 session at once, and the built-in ones are used again when it is unplugged, without reconnecting. A webcam plugged in
-or out makes the session reconnect after a short notice, so that Windows sees it: a few seconds, the programs stay
-open.
+or out during a session reaches Windows by itself, without reconnecting.
 
 ## Network
 
 | Key | Default | Meaning |
 |---|---|---|
 | `NETMODE` | `dhcp` | `dhcp` or `static` |
-| `IPADDR`, `NETMASK`, `GATEWAY` | | static address (static mode only) |
+| `IPADDR`, `NETMASK`, `GATEWAY` | | static address (static mode only). On a device with two network ports it is given to the one with the cable, also after the cable moves |
 | `DNS1`, `DNS2` | | DNS servers; empty = from DHCP. Required with a static address |
 | `NTP` | | time servers; empty = Debian pool |
 | `TIMEZONE` | | time zone of the device, as Linux names it (`Europe/Amsterdam`, `Europe/Rome`, `UTC`): the clock, the logs, the power schedule and the time zone of the session. Empty = the one of the image (`Etc/UTC` in the published ISO, so set it) |
@@ -3327,7 +3472,7 @@ open.
 | `HOSTNAME` | `thinclient-` + the last 6 digits of the MAC address | name of the device (the system host name, not stored in the settings file) |
 | `WIFI` | `off` | `on` = use Wi-Fi when no cable is connected |
 | `WIFI_SSID`, `WIFI_COUNTRY` | | network name, regulatory country (two letters) |
-| `WIFI_PSK` | | password or 64-hex key. Only in central settings or the dialog; stored only in `/etc/wpa_supplicant` |
+| `WIFI_PSK` | | password or 64-hex key. Only in central settings or the dialog; kept as a secret of the device |
 | `WIFI_SSID_2`, `WIFI_SSID_3`, `WIFI_SSID_4`, `WIFI_PSK_2`, `WIFI_PSK_3`, `WIFI_PSK_4` | | up to three more networks (WPA2-Personal) for every device, e.g. two buildings: their keys kept as `WIFI_PSK`. The device joins whichever is around, the strongest when more are, as well as the networks a user adds from its Wi-Fi page (up to 10, *Forget* there) |
 | `WIFI_SECURITY` | `psk` | `psk` = a password (WPA2-Personal, `WIFI_PSK`); `peap` or `tls` = WPA2/WPA3-Enterprise with the 802.1X settings below. See [802.1X and Wi-Fi Enterprise](#8021x-and-wi-fi-enterprise) |
 | `DOT1X` | `off` | 802.1X on the cable: `peap` (an account and its password) or `tls` (a certificate of the device). See [802.1X and Wi-Fi Enterprise](#8021x-and-wi-fi-enterprise) |
@@ -3393,7 +3538,7 @@ device. Events: *VPN: ...* in the event log.
 Corporate networks often admit nothing on a switch port that has not authenticated with **802.1X**, and enterprise
 Wi-Fi uses **WPA2/WPA3-Enterprise**, the same protocol over the air. The device does both with `wpa_supplicant`:
 
-- `DOT1X=peap` or `tls`: 802.1X on every wired adapter (`dot1x.sh`, one `openthinrdp-dot1x@<adapter>` service each,
+- `DOT1X=peap` or `tls`: 802.1X on every wired adapter (one `openthinrdp-dot1x@<adapter>` service each,
   `wpa_supplicant -D wired`).
 - `WIFI_SECURITY=peap` or `tls`: the Wi-Fi network of `WIFI_SSID` as WPA2- or WPA3-Enterprise.
 - **One block of EAP settings serves both**: the same account (PEAP) or the same certificate (EAP-TLS) on the cable
@@ -3428,21 +3573,22 @@ manager notes it when the settings are saved.
 
 **On the cable**, in the order things happen:
 
-1. The adapter comes up (boot, cable plugged in, settings changed): its supplicant starts **before** the address is
-   asked (a `pre-up` of the adapter), and DHCP (or the static address) waits for the authentication, 40 s at most.
-2. **Authenticated**: the port is open, DHCP goes on. When the port was authenticated after the address was already
-   asked (a supplicant restarted, a switch that answered late), the address is asked again (`dhcpcd -n`): a switch may
-   put an authenticated device in another VLAN than before.
-3. **Refused**: DHCP goes on too, for the network the switch gives a refused device (a guest or restricted VLAN, or
-   none). The reason is in the state: *password refused by the server*, *certificate of the server not accepted:
+1. The adapter comes up (boot, a USB adapter plugged in, settings changed): its supplicant starts. The address is
+   asked at the same time (DHCP, or the static one): nothing waits for the authentication.
+2. **Authenticated**: the port is open, and the address is asked again (`networkctl reconfigure`): a switch may put an
+   authenticated device in another VLAN than before.
+3. **Refused**: the device keeps the network the switch gives a refused device (a guest or restricted VLAN, or
+   none); if the port was open before, the address is asked again. The reason is in the state: *password refused by the server*, *certificate of the server not accepted:
    Domain suffix mismatch (...)*, *refused by the server (certificate, account or network policy)*.
    A **PEAP password the server refuses is not tried again for an hour**, or until a new one arrives (dialog, central
-   settings, manager): switches ask again every minute, and a domain account would be locked.
-4. **No authenticator**: a port that does not answer 802.1X at all (a switch without it, a desk at home) gets the
-   network without it after 15 s, and the state says *no authenticator: DHCP without 802.1X*. A device set up for
+   settings, manager): switches ask again every minute, and a domain account would be locked. A refusal that comes
+   before the password was sent (a RADIUS server that does not answer) is tried again after 15 s, then 30 s, and so on
+   up to an hour.
+4. **No authenticator**: a port that does not answer 802.1X at all (a switch without it, a desk at home) has the
+   network anyway, and after 15 s the state says *no authenticator: DHCP without 802.1X*. A device set up for
    802.1X works on any switch; the supplicant keeps listening, and a switch that starts 802.1X later is answered.
 5. **Cable out and in**: authenticated again (an EAPOL-Start of its own after 2 and 8 s, when the switch does not ask
-   first), then the address again.
+   first).
 
 Missing pieces are no error of the settings (the password or the certificate come later, from the manager): the state
 says *incomplete: no password* or *no client certificate*, and the network works without 802.1X meanwhile.
@@ -3536,7 +3682,7 @@ provider are set up as on premises: `BROKER` is the broker or the machine, `LOAD
   site-to-site VPN of the office), or straight to a public address (not recommended: Remote Desktop open to the
   Internet).
 - **UDP** works straight and through a VPN, as on premises: the firewall of the cloud network (security group, NSG)
-  must let UDP 3389 in, besides TCP 3389. Through an RD Gateway the session uses TCP.
+  must let UDP 3389 in, besides TCP 3389. Through an RD Gateway: UDP 3391 on the gateway.
 - **Sign-in** with the domain accounts of the deployment (Active Directory in the cloud, or a managed domain such as
   Microsoft Entra Domain Services), Kerberos or NTLM as on premises. Kerberos needs the domain controllers, so from
   outside with no VPN use `RDP_AUTH=negotiate` or `ntlm`.
@@ -3553,22 +3699,24 @@ how it goes in the [Discussions](https://github.com/OpenThinRdp/openthinrdp/disc
 
 | Key | Default | Meaning |
 |---|---|---|
-| `MGMT_SHARE` | | management folder, e.g. `\\fileserver\thinclients`, see [management.md](management.md); empty with a domain account (`MGMT_USER`): the folder the manager names for that account in the domain ([manager.md](manager.md#settings--manager-language-and-local-copy)) |
-| `MGMT_USER` | | account of the management folder: `user`, `DOMAIN\user` or `user@domain`. Empty = `smb.cred` of the image |
-| `MGMT_PASSWORD` | | its password. Only in central settings or the dialog; stored only in `/etc/openthinrdp/smb.cred` |
+| `MGMT_SHARE` | | management folder, e.g. `\\fileserver\thinclients`, see [management.md](management.md); empty with a domain account (`MGMT_USER`): the folder the manager names for that account in the domain ([manager.md](manager.md#signing-the-domain-name-and-moving-the-folder)) |
+| `MGMT_USER` | | account of the management folder: `user`, `DOMAIN\user` or `user@domain`. Empty = `smb.cred` of the image; emptying it after it was set removes the account and its password from the device. Removing the line from the central files changes nothing |
+| `MGMT_PASSWORD` | | its password. Only in central settings or the dialog; kept as a secret of the device (`/etc/openthinrdp/smb.cred`), never in a settings file |
 | `DEVICE_GROUP` | | the group of a device whose file is not in a group folder (`config\groups\<name>\`); empty = the group named as the account of the management folder |
+| `SITE_ID` | | the random id of the site, written once by the manager in `common.conf` (never by hand): the anonymous data of the manager and of the devices carry it, so that the project counts the sites and their devices, never which site ([privacy](privacy.md)) |
 | `LIVE_PERSISTENCE` | `on` | the live system on a USB stick keeps its settings and updates: at the first start a partition "persistence" is made in the free space of the stick (1 GiB at least). `off` = every start as new. Installing from the stick brings them onto the disk (0.4.3): everything when installed on the machine that ran the stick, otherwise the settings, the site and the certificates without the name, passwords and keys of that machine |
 | `SECURITY_UPDATES` | `on` | Debian security updates, never FreeRDP, never a reboot |
-| `ANON_STATS` | `full` | anonymous data for the project: `full` = once a week what the device is, how it is set up and used and how fast it runs, and what went wrong as soon as it happens; `errors` = only what went wrong, as soon as it happens; `off` = nothing. Never names, addresses, users, servers or log text. On from the first start, said in the corner of the screen (0.4.7). `on` (before 0.3.3) = `full`. See [privacy.md](privacy.md) |
+| `ANON_STATS` | `full` | anonymous data for the project: `full` = once a week what the device is, how it is set up and used and how fast it runs, and what went wrong as soon as it happens; `errors` = only what went wrong, as soon as it happens; `off` = nothing, except while a feature in beta is on (the sign-in with a PIN, a badge or a QR card, the protected sign-in): then `full`, whatever is set here ([privacy.md](privacy.md)). Another word is refused when saved and read as `off`. Never names, addresses, users, servers or log text. On from the first start, said in the corner of the screen (0.4.7). `on` (before 0.3.3) = `full`. See [privacy.md](privacy.md) |
 | `TPM_SECRETS` | `on` | with a TPM 2.0: folder password, Wi-Fi key, SSH host keys, VPN and 802.1X secrets kept encrypted in it ([security.md](security.md)); `off` = root-only files, and back out of the TPM at the next start |
 | `UPDATE_FROM` | `github` | OpenThinRDP software updates: `github` (signed releases, checked every 3 hours), `share` (`updates\` of the management folder) or `off`, see [management.md](management.md#signed-updates) |
 | `UPDATE_GITHUB` | `OpenThinRdp/openthinrdp` | repository of the releases, `owner/repository` (for a fork) |
 | `UPDATE_KEY` | `any` | signature an update from the management folder needs: `any` (project key or site key) or `site` (only the site key, once the device has it), see [management.md](management.md#a-fleet-on-its-own-key) |
 | `SIGN_PQ` | `auto` | post-quantum signatures (ML-DSA-65) next to the OpenPGP ones of the updates and of the central configuration: `auto` = checked once the device has the post-quantum key of whoever signs, and required for good on a channel after its first good one; `required` = always required (a device without the key takes nothing). No `off`. See [management.md](management.md#post-quantum-signatures) |
-| `CONFIG_SIGNED` | `off` | `required` = the device takes the files of the management folder (`config`, the group and its own file, `authorized_keys`) only with the signature of the site key the manager writes next to each; a file without it, or a missing one, leaves the last good settings. Set it in a signed `common.conf`: once set, it stays on the device until a signed file switches it off ([the signed manifest](#the-signed-manifest)). See [management.md](management.md#signed-configuration) |
+| `CONFIG_SIGNED` | `off` | `required` = the device takes the files of the management folder (`config`, the group and its own file, `authorized_keys`) only with the signature of the site key the manager writes next to each; a file without it, or a missing one, leaves the last good settings. Set it in a signed `common.conf`: once set, it stays on the device until a signed file switches it off ([the signed manifest](#the-signed-manifest)). See [management.md](management.md#signed-configuration). With `off` the logo and the background picture of the folder are taken after the checks of a PNG file only (header, size, pixels), unsigned: `required` refuses an unsigned picture |
 | `UPDATE_TO` | `latest` | `latest` = the newest version published; a version (e.g. `0.2.0`) = exactly that one, also an older one (going back, FreeRDP included), and nothing newer until it changes. A pilot group: the current version in `common.conf`, `latest` for the pilot devices. Going back works to 0.2.0 or later. See [management.md](management.md#signed-updates) |
 | `UPDATE_CHANNEL` | `stable` | `beta` = a device without a management folder takes also the test releases (the newer of the beta and the stable one). With a management folder the manager gives a group the beta channel (Updates → Update to... → Beta) |
-| `UPDATE_MAJOR` | | major updates (a change to how a session connects or runs) are installed only up to this version: the manager writes it after its second confirmation. Empty = none. A device without a management folder asks on its screen instead |
+| `UPDATE_MAJOR` | | major updates (a change to how a session connects or runs) are installed only up to this version: the manager writes it after its second confirmation. Empty = none. A device without a management folder installs every update by itself, a major one too |
+| `UPDATE_IGNORE` | | a version the site chose not to install for now: the manager writes it (Ignore this version). A device of a management folder shows a small band at its sign-in screen when a newer release of the project is out ("ask your IT"), not for this version; a device older than the last release with security fixes is told all the same |
 | `UPDATE_HOURS` | | `from-to`, e.g. `02-05` (also across midnight: `22-06`): an update installs only in those hours, downloaded before; empty = any time. Devices with a management folder only; a scheduled update job of the manager installs at once |
 | `SSH` | `off` | `on` = SSH for the `otradmin` account, key login only |
 | `SSH_PQ_ONLY` | `off` | `on` = SSH only with a post-quantum key exchange (`mlkem768x25519`, `sntrup761x25519`); the `ssh.exe` of Windows (OpenSSH 9.5) has none: turn it on only when the manager uses OpenSSH 10 (Settings > Security shows it). Off, the device still agrees ML-KEM with every client that offers it |
@@ -3592,16 +3740,26 @@ pictures) with the SHA-256 of each, a `SERIAL` that only grows, and `CONFIG_SIGN
 - The per-file `.sig` stay, for devices that do not read the manifest yet; a device that never took a manifest
   checks them as before.
 
+## Scripts of the site
+
+See [scripts.md](scripts.md): where the scripts are, how they run and what they are given.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `SCRIPT_START` | | name (without `.sh`) of the script run once a start, when the device is ready |
+| `SCRIPT_SESSION` | | the one run when a session opens (not again at an automatic reconnection) |
+| `SCRIPT_END` | | the one run when a session is over |
+
 ## Web button and kiosk page
 
 | Key | Default | Meaning |
 |---|---|---|
 | `WEB_BUTTON` | `none` | `app` (only `WEB_URL` and `WEB_ALLOW`), `browser` (free browsing), `kiosk` (page full screen at power on) |
-| `BROWSER` | `chromium` | the browser of the web button and the kiosk page: `chromium` (in the image), `firefox` (Firefox ESR), `brave`, `chrome` or `edge` (Chrome and Edge on PCs only, not on a Raspberry Pi). Another than Chromium is installed only on the devices that choose it, and kept up to date with the security updates |
+| `BROWSER` | `chromium` | the browser of the web button and the kiosk page: `chromium`, `firefox` (Firefox ESR), `brave`, `chrome` or `edge` (Chrome and Edge on PCs only, not on a Raspberry Pi). The ISO has no browser (`INCLUDE_BROWSER=yes` in `build.conf` puts Chromium in your image): the one chosen is downloaded the first time a web page needs it, on the devices that have one, and kept up to date with the security updates |
 | `WEB_LABEL` | `Web` | button label |
 | `WEB_URL` | | web address for `app` and `browser` |
 | `WEB_ALLOW` | | other sites allowed in `app` mode (URL prefixes) |
-| `KIOSK_URL` | | the kiosk page. The sign-in form shows for 5 s first: touching anything keeps it |
+| `KIOSK_URL` | | the kiosk page, with `WEB_BUTTON=kiosk`. The sign-in form shows for 5 s first: touching anything keeps it |
 | `KIOSK_RELOAD_MIN` | `10` | reload the page every N minutes when idle (0 = never) |
 
 ## Power schedule
@@ -3622,7 +3780,7 @@ pictures) with the SHA-256 of each, a `SERIAL` that only grows, and `CONFIG_SIGN
 | `LOGO` | `/opt/openthinrdp/branding/logo.png` | logo in the dialogs. A logo in the management folder wins, see [management.md](management.md#logo-and-background-picture) |
 | `BG_TOP`, `BG_BOTTOM` | `#1b2733`, `#000000` | background gradient (boot splash and behind the form) |
 | `SUPPORT_TEXT` | | extra line in error messages, e.g. "Call the IT desk, ext. 123" |
-| `SETTINGS_PIN_SHA256` | | protects the settings dialog. Set it from the manager, which stores `pbkdf2-sha256:<iterations>:<salt>:<key>` (salted PBKDF2-SHA256); by hand: `python3 -c 'import hashlib,os,sys; s=os.urandom(16); print("pbkdf2-sha256:600000:"+s.hex()+":"+hashlib.pbkdf2_hmac("sha256",sys.argv[1].encode(),s,600000).hex())' 123456`. The plain SHA-256 of 0.1.4 and earlier still works. Never shown in the status files. The device checks the PIN again when the settings, a Wi-Fi network or a Bluetooth device are saved from its screen; after 5 wrong PINs it waits a minute. With central settings, the keys the management folder sets, and the keys about management, updates, remote access, the PIN and network security, are not changed from the device screen |
+| `SETTINGS_PIN_SHA256` | | protects the settings dialog. Set it from the manager, which stores `pbkdf2-sha256:<iterations>:<salt>:<key>` (salted PBKDF2-SHA256); by hand: `python3 -c 'import hashlib,os,sys; s=os.urandom(16); print("pbkdf2-sha256:600000:"+s.hex()+":"+hashlib.pbkdf2_hmac("sha256",sys.argv[1].encode(),s,600000).hex())' 123456`. The plain SHA-256 of 0.1.4 and earlier is not taken when saved; one already on a device works until the right PIN is typed, then root replaces it with the salted form. The hash lives in a file of root (`/etc/openthinrdp/settings-pin`, the site's in `settings-pin-site`), never in a settings file: the `kiosk` account cannot read it and asks root to check what is typed (`otr/settings/pin.py`). Never shown in the status files. The device checks the PIN again when the settings, a Wi-Fi network or a Bluetooth device are saved from its screen; after 5 wrong PINs it waits a minute. With central settings, the keys the management folder sets, and the keys about management, updates, remote access, the PIN and network security, are not changed from the device screen. A page of the settings left open without keyboard and mouse for 5 minutes closes by itself, as with Esc; the Terminal opened from there after 15 minutes |
 
 `HOSTNAME`, `DEFAULT_USER`, `NETMODE` and `IPADDR` identify a device: in central settings they are accepted
 only in `config\<hostname>.conf`, never in `config\common.conf`.
@@ -3633,11 +3791,10 @@ Every text of OpenThinRDP is in **one file per language** ([translations/](../tr
 the base of all of them): the screens of the devices, the windows of the manager and of OpenThinRDP Assistant, each
 text once. Every program reads the same file and takes the texts it needs; the image has the files as
 `/opt/openthinrdp/lang/<code>.txt`. A line is `key = text`, a text on more lines goes on with the next lines starting
-with `|`, `#` starts a comment; a key left out, or a text left empty, stays English. The device says a text as
-`$L_<key>`.
+with `|`, `#` starts a comment; a key left out, or a text left empty, stays English.
 
 A new language, or one you are translating, can be tried without building an image: put the file in
-`config\lang\<code>.txt` of the management folder (in the manager: *Settings > The site > Add a language...*, which
+`config\lang\<code>.txt` of the management folder (in the manager: *Settings > Manager > Add a language...*, which
 also gives it to the manager when at least half of the file is translated). Every device takes it at its next report,
 lists it in its settings as *not signed* and can use it with `LANGUAGE=<code>`. A file deleted from the folder goes
 from the devices too (not with `CONFIG_SIGNED=required`: there only a signed file changes the settings).
@@ -3661,7 +3818,7 @@ image (`de`, `es`, `fr`, `it`, `nl`, `zh`) can be replaced from the folder only 
 site, or by the same text: whoever can write in the folder must not change the words of the device's own languages.
 
 To give a translation to everybody: open a *Translation* issue in this repository and drag the `.txt` into it
-(*Settings > The site > Send to the project* of the manager gives the languages added by hand), or send a pull request
+(*Settings > Manager > Send to the project* of the manager gives the languages added by hand), or send a pull request
 with the changed file.
 
 ---
@@ -3689,6 +3846,8 @@ mounts it every 5 minutes, at boot and at every new event, writes its status and
   config\backup\, changes.log  written by the Windows manager
   updates\LATEST.txt(.sig)     signed update index of the newest version, and the packages
   updates\versions\<version>.txt(.sig)   the index of every version that can be chosen (UPDATE_TO)
+  updates\available\LATEST.txt(.sig, .mldsa)   the index of the newest release of the project, as GitHub has it
+                               (written by the manager: the devices tell at their sign-in screen that it is out)
 ```
 
 ## Account
@@ -3767,23 +3926,27 @@ central files do not set stay as set on the device.
 Removing a key from the central files gives it back to the device defaults: the device drops it from its
 settings and follows `site.conf` or the project defaults again, like a device installed today. If the result
 would not be valid (e.g. removing `WEB_URL` while `WEB_BUTTON=app` stays), the key is kept, the event is logged
-once and the release is retried at every run.
+once and the release is retried at every run. The name of the device, the management
+folder, its account and the passwords are never released: without them the device would be lost to its manager.
 
 The [Windows manager](https://openthinrdp.com/manager.html) (`OpenThinRDP-Manager.exe`, from
 [its own releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest)) shows the devices, their status and events,
 and edits these files with the same validation, a backup of every file it overwrites and a change log.
 Before saving `common.conf` it lists the devices that would reject it.
 
-The window has its pages on the left: **Devices** (the list, and the selected device with its settings, a summary,
-its events and its full report), **Health Center** (with the **Distribution** of the desktops), **Settings** (devices, Health Center, manager, custom checks), **Updates** (see [Pilot devices and going back](#pilot-devices-and-going-back)
-and [The manager updates itself](#the-manager-updates-itself)), **Vault** (with the SSH keys of the devices) and **History**; the actions on the
-folder are on their pages (refresh on **Devices**, a release from GitHub on **Updates**, open the folder and check its permissions in **Settings > Manager**), and **Lock** is in the bar at the top. In a settings list each row shows
+The window has its pages on the left: **Home**, **Devices** (the list, and the selected device with its settings, a
+summary, its events and its full report), **Users**, **Infrastructure** (the Health Center and its settings),
+**Scheduled**, **Updates** (see [Pilot devices and going back](#pilot-devices-and-going-back) and
+[The manager updates itself](#the-manager-updates-itself)), **Log** and **Settings** (the manager and its
+security). The actions on the folder are on their pages (refresh on **Devices**, a release from GitHub on
+**Updates**, open the folder and check its permissions in **Settings > Manager**), and **Lock** is in the bar at the top. In a settings list each row shows
 the value in use on the device, where it comes from (*the device itself*, *common settings*, *this device* for an
 exception) and *on its way* when a saved value has not reached the device yet (it reads the folder every 5 minutes;
 if it stays, the device has probably rejected the configuration: see its state). The help of the selected setting is
 under the list; the search box finds a setting by name, key or help text.
-It is available in English, Italian, German, French, Spanish and Chinese: it follows the Windows display language (English for any language
-without a file in `lang\` of the manager), or `-Language`, e.g. `-Language it`, chooses one.
+It is available in English, German, Spanish, French, Italian, Dutch and Chinese: it follows the Windows display
+language (English for any other), or the one chosen in **Settings > Manager**; `-Language <code>` (`en`, `it`, `de`...)
+wins over both.
 
 The window opens at 85% of the screen (at least 1440×880, maximized on a smaller screen) and works down to 860×560:
 the columns of every list and grid share the width instead of hiding behind a scroll bar, the rows of buttons wrap,
@@ -3796,16 +3959,16 @@ line). It is not signed with a certificate: Windows SmartScreen or an antivirus 
 ask the first time. Its arguments can live next to it, in `<name>.args` (one line, e.g.
 `-Folder "\\fileserver\thinclients" -Language en`), so a shortcut needs none.
 
-With the manager on a file share, a shortcut to the `.exe` on the share shows a blank icon: Windows reads the icon
-of a shortcut's program only from a local disk. On each PC that starts the manager, run once from the share:
+**Installing it on a PC.** `OpenThinRDP-Manager.exe -Install`, run once from the folder of a release:
 
 ```
 \\fileserver\it\manager\OpenThinRDP-Manager.exe -Install -Name "Thin clients" -Folder \\fileserver\thinclients
 ```
 
-It copies the `.exe` to `%ProgramData%\OpenThinRDP` with a `.script` file that points to the manager on the share
-(one copy of the manager for everybody), and puts a shortcut with the icon on the desktop. The manager keeps those
-copies up to date by itself. The `.cmd` and `.vbs` of the releases before 0.2.23 go to `previous\`.
+It asks for administrator rights and puts the signed release into `C:\Program Files\OpenThinRDP Manager`, with
+shortcuts on the desktop and in the Start menu of every user, an entry in the Apps of Windows (to remove it) and the
+task that keeps it up to date. A `vault.otr` and site key next to the copy it runs from are copied there too (the originals stay
+where they are), when the installed folder has none yet.
 
 ### Diagnostics of a device
 
@@ -3841,21 +4004,20 @@ signed with the project key.
   `LATEST.txt` of the latest release of the manager, checked against the project key next to it
   (`openthinrdp-release.asc`). When it is a newer manager, the top bar shows *Manager X available*. The latest release
   of the devices (`UPDATE_GITHUB`) is read apart, for **Release from GitHub**.
-- **By itself** (on by default; **Updates > This manager**, *Update the manager by itself*): the check runs at the
-  start and every 6 hours, and a newer manager goes in at once with the steps below, when nothing is being edited
-  and no other window is open (otherwise it tries again every 10 minutes). It starts again on the same folder with
-  the vault still open: the access code passes to the new start in a file protected with DPAPI (this Windows user
-  on this PC only), read once and deleted at once, worth 60 seconds.
+- **By itself**: the window checks at the start and every 6 hours, and a newer manager goes in as soon as nothing is
+  being edited and no dialog is open (otherwise it tries again every 10 minutes). There is no switch to turn this off.
+  It starts again on the same folder with the vault still open: the access code passes to the new start in a file
+  protected with DPAPI (this Windows user on this PC only), read once and deleted at once, worth 60 seconds. The copy
+  installed in Program Files is updated by its own task too, with no window open.
 - **Update the manager** (that notice, or **Updates > This manager**) downloads the zip, checks its hash against the
   signed `LATEST.txt`, checks that it holds the manager and `VERSION` of that version, copies the files
   it replaces into `previous\` next to the manager (the copy of the update before goes), puts the new ones in place
-  and starts the manager again. `vault.otr`, the launchers (`.exe`, `.args`, `.script`) and anything else that is not
-  in the zip stay as they are. A file in use is renamed to `.old` and removed at the next start. If anything fails,
+  and starts the manager again. `vault.otr`, the arguments of the launchers (`.args`, `.script`) and anything else that
+  is not in the zip stay as they are. A file in use is renamed to `.old` and removed at the next start. If anything fails,
   the files of `previous\` go back.
 - The copy that matters is the one the administrators start: on a file share, update it from a PC that can write
-  there (the manager says so when it cannot). PCs with a launcher made by `-Install` start the share copy, so they get
-  the new version at their next start. A newer launcher in the release takes the place of the older ones (next to the
-  manager and in `%ProgramData%\OpenThinRDP`) at the next start of the manager on that PC.
+  there (the manager says so when it cannot). A newer launcher in the release takes the place of the older one at the
+  next start of the manager.
 - Without the window, from a console or a script: `OpenThinRDP-Manager.exe -UpdateManager` (exit code 0 =
   updated, 1 = error, 2 = nothing to do).
 - A copy without `VERSION` is a development copy and never updates itself.
@@ -3863,7 +4025,9 @@ signed with the project key.
 The manager keeps the SSH host keys of the devices by device **name** in its own file
 (`%LOCALAPPDATA%\OpenThinRDP\known_hosts`, `HostKeyAlias`), not by address: DHCP may give a device the address
 another device had. A device that presents another key under its name (reinstalled) is reported, and the remote
-screen asks whether to forget the old key.
+screen asks whether to forget the old key. The first key a device presents is learned as it is; what carries a
+secret (a key, a password, a profile, a stick of the site) goes only to a key already kept, learned with your yes, and
+listing the USB sticks of the devices learns none.
 
 ## Logo and background picture
 
@@ -3886,12 +4050,14 @@ minutes. The status file says where each picture comes from: `BRANDING=logo=comm
 
 ## Problems across the fleet
 
-Every device sends its event log to `status\<hostname>-events.log`. The **History** page of the Windows manager
-(since 0.1.7) reads them all together for a period (today, 24 hours, 7 or 30 days) and groups what went wrong:
+Every device sends its event log to `status\<hostname>-events.log`. The **Problems** tab of the site and of each group,
+on the **Devices** page of the Windows manager, reads them together for a period (today, 24 hours, 7 or 30 days) and
+groups what went wrong:
 sign-in attempts that failed (by the broker really contacted), desktops that did not start, sign-ins refused, sessions dropped (by
 cause: network lost, FreeRDP stuck, error code), sessions taken over, UDP blocked, failed updates, rejected settings.
-A dropped session's event ends with FreeRDP's last error, and the device keeps its FreeRDP log as
-`/tmp/kiosk.log.prev`. Each line of the tab says how many times, on which devices and for which users, first
+A dropped session's event ends with FreeRDP's last error, and the device keeps the FreeRDP log of the attempt
+before as `/run/openthinrdp/kiosk/kiosk.log.prev`, in memory (at a shutdown its end goes to
+`/var/log/openthinrdp/last-session.log`). Each line of the tab says how many times, on which devices and for which users, first
 and last time; a line is orange when the same problem hit 3 or more devices, which points at a server or the network rather than at a device. The line at
 the top sums up the problems that touched most devices; selecting a line shows its events. A device keeps the last
 2000 lines of its log, which is weeks for a normal device.
@@ -3909,13 +4075,17 @@ that signs the update packages every device installs. The manager keeps both in 
 `OpenThinRDP-Manager.exe`, encrypted with an **access code**:
 
 - At the first start the manager asks for the code (at least 8 characters) and creates the vault, with a new SSH
-  key inside (`openthinrdp-manager`) that it adds to the **SSH keys of the devices** on the Vault page: Save there,
+  key inside (`openthinrdp-manager`) that it adds to the **SSH keys of the devices** (**Devices**, tab *Keys and certificates*): Save there,
   and the devices take it within 5 minutes. At every later start it asks the code **before anything else** (no folder,
-  no device, no window behind it): **Exit** ends the manager, a wrong code can be typed again (after three, each try
+  no device, no window behind it): **Exit** ends the manager, a wrong code can be typed again (from the third on, each try
   waits longer), and the right one keeps the vault open for the session.
 - Every administrator who starts the same copy of the manager (e.g. from a file share only the administrators can
   write) opens the same vault with the same code: nothing to copy from PC to PC. **Change the code...** re-encrypts
   it, and the old code stops working at once.
+- With accesses by account, lowering a level or removing an access renews the keys it had: an old copy of the vault
+  opens nothing written after. The accounts with a password that hold those keys (the emergency code is one) have to
+  give it again; the domain accounts follow by themselves.
+- Whoever can write `vault.otr` can put another vault in its place: keep it where only the administrators can write.
 - The code is not stored anywhere. Keep it where you keep the other passwords of your servers: if it is lost, the
   keys are lost with it (a new SSH key is easy; a lost signing key means a key change, see
   [SECURITY.md](../SECURITY.md)).
@@ -3924,18 +4094,16 @@ that signs the update packages every device installs. The manager keeps both in 
   is open; the SSH key is written for `ssh.exe` only into a folder that just your account and SYSTEM can read
   (`%LOCALAPPDATA%\OpenThinRDP\vault-keys`), removed when the vault closes.
 
-<img src="screenshots/manager-vault.png" alt="Vault page of the manager: the vault, the SSH key of the manager, the key that signs the updates" width="100%">
+<img src="screenshots/manager-vault.png" alt="The vault of the manager: the SSH key of the manager, the key that signs the updates" width="100%">
 
-On the **Vault** page:
+| Block | Where | Actions |
+|---|---|---|
+| Vault | **Settings > Security** | Open, Change the code (**Lock**, in the top bar, closes it) |
+| SSH key of the manager | **Settings > Security** | Add to the devices (to the SSH keys of the devices below, then Save), Create a new key, Import a private key (e.g. the one used so far: the file stays where it is, delete it yourself) |
+| Key that signs the updates | **Updates** | Sign an update (see [Signed updates](#signed-updates)), Create the site key (see [A fleet on its own key](#a-fleet-on-its-own-key)), Save the public key (`update-key.asc`), Import the key: the file of `gpg --export-secret-keys --armor <key>` from a key without a passphrase; the manager offers to delete that file afterwards. |
+| SSH keys of the devices | **Devices**, *Keys and certificates* | The public keys `otradmin` accepts (`config\authorized_keys`, one per line, # for notes): Save, Undo changes, Add the key of the manager, Add a key from a file |
 
-| Block | Actions |
-|---|---|
-| Vault | Open / Close, Change the code |
-| SSH key of the manager | Add to the devices (to the SSH keys of the devices below, then Save), Create a new key, Import a private key (e.g. the one used so far: the file stays where it is, delete it yourself) |
-| Key that signs the updates | Sign an update (see [Signed updates](#signed-updates)), Send to the devices and Create the site key (see [A fleet on its own key](#a-fleet-on-its-own-key)), Save the public key (`update-key.asc`), Import the key: the file of `gpg --export-secret-keys --armor <key>` from a key without a passphrase; the manager offers to delete that file afterwards. |
-| SSH keys of the devices | The public keys `otradmin` accepts (`config\authorized_keys`, one per line, # for notes): Save, Undo changes, Add the key of the manager, Add a key from a file |
-
-The page says whether the signing key is the project key (releases for every installation) or one of yours
+The card of the signing key says whether it is the project key (releases for every installation) or one of yours
 (`update-key.asc` of your image).
 
 ## Remote screen
@@ -3946,7 +4114,7 @@ sign-in in its profile).
 
 **What it needs**
 - On the device: `SSH=on`, the key of the manager among the SSH keys, and `REMOTE_SCREEN=on` (the default). On
-  the Vault page, under **SSH keys of the devices**, **Add the key of the manager** adds it (from the [vault](#vault)); then Save, and the
+  **Devices**, tab *Keys and certificates*, **Add the key of the manager** adds it (from the [vault](#vault)); then Save, and the
   devices take it within 5 minutes.
 - On your PC: the OpenSSH client of Windows 10/11 (`ssh.exe`, an optional feature that is usually there), the
   vault open with the access code, and a browser. Nothing else is installed. Only the key of the vault is offered
@@ -3954,7 +4122,7 @@ sign-in in its profile).
 
 **How it works**
 1. Over SSH, as `otradmin`, the manager asks the device to start the remote screen (`remote-screen.sh start`). The
-   device starts x11vnc on its screen and the noVNC viewer with a small WebSocket bridge (`vncbridge.py`), both on
+   device starts x11vnc on its screen and the noVNC viewer with a small WebSocket bridge (`otr/remote_screen/bridge.py`), both on
    127.0.0.1 only and as the account that owns the screen, not root, with a one-time password.
 2. The manager opens an SSH tunnel from a free port of your PC to the viewer and opens your browser on it with that
    password. The screen is reached only through the tunnel: nothing new listens on the network.
@@ -3970,7 +4138,7 @@ a minute, nothing starts, the event log says which, and the manager tells you. T
 (`/opt/openthinrdp/novnc`, MPL 2.0 and BSD licenses).
 
 **When it does not start** the manager shows why: SSH off on the device, no address reported yet, the vault
-closed or without an SSH key, the key not accepted (Add the key of the manager under SSH keys of the devices on the Vault page, then Save),
+closed or without an SSH key, the key not accepted (Add the key of the manager under SSH keys of the devices, then Save),
 or a device that has not received the version
 with the remote screen yet. A device reinstalled with the same address has a new SSH host key: remove the old one
 with `ssh-keygen -R <address>`.
@@ -4006,9 +4174,17 @@ a management folder (central settings) never installs one by itself, also with `
 `_group.conf` of the groups it goes to. Until then its status says so.
 
 **A device without a management folder** (the live system from the USB stick, or an image of its own with
-`site.conf` only, without central settings) has nobody else to decide: it takes the updates from GitHub and asks on
-its screen, at the sign-in, with the changes of the new version. A normal update installs after 30 seconds without
-an answer; a major update only with a yes. *Not now* lasts until the next start.
+`site.conf` only, without central settings) has nobody else to decide: it takes every update from GitHub and installs
+it by itself, a major one too, in the background (during a session too: the next session has it). A device left on an
+old version keeps the faults the newer ones fixed.
+
+**A newer release, on a fleet you manage.** Nothing is installed by itself: the site decides. At every check of the
+releases the manager puts the index of the newest release of the project in `updates\available\` (with its
+signatures, checked by every device with the key of the project). A device below it shows a small band at its
+sign-in screen: the version is out, ask your IT. The manager says the same on its Home, a white message, until the
+devices have it or IT presses **Ignore this version** (`UPDATE_IGNORE` in `common.conf`: the band goes too). A release
+with security fixes shows in red and cannot be ignored: a device older than the last release that had them
+(`security_since=` in the signed `LATEST.txt`) is told so also when a later release is the newest one.
 
 ### Pilot devices and going back
 
@@ -4018,7 +4194,9 @@ an answer; a major update only with a yes. *Not now* lasts until the next start.
 reads `updates\versions\<version>.txt` and its signature (with `UPDATE_FROM=github`, the release with tag
 `v<version>`). Devices with a version that does not know `UPDATE_TO` ignore it and install the newest. For the
 same reason a device goes back only to **0.2.0 or later**: an older version would bring back an updater that does
-not know `UPDATE_TO` and goes straight up again. The device refuses it and says so in its status.
+not know `UPDATE_TO` and goes straight up again. The device refuses it and says so in its status. Going back below
+**0.5.0**, the PIN of the settings goes back into the settings files, where those versions read it; the next update
+takes it out again.
 
 - **Pilot devices are a group.** **Release from GitHub...** asks: *all devices*, or *only the groups ticked* (one
   or more, e.g. a group *Pilot*). Some groups keeps every other device on the version published now
@@ -4028,7 +4206,7 @@ not know `UPDATE_TO` and goes straight up again. The device refuses it and says 
 - **Release to all devices** (page **Updates**) puts `common.conf` back to `UPDATE_TO=latest` when the pilots are
   fine. The page shows the newest version, the one all devices are on, the pilot devices, the devices on a version of
   their own and what the devices run now; the status bar too.
-- **Going back.** **Version for all devices...** (page **Updates**) or **Software version...** of a device chooses
+- **Going back.** **Version for all devices...** (page **Updates**) or **Software version...** of a device (its row on the same page) chooses
   any version of `updates\versions\`, newest first. A version that is not there comes from GitHub with **Version from
   GitHub...** (the release with tag `v<version>`, with the same checks: project signature, hash, signed again with
   the site key when there is one); an older version goes into `updates\` and `updates\versions\` without changing
@@ -4046,7 +4224,7 @@ a file only with a valid signature of the site key they have (`update-key.asc`, 
 [a fleet on its own key](#a-fleet-on-its-own-key)).
 
 - Turning it on signs every file there is; the manager first lists the devices that do not have the site key yet
-  (give it to them first: *Vault > Send the site key*), since they would take nothing more.
+  (give it to them first: *Keys and certificates > Send to the devices...*), since they would take nothing more.
 - A file without its signature, or changed after it, is not taken: the device keeps its last good settings and says
   so in its events. A missing file does not release its settings either: deleting a file is no way around it.
 - With the vault closed, or without the site key, the manager saves nothing in `config\`.
@@ -4059,9 +4237,9 @@ package installed, if they could also write into `updates\`. With `UPDATE_KEY=si
 of your site, which exists only in the [vault](#vault) of your manager: the releases still come from GitHub, but
 nothing reaches the devices unless an administrator with the access code passes it on.
 
-1. **Vault > Create the site key...**: an Ed25519 key made in the manager, kept only in the vault. **Save the public
+1. **Updates > Create the site key...**: an Ed25519 key made in the manager, kept only in the vault. **Save the public
    key...** writes its public half, `update-key.asc` (nothing secret: put it into your image too, if you build one).
-2. **Vault > Send to the devices...**: the public half to every device that is on, over SSH with the key of the
+2. **Devices > Keys and certificates > Send to the devices...**: the public half to every device that is on, over SSH with the key of the
    manager (`site-key.sh` checks it and logs it). It cannot come through the folder: whoever may write there would
    choose the key. Each device reports it (**Summary > Update signatures**); send it again for the devices that were
    off.
@@ -4082,7 +4260,7 @@ protects it), put it into the [vault](#vault) and remove it from gpg:
 ```
 gpg --quick-gen-key "Thin client updates <it@example.com>" ed25519 sign never
 gpg --armor --export it@example.com > image/site/update-key.asc
-gpg --armor --export-secret-keys it@example.com > it-signing.asc     # Vault > Import the key..., then delete it
+gpg --armor --export-secret-keys it@example.com > it-signing.asc     # Updates > Import the key..., then delete it
 gpg --delete-secret-keys it@example.com
 ```
 
@@ -4093,7 +4271,7 @@ management/publish/make-update.sh -v 2026.10.1
 OpenThinRDP-Manager.exe -Sign <path>\out\update-2026.10.1\LATEST.txt
 ```
 
-`-Sign` asks only the access code and writes `LATEST.txt.sig` next to `LATEST.txt` (also **Vault > Sign an
+`-Sign` asks only the access code and writes `LATEST.txt.sig` next to `LATEST.txt` (also **Updates > Sign an
 update...**). It checks the format of `LATEST.txt` and, when the package is next to it, its hash; the signature
 is the one `gpg --armor --detach-sign` would write (Ed25519, SHA-512), checked by `sqv` on the devices. Then copy
 the package, `LATEST.txt.sig` and `LATEST.txt`, in this order, into `updates\`.
@@ -4105,9 +4283,9 @@ Bash with Gpg4win; the folder mounted or reachable as a path):
 management/publish/make-update.sh -v 2026.10.1 -k it@example.com -o /mnt/thinclients
 ```
 
-`-d <folder>` adds `.deb` files (e.g. your own FreeRDP build, installed only when newer); `-s image/site`
-ships your site files too. To keep FreeRDP as it is on one device, create `/etc/openthinrdp/freerdp-pinned`
-with the reason inside.
+`-d <folder>` adds `.deb` files (installed only when newer); `-s image/site` ships your site files too. An update
+whose FreeRDP cannot be installed on a device is not installed on it at all: the device stays on its version and says
+why.
 
 ### Post-quantum signatures
 
@@ -4141,8 +4319,8 @@ empty context, 3309 bytes) of the exact bytes of `<file>`, in base64 on one line
 - The status file reports `SITE_KEY_PQ`, `PROJECT_KEY_PQ` (SHA-256 of the key, or `none`) and `PQ_REQUIRED`.
 
 **The manager** signs with ML-DSA-65 through Windows itself (CNG): Windows 11 24H2 or Windows Server 2025 with
-current updates. **Vault > Create the site key...** makes the post-quantum half too, kept in the vault next to the
-Ed25519 one; a vault with a site key of before gets it with **Vault > Create the post-quantum key...**. **Save the
+current updates. **Updates > Create the site key...** makes the post-quantum half too, kept in the vault next to the
+Ed25519 one; a vault with a site key of before gets it with **New post-quantum key...** on the same card. **Save the
 public key...** writes `update-key-mldsa.pem` next to `update-key.asc`, **Send to the devices...** sends both. On a
 Windows without ML-DSA the manager signs with Ed25519 alone and says so: the devices that already had good
 post-quantum signatures from it then refuse what it signs, until it signs on a Windows that can.
@@ -4185,11 +4363,11 @@ same SHA-256 at both ends.
 
 | Value | Behaviour |
 |---|---|
-| `auto` (default) | UDP. When UDP is blocked, or fails during the session, FreeRDP goes on over TCP; the next connection tries UDP again |
-| `udp` | UDP only. A connection that runs without UDP for 30 s is closed and opened again; after 3 in a row the device shows "UDP not available". For networks where UDP is known to work, and for testing |
+| `auto` (default) | UDP, TCP when UDP is blocked. When the UDP tunnel breaks down during a session while the computer still answers, the device uses TCP until it restarts |
+| `udp` | UDP only. A connection without UDP 10 s after its window is up is closed and opened again; after 3 in a row the device shows "UDP not available". For networks where UDP is known to work, and for testing |
 | `tcp` | TCP only |
 
-The kiosk runs FreeRDP with `/network:auto` for `auto` and `udp`, and with `-multitransport` for `tcp`. It does
+The kiosk runs FreeRDP with `/network:auto` for `auto` and `udp`, and with `/network:lan -multitransport` for `tcp`. It does
 not use `/auto-reconnect`: when FreeRDP's own reconnection fails it exits with the same code as an
 administrator disconnect, and the device would stop. The kiosk reopens the session itself instead.
 
@@ -4244,27 +4422,31 @@ author fixed the root cause there (the client now skips channel sequence 0 like 
 
 ## The FreeRDP in the image
 
-`image/freerdp/freerdp.conf` names the exact source, a commit of a FreeRDP fork: the **FreeRDP 3.34.1** release with
-the commits of ours on top, listed in that file (the webcam options, barcode scanners, the start of a sound). The UDP
-transport is in FreeRDP itself since 3.33, switched off by default; the packages of OpenThinRDP switch it on.
+`image/freerdp/freerdp.conf` names the exact source: branch
+[`otr-3.35.0`](https://github.com/Ceschi-ops/FreeRDP/tree/otr-3.35.0) of a FreeRDP fork, which is the
+**FreeRDP 3.35.0** release with commits of ours on top, each with its own description: the options of the webcam channel,
+what signing in with a PIN or a badge needs, how the session goes, told to the kiosk, the key that closes the session and
+the wait before a USB device is taken. The UDP transport is in FreeRDP itself since 3.33, switched off by default; the
+packages of OpenThinRDP switch it on.
 
-What came out of our tests is in it too: no false "stream is stuck" on lossy lines (see above), ten SYN attempts
-instead of four, reconnecting through the broker after its one-time token, `/network` applied before the other options
-([#13748](https://github.com/FreeRDP/FreeRDP/pull/13748)), the microphone that keeps capturing when only the bit rate
-changes ([#13751](https://github.com/FreeRDP/FreeRDP/pull/13751)) and the USB fixes #13674 and #13679.
+What came out of our tests is in that release too: no false "stream is stuck" on lossy lines (see above), ten SYN
+attempts instead of four, reconnecting through the broker after its one-time token, `/network` applied before the other
+options ([#13748](https://github.com/FreeRDP/FreeRDP/pull/13748)), the microphone that keeps capturing when only the bit
+rate changes ([#13751](https://github.com/FreeRDP/FreeRDP/pull/13751)), the USB fixes #13674 and #13679, two quick presses
+of the same key ([#14380](https://github.com/FreeRDP/FreeRDP/pull/14380)) and the start of a sound without gaps
+([#14379](https://github.com/FreeRDP/FreeRDP/pull/14379)).
 
 The packages are built by `image/freerdp/build-debs.sh` (Debian's trixie-backports packaging, with
 `-DWITH_RDPEUDP=ON`). The image build downloads the prebuilt ones from the release named in `freerdp.conf`
-and checks them against `image/freerdp/SHA256SUMS`, or builds them when that file is missing. To use Debian's
-FreeRDP instead (TCP only), set `FREERDP_FROM=backports` in `build.conf`.
+and checks them against `image/freerdp/SHA256SUMS`, or builds them when that file is missing.
 
 ## Reporting
 
-Problems with UDP itself (a session that freezes, drops, falls back to TCP) are worth reporting upstream,
-in the pull request thread, with:
+Problems with UDP itself (a session that freezes, drops, falls back to TCP) are worth reporting to
+[FreeRDP](https://github.com/FreeRDP/FreeRDP/issues), with:
 
-- the FreeRDP log of the session (`/tmp/kiosk.log` on the device; for a session that dropped,
-  `/tmp/kiosk.log.prev`) and the events (`status\<hostname>-events.log` in the management folder: the DROPPED
+- the FreeRDP log of the session (`/run/openthinrdp/kiosk/kiosk.log` on the device; for a session that dropped,
+  `kiosk.log.prev` next to it; after a shutdown `/var/log/openthinrdp/last-session.log`) and the events (`status\<hostname>-events.log` in the management folder: the DROPPED
   event ends with FreeRDP's last error);
 - what the network was doing (Wi-Fi, VPN, loss), and the Windows version of the session host.
 
@@ -4312,7 +4494,7 @@ roadmaps by the end of 2026. With OpenThinRDP 0.4.0 you are there already.
 
 1. Update the devices to 0.4.0 and the manager to 1.2.0.
 2. Manager > Settings > Security: if the SSH line says "classic", press **Install post-quantum OpenSSH**.
-3. Same page, **Post-quantum TLS on the desktops**: **Read the desktops**, try **On one VM (test)** if you like, then
+3. **Infrastructure > Settings > Desktop certificates**, **Post-quantum TLS on the desktops**: **Read the desktops**, try **On one VM (test)** if you like, then
    **Enable via GPO**. It applies at once on the running desktops and through the policy after every restart, with
    no restart needed. **Undo (GPO)** takes it back.
 4. Optional: `SSH_PQ_ONLY=on`, and the **WireGuard post-quantum key** button on each device with a VPN.
@@ -4353,30 +4535,45 @@ keyboard is untrusted and that the management folder is readable by the devices 
 
 ## What protects what
 
-- **No shell for the user.** Openbox without menus or key bindings; the only programs are the sign-in form,
-  FreeRDP and, if enabled, Chromium with policies (no downloads, extensions, developer tools, guest or
-  incognito windows; in `app` mode only the allowed sites).
+- **No shell for the user.** The window manager is part of the kiosk: no menus, no key bindings. The user gets the
+  sign-in screen with its pages, FreeRDP and, where a web page is set, the browser of `BROWSER`. A terminal opens
+  only from the settings dialog (below).
+- **What the browser may do.** Chromium, Brave, Chrome and Edge: no downloads, file dialogs, extensions, developer
+  tools, guest or incognito windows, and no local files. Firefox ESR: no extensions, developer tools, private
+  windows or local files, but its policies do not forbid downloads and file dialogs. With `WEB_BUTTON=app` every
+  browser opens only the allowed sites.
 - **No text consoles.** Ctrl+Alt+F1..F12 do not leave X (`DontVTSwitch`), there are no spare consoles with a
-  login prompt (`NAutoVTs=0`), and the `kiosk` account is locked: it logs in automatically on tty1 only.
-  (0.1.0 left `kiosk` with an empty password and the spare consoles on: anybody at the keyboard could get a
-  shell with Ctrl+Alt+F2. Fixed in 0.1.1, also on devices updated from 0.1.0.)
-- **Diagnostics without a PIN** (the ℹ button of the sign-in form): read only, it shows the network, the
-  reachability of the remote desktop hosts and the last events, never a setting or a secret.
+  login prompt (`NAutoVTs=0`), and the `kiosk` account is locked: no password opens it. A service runs the screen
+  as that account on tty1.
+- **Diagnostics without a PIN** (the ℹ button of the sign-in form): it shows the network, the remote desktop hosts
+  and the management folder the device is set to, whether they answer, and the last events. No secret is shown and
+  no setting can be changed. Its buttons test the hardware and send the diagnostics to the administrator. The report
+  of the hardware test, which names neither the device nor the network, can also be sent to the project: by the device
+  itself, no browser opens ([what is sent](privacy.md#what-a-device-sends)).
 - **Settings dialog behind a PIN** (`SETTINGS_PIN_SHA256`). Without a PIN anyone at the device can point it to
-  another broker. The "Terminal" button of the dialog opens a shell as the `kiosk` user.
-- **`kiosk` has one root privilege:** `save-config.sh`, which validates every value before touching the system.
+  another broker, or to a management folder of their own, whose [scripts](management.md) run as root: set a settings
+  PIN, and `CONFIG_SIGNED=required` ([signed configuration](management.md#signed-configuration)). The "Terminal"
+  button of the dialog opens a shell as the `kiosk` user.
+  The hash of the PIN is readable by root only (not in the settings files the `kiosk` user reads): the dialog asks
+  root to check what is typed, with the lockout of five wrong PINs, so a short PIN cannot be reversed offline.
+- **`kiosk` has no sudo:** it asks the daemon `otrd`, which does only a closed list of operations and checks every
+  value of them (`otr/daemon/operations.py`).
 - **No password in the image.** `root` is locked; `otradmin` has no password unless you set a hash in
   `build.conf`; SSH is off by default and accepts only keys.
 - **Signed updates.** A package is installed only with a valid signature (verified with `sqv`): the
   project key, or with `UPDATE_FROM=share` also your own key ([management.md](management.md#signed-updates)),
-  and a matching hash; an older version only when `UPDATE_TO` asks for it.
-- **Credentials.** The user's password goes to FreeRDP on its command line, which FreeRDP overwrites with `*`
-  right after start (visible to the local `kiosk` account for a moment at most); it is never stored. The Wi-Fi
-  key and the management folder password are never reported or printed back (`save-config.sh --print` shows
-  only their hash). The settings PIN hash is never written to the status files.
-- **The device's secrets in the TPM, when there is one.** The management folder password, the Wi-Fi key, the
-  SSH host keys, the VPN key and profile, and the 802.1X password and the private key of the 802.1X certificate
-  ([configuration.md](configuration.md#8021x-and-wi-fi-enterprise)) are the only secrets on the device. With a TPM 2.0 (most PCs and thin clients since about 2016)
+  and a matching hash; never an older version unless `UPDATE_TO` names it. A post-quantum signature is checked too
+  once the device has its key ([management.md](management.md#post-quantum-signatures)).
+- **Credentials.** The user's password goes to FreeRDP through a file descriptor, never on its command line. It is
+  not kept on the device, except when `REMEMBER_PASSWORD=on` (the password of the default user) or when the device
+  signs people in with a PIN or a badge without a certificate authority: then it is a secret of the device, as below.
+  The Wi-Fi key and the management folder password are never reported or printed back. The settings PIN hash is
+  never written to the status files.
+- **The device's secrets in the TPM, when there is one.** The secrets the device keeps are the management folder
+  password, the Wi-Fi keys, the SSH host keys, the VPN keys, profile and password, the 802.1X password and the private
+  key of the 802.1X certificate ([configuration.md](configuration.md#8021x-and-wi-fi-enterprise)), the remembered
+  password, and the credentials of the people who sign in with a PIN or a badge. With Tailscale, it also keeps its
+  own key in its own folder, outside the TPM. With a TPM 2.0 (most PCs and thin clients since about 2016)
   they are kept in `/etc/openthinrdp/sealed/`, encrypted with a key that never leaves the TPM
   (`systemd-creds --with-key=tpm2`), and decrypted at every start into `/run/openthinrdp/secrets/`, in memory
   only, before the network and SSH start. A disk or eMMC taken out of the device, or an image of it, gives
@@ -4389,8 +4586,14 @@ keyboard is untrusted and that the management folder is readable by the devices 
   device) keeps a device out of the TPM, and puts back in root-only files the secrets of a device that had them there,
   at the next start; set centrally, it counts from the first start after the update. To roll it out, set it off in
   `common.conf`, on for one device, restart that one twice, then remove the line.
+  Wrong PINs and badges make the device wait, and 20 of them (one forgiven an hour, getting in clears none) block it until
+  the manager unblocks it. A badge signs in only while the sign-in screen asks for it, or when it ended a session.
+  Where somebody signs in with a PIN or a badge and a certificate, the `kiosk` account can use the TPM: once the
+  manager has set the password of its lockout, it can close the TPM with wrong tries, not clear it nor read secrets.
+  The credentials of the people who sign in with a PIN or a badge are each sealed under that person's own secret, and
+  only with a TPM; what holds on a stolen device, and what does not, is in [manager.md](manager.md#access-pin-and-badge-instead-of-the-windows-password).
   If the TPM is cleared or replaced, or the disk moved to another device, the secrets cannot be read: an event
-  says so, the SSH host keys are created again, and the folder password and the Wi-Fi key must be set again.
+  says so, the SSH host keys are created again, and the other secrets must be set again.
 
 - **Remote screen only through SSH.** x11vnc and the viewer's WebSocket bridge listen on 127.0.0.1 only, run as the
   account that owns the screen (not root), start only when an administrator asks over SSH (`otradmin`, key login)
@@ -4400,22 +4603,25 @@ keyboard is untrusted and that the management folder is readable by the devices 
 
 ## Known limits
 
-- `smb.cred` is on every device: a stolen device gives its holder that account. Give it write access to
+- Every managed device holds the account of the management folder (`smb.cred`): a stolen device without a TPM gives
+  its holder that account. Give it write access to
   `status\` only and read access to the rest of the management folder ([management.md](management.md#account)):
   then that account cannot change the settings of the other devices nor offer them anything to install. Change
   the password if a device is lost (`MGMT_PASSWORD` in the central settings rotates it on every device that can
   still reach the folder).
 - The management folder is trusted: whoever can write `config\` can change the settings of every device
-  (within the validation rules) and can make devices mount another folder. Updates still need a valid
-  signature (the project key, or your own key).
+  (within the validation rules) and can make devices mount another folder, unless the devices require
+  [signed configuration](management.md#signed-configuration). Updates still need a valid signature (the project key,
+  or your own key).
 - `RDP_CERT=ignore` accepts any server certificate. The default `tofu` trusts the first certificate seen per
   server; `verify` requires certificates trusted by the system.
 - The PIN is a speed bump, not a vault. The manager stores it salted and stretched (PBKDF2-SHA256, 600,000
   iterations, about 0.2 s per try on a thin client): a 6-digit PIN takes days to brute-force from a stolen
-  settings file, a 4-digit one less than an hour, so use 6 digits or more. A PIN set by 0.1.4 or earlier is a
-  plain SHA-256 and still works; set it again from the manager to store it the new way.
-- The disk is not encrypted as a whole: the code is public and no user data is stored on the device, so only the
-  secrets above are protected, and only with a TPM. Without one, physical access to the disk gives them. With one,
+  disk, a 4-digit one less than an hour, so use 6 digits or more. A PIN set by 0.1.4 or earlier is a
+  plain SHA-256 and still works; the first time the right PIN is typed it is stored the new way.
+- The disk is not encrypted as a whole. The code is public and the device keeps little about its users (the events
+  name them, the browser keeps its cookies), so only the secrets above are protected, and only with a TPM. Without
+  one, physical access to the disk gives them. With one,
   the whole device in someone's hands still starts and uses them, like any device that boots unattended; lock the
   firmware setup and USB boot with a BIOS password, and rotate the folder password if a device is lost. Plain
   copies deleted when the secrets moved into the TPM may survive in flash memory blocks until overwritten.
@@ -4436,8 +4642,8 @@ this page lists all of it, item by item. Nothing on it can tell who you are, whe
 
 | Level | What is sent |
 |---|---|
-| **Full** (the default) | Once a week what the device is, how it is set up and used and how well it runs; what went wrong as soon as it happens |
-| **Errors only** | Only what went wrong, as soon as it happens, on which version and computer |
+| **Full** (the default) | Once a week what the device is, how it is set up and used and how well it runs; how each access to a desktop went; what went wrong as soon as it happens |
+| **Errors only** | Only what went wrong, the accesses that failed among it, as soon as it happens, on which version and computer |
 | **Off** | Nothing |
 
 *Full* is on from the first start (0.4.7): a new device does not ask, it says so for a few seconds in the corner of
@@ -4445,12 +4651,19 @@ the screen, with where to change it. Then: *Anonymous data for the project*, the
 `errors`, `off`) for a whole site or group from the manager. The manager has the same three levels for itself
 (*Settings > Manager*). Devices and managers that sent anonymous counts before 0.3.3 and manager 1.1.7 send *Full*.
 
-`sudo /opt/openthinrdp/stats.sh --print` on a device prints exactly what it would send now, and sends nothing.
+**Features in beta.** While a feature in beta is on, the data stay *Full* whatever is chosen, to help us find what goes
+wrong with it before it is tried on many sites: on the device that uses it, and on the manager of a site where it is on.
+Turn the feature off and your choice holds again. Today two, from OpenThinRDP 0.5.0: the sign-in with a PIN, a badge or
+a QR card (`SIGNIN` other than `password`) and the protected sign-in (`RDP_REMOTE_GUARD=on`). The manager says so where
+the feature is set.
+
+`sudo /opt/openthinrdp/run stats --print` on a device prints exactly what it would send now, and sends nothing.
 
 ## What a device sends
 
 The week once a week, and at once after an update; what went wrong as soon as it happens (at most one send every 10
-minutes). `stats.sh`, started by `report.sh`; the first time once its level is chosen.
+minutes). The report starts `run stats`, which does the sending; a new device sends the first at its first report, with
+its own settings.
 
 **The week** (`otr_week`, *Full* only):
 
@@ -4469,7 +4682,7 @@ minutes). `stats.sh`, started by `report.sh`; the first time once its level is c
 | Web button and the browser chosen | `app`, `firefox` |
 | Screens: how many, class of the widest, resolution and scale chosen | `2`, `4k`, `native`, `auto` |
 | Kinds of USB devices plugged in (never which ones) | `camera`, `smart-card`, `audio`, `storage`, `printer` |
-| Installed alongside Windows; a live stick that keeps its settings, and if not why (no room on the stick, turned off, not a stick of its own) | `yes` / `no`; `on`, `made`, `off`, `no-room`, `not-a-live-stick` |
+| Installed alongside Windows; a live stick that keeps its settings, and if not why (no room on the stick, turned off, not a stick of its own) | `yes` / `no`; `on`, `made`, `not-copied`, `off`, `no-room`, `not-a-live-stick` |
 | Sessions, days used, hours in session, sessions over UDP and over TCP | `12`, `5`, `31.5`, `10`, `2` |
 | Seconds from power on to the sign-in screen; sign-in in seconds, by step (broker, virtual machine, Windows) | `38`, `4.2` |
 | Latency of the sessions (median, ms) | `12.5` |
@@ -4482,7 +4695,7 @@ model, processor, memory, FreeRDP, live or installed and language as above, and
 |---|---|
 | A session that froze and was ended by the watchdog | `session-frozen` |
 | A session that dropped after its desktop appeared, with the exit code of FreeRDP | `session-dropped`, code `147` |
-| A connection that failed or got no desktop in time, with the code | `connect-failed`, code `131` |
+| A connection that got no desktop in time | `connect-timeout` |
 | Why a computer could not be reached, as the device checked it: name not found, nothing answers, Remote Desktop not answering, another network, Remote Desktop answers | `cannot-connect`, `rdp-off` |
 | The same check right after the address of the computer was saved in the settings | `setup-check`, `rdp-answers` |
 | A sign-in refused, with the code | `sign-in-refused`, code `134` |
@@ -4495,10 +4708,27 @@ model, processor, memory, FreeRDP, live or installed and language as above, and
 | A check of the hardware test that failed, by its name | `hardware-test-fail`, `ip-address` |
 | No graphics driver or no sound card, from the same test | `hardware-test-warn`, `sound` |
 | A firmware file the computer asked for and the system lacks, by its file name | `missing-firmware`, `iwlwifi-8265-36.ucode` |
+| Whether the device is on a cable or on Wi-Fi at that moment, and connects to a broker or to one computer (never which; from 0.5.0) | `cable`, `broker` |
 
 Each kind with how many times it happened since the last send. Only the kind, the number of a code, the name of a
 program, the name of a check of the hardware test and the name of a firmware file leave the device, never the text of
 a message: those hold user and server names.
+
+**Each access** (`otr_access`, from 0.5.0; *Full*: every one, *Errors only*: those that failed): one for each time
+a desktop is asked for, at a sign-in or after a drop, with the version, model and the rest as above, and
+
+| What | Example |
+|---|---|
+| The way there, as fixed words: through a broker or straight to a computer, through an RD Gateway, through a VPN | `broker`, `direct+gateway`, `broker+vpn` |
+| How far it got: network, computer name, reaching the computer, security, sign-in, broker, virtual machine, desktop | `broker` |
+| Seconds in each of those phases | `s_login: 2`, `s_broker: 14` |
+| How it ended: a desktop, an error, cancelled at the device, or given up after the attempts and waits | `ok`, `failed`, `cancelled`, `gave-up` |
+| Why, by the name of the error of FreeRDP, of Windows or of the gateway, or by a fixed word of ours | `CB_DESTINATION_POOL_NOT_FREE`, `BROKER_STUCK` |
+| The NTSTATUS code Windows refused the sign-in with, if it sent one | `0xc000006d` |
+| How many status messages the broker sent, and the code of the last | `4`, `0x503` |
+| Attempts, seconds spent waiting, whether Wake-on-LAN was sent, whether it was a reconnection | `3`, `25`, `no`, `no` |
+
+Only fixed words and numbers: never a name, an address, a user, a server or a domain.
 
 **The hardware** (`otr_hardware`, *Full* and *Errors only*, after each run of the hardware test: by itself in the
 background at the first start of a device, and from *Diagnostics*): each check of the test by its name and result,
@@ -4510,6 +4740,11 @@ version of the kernel. It tells which computers OpenThinRDP runs on and which ca
 | A check of the test and its result | `t_ip_address`, `FAIL` |
 | A card by its PCI ids and its driver | `pci_wifi_1`, `8086:7740 none` |
 | The version of the kernel | `6.12.57` |
+
+**The hardware report** (`otr_hardware_report`, only when somebody presses *Send to the OpenThinRDP project* under the
+hardware test, never by itself): the text of the test exactly as the screen shows it, with the version, model and the
+rest as above. It holds no name, address, serial number or server. Pressing the button sends it also with the anonymous
+data *Off*: then under a random identifier made for it alone and not kept, without the identifier of the site.
 
 **The first desktop** (`otr_first`, *Full* and *Errors only*, once in the life of a device): the version, model and the
 rest as above, and how it got to its first desktop. With the new devices of the week it tells how many get that far.
@@ -4526,8 +4761,8 @@ rest as above, and how it got to its first desktop. With the new devices of the 
 [OpenThinRDP Assistant](guides/pc-setup.md), the program for the Windows PC, sends once when its window closes, only with its
 box ticked (it is, on the window; untick it to send nothing): `pc_setup` with its version, the class of the Windows
 edition (`home`, `pro`...), the Windows build number, the language, the kind of account (`microsoft`, `local`,
-`domain`), how many things it fixed, whether the PC was ready before and after, whether Tailscale is there and the
-address comes from the router, and the state of each check before and after (`ok`, `warn`, `bad`, `info`). Never the
+`domain`, `entra`, `unknown`), how many things it fixed, whether the PC was ready before and after, whether
+Tailscale is there and the address comes from the router, and the state of each check before and after (`ok`, `warn`, `bad`, `info`). Never the
 name of the PC, an address, a user or an account.
 
 ## What the manager sends
@@ -4540,12 +4775,18 @@ starts the first time, then once a day while it is used.
 | What | Example |
 |---|---|
 | Manager version, Windows, language of the window | `1.1.7`, `Windows Server 2025 Datacenter`, `it` |
-| How many devices it manages, in ranges | `1-5`, `6-20`, `21-100`, `more than 100` |
+| How many devices it manages: in ranges, and from manager 1.3.4 the number | `1-5`, `6-20`, `21-100`, `more than 100`; `14` |
 | The size of what it reads, as counts: hosts, VMs, clusters, domain controllers, servers, brokers, SQL replicas, iDRAC, Proxmox, vCenter, Veeam, Citrix, custom checks | `2`, `22`, `1`, `2` |
 | The pages opened and the actions used since the last send, by their fixed names, with how many times | `health: 3`, `vm.start: 1` |
 
 **What went wrong** (`manager_errors`, *Full* and *Errors only*, only on a day with errors): version, Windows,
-language and devices as above, and how many errors the manager and its window wrote in their logs. Never what they say.
+language and devices as above, how many errors the manager and its window wrote in their logs and, from manager
+1.3.4, which ones, in names of our code only. Never what they say: the text of an error can hold names and paths.
+
+| What | Example |
+|---|---|
+| What the manager was doing, the type of the error with its Windows number, and the function of the manager it came from, with how many times | `health report: IOException 0x80070020 at Health.Reader.Read`: `3` |
+| An error of a page: its type, our script and the line | `page: TypeError at app.js:36`: `1` |
 
 **Feedback** (`manager_feedback`): once a week, until it is sent, the manager asks how it is going (also from
 *Settings > Manager > Send feedback*). Only when you press *Send*, and only these: the vote (1 to 5) and what it is
@@ -4561,11 +4802,22 @@ a session.
 
 ## Where it goes
 
-To [PostHog](https://posthog.com/) in its European cloud (Frankfurt). The project is set to keep no IP address; each
-send carries a random identifier made for it alone, kept nowhere and taken from nothing of the device or of you, no
-person profile and no place from the address. The project sees totals and averages, such as *HP t530: 12 devices,
-sign-in 4.2 s*, never a device followed over time. Devices before 0.3.3 and managers before 1.1.7 sent fewer counts
-to GoatCounter, also without any IP address.
+To [PostHog](https://posthog.com/) in its European cloud (Frankfurt). The project is set to keep no IP address and
+no person profile. A device from 0.5.0 sends a random identifier of its own: made at its first send, taken from
+nothing of the device or of you, kept only on it and deleted when the anonymous data are turned off (turned on
+again, a new one is made; a live system that keeps nothing makes one at every start). It tells the project whether
+the problems it had are gone after an update, never which device it is or whose. Before 0.5.0 each send carried an
+identifier made for it alone. From the address of the request PostHog finds the country and the city, which the
+project keeps; the address itself is not kept (devices from 0.5.0, managers from 1.3.4, the Assistant and this
+website from 19/12/2026; before, not even the place). A manager from 1.3.4 sends, every day, the same random
+identifier of its installation: made at its first send, taken from nothing of the PC or of you, kept only on that PC
+(`%LOCALAPPDATA%\OpenThinRDP\install-id`; deleted, a new one is made). It tells the project how many managers, and
+so how many sites, use OpenThinRDP and how many devices each has, never which site or where. The first time it saves
+the common settings, the manager also writes a random identifier of the site in them (`SITE_ID`, taken from nothing
+of the site): its managers and its devices (from 0.5.0) send it, so that the project knows which devices belong to
+one site, never which site it is. The project sees totals and averages, such as *HP t530: 12 devices, sign-in 4.2
+s*, and how one anonymous device goes from one version to the next. Devices before 0.3.3 and managers before 1.1.7
+sent fewer counts to GoatCounter, also without any IP address.
 
 One thing is published, by model: the **names of the models** seen make the list of
 [models by brand](hardware.md#models-by-brand) on the website, which grows by itself, each with what its counts
@@ -4607,7 +4859,7 @@ stories page only when you allowed it, with the name and company you wrote, and 
   a new device sends its first data before that, with *Full*.
 - **The manager**: *Settings > Manager > Anonymous data for the project*.
 
-When it is off, nothing is sent. A device with no internet sends nothing and tries again at its next report.
+When it is off, nothing is sent by itself. A device with no internet sends nothing and tries again at its next report.
 
 ---
 
@@ -4623,7 +4875,7 @@ Who runs OpenThinRDP, and how it went, told by the people who run it. Run it too
 It started from despair. Our Dell thin clients ran Dell ThinOS, and the problems never stopped. So we built our own
 system for them. It worked so well that we decided to make it public, free for anyone with the same trouble.
 
-Today it runs every day on that same fleet: 12 Dell OptiPlex 3000 Thin Clients signing in to Windows 11 virtual
+Today it runs every day on that same fleet: Dell OptiPlex 3000 Thin Clients signing in to Windows 11 virtual
 desktops on a Hyper-V cluster, through an RDS broker, over UDP. The sign-in form is up about 6 seconds after the
 firmware.
 
@@ -4656,7 +4908,8 @@ and what comes next. It is updated when something changes. What runs where: [sta
 - The keys of the manager live in an encrypted vault; device secrets (folder password, Wi-Fi key, SSH host keys) are
   kept in the TPM when there is one. The model and its known limits: [security.md](security.md).
 - The packages of an image (name and version) are published with every ISO (`openthinrdp-<version>.packages.txt`);
-  update packages change only OpenThinRDP and FreeRDP, Debian security updates come from Debian.
+  update packages change OpenThinRDP and FreeRDP and add the Debian packages a new version needs; Debian security
+  updates come from Debian.
 
 **Next**
 - An independent security audit. Reviews and reports are welcome in the meantime.
@@ -4665,11 +4918,12 @@ and what comes next. It is updated when something changes. What runs where: [sta
 
 **Covered**
 - System tests on every commit ([CI](https://github.com/OpenThinRdp/openthinrdp/actions/workflows/tests.yml),
-  `tests/run-tests.sh`, about 240 checks): settings validation, central settings and their layers, updates with
+  `tests/run-tests.sh`): settings validation, central settings and their layers, updates with
   signature checks, pilot devices and **rollback**, interrupted and repeated installs, USB classification, secrets
   in a simulated TPM, language files.
-- Manager tests (in its own repository, about 400 checks in Windows PowerShell 5.1, at every change): save plans, the configuration as text,
-  permissions, the Health Center model, actions in dry-run mode.
+- Manager tests (in its own repository, at every change): tests of its engine in C#, and of its scripts and window in
+  Windows PowerShell 5.1: save plans, the configuration as text, permissions, the Health Center model, actions in
+  dry-run mode.
 - At every release the ISO boots in QEMU/KVM with Secure Boot; the UDP transport has a reproducible lossy-line bench
   ([tests/udp-bench](../tests/udp-bench/README.md)); 802.1X has a lab with hostapd and FreeRADIUS (`tests/lab-8021x`).
 
@@ -4681,8 +4935,8 @@ and what comes next. It is updated when something changes. What runs where: [sta
 
 ## Reliability in the field
 
-**Covered**: one production fleet since October 2026, today 12 Dell OptiPlex 3000 Thin Clients (desks, tills, a
-laboratory, weighing stations, a wall screen on Wi-Fi). Since the first release (11 October - 24 November 2026):
+**Covered**: one production fleet since October 2026, Dell OptiPlex 3000 Thin Clients at desks, tills, a
+laboratory, weighing stations and a wall screen on Wi-Fi ([status.md](status.md#the-production-fleet)). Since the first release (11 October - 24 November 2026):
 
 | | |
 |---|---|
@@ -4698,9 +4952,9 @@ Dell, HP, Lenovo, Fujitsu and IGEL thin clients, mini PCs, laptops, virtual mach
 regular use outside our fleet. From 0.3.7 the devices also count, once, their first desktop: how many new devices get
 to a working session, and how long it takes.
 
-**Next**: these numbers grow here month by month, with every fleet that shares its own; the hardware test of the live
-system sends a hardware report from any device, and a fleet report in the manager (uptime, updates, recovery times)
-is planned.
+**Next**: these numbers grow here month by month, with every fleet that shares its own; the hardware test sends its report
+to the project at the press of a button, and a fleet report in the manager (uptime, updates,
+recovery times) is planned.
 
 ## Tests on a production device
 
@@ -4725,7 +4979,7 @@ line; fixed in 0.2.4.
 
 **Covered**: every release has its notes in the [CHANGELOG](../CHANGELOG.md); a fleet can stay on a version
 (`UPDATE_TO`), try a new one on pilot devices first, and go back to an earlier one, FreeRDP included, from the
-manager; FreeRDP can be held on one device (`/etc/openthinrdp/freerdp-pinned`). Converting a fleet from Dell ThinOS
+manager. Converting a fleet from Dell ThinOS
 was done in place on the whole fleet ([guide](guides/replace-dell-thinos.md)).
 
 **Next**: builds are documented and scripted ([building.md](building.md)); bit-for-bit reproducible builds come next.
@@ -4746,10 +5000,10 @@ devices) puts it on this page and helps everyone.
 **Covered**: documentation for users and administrators ([configuration](configuration.md),
 [management](management.md), [manager](manager.md), [security](security.md), [FAQ](faq.md)); build instructions
 ([building.md](building.md)); what to do when something goes wrong ([status.md](status.md#when-something-goes-wrong));
-the whole client is shell scripts in `rootfs/opt/openthinrdp`, on Debian, with no proprietary part; GPLv3 keeps every
+the whole client is a Python program and a few shell scripts in `rootfs/opt/openthinrdp`, on Debian, with no proprietary part; GPLv3 keeps every
 copy open.
 
-**Next**: more maintainers. The project is maintained by the team that runs it in production every day, and
+**Next**: more maintainers. The project has one maintainer today ([MAINTAINERS.md](../MAINTAINERS.md)), and
 contributions are welcome.
 
 ## In short

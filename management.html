@@ -60,6 +60,8 @@ mounts it every 5 minutes, at boot and at every new event, writes its status and
   config\backup\, changes.log  written by the Windows manager
   updates\LATEST.txt(.sig)     signed update index of the newest version, and the packages
   updates\versions\&lt;version&gt;.txt(.sig)   the index of every version that can be chosen (UPDATE_TO)
+  updates\available\LATEST.txt(.sig, .mldsa)   the index of the newest release of the project, as GitHub has it
+                               (written by the manager: the devices tell at their sign-in screen that it is out)
 </code></pre>
 <div class="markdown-heading"><h2 class="heading-element">Account</h2><a id="account" class="anchor" aria-label="Permalink: Account" href="#account"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The devices log in with <code>/etc/openthinrdp/smb.cred</code> (root only). Two ways to get it there:</p>
@@ -154,21 +156,25 @@ central files do not set stay as set on the device.</p>
 <p>Removing a key from the central files gives it back to the device defaults: the device drops it from its
 settings and follows <code>site.conf</code> or the project defaults again, like a device installed today. If the result
 would not be valid (e.g. removing <code>WEB_URL</code> while <code>WEB_BUTTON=app</code> stays), the key is kept, the event is logged
-once and the release is retried at every run.</p>
+once and the release is retried at every run. The name of the device, the management
+folder, its account and the passwords are never released: without them the device would be lost to its manager.</p>
 <p>The <a href="https://openthinrdp.com/manager.html" rel="nofollow">Windows manager</a> (<code>OpenThinRDP-Manager.exe</code>, from
 <a href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">its own releases</a>) shows the devices, their status and events,
 and edits these files with the same validation, a backup of every file it overwrites and a change log.
 Before saving <code>common.conf</code> it lists the devices that would reject it.</p>
-<p>The window has its pages on the left: <strong>Devices</strong> (the list, and the selected device with its settings, a summary,
-its events and its full report), <strong>Health Center</strong> (with the <strong>Distribution</strong> of the desktops), <strong>Settings</strong> (devices, Health Center, manager, custom checks), <strong>Updates</strong> (see <a href="#pilot-devices-and-going-back">Pilot devices and going back</a>
-and <a href="#the-manager-updates-itself">The manager updates itself</a>), <strong>Vault</strong> (with the SSH keys of the devices) and <strong>History</strong>; the actions on the
-folder are on their pages (refresh on <strong>Devices</strong>, a release from GitHub on <strong>Updates</strong>, open the folder and check its permissions in <strong>Settings &gt; Manager</strong>), and <strong>Lock</strong> is in the bar at the top. In a settings list each row shows
+<p>The window has its pages on the left: <strong>Home</strong>, <strong>Devices</strong> (the list, and the selected device with its settings, a
+summary, its events and its full report), <strong>Users</strong>, <strong>Infrastructure</strong> (the Health Center and its settings),
+<strong>Scheduled</strong>, <strong>Updates</strong> (see <a href="#pilot-devices-and-going-back">Pilot devices and going back</a> and
+<a href="#the-manager-updates-itself">The manager updates itself</a>), <strong>Log</strong> and <strong>Settings</strong> (the manager and its
+security). The actions on the folder are on their pages (refresh on <strong>Devices</strong>, a release from GitHub on
+<strong>Updates</strong>, open the folder and check its permissions in <strong>Settings &gt; Manager</strong>), and <strong>Lock</strong> is in the bar at the top. In a settings list each row shows
 the value in use on the device, where it comes from (<em>the device itself</em>, <em>common settings</em>, <em>this device</em> for an
 exception) and <em>on its way</em> when a saved value has not reached the device yet (it reads the folder every 5 minutes;
 if it stays, the device has probably rejected the configuration: see its state). The help of the selected setting is
 under the list; the search box finds a setting by name, key or help text.
-It is available in English, Italian, German, French, Spanish and Chinese: it follows the Windows display language (English for any language
-without a file in <code>lang\</code> of the manager), or <code>-Language</code>, e.g. <code>-Language it</code>, chooses one.</p>
+It is available in English, German, Spanish, French, Italian, Dutch and Chinese: it follows the Windows display
+language (English for any other), or the one chosen in <strong>Settings &gt; Manager</strong>; <code>-Language &lt;code&gt;</code> (<code>en</code>, <code>it</code>, <code>de</code>...)
+wins over both.</p>
 <p>The window opens at 85% of the screen (at least 1440×880, maximized on a smaller screen) and works down to 860×560:
 the columns of every list and grid share the width instead of hiding behind a scroll bar, the rows of buttons wrap,
 and the buttons of the top bar and of the device header keep only their icon (their text in the tooltip) when the
@@ -178,13 +184,13 @@ once while the manager loads behind it (what is typed goes to the manager throug
 line). It is not signed with a certificate: Windows SmartScreen or an antivirus that holds back unknown programs may
 ask the first time. Its arguments can live next to it, in <code>&lt;name&gt;.args</code> (one line, e.g.
 <code>-Folder "\\fileserver\thinclients" -Language en</code>), so a shortcut needs none.</p>
-<p>With the manager on a file share, a shortcut to the <code>.exe</code> on the share shows a blank icon: Windows reads the icon
-of a shortcut's program only from a local disk. On each PC that starts the manager, run once from the share:</p>
+<p><strong>Installing it on a PC.</strong> <code>OpenThinRDP-Manager.exe -Install</code>, run once from the folder of a release:</p>
 <pre><code>\\fileserver\it\manager\OpenThinRDP-Manager.exe -Install -Name "Thin clients" -Folder \\fileserver\thinclients
 </code></pre>
-<p>It copies the <code>.exe</code> to <code>%ProgramData%\OpenThinRDP</code> with a <code>.script</code> file that points to the manager on the share
-(one copy of the manager for everybody), and puts a shortcut with the icon on the desktop. The manager keeps those
-copies up to date by itself. The <code>.cmd</code> and <code>.vbs</code> of the releases before 0.2.23 go to <code>previous\</code>.</p>
+<p>It asks for administrator rights and puts the signed release into <code>C:\Program Files\OpenThinRDP Manager</code>, with
+shortcuts on the desktop and in the Start menu of every user, an entry in the Apps of Windows (to remove it) and the
+task that keeps it up to date. A <code>vault.otr</code> and site key next to the copy it runs from are copied there too (the originals stay
+where they are), when the installed folder has none yet.</p>
 <div class="markdown-heading"><h3 class="heading-element">Diagnostics of a device</h3><a id="diagnostics-of-a-device" class="anchor" aria-label="Permalink: Diagnostics of a device" href="#diagnostics-of-a-device"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>One file with what is needed to understand a problem: the events, the log of the last session (kept also when the
 device was switched off) and of the frozen ones, the status, the journal of this start and of the one before, the
@@ -220,22 +226,21 @@ signed with the project key.</p>
 (<code>openthinrdp-release.asc</code>). When it is a newer manager, the top bar shows <em>Manager X available</em>. The latest release
 of the devices (<code>UPDATE_GITHUB</code>) is read apart, for <strong>Release from GitHub</strong>.</li>
 <li>
-<strong>By itself</strong> (on by default; <strong>Updates &gt; This manager</strong>, <em>Update the manager by itself</em>): the check runs at the
-start and every 6 hours, and a newer manager goes in at once with the steps below, when nothing is being edited
-and no other window is open (otherwise it tries again every 10 minutes). It starts again on the same folder with
-the vault still open: the access code passes to the new start in a file protected with DPAPI (this Windows user
-on this PC only), read once and deleted at once, worth 60 seconds.</li>
+<strong>By itself</strong>: the window checks at the start and every 6 hours, and a newer manager goes in as soon as nothing is
+being edited and no dialog is open (otherwise it tries again every 10 minutes). There is no switch to turn this off.
+It starts again on the same folder with the vault still open: the access code passes to the new start in a file
+protected with DPAPI (this Windows user on this PC only), read once and deleted at once, worth 60 seconds. The copy
+installed in Program Files is updated by its own task too, with no window open.</li>
 <li>
 <strong>Update the manager</strong> (that notice, or <strong>Updates &gt; This manager</strong>) downloads the zip, checks its hash against the
 signed <code>LATEST.txt</code>, checks that it holds the manager and <code>VERSION</code> of that version, copies the files
 it replaces into <code>previous\</code> next to the manager (the copy of the update before goes), puts the new ones in place
-and starts the manager again. <code>vault.otr</code>, the launchers (<code>.exe</code>, <code>.args</code>, <code>.script</code>) and anything else that is not
-in the zip stay as they are. A file in use is renamed to <code>.old</code> and removed at the next start. If anything fails,
+and starts the manager again. <code>vault.otr</code>, the arguments of the launchers (<code>.args</code>, <code>.script</code>) and anything else that
+is not in the zip stay as they are. A file in use is renamed to <code>.old</code> and removed at the next start. If anything fails,
 the files of <code>previous\</code> go back.</li>
 <li>The copy that matters is the one the administrators start: on a file share, update it from a PC that can write
-there (the manager says so when it cannot). PCs with a launcher made by <code>-Install</code> start the share copy, so they get
-the new version at their next start. A newer launcher in the release takes the place of the older ones (next to the
-manager and in <code>%ProgramData%\OpenThinRDP</code>) at the next start of the manager on that PC.</li>
+there (the manager says so when it cannot). A newer launcher in the release takes the place of the older one at the
+next start of the manager.</li>
 <li>Without the window, from a console or a script: <code>OpenThinRDP-Manager.exe -UpdateManager</code> (exit code 0 =
 updated, 1 = error, 2 = nothing to do).</li>
 <li>A copy without <code>VERSION</code> is a development copy and never updates itself.</li>
@@ -243,7 +248,9 @@ updated, 1 = error, 2 = nothing to do).</li>
 <p>The manager keeps the SSH host keys of the devices by device <strong>name</strong> in its own file
 (<code>%LOCALAPPDATA%\OpenThinRDP\known_hosts</code>, <code>HostKeyAlias</code>), not by address: DHCP may give a device the address
 another device had. A device that presents another key under its name (reinstalled) is reported, and the remote
-screen asks whether to forget the old key.</p>
+screen asks whether to forget the old key. The first key a device presents is learned as it is; what carries a
+secret (a key, a password, a profile, a stick of the site) goes only to a key already kept, learned with your yes, and
+listing the USB sticks of the devices learns none.</p>
 <div class="markdown-heading"><h2 class="heading-element">Logo and background picture</h2><a id="logo-and-background-picture" class="anchor" aria-label="Permalink: Logo and background picture" href="#logo-and-background-picture"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>logo.png</code> is the logo of the dialogs and of the sign-in form; <code>splash.png</code> is the background picture, shown
 behind the sign-in form on the <code>BG_TOP</code>/<code>BG_BOTTOM</code> gradient. In <code>config\branding\</code> they are for every device,
@@ -259,12 +266,14 @@ screen, then the background of your site from the sign-in form on.</p>
 minutes. The status file says where each picture comes from: <code>BRANDING=logo=common splash=image</code> (<code>image</code>,
 <code>common</code> or <code>device</code>).</p>
 <div class="markdown-heading"><h2 class="heading-element">Problems across the fleet</h2><a id="problems-across-the-fleet" class="anchor" aria-label="Permalink: Problems across the fleet" href="#problems-across-the-fleet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Every device sends its event log to <code>status\&lt;hostname&gt;-events.log</code>. The <strong>History</strong> page of the Windows manager
-(since 0.1.7) reads them all together for a period (today, 24 hours, 7 or 30 days) and groups what went wrong:
+<p>Every device sends its event log to <code>status\&lt;hostname&gt;-events.log</code>. The <strong>Problems</strong> tab of the site and of each group,
+on the <strong>Devices</strong> page of the Windows manager, reads them together for a period (today, 24 hours, 7 or 30 days) and
+groups what went wrong:
 sign-in attempts that failed (by the broker really contacted), desktops that did not start, sign-ins refused, sessions dropped (by
 cause: network lost, FreeRDP stuck, error code), sessions taken over, UDP blocked, failed updates, rejected settings.
-A dropped session's event ends with FreeRDP's last error, and the device keeps its FreeRDP log as
-<code>/tmp/kiosk.log.prev</code>. Each line of the tab says how many times, on which devices and for which users, first
+A dropped session's event ends with FreeRDP's last error, and the device keeps the FreeRDP log of the attempt
+before as <code>/run/openthinrdp/kiosk/kiosk.log.prev</code>, in memory (at a shutdown its end goes to
+<code>/var/log/openthinrdp/last-session.log</code>). Each line of the tab says how many times, on which devices and for which users, first
 and last time; a line is orange when the same problem hit 3 or more devices, which points at a server or the network rather than at a device. The line at
 the top sums up the problems that touched most devices; selecting a line shows its events. A device keeps the last
 2000 lines of its log, which is weeks for a normal device.</p>
@@ -278,13 +287,17 @@ that signs the update packages every device installs. The manager keeps both in 
 <code>OpenThinRDP-Manager.exe</code>, encrypted with an <strong>access code</strong>:</p>
 <ul>
 <li>At the first start the manager asks for the code (at least 8 characters) and creates the vault, with a new SSH
-key inside (<code>openthinrdp-manager</code>) that it adds to the <strong>SSH keys of the devices</strong> on the Vault page: Save there,
+key inside (<code>openthinrdp-manager</code>) that it adds to the <strong>SSH keys of the devices</strong> (<strong>Devices</strong>, tab <em>Keys and certificates</em>): Save there,
 and the devices take it within 5 minutes. At every later start it asks the code <strong>before anything else</strong> (no folder,
-no device, no window behind it): <strong>Exit</strong> ends the manager, a wrong code can be typed again (after three, each try
+no device, no window behind it): <strong>Exit</strong> ends the manager, a wrong code can be typed again (from the third on, each try
 waits longer), and the right one keeps the vault open for the session.</li>
 <li>Every administrator who starts the same copy of the manager (e.g. from a file share only the administrators can
 write) opens the same vault with the same code: nothing to copy from PC to PC. <strong>Change the code...</strong> re-encrypts
 it, and the old code stops working at once.</li>
+<li>With accesses by account, lowering a level or removing an access renews the keys it had: an old copy of the vault
+opens nothing written after. The accounts with a password that hold those keys (the emergency code is one) have to
+give it again; the domain accounts follow by themselves.</li>
+<li>Whoever can write <code>vault.otr</code> can put another vault in its place: keep it where only the administrators can write.</li>
 <li>The code is not stored anywhere. Keep it where you keep the other passwords of your servers: if it is lost, the
 keys are lost with it (a new SSH key is easy; a lost signing key means a key change, see
 <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/SECURITY.md">SECURITY.md</a>).</li>
@@ -293,35 +306,41 @@ HMAC-SHA256 over the whole file. The secrets stay in memory while the window
 is open; the SSH key is written for <code>ssh.exe</code> only into a folder that just your account and SYSTEM can read
 (<code>%LOCALAPPDATA%\OpenThinRDP\vault-keys</code>), removed when the vault closes.</li>
 </ul>
-<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-vault.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-vault.png" alt="Vault page of the manager: the vault, the SSH key of the manager, the key that signs the updates" width="100%" style="max-width: 100%;"></a></p>
-<p>On the <strong>Vault</strong> page:</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-vault.png"><img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp/main/docs/screenshots/manager-vault.png" alt="The vault of the manager: the SSH key of the manager, the key that signs the updates" width="100%" style="max-width: 100%;"></a></p>
 <table>
 <thead>
 <tr>
 <th>Block</th>
+<th>Where</th>
 <th>Actions</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Vault</td>
-<td>Open / Close, Change the code</td>
+<td><strong>Settings &gt; Security</strong></td>
+<td>Open, Change the code (<strong>Lock</strong>, in the top bar, closes it)</td>
 </tr>
 <tr>
 <td>SSH key of the manager</td>
+<td><strong>Settings &gt; Security</strong></td>
 <td>Add to the devices (to the SSH keys of the devices below, then Save), Create a new key, Import a private key (e.g. the one used so far: the file stays where it is, delete it yourself)</td>
 </tr>
 <tr>
 <td>Key that signs the updates</td>
-<td>Sign an update (see <a href="#signed-updates">Signed updates</a>), Send to the devices and Create the site key (see <a href="#a-fleet-on-its-own-key">A fleet on its own key</a>), Save the public key (<code>update-key.asc</code>), Import the key: the file of <code>gpg --export-secret-keys --armor &lt;key&gt;</code> from a key without a passphrase; the manager offers to delete that file afterwards.</td>
+<td><strong>Updates</strong></td>
+<td>Sign an update (see <a href="#signed-updates">Signed updates</a>), Create the site key (see <a href="#a-fleet-on-its-own-key">A fleet on its own key</a>), Save the public key (<code>update-key.asc</code>), Import the key: the file of <code>gpg --export-secret-keys --armor &lt;key&gt;</code> from a key without a passphrase; the manager offers to delete that file afterwards.</td>
 </tr>
 <tr>
 <td>SSH keys of the devices</td>
+<td>
+<strong>Devices</strong>, <em>Keys and certificates</em>
+</td>
 <td>The public keys <code>otradmin</code> accepts (<code>config\authorized_keys</code>, one per line, # for notes): Save, Undo changes, Add the key of the manager, Add a key from a file</td>
 </tr>
 </tbody>
 </table>
-<p>The page says whether the signing key is the project key (releases for every installation) or one of yours
+<p>The card of the signing key says whether it is the project key (releases for every installation) or one of yours
 (<code>update-key.asc</code> of your image).</p>
 <div class="markdown-heading"><h2 class="heading-element">Remote screen</h2><a id="remote-screen" class="anchor" aria-label="Permalink: Remote screen" href="#remote-screen"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Remote screen...</strong>, in the header of the selected device, shows its screen in your browser and lets you use it:
@@ -330,7 +349,7 @@ sign-in in its profile).</p>
 <p><strong>What it needs</strong></p>
 <ul>
 <li>On the device: <code>SSH=on</code>, the key of the manager among the SSH keys, and <code>REMOTE_SCREEN=on</code> (the default). On
-the Vault page, under <strong>SSH keys of the devices</strong>, <strong>Add the key of the manager</strong> adds it (from the <a href="#vault">vault</a>); then Save, and the
+<strong>Devices</strong>, tab <em>Keys and certificates</em>, <strong>Add the key of the manager</strong> adds it (from the <a href="#vault">vault</a>); then Save, and the
 devices take it within 5 minutes.</li>
 <li>On your PC: the OpenSSH client of Windows 10/11 (<code>ssh.exe</code>, an optional feature that is usually there), the
 vault open with the access code, and a browser. Nothing else is installed. Only the key of the vault is offered
@@ -339,7 +358,7 @@ to the device (<code>ssh -i ... -o IdentitiesOnly=yes</code>): keys in your prof
 <p><strong>How it works</strong></p>
 <ol>
 <li>Over SSH, as <code>otradmin</code>, the manager asks the device to start the remote screen (<code>remote-screen.sh start</code>). The
-device starts x11vnc on its screen and the noVNC viewer with a small WebSocket bridge (<code>vncbridge.py</code>), both on
+device starts x11vnc on its screen and the noVNC viewer with a small WebSocket bridge (<code>otr/remote_screen/bridge.py</code>), both on
 127.0.0.1 only and as the account that owns the screen, not root, with a one-time password.</li>
 <li>The manager opens an SSH tunnel from a free port of your PC to the viewer and opens your browser on it with that
 password. The screen is reached only through the tunnel: nothing new listens on the network.</li>
@@ -354,7 +373,7 @@ the top of the screen, over the session too, answered with the mouse or the touc
 a minute, nothing starts, the event log says which, and the manager tells you. The viewer is noVNC 1.7.0, included unmodified
 (<code>/opt/openthinrdp/novnc</code>, MPL 2.0 and BSD licenses).</p>
 <p><strong>When it does not start</strong> the manager shows why: SSH off on the device, no address reported yet, the vault
-closed or without an SSH key, the key not accepted (Add the key of the manager under SSH keys of the devices on the Vault page, then Save),
+closed or without an SSH key, the key not accepted (Add the key of the manager under SSH keys of the devices, then Save),
 or a device that has not received the version
 with the remote screen yet. A device reinstalled with the same address has a new SSH host key: remove the old one
 with <code>ssh-keygen -R &lt;address&gt;</code>.</p>
@@ -406,9 +425,16 @@ a management folder (central settings) never installs one by itself, also with <
 <code>UPDATE_MAJOR</code> is at that version, written by the manager after a second confirmation, in <code>common.conf</code> or in the
 <code>_group.conf</code> of the groups it goes to. Until then its status says so.</p>
 <p><strong>A device without a management folder</strong> (the live system from the USB stick, or an image of its own with
-<code>site.conf</code> only, without central settings) has nobody else to decide: it takes the updates from GitHub and asks on
-its screen, at the sign-in, with the changes of the new version. A normal update installs after 30 seconds without
-an answer; a major update only with a yes. <em>Not now</em> lasts until the next start.</p>
+<code>site.conf</code> only, without central settings) has nobody else to decide: it takes every update from GitHub and installs
+it by itself, a major one too, in the background (during a session too: the next session has it). A device left on an
+old version keeps the faults the newer ones fixed.</p>
+<p><strong>A newer release, on a fleet you manage.</strong> Nothing is installed by itself: the site decides. At every check of the
+releases the manager puts the index of the newest release of the project in <code>updates\available\</code> (with its
+signatures, checked by every device with the key of the project). A device below it shows a small band at its
+sign-in screen: the version is out, ask your IT. The manager says the same on its Home, a white message, until the
+devices have it or IT presses <strong>Ignore this version</strong> (<code>UPDATE_IGNORE</code> in <code>common.conf</code>: the band goes too). A release
+with security fixes shows in red and cannot be ignored: a device older than the last release that had them
+(<code>security_since=</code> in the signed <code>LATEST.txt</code>) is told so also when a later release is the newest one.</p>
 <div class="markdown-heading"><h3 class="heading-element">Pilot devices and going back</h3><a id="pilot-devices-and-going-back" class="anchor" aria-label="Permalink: Pilot devices and going back" href="#pilot-devices-and-going-back"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>UPDATE_TO</code> says which version a device installs: <code>latest</code> (the default, the newest published) or a version such as
 <code>0.2.0</code>, installed also when it is older than the installed one, and kept until the setting changes. In
@@ -416,7 +442,9 @@ an answer; a major update only with a yes. <em>Not now</em> lasts until the next
 reads <code>updates\versions\&lt;version&gt;.txt</code> and its signature (with <code>UPDATE_FROM=github</code>, the release with tag
 <code>v&lt;version&gt;</code>). Devices with a version that does not know <code>UPDATE_TO</code> ignore it and install the newest. For the
 same reason a device goes back only to <strong>0.2.0 or later</strong>: an older version would bring back an updater that does
-not know <code>UPDATE_TO</code> and goes straight up again. The device refuses it and says so in its status.</p>
+not know <code>UPDATE_TO</code> and goes straight up again. The device refuses it and says so in its status. Going back below
+<strong>0.5.0</strong>, the PIN of the settings goes back into the settings files, where those versions read it; the next update
+takes it out again.</p>
 <ul>
 <li>
 <strong>Pilot devices are a group.</strong> <strong>Release from GitHub...</strong> asks: <em>all devices</em>, or <em>only the groups ticked</em> (one
@@ -429,7 +457,7 @@ or more, e.g. a group <em>Pilot</em>). Some groups keeps every other device on t
 fine. The page shows the newest version, the one all devices are on, the pilot devices, the devices on a version of
 their own and what the devices run now; the status bar too.</li>
 <li>
-<strong>Going back.</strong> <strong>Version for all devices...</strong> (page <strong>Updates</strong>) or <strong>Software version...</strong> of a device chooses
+<strong>Going back.</strong> <strong>Version for all devices...</strong> (page <strong>Updates</strong>) or <strong>Software version...</strong> of a device (its row on the same page) chooses
 any version of <code>updates\versions\</code>, newest first. A version that is not there comes from GitHub with <strong>Version from
 GitHub...</strong> (the release with tag <code>v&lt;version&gt;</code>, with the same checks: project signature, hash, signed again with
 the site key when there is one); an older version goes into <code>updates\</code> and <code>updates\versions\</code> without changing
@@ -445,7 +473,7 @@ a file only with a valid signature of the site key they have (<code>update-key.a
 <a href="#a-fleet-on-its-own-key">a fleet on its own key</a>).</p>
 <ul>
 <li>Turning it on signs every file there is; the manager first lists the devices that do not have the site key yet
-(give it to them first: <em>Vault &gt; Send the site key</em>), since they would take nothing more.</li>
+(give it to them first: <em>Keys and certificates &gt; Send to the devices...</em>), since they would take nothing more.</li>
 <li>A file without its signature, or changed after it, is not taken: the device keeps its last good settings and says
 so in its events. A missing file does not release its settings either: deleting a file is no way around it.</li>
 <li>With the vault closed, or without the site key, the manager saves nothing in <code>config\</code>.</li>
@@ -458,10 +486,10 @@ of your site, which exists only in the <a href="#vault">vault</a> of your manage
 nothing reaches the devices unless an administrator with the access code passes it on.</p>
 <ol>
 <li>
-<strong>Vault &gt; Create the site key...</strong>: an Ed25519 key made in the manager, kept only in the vault. <strong>Save the public
+<strong>Updates &gt; Create the site key...</strong>: an Ed25519 key made in the manager, kept only in the vault. <strong>Save the public
 key...</strong> writes its public half, <code>update-key.asc</code> (nothing secret: put it into your image too, if you build one).</li>
 <li>
-<strong>Vault &gt; Send to the devices...</strong>: the public half to every device that is on, over SSH with the key of the
+<strong>Devices &gt; Keys and certificates &gt; Send to the devices...</strong>: the public half to every device that is on, over SSH with the key of the
 manager (<code>site-key.sh</code> checks it and logs it). It cannot come through the folder: whoever may write there would
 choose the key. Each device reports it (<strong>Summary &gt; Update signatures</strong>); send it again for the devices that were
 off.</li>
@@ -480,14 +508,14 @@ the devices on <code>UPDATE_KEY=site</code> install nothing more from the folder
 protects it), put it into the <a href="#vault">vault</a> and remove it from gpg:</p>
 <pre><code>gpg --quick-gen-key "Thin client updates &lt;it@example.com&gt;" ed25519 sign never
 gpg --armor --export it@example.com &gt; image/site/update-key.asc
-gpg --armor --export-secret-keys it@example.com &gt; it-signing.asc     # Vault &gt; Import the key..., then delete it
+gpg --armor --export-secret-keys it@example.com &gt; it-signing.asc     # Updates &gt; Import the key..., then delete it
 gpg --delete-secret-keys it@example.com
 </code></pre>
 <p>Build a version without signing it (Linux or WSL), then sign it in the manager:</p>
 <pre><code>management/publish/make-update.sh -v 2026.10.1
 OpenThinRDP-Manager.exe -Sign &lt;path&gt;\out\update-2026.10.1\LATEST.txt
 </code></pre>
-<p><code>-Sign</code> asks only the access code and writes <code>LATEST.txt.sig</code> next to <code>LATEST.txt</code> (also <strong>Vault &gt; Sign an
+<p><code>-Sign</code> asks only the access code and writes <code>LATEST.txt.sig</code> next to <code>LATEST.txt</code> (also <strong>Updates &gt; Sign an
 update...</strong>). It checks the format of <code>LATEST.txt</code> and, when the package is next to it, its hash; the signature
 is the one <code>gpg --armor --detach-sign</code> would write (Ed25519, SHA-512), checked by <code>sqv</code> on the devices. Then copy
 the package, <code>LATEST.txt.sig</code> and <code>LATEST.txt</code>, in this order, into <code>updates\</code>.</p>
@@ -495,9 +523,9 @@ the package, <code>LATEST.txt.sig</code> and <code>LATEST.txt</code>, in this or
 Bash with Gpg4win; the folder mounted or reachable as a path):</p>
 <pre><code>management/publish/make-update.sh -v 2026.10.1 -k it@example.com -o /mnt/thinclients
 </code></pre>
-<p><code>-d &lt;folder&gt;</code> adds <code>.deb</code> files (e.g. your own FreeRDP build, installed only when newer); <code>-s image/site</code>
-ships your site files too. To keep FreeRDP as it is on one device, create <code>/etc/openthinrdp/freerdp-pinned</code>
-with the reason inside.</p>
+<p><code>-d &lt;folder&gt;</code> adds <code>.deb</code> files (installed only when newer); <code>-s image/site</code> ships your site files too. An update
+whose FreeRDP cannot be installed on a device is not installed on it at all: the device stays on its version and says
+why.</p>
 <div class="markdown-heading"><h3 class="heading-element">Post-quantum signatures</h3><a id="post-quantum-signatures" class="anchor" aria-label="Permalink: Post-quantum signatures" href="#post-quantum-signatures"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Next to every OpenPGP (Ed25519) signature the devices check, a second, independent one with <strong>ML-DSA-65</strong> (FIPS 204):
 forging an update or a file of the central configuration then needs both broken. The Ed25519 signature stays required
@@ -568,8 +596,8 @@ way back to the OpenPGP signature alone. <code>SIGN_PQ=required</code>: always. 
 <li>The status file reports <code>SITE_KEY_PQ</code>, <code>PROJECT_KEY_PQ</code> (SHA-256 of the key, or <code>none</code>) and <code>PQ_REQUIRED</code>.</li>
 </ul>
 <p><strong>The manager</strong> signs with ML-DSA-65 through Windows itself (CNG): Windows 11 24H2 or Windows Server 2025 with
-current updates. <strong>Vault &gt; Create the site key...</strong> makes the post-quantum half too, kept in the vault next to the
-Ed25519 one; a vault with a site key of before gets it with <strong>Vault &gt; Create the post-quantum key...</strong>. <strong>Save the
+current updates. <strong>Updates &gt; Create the site key...</strong> makes the post-quantum half too, kept in the vault next to the
+Ed25519 one; a vault with a site key of before gets it with <strong>New post-quantum key...</strong> on the same card. <strong>Save the
 public key...</strong> writes <code>update-key-mldsa.pem</code> next to <code>update-key.asc</code>, <strong>Send to the devices...</strong> sends both. On a
 Windows without ML-DSA the manager signs with Ed25519 alone and says so: the devices that already had good
 post-quantum signatures from it then refuse what it signs, until it signs on a Windows that can.</p>
@@ -579,7 +607,7 @@ of the vault.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/management.md">docs/management.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/settings.html"><b>Every OpenThinRDP setting</b><span>Every thin client setting with its default: brokers, RDP over UDP, RD Gateway, USB and webcams, Wi-Fi, VPN, 802.1X, cloud desktops, kiosk page, logo.</span></a><a href="https://openthinrdp.com/manager-guide.html"><b>OpenThinRDP Manager guide</b><span>The free OpenThinRDP Manager in full: Health Center for Hyper-V, Proxmox, vSphere, RDS and SQL, certificates, thin client updates, jobs and the vault.</span></a><a href="https://openthinrdp.com/guides.html"><b>OpenThinRDP guides</b><span>Every guide by goal: get started, remote desktop, USB and webcams, Wi-Fi, VPN, 802.1X with NPS or FreeRADIUS, RD Gateway, kiosk screens, updates.</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>

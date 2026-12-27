@@ -58,11 +58,11 @@ this page lists all of it, item by item. Nothing on it can tell who you are, whe
 <tr>
 <td>
 <strong>Full</strong> (the default)</td>
-<td>Once a week what the device is, how it is set up and used and how well it runs; what went wrong as soon as it happens</td>
+<td>Once a week what the device is, how it is set up and used and how well it runs; how each access to a desktop went; what went wrong as soon as it happens</td>
 </tr>
 <tr>
 <td><strong>Errors only</strong></td>
-<td>Only what went wrong, as soon as it happens, on which version and computer</td>
+<td>Only what went wrong, the accesses that failed among it, as soon as it happens, on which version and computer</td>
 </tr>
 <tr>
 <td><strong>Off</strong></td>
@@ -74,10 +74,16 @@ this page lists all of it, item by item. Nothing on it can tell who you are, whe
 the screen, with where to change it. Then: <em>Anonymous data for the project</em>, the last setting of the device, or <code>ANON_STATS</code> (<code>full</code>,
 <code>errors</code>, <code>off</code>) for a whole site or group from the manager. The manager has the same three levels for itself
 (<em>Settings &gt; Manager</em>). Devices and managers that sent anonymous counts before 0.3.3 and manager 1.1.7 send <em>Full</em>.</p>
-<p><code>sudo /opt/openthinrdp/stats.sh --print</code> on a device prints exactly what it would send now, and sends nothing.</p>
+<p><strong>Features in beta.</strong> While a feature in beta is on, the data stay <em>Full</em> whatever is chosen, to help us find what goes
+wrong with it before it is tried on many sites: on the device that uses it, and on the manager of a site where it is on.
+Turn the feature off and your choice holds again. Today two, from OpenThinRDP 0.5.0: the sign-in with a PIN, a badge or
+a QR card (<code>SIGNIN</code> other than <code>password</code>) and the protected sign-in (<code>RDP_REMOTE_GUARD=on</code>). The manager says so where
+the feature is set.</p>
+<p><code>sudo /opt/openthinrdp/run stats --print</code> on a device prints exactly what it would send now, and sends nothing.</p>
 <div class="markdown-heading"><h2 class="heading-element">What a device sends</h2><a id="what-a-device-sends" class="anchor" aria-label="Permalink: What a device sends" href="#what-a-device-sends"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The week once a week, and at once after an update; what went wrong as soon as it happens (at most one send every 10
-minutes). <code>stats.sh</code>, started by <code>report.sh</code>; the first time once its level is chosen.</p>
+minutes). The report starts <code>run stats</code>, which does the sending; a new device sends the first at its first report, with
+its own settings.</p>
 <p><strong>The week</strong> (<code>otr_week</code>, <em>Full</em> only):</p>
 <table>
 <thead>
@@ -164,7 +170,7 @@ minutes). <code>stats.sh</code>, started by <code>report.sh</code>; the first ti
 <tr>
 <td>Installed alongside Windows; a live stick that keeps its settings, and if not why (no room on the stick, turned off, not a stick of its own)</td>
 <td>
-<code>yes</code> / <code>no</code>; <code>on</code>, <code>made</code>, <code>off</code>, <code>no-room</code>, <code>not-a-live-stick</code>
+<code>yes</code> / <code>no</code>; <code>on</code>, <code>made</code>, <code>not-copied</code>, <code>off</code>, <code>no-room</code>, <code>not-a-live-stick</code>
 </td>
 </tr>
 <tr>
@@ -210,10 +216,8 @@ model, processor, memory, FreeRDP, live or installed and language as above, and<
 </td>
 </tr>
 <tr>
-<td>A connection that failed or got no desktop in time, with the code</td>
-<td>
-<code>connect-failed</code>, code <code>131</code>
-</td>
+<td>A connection that got no desktop in time</td>
+<td><code>connect-timeout</code></td>
 </tr>
 <tr>
 <td>Why a computer could not be reached, as the device checked it: name not found, nothing answers, Remote Desktop not answering, another network, Remote Desktop answers</td>
@@ -285,11 +289,74 @@ model, processor, memory, FreeRDP, live or installed and language as above, and<
 <code>missing-firmware</code>, <code>iwlwifi-8265-36.ucode</code>
 </td>
 </tr>
+<tr>
+<td>Whether the device is on a cable or on Wi-Fi at that moment, and connects to a broker or to one computer (never which; from 0.5.0)</td>
+<td>
+<code>cable</code>, <code>broker</code>
+</td>
+</tr>
 </tbody>
 </table>
 <p>Each kind with how many times it happened since the last send. Only the kind, the number of a code, the name of a
 program, the name of a check of the hardware test and the name of a firmware file leave the device, never the text of
 a message: those hold user and server names.</p>
+<p><strong>Each access</strong> (<code>otr_access</code>, from 0.5.0; <em>Full</em>: every one, <em>Errors only</em>: those that failed): one for each time
+a desktop is asked for, at a sign-in or after a drop, with the version, model and the rest as above, and</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The way there, as fixed words: through a broker or straight to a computer, through an RD Gateway, through a VPN</td>
+<td>
+<code>broker</code>, <code>direct+gateway</code>, <code>broker+vpn</code>
+</td>
+</tr>
+<tr>
+<td>How far it got: network, computer name, reaching the computer, security, sign-in, broker, virtual machine, desktop</td>
+<td><code>broker</code></td>
+</tr>
+<tr>
+<td>Seconds in each of those phases</td>
+<td>
+<code>s_login: 2</code>, <code>s_broker: 14</code>
+</td>
+</tr>
+<tr>
+<td>How it ended: a desktop, an error, cancelled at the device, or given up after the attempts and waits</td>
+<td>
+<code>ok</code>, <code>failed</code>, <code>cancelled</code>, <code>gave-up</code>
+</td>
+</tr>
+<tr>
+<td>Why, by the name of the error of FreeRDP, of Windows or of the gateway, or by a fixed word of ours</td>
+<td>
+<code>CB_DESTINATION_POOL_NOT_FREE</code>, <code>BROKER_STUCK</code>
+</td>
+</tr>
+<tr>
+<td>The NTSTATUS code Windows refused the sign-in with, if it sent one</td>
+<td><code>0xc000006d</code></td>
+</tr>
+<tr>
+<td>How many status messages the broker sent, and the code of the last</td>
+<td>
+<code>4</code>, <code>0x503</code>
+</td>
+</tr>
+<tr>
+<td>Attempts, seconds spent waiting, whether Wake-on-LAN was sent, whether it was a reconnection</td>
+<td>
+<code>3</code>, <code>25</code>, <code>no</code>, <code>no</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Only fixed words and numbers: never a name, an address, a user, a server or a domain.</p>
 <p><strong>The hardware</strong> (<code>otr_hardware</code>, <em>Full</em> and <em>Errors only</em>, after each run of the hardware test: by itself in the
 background at the first start of a device, and from <em>Diagnostics</em>): each check of the test by its name and result,
 the network, Wi-Fi, graphics and sound cards by their PCI ids and the driver that took them (or none), and the
@@ -320,6 +387,10 @@ version of the kernel. It tells which computers OpenThinRDP runs on and which ca
 </tr>
 </tbody>
 </table>
+<p><strong>The hardware report</strong> (<code>otr_hardware_report</code>, only when somebody presses <em>Send to the OpenThinRDP project</em> under the
+hardware test, never by itself): the text of the test exactly as the screen shows it, with the version, model and the
+rest as above. It holds no name, address, serial number or server. Pressing the button sends it also with the anonymous
+data <em>Off</em>: then under a random identifier made for it alone and not kept, without the identifier of the site.</p>
 <p><strong>The first desktop</strong> (<code>otr_first</code>, <em>Full</em> and <em>Errors only</em>, once in the life of a device): the version, model and the
 rest as above, and how it got to its first desktop. With the new devices of the week it tells how many get that far.</p>
 <table>
@@ -354,8 +425,8 @@ rest as above, and how it got to its first desktop. With the new devices of the 
 <p><a href="https://openthinrdp.com/pc.html">OpenThinRDP Assistant</a>, the program for the Windows PC, sends once when its window closes, only with its
 box ticked (it is, on the window; untick it to send nothing): <code>pc_setup</code> with its version, the class of the Windows
 edition (<code>home</code>, <code>pro</code>...), the Windows build number, the language, the kind of account (<code>microsoft</code>, <code>local</code>,
-<code>domain</code>), how many things it fixed, whether the PC was ready before and after, whether Tailscale is there and the
-address comes from the router, and the state of each check before and after (<code>ok</code>, <code>warn</code>, <code>bad</code>, <code>info</code>). Never the
+<code>domain</code>, <code>entra</code>, <code>unknown</code>), how many things it fixed, whether the PC was ready before and after, whether
+Tailscale is there and the address comes from the router, and the state of each check before and after (<code>ok</code>, <code>warn</code>, <code>bad</code>, <code>info</code>). Never the
 name of the PC, an address, a user or an account.</p>
 <div class="markdown-heading"><h2 class="heading-element">What the manager sends</h2><a id="what-the-manager-sends" class="anchor" aria-label="Permalink: What the manager sends" href="#what-the-manager-sends"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Its first start shows, once, what the manager and the devices send and where each is set. Half a minute after it
@@ -376,9 +447,9 @@ starts the first time, then once a day while it is used.</p>
 </td>
 </tr>
 <tr>
-<td>How many devices it manages, in ranges</td>
+<td>How many devices it manages: in ranges, and from manager 1.3.4 the number</td>
 <td>
-<code>1-5</code>, <code>6-20</code>, <code>21-100</code>, <code>more than 100</code>
+<code>1-5</code>, <code>6-20</code>, <code>21-100</code>, <code>more than 100</code>; <code>14</code>
 </td>
 </tr>
 <tr>
@@ -396,7 +467,30 @@ starts the first time, then once a day while it is used.</p>
 </tbody>
 </table>
 <p><strong>What went wrong</strong> (<code>manager_errors</code>, <em>Full</em> and <em>Errors only</em>, only on a day with errors): version, Windows,
-language and devices as above, and how many errors the manager and its window wrote in their logs. Never what they say.</p>
+language and devices as above, how many errors the manager and its window wrote in their logs and, from manager
+1.3.4, which ones, in names of our code only. Never what they say: the text of an error can hold names and paths.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the manager was doing, the type of the error with its Windows number, and the function of the manager it came from, with how many times</td>
+<td>
+<code>health report: IOException 0x80070020 at Health.Reader.Read</code>: <code>3</code>
+</td>
+</tr>
+<tr>
+<td>An error of a page: its type, our script and the line</td>
+<td>
+<code>page: TypeError at app.js:36</code>: <code>1</code>
+</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Feedback</strong> (<code>manager_feedback</code>): once a week, until it is sent, the manager asks how it is going (also from
 <em>Settings &gt; Manager &gt; Send feedback</em>). Only when you press <em>Send</em>, and only these: the vote (1 to 5) and what it is
 used for, if chosen (<code>home</code>, <code>office</code>, <code>trying</code>). The words you write are not sent by the manager: it opens a
@@ -407,11 +501,22 @@ public). <em>Later</em> asks again in a week. Nothing when the anonymous data ar
 of servers and brokers, settings, the text of logs and error messages, anything typed on a device, anything shown in
 a session.</p>
 <div class="markdown-heading"><h2 class="heading-element">Where it goes</h2><a id="where-it-goes" class="anchor" aria-label="Permalink: Where it goes" href="#where-it-goes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>To <a href="https://posthog.com/" rel="nofollow">PostHog</a> in its European cloud (Frankfurt). The project is set to keep no IP address; each
-send carries a random identifier made for it alone, kept nowhere and taken from nothing of the device or of you, no
-person profile and no place from the address. The project sees totals and averages, such as <em>HP t530: 12 devices,
-sign-in 4.2 s</em>, never a device followed over time. Devices before 0.3.3 and managers before 1.1.7 sent fewer counts
-to GoatCounter, also without any IP address.</p>
+<p>To <a href="https://posthog.com/" rel="nofollow">PostHog</a> in its European cloud (Frankfurt). The project is set to keep no IP address and
+no person profile. A device from 0.5.0 sends a random identifier of its own: made at its first send, taken from
+nothing of the device or of you, kept only on it and deleted when the anonymous data are turned off (turned on
+again, a new one is made; a live system that keeps nothing makes one at every start). It tells the project whether
+the problems it had are gone after an update, never which device it is or whose. Before 0.5.0 each send carried an
+identifier made for it alone. From the address of the request PostHog finds the country and the city, which the
+project keeps; the address itself is not kept (devices from 0.5.0, managers from 1.3.4, the Assistant and this
+website from 19/12/2026; before, not even the place). A manager from 1.3.4 sends, every day, the same random
+identifier of its installation: made at its first send, taken from nothing of the PC or of you, kept only on that PC
+(<code>%LOCALAPPDATA%\OpenThinRDP\install-id</code>; deleted, a new one is made). It tells the project how many managers, and
+so how many sites, use OpenThinRDP and how many devices each has, never which site or where. The first time it saves
+the common settings, the manager also writes a random identifier of the site in them (<code>SITE_ID</code>, taken from nothing
+of the site): its managers and its devices (from 0.5.0) send it, so that the project knows which devices belong to
+one site, never which site it is. The project sees totals and averages, such as <em>HP t530: 12 devices, sign-in 4.2
+s</em>, and how one anonymous device goes from one version to the next. Devices before 0.3.3 and managers before 1.1.7
+sent fewer counts to GoatCounter, also without any IP address.</p>
 <p>One thing is published, by model: the <strong>names of the models</strong> seen make the list of
 <a href="https://openthinrdp.com/hardware.html#models-by-brand">models by brand</a> on the website, which grows by itself, each with what its counts
 show: whether a device of that model reached a Windows desktop, used Wi-Fi, ran more than one monitor. Never how many
@@ -450,11 +555,11 @@ a new device sends its first data before that, with <em>Full</em>.</li>
 <li>
 <strong>The manager</strong>: <em>Settings &gt; Manager &gt; Anonymous data for the project</em>.</li>
 </ul>
-<p>When it is off, nothing is sent. A device with no internet sends nothing and tries again at its next report.</p>
+<p>When it is off, nothing is sent by itself. A device with no internet sends nothing and tries again at its next report.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/privacy.md">docs/privacy.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/faq.html"><b>Thin client FAQ</b><span>Free IGEL or Dell ThinOS alternative? Which OS for a used Wyse 5070 or HP t630? Old PCs after Windows 10, slow RDP, Remmina or FreeRDP: answered.</span></a><a href="https://openthinrdp.com/features.html"><b>OpenThinRDP features</b><span>RDP over UDP, sign-in kiosk, reconnection, USB, webcams and smart cards, shared-folder management, signed updates with rollback, web page screens.</span></a><a href="https://openthinrdp.com/business.html"><b>Free thin clients for Remote Desktop Services and VDI</b><span>Free thin client OS for RDS, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch, signed updates, no fees.</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.7">Just the ISO</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>

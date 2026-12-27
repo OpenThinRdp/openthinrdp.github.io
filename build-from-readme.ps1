@@ -205,7 +205,7 @@ $dash = '&#8211;'   # PowerShell 5.1 reads this file as ANSI: no non-ASCII chara
 $site_pages = @(
   @{ Doc = 'README.md'; Url = ''; Lang = 'en'
      Title = "Free thin client OS for RDP, open source $dash OpenThinRDP"; Name = "OpenThinRDP"
-     Desc = 'Free, open source thin client OS for Windows Remote Desktop: RDP over UDP, a locked kiosk and a free manager. For any PC, old or new, and thin clients.' }
+     Desc = 'Free, open source thin client OS for Windows Remote Desktop: RDP over UDP, a locked kiosk and a free manager. For any PC, old or new, or thin client.' }
   @{ Doc = 'docs/guides/getting-started.md'; Url = 'getting-started.html'; Lang = 'en'
      Title = "Getting started with OpenThinRDP: USB stick to fleet"; Name = "Getting started with OpenThinRDP"
      Desc = 'Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.' }

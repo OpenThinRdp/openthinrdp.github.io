@@ -67,3 +67,4 @@ body.doc { background: radial-gradient(900px 420px at 80% 0%, rgba(26, 163, 255,
 .markdown-body blockquote { margin: 0 0 16px; padding: 4px 18px; background: #0a1017; color: #f2f6fb; border: 0; border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; font-style: normal; }
 .markdown-body blockquote p, .markdown-body blockquote li { font-size: 16px; font-style: normal; color: #f2f6fb; }
 .story button { font-family: inherit; }
+.markdown-body .ctas { margin: 0 0 24px; }

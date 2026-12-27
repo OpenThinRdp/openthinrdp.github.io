@@ -33,12 +33,14 @@
 
 {{NAV}}
 
+<a class="news" href="{{SITE}}changelog.html{{NEWS}}">OpenThinRDP 0.5.0 (beta) is now available &#8212; see what&#39;s new &rarr;</a>
+
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-text">
       <picture><source srcset="{{SITE}}img/logo-hero.webp" type="image/webp"><img class="hero-logo" src="{{SITE}}img/logo-hero.png" alt="OpenThinRDP" width="300" height="150"></picture>
       <h1><span class="eyebrow">Free &middot; Open source &middot; No licence per device</span> The free thin client OS <span class="grad">for Windows Remote Desktop.</span></h1>
-      <p class="lead">Old PCs and used thin clients become fast, locked Remote Desktop terminals. The first open source thin client with RDP over UDP.</p>
+      <p class="lead">Any 64-bit PC or thin client, old or new, becomes a fast, locked Remote Desktop terminal. The first open source thin client with RDP over UDP.</p>
       <div class="ctas">
         <a class="btn btn-big" href="{{SITE}}home.html">&#127968; At home</a>
         <a class="btn btn-big btn-ghost" href="{{SITE}}business.html">&#127970; For companies</a>
@@ -68,12 +70,12 @@
     <div class="block-text">
       <p class="eyebrow">RDP over UDP</p>
       <h2>TCP freezes. <span class="grad">UDP keeps moving.</span></h2>
-      <p>On a bad Wi-Fi or a busy line the screen keeps moving, where other thin clients stop.</p>
+      <p>On a bad Wi-Fi or a busy line the screen keeps moving, where TCP stops.</p>
       <a href="{{SITE}}udp.html">How UDP works &rarr;</a>
     </div>
-    <div class="hchart" aria-label="Frames per second with 50% of the packets lost: TCP frozen, UDP 19 to 21">
+    <div class="hchart" aria-label="Frames per second with 50% of the packets lost: UDP 19 to 21. TCP was already frozen at 30%, not measured at 50%">
       <p class="hchart-title">Frames per second, 50% of the packets lost</p>
-      <div class="hbar tcp"><span>RDP over TCP</span><i style="--w: 4%"></i><b>frozen</b></div>
+      <div class="hbar tcp"><span>TCP</span><em>already frozen at 30% (not measured at 50%)</em></div>
       <div class="hbar udp"><span>OpenThinRDP, UDP</span><i style="--w: 100%"></i><b>19&#8211;21</b></div>
     </div>
   </div>
@@ -100,7 +102,7 @@
       <a href="{{SITE}}hardware.html">{{MODELS}} models by brand &rarr;</a>
     </div>
     <div class="chips">
-      <span>Dell Wyse 5070</span><span>HP t630</span><span>HP t730</span><span>Lenovo ThinkCentre</span><span>Fujitsu Futro</span><span>IGEL UD</span><span>Dell OptiPlex</span><span>Intel NUC</span><span>old laptops</span><span>Raspberry Pi 4</span><span>Hyper-V, Proxmox, VMware</span>
+      <span>Dell Wyse 5070</span><span>HP t630</span><span>HP t730</span><span>Lenovo ThinkCentre</span><span>Fujitsu Futro</span><span>IGEL UD</span><span>Dell OptiPlex</span><span>Intel NUC</span><span>any laptop</span><span>Raspberry Pi 4</span><span>Hyper-V, Proxmox, VMware</span>
     </div>
   </div>
 </section>

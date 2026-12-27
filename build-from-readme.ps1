@@ -205,13 +205,13 @@ $dash = '&#8211;'   # PowerShell 5.1 reads this file as ANSI: no non-ASCII chara
 $site_pages = @(
   @{ Doc = 'README.md'; Url = ''; Lang = 'en'
      Title = "Free thin client OS for RDP, open source $dash OpenThinRDP"; Name = "OpenThinRDP"
-     Desc = 'Free, open source thin client OS for Windows Remote Desktop: RDP over UDP, a locked kiosk and a free manager. For old PCs and used thin clients.' }
+     Desc = 'Free, open source thin client OS for Windows Remote Desktop: RDP over UDP, a locked kiosk and a free manager. For any PC, old or new, and thin clients.' }
   @{ Doc = 'docs/guides/getting-started.md'; Url = 'getting-started.html'; Lang = 'en'
      Title = "Getting started with OpenThinRDP: USB stick to fleet"; Name = "Getting started with OpenThinRDP"
      Desc = 'Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.' }
   @{ Doc = 'docs/guides/home.md'; Url = 'home.html'; Lang = 'en'
-     Title = "Old laptop as a Remote Desktop terminal $dash OpenThinRDP"; Name = "OpenThinRDP at home"
-     Desc = 'Reach your Windows PC from an old laptop, mini PC or Raspberry Pi, at home or away with Tailscale. Free, no domain, no server: two fields to fill in.' }
+     Title = "Any PC as a Remote Desktop terminal $dash OpenThinRDP"; Name = "OpenThinRDP at home"
+     Desc = 'Reach your Windows PC from any PC, old or new, a thin client or a Raspberry Pi, at home or away with Tailscale. Free, no domain, no server.' }
   # the help to connect (0.3.7): the QR codes of the devices open it at its cases (#name, #remote-desktop-off...)
   @{ Doc = 'docs/guides/cant-connect.md'; Url = 'cant-connect.html'; Lang = 'en'
      Title = "Remote Desktop can't connect? Fix it step by step"; Name = "Can't connect to your Windows PC with Remote Desktop? Step by step"
@@ -317,7 +317,7 @@ $section = @{ 'home.html' = 'At home'; 'business.html' = 'For companies'; 'getti
   'igel-alternative.html' = 'For companies'; 'hp-thinpro-alternative.html' = 'For companies'; 'linux-thin-client.html' = 'For companies'; 'rdp-thin-client.html' = 'For companies'
   'freerdp-kiosk.html' = 'For companies'; 'zero-client.html' = 'For companies' }
 $related = @{
-  'home.html' = 'pc.html', 'cant-connect.html', 'old-pc-thin-client.html'
+  'home.html' = 'pc.html', 'cant-connect.html', 'raspberry-pi-thin-client.html'
   'cant-connect.html' = 'pc.html', 'home.html', 'faq.html'
   'pc.html' = 'cant-connect.html', 'home.html', 'privacy.html'
   'business.html' = 'getting-started.html', 'manager.html', 'igel-alternative.html'
@@ -367,7 +367,7 @@ $footHtml = @"
     <div><a class="brand" href="$site"><img src="${site}img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
       <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. Release $ver.</p></div>
     <div class="foot-cols">
-      <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}stories.html">Stories</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">Old PC after Windows 10</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}stories.html">Stories</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">After Windows 10</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
       <nav aria-label="Alternatives"><b>Alternatives</b><a href="${site}alternatives.html">Compare</a><a href="${site}igel-alternative.html">IGEL OS alternative</a><a href="${site}replace-dell-thinos.html">Dell ThinOS alternative</a><a href="${site}hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="${site}linux-thin-client.html">Linux thin client</a><a href="${site}rdp-thin-client.html">RDP thin client</a><a href="${site}freerdp-kiosk.html">FreeRDP kiosk</a><a href="${site}zero-client.html">Zero client</a></nav>
       <nav aria-label="Manager"><b>Manager</b><a href="${site}manager.html">The manager</a><a href="${site}manager-guide.html">Manager guide</a></nav>
@@ -530,6 +530,14 @@ function Build-Page($p) {
     if (-not $re.IsMatch($body)) { throw 'hardware.html: no brand table after "Models by brand"' }
     $body = $re.Replace($body, { param($m) $m.Groups[1].Value + $findHtml + $m.Groups[2].Value }, 1)
   }
+  # At home and For companies: the download right under the title, not only at the bottom of the page
+  $top = @{ 'home.html' = @($asst, 'Download the Assistant', 'set-up-in-two-minutes'); 'business.html' = @($mgr, 'Download the manager', 'rolling-it-out') }[$p.Url]
+  if ($top) {
+    $re = [regex]'</h1>[\s\S]*?</div>'
+    if (-not $re.IsMatch($body)) { throw "$($p.Url): no title to put the buttons under" }
+    $buttons = "<div class=`"ctas`"><a class=`"btn`" href=`"$($top[0])`">&#11015; $($top[1])</a><a class=`"btn btn-ghost`" href=`"#$($top[2])`">How it works</a></div>"
+    $body = $re.Replace($body, { param($m) $m.Value + "`n" + $buttons }, 1)
+  }
   $url = $site + $p.Url
   $alt = ''; $other = ''
   if ($p.ContainsKey('Alt') -and ($site_pages | Where-Object { $_.Url -eq $p.Alt -and $_.Doc -ne $p.Doc })) {
@@ -625,7 +633,9 @@ $script:otherRepo = $false
 # not named .html: GitHub Pages would serve it as a second home page full of {{...}}. Its title and description are
 # those of the README in $site_pages
 $homePage = $site_pages | Where-Object { $_.Url -eq '' }
-$land = [IO.File]::ReadAllText((Join-Path $here 'landing.template')).Replace('{{TITLE}}', $homePage.Title).Replace('{{DESC}}', $homePage.Desc).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
+# the banner of the home: to the 0.5.0 in the changelog once it is there, else to the top of the page
+$news = if ([IO.File]::ReadAllText((Join-Path $here 'changelog.html')) -match 'id="(050-[^"]*)"') { '#' + $Matches[1] } else { '' }
+$land = [IO.File]::ReadAllText((Join-Path $here 'landing.template')).Replace('{{TITLE}}', $homePage.Title).Replace('{{DESC}}', $homePage.Desc).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{NEWS}}', $news).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
 if ($land -match 'noindex|\{\{[A-Z]+\}\}') { throw "index.html: noindex or a {{...}} left: $($Matches[0])" }
 [IO.File]::WriteAllText((Join-Path $here 'index.html'), $land, $utf8); "index.html: landing, release $ver"
 # 404.html: GitHub Pages shows it for any address that does not exist; the menu and the ways in, not a dead end

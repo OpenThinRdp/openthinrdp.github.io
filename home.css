@@ -35,6 +35,7 @@
 .hbar { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 14px; margin: 14px 0; font-size: 15px; }
 .hbar i { display: block; height: 22px; border-radius: 6px; width: 0; transition: width 1.6s cubic-bezier(.2, .8, .2, 1) .2s; }
 .hbar.tcp i { background: #3a4656; } .hbar.udp i { background: var(--grad); box-shadow: 0 0 18px rgba(26, 163, 255, .55); }
+.hbar em { grid-column: 2 / -1; color: var(--muted); font-style: normal; }
 .hbar b { font-weight: 800; }
 .reveal.in .hbar i { width: var(--w); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }

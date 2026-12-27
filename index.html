@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free thin client OS for RDP, open source &#8211; OpenThinRDP</title>
-<meta name="description" content="Free, open source thin client OS for Windows Remote Desktop: RDP over UDP, a locked kiosk and a free manager. For old PCs and used thin clients.">
+<meta name="description" content="Free, open source thin client OS for Windows Remote Desktop: RDP over UDP, a locked kiosk and a free manager. For any PC, old or new, or thin client.">
 <link rel="canonical" href="https://openthinrdp.com/">
 <link rel="icon" href="https://openthinrdp.com/img/icon.png">
 <link rel="alternate" type="text/plain" href="https://openthinrdp.com/llms-full.txt" title="The documentation in one text file">
@@ -40,12 +40,14 @@
   </div>
 </header>
 
+<a class="news" href="https://openthinrdp.com/changelog.html#050-2026-12-24">OpenThinRDP 0.5.0 (beta) is now available &#8212; see what&#39;s new &rarr;</a>
+
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-text">
       <picture><source srcset="https://openthinrdp.com/img/logo-hero.webp" type="image/webp"><img class="hero-logo" src="https://openthinrdp.com/img/logo-hero.png" alt="OpenThinRDP" width="300" height="150"></picture>
       <h1><span class="eyebrow">Free &middot; Open source &middot; No licence per device</span> The free thin client OS <span class="grad">for Windows Remote Desktop.</span></h1>
-      <p class="lead">Old PCs and used thin clients become fast, locked Remote Desktop terminals. The first open source thin client with RDP over UDP.</p>
+      <p class="lead">Any 64-bit PC or thin client, old or new, becomes a fast, locked Remote Desktop terminal. The first open source thin client with RDP over UDP.</p>
       <div class="ctas">
         <a class="btn btn-big" href="https://openthinrdp.com/home.html">&#127968; At home</a>
         <a class="btn btn-big btn-ghost" href="https://openthinrdp.com/business.html">&#127970; For companies</a>
@@ -75,12 +77,12 @@
     <div class="block-text">
       <p class="eyebrow">RDP over UDP</p>
       <h2>TCP freezes. <span class="grad">UDP keeps moving.</span></h2>
-      <p>On a bad Wi-Fi or a busy line the screen keeps moving, where other thin clients stop.</p>
+      <p>On a bad Wi-Fi or a busy line the screen keeps moving, where TCP stops.</p>
       <a href="https://openthinrdp.com/udp.html">How UDP works &rarr;</a>
     </div>
-    <div class="hchart" aria-label="Frames per second with 50% of the packets lost: TCP frozen, UDP 19 to 21">
+    <div class="hchart" aria-label="Frames per second with 50% of the packets lost: UDP 19 to 21. TCP was already frozen at 30%, not measured at 50%">
       <p class="hchart-title">Frames per second, 50% of the packets lost</p>
-      <div class="hbar tcp"><span>RDP over TCP</span><i style="--w: 4%"></i><b>frozen</b></div>
+      <div class="hbar tcp"><span>TCP</span><em>already frozen at 30% (not measured at 50%)</em></div>
       <div class="hbar udp"><span>OpenThinRDP, UDP</span><i style="--w: 100%"></i><b>19&#8211;21</b></div>
     </div>
   </div>
@@ -107,7 +109,7 @@
       <a href="https://openthinrdp.com/hardware.html">89 models by brand &rarr;</a>
     </div>
     <div class="chips">
-      <span>Dell Wyse 5070</span><span>HP t630</span><span>HP t730</span><span>Lenovo ThinkCentre</span><span>Fujitsu Futro</span><span>IGEL UD</span><span>Dell OptiPlex</span><span>Intel NUC</span><span>old laptops</span><span>Raspberry Pi 4</span><span>Hyper-V, Proxmox, VMware</span>
+      <span>Dell Wyse 5070</span><span>HP t630</span><span>HP t730</span><span>Lenovo ThinkCentre</span><span>Fujitsu Futro</span><span>IGEL UD</span><span>Dell OptiPlex</span><span>Intel NUC</span><span>any laptop</span><span>Raspberry Pi 4</span><span>Hyper-V, Proxmox, VMware</span>
     </div>
   </div>
 </section>
@@ -138,7 +140,7 @@
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
       <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. Release 0.4.7.</p></div>
     <div class="foot-cols">
-      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/stories.html">Stories</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">Old PC after Windows 10</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/stories.html">Stories</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">After Windows 10</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
       <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
       <nav aria-label="Alternatives"><b>Alternatives</b><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative</a><a href="https://openthinrdp.com/replace-dell-thinos.html">Dell ThinOS alternative</a><a href="https://openthinrdp.com/hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="https://openthinrdp.com/linux-thin-client.html">Linux thin client</a><a href="https://openthinrdp.com/rdp-thin-client.html">RDP thin client</a><a href="https://openthinrdp.com/freerdp-kiosk.html">FreeRDP kiosk</a><a href="https://openthinrdp.com/zero-client.html">Zero client</a></nav>
       <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>

@@ -20,6 +20,7 @@ Dell Inc. OptiPlex 9020M
 Dell Inc. OptiPlex Micro 7020
 Dell Inc. Vostro 230
 Dell Inc. Vostro 260s
+Dell Inc. Vostro 3710
 Dell Inc. Wyse 3040 Thin Client
 Dell Inc. Wyse 5070 Thin Client
 FUJITSU ESPRIMO Q558

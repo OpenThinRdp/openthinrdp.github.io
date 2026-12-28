@@ -1,6 +1,6 @@
 # OpenThinRDP: the documentation in one file
 
-Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.7, built 2026-12-27. Every section below is one file of the repository.
+Source: https://github.com/OpenThinRdp/openthinrdp (main), release 0.4.7, built 2026-12-28. Every section below is one file of the repository.
 
 
 ---
@@ -1094,7 +1094,7 @@ diagnostics (ℹ on the sign-in screen) show the network card, the address and w
 
 ## Models by brand
 
-OpenThinRDP already runs on 89 different models of PCs and thin clients, and in every common hypervisor. The status
+OpenThinRDP already runs on 90 different models of PCs and thin clients, and in every common hypervisor. The status
 says what was seen: a **report** is a written test by a user, with what was tried; **works** means a device of that
 model reached a Windows desktop, as its [anonymous counts](privacy.md) say, with Wi-Fi and more monitors when they
 were in use; **starts** means it started and got a network, without a session yet. Yours is missing? A line in the
@@ -1119,6 +1119,7 @@ were in use; **starts** means it started and got a network, without a session ye
 | Dell OptiPlex 3080 |  | &#9989; works: Windows desktop reached, Wi-Fi |
 | Dell OptiPlex 390 |  | &#9989; works: Windows desktop reached |
 | Dell Vostro 230 |  | &#9989; works: Windows desktop reached |
+| Dell Vostro 3710 |  | &#9989; works: Windows desktop reached |
 
 ### HP
 

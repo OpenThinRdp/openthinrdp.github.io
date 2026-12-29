@@ -2,6 +2,7 @@ Acer Aspire 5552
 Acer Aspire 5749
 Acer Aspire A314-35
 Acer Aspire ES1-431
+Acer Aspire one 1-431
 Acer TravelMate B311-32
 ASUS All Series
 ASUS System Product Name
@@ -53,6 +54,7 @@ IGEL Technology GmbH IGEL-D220
 IGEL Technology GmbH M250C
 IGEL Technology GmbH M340C
 innotek GmbH VirtualBox
+Intel Corporation Jasper Lake Client Platform
 Intel(R) Client Systems NUC8CCHK
 LENOVO 10BV000CFN
 LENOVO 10STA006HC

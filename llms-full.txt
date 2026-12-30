@@ -1094,7 +1094,7 @@ diagnostics (ℹ on the sign-in screen) show the network card, the address and w
 
 ## Models by brand
 
-OpenThinRDP already runs on 94 different models of PCs and thin clients, and in every common hypervisor. The status
+OpenThinRDP already runs on 95 different models of PCs and thin clients, and in every common hypervisor. The status
 says what was seen: a **report** is a written test by a user, with what was tried; **works** means a device of that
 model reached a Windows desktop, as its [anonymous counts](privacy.md) say, with Wi-Fi and more monitors when they
 were in use; **starts** means it started and got a network, without a session yet. Yours is missing? A line in the
@@ -1232,6 +1232,7 @@ were in use; **starts** means it started and got a network, without a session ye
 | Gigabyte H97-HD3 | self-built PC | &#9989; works: Windows desktop reached, 2 monitors |
 | Intel Corporation Jasper Lake Client Platform |  | &#9989; works: Windows desktop reached |
 | SAMSUNG ELECTRONICS CO. LTD. 270E5G 270E5U |  | starts and gets a network; no session yet |
+| Shuttle Inc. DS81D |  | &#9989; works: Windows desktop reached |
 | YL-J1900-V2 |  | starts and gets a network; no session yet |
 
 ### Virtual machines

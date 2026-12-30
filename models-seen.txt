@@ -56,6 +56,7 @@ IGEL Technology GmbH M340C
 innotek GmbH VirtualBox
 Intel Corporation Jasper Lake Client Platform
 Intel(R) Client Systems NUC8CCHK
+Intel(R) Client Systems NUC9i7QNX
 LENOVO 10BV000CFN
 LENOVO 10STA006HC
 LENOVO 10T700ARMH
@@ -72,6 +73,7 @@ LENOVO 37014BG
 LENOVO 80TF
 LENOVO 81A5
 LENOVO 9728AA3
+LENOVO S01P00
 Maxtang EHL30
 Medion P6634
 Microsoft Corporation Virtual Machine

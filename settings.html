@@ -112,7 +112,7 @@ settings, manager); invalid central settings are refused as a whole and the prev
 <tr>
 <td><code>SIGNIN</code></td>
 <td><code>password</code></td>
-<td>How people sign in: <code>password</code> (as always), <code>pin</code>, <code>badge</code> or <code>badge-pin</code> (the badge, then the PIN). The PIN or the badge opens a credential kept in the TPM 2.0 of the device for the Windows user it is meant for: a key made in the TPM with its certificate (a smart card sign-in; the company's certificate authority issues it, the key never leaves the TPM) or, without a certificate authority, the Windows password sealed in the TPM. The manager enrols the people on the devices where they may sign in (<code>signin-key.sh</code>). Whose PIN or badge it is comes from a fingerprint made in the TPM, which works only after the usual start of the device. 5 wrong in a row and the device waits a minute, twice as long after each new one; 20 and it takes no more until the manager unblocks it. A device without a TPM 2.0, or without anybody enrolled, signs in with the password. With <code>badge</code> alone the number of the badge is the only secret: a 125 kHz badge can be read or copied with a cheap reader, so use <code>badge-pin</code> with those readers.</td>
+<td>How people sign in: <code>password</code> (as always), <code>pin</code>, <code>badge</code> or <code>badge-pin</code> (the badge, then the PIN). The PIN or the badge opens a credential kept in the TPM 2.0 of the device for the Windows user it is meant for: a key made in the TPM with its certificate (a smart card sign-in; the company's certificate authority issues it, the key never leaves the TPM) or, without a certificate authority, the Windows password sealed in the TPM. The manager enrols the people on the devices where they may sign in (<code>signin-key.sh</code>). Whose PIN or badge it is comes from a fingerprint made in the TPM, which works only after the usual start of the device. 5 wrong in a row and the device waits a minute, twice as long after each new one; 20 and it takes no more until the manager unblocks it. A device without a TPM 2.0, or without anybody enrolled, signs in with the password. It needs the <a href="https://openthinrdp.com/management.html#licence-of-the-sign-in-with-a-pin-or-a-badge">licence of the site</a>; without it the Windows password is asked. With <code>badge</code> alone the number of the badge is the only secret: a 125 kHz badge can be read or copied with a cheap reader, so use <code>badge-pin</code> with those readers.</td>
 </tr>
 <tr>
 <td><code>SIGNIN_PASSWORD</code></td>
@@ -274,14 +274,64 @@ settings, manager); invalid central settings are refused as a whole and the prev
 <td></td>
 <td>a key combination that closes the session the same way, e.g. <code>Ctrl+Alt+Q</code>: Ctrl, Alt or Win (and Shift) with one key, not sent to Windows. Empty = none</td>
 </tr>
+<tr>
+<td><code>AUTO_RETRY</code></td>
+<td><code>on</code></td>
+<td>
+<code>on</code> = the device connects again by itself, see <a href="#automatic-attempts">Automatic attempts</a>. <code>off</code> = one attempt per sign-in: no waiting for the machine, no other broker, no reconnection after a drop; the screen says what happened, with a button to try again</td>
+</tr>
+<tr>
+<td><code>RDP_LOG_ARCHIVE</code></td>
+<td><code>off</code></td>
+<td>
+<code>on</code> = the FreeRDP log of every attempt and session is kept on the device, see <a href="#freerdp-logs-kept-on-the-device">FreeRDP logs kept on the device</a>
+</td>
+</tr>
+<tr>
+<td><code>RDP_LOG_DAYS</code></td>
+<td><code>30</code></td>
+<td>how many days the kept logs stay (1-365)</td>
+</tr>
+<tr>
+<td><code>RDP_LOG_MB</code></td>
+<td><code>100</code></td>
+<td>most MiB the kept logs take in all, the oldest go first (10-1000)</td>
+</tr>
 </tbody>
 </table>
 <p>The device switches off only after a deliberate end (disconnect, sign out, Windows shut down from the session, VM
 shut down by an administrator): a Windows that was shut down is not started again. Every other ending (network drop,
-crash, server restart) reconnects without asking. A session taken over by another device shows "Session opened
+crash, server restart) reconnects by itself (see <a href="#automatic-attempts">Automatic attempts</a>). A session taken over by another device shows "Session opened
 elsewhere" with <em>Resume here</em> instead of reconnecting. When Windows restarts, or the broker answers but the virtual
 machine is not ready (it is starting, restarting or installing a Windows update), the device shows <em>Waiting for
 Windows</em> with a Cancel button and tries again, without counting attempts, for up to 5 minutes.</p>
+<div class="markdown-heading"><h3 class="heading-element">Automatic attempts</h3><a id="automatic-attempts" class="anchor" aria-label="Permalink: Automatic attempts" href="#automatic-attempts"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>With a session collection of RDS</strong> (<code>LOAD_BALANCE_INFO</code> starting with <code>tsv://MS Terminal Services Plugin</code>, case
+ignored) many devices that insist do not help a server that cannot open sessions, so the attempts made by themselves are
+few and come after growing pauses:</p>
+<ul>
+<li>
+<strong>The computer does not finish opening the session</strong> (<code>ERRCONNECT_ACTIVATION_TIMEOUT</code>), and the broker has not said
+that it is starting a virtual machine: tried again after about 30 s, 1, 2 and 5 minutes, then a message with a
+<em>Try again</em> button. When the broker says it loads, wakes or boots the machine, the device waits for it as said above.</li>
+<li>
+<strong>A session drops</strong>: one reconnection at once, then the same pauses; after them the device asks. A session that
+lasted 5 minutes starts the count again.</li>
+</ul>
+<p>Each pause is up to 20% shorter or longer by chance, so that the devices of a site do not all come back at the same
+moment. The screen counts it down, with a <em>Cancel</em> button. Since 0.5.1.</p>
+<p><strong>Everywhere else</strong> (a pool of virtual machines, <code>tsv://VMResource...</code>; no <code>LOAD_BALANCE_INFO</code>; one PC or no broker)
+the device behaves as before: a time run out behind a broker is a virtual machine starting, tried again every few
+seconds for up to 5 minutes, and a session that drops is reconnected at once (up to 20 drops in a row).</p>
+<p><code>AUTO_RETRY=off</code> turns every automatic attempt and reconnection off, in every case.</p>
+<div class="markdown-heading"><h3 class="heading-element">FreeRDP logs kept on the device</h3><a id="freerdp-logs-kept-on-the-device" class="anchor" aria-label="Permalink: FreeRDP logs kept on the device" href="#freerdp-logs-kept-on-the-device"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>With <code>RDP_LOG_ARCHIVE=on</code> every run of FreeRDP, failed attempts included, leaves a compressed file in
+<code>/var/log/openthinrdp/freerdp</code> on the device (it stays over a restart). Its first line says when it started and ended,
+how long it took, the exit code and the error, the number of the attempt, whether it was a reconnection, the broker and
+the computer; the log of FreeRDP follows, without passwords. The files go after <code>RDP_LOG_DAYS</code> days, and the oldest
+ones when all of them take more than <code>RDP_LOG_MB</code> MiB. The <a href="https://openthinrdp.com/management.html#diagnostics-of-a-device">diagnostics of the device</a>
+take the newest ones. A session still open when the device is switched off is not archived: its log is in
+<code>/var/log/openthinrdp/last-session.log</code>.</p>
 <div class="markdown-heading"><h3 class="heading-element">What the device waits for, and what it says</h3><a id="what-the-device-waits-for-and-what-it-says" class="anchor" aria-label="Permalink: What the device waits for, and what it says" href="#what-the-device-waits-for-and-what-it-says"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The waits come from what is heard, not from a fixed time alone:</p>
 <table>
@@ -470,6 +520,28 @@ or out during a session reaches Windows by itself, without reconnecting.</p>
 <td>time servers; empty = Debian pool</td>
 </tr>
 <tr>
+<td><code>PROXY</code></td>
+<td></td>
+<td>proxy of the network, for what the device does on the Internet: <code>name:port</code>, or <code>user@name:port</code>. Empty = straight to the Internet. See <a href="#proxy">Proxy</a>
+</td>
+</tr>
+<tr>
+<td><code>PROXY_PASSWORD</code></td>
+<td></td>
+<td>password of the user written in <code>PROXY</code>. Kept on the device like the 802.1X password; never shown</td>
+</tr>
+<tr>
+<td><code>PROXY_EXCEPT</code></td>
+<td></td>
+<td>names, addresses or networks reached without the proxy, space separated</td>
+</tr>
+<tr>
+<td><code>RDP_PROXY</code></td>
+<td><code>off</code></td>
+<td>
+<code>on</code> = the remote desktop connection goes through <code>PROXY</code> too (TCP only)</td>
+</tr>
+<tr>
 <td><code>TIMEZONE</code></td>
 <td></td>
 <td>time zone of the device, as Linux names it (<code>Europe/Amsterdam</code>, <code>Europe/Rome</code>, <code>UTC</code>): the clock, the logs, the power schedule and the time zone of the session. Empty = the one of the image (<code>Etc/UTC</code> in the published ISO, so set it)</td>
@@ -581,6 +653,47 @@ or out during a session reaches Windows by itself, without reconnecting.</p>
 </tr>
 </tbody>
 </table>
+<div class="markdown-heading"><h3 class="heading-element">Proxy</h3><a id="proxy" class="anchor" aria-label="Permalink: Proxy" href="#proxy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A device behind a proxy needs <code>PROXY</code> to check the licence, fetch updates and send the anonymous data. Set it like any
+other setting: in the dialog of the device, in <code>common.conf</code>, for a group or for one device: in the coming manager 1.4.0, or written by hand in the configuration files.</p>
+<pre><code>PROXY=proxy.example.com:3128
+PROXY_EXCEPT=.example.local 192.0.2.0/24
+</code></pre>
+<p>With a proxy that asks for a user name and a password:</p>
+<pre><code>PROXY=EXAMPLE\devices@proxy.example.com:3128
+PROXY_PASSWORD=its-password
+</code></pre>
+<ul>
+<li>In the user name write <code>@</code> as <code>%40</code> (<code>user%40example.com@proxy.example.com:3128</code>), <code>/</code> as <code>%2F</code>, <code>:</code> as <code>%3A</code>,
+<code>%</code> as <code>%25</code>, a space as <code>%20</code>. The password is written as it is, in <code>PROXY_PASSWORD</code>: <code>PROXY</code> takes none.</li>
+<li>
+<strong>Through the proxy</strong>: the updates, the licence list, the key of a repository, the anonymous data and the hardware
+report, the packages apt asks a Debian mirror for, Tailscale, and the browser of the device (kiosk page and web
+button).</li>
+<li>
+<strong>Never through the proxy</strong>: names without a dot, names ending in <code>.local</code> or <code>.localhost</code>, private and link-local
+addresses, and what <code>PROXY_EXCEPT</code> names (a name with its subdomains, <code>.suffix</code>, an address, a network, <code>*</code> for
+everything). The management folder, the domain and the remote desktop computers of the local network stay direct.</li>
+<li>
+<strong>Not through a proxy at all</strong>: the time servers (NTP), the VPNs (WireGuard and OpenVPN) and the remote desktop,
+unless <code>RDP_PROXY=on</code>.</li>
+<li>
+<strong>Sign-in of the proxy</strong>: "Basic" and NTLM (version 2), with a user name and a password; a proxy that offers
+"Negotiate" is answered with NTLM inside it. <strong>Not Kerberos</strong>: the device is not in the domain, so a proxy that
+accepts Kerberos only cannot be used; let the devices through it by their addresses. When <code>PROXY</code> names a user, the
+programs of the device take a relay of the device itself (<code>127.0.0.1:18128</code>, <code>openthinrdp-proxy.service</code>) as their
+proxy, and the relay signs in: the browser asks nothing. Every program on the device can use that relay, so give the
+devices an account of the proxy used for nothing else. A wrong password is tried at every connection: where the
+account locks after some failures, check it on one device before giving it to all.</li>
+<li>
+<strong>The password</strong>: on the device it is in the TPM, or in a file that root alone reads (like the 802.1X password). It
+is never written in the status, the event log or the diagnostics. Written in a file of the management folder it is in
+clear text, like every password written there: whoever reads the folder reads it.</li>
+<li>With <code>RDP_PROXY=on</code> the connection to the computer (or to the RD Gateway) is opened through the proxy with <code>CONNECT</code>,
+which the proxy must allow to that port; UDP is off, and there is no Wake-on-LAN check of the computer.</li>
+</ul>
+<p>The device says when the proxy does not answer or refuses it: in the event log, in the diagnostics, in the self-test,
+and in the status the manager reads (checked every hour). The sign-in screen says nothing about the licence.</p>
 <div class="markdown-heading"><h3 class="heading-element">VPN</h3><a id="vpn" class="anchor" aria-label="Permalink: VPN" href="#vpn"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The other way for a device outside the office: its own tunnel to the office network, WireGuard or OpenVPN. Through
 it go the broker, the management folder (status, central configuration, updates) and the DNS of the office, so the
@@ -948,6 +1061,45 @@ how it goes in the <a href="https://github.com/OpenThinRdp/openthinrdp/discussio
 </tr>
 </tbody>
 </table>
+<div class="markdown-heading"><h3 class="heading-element">Secrets in the folder</h3><a id="secrets-in-the-folder" class="anchor" aria-label="Permalink: Secrets in the folder" href="#secrets-in-the-folder"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>With OpenThinRDP 0.5.1 and the manager 1.4.0 (not released yet), <code>MGMT_PASSWORD</code>, <code>EAP_PASSWORD</code>, <code>PROXY_PASSWORD</code> and the Wi-Fi keys
+(<code>WIFI_PSK</code>, <code>WIFI_PSK_2</code> to <code>_4</code>) are encrypted in the files of the folder. Nothing to set: each device makes a key of
+its own (kept in the TPM when there is one, as <code>TPM_SECRETS</code> says) and reports its public half in its status; the
+manager encrypts each password for the devices that take it (the whole site, a group or one device).</p>
+<pre><code>MGMT_PASSWORD=otr1:9f2c4a1b8e7d6c50.kQ3v...,1a7e0d4c9b2f8e36.Zm9v...
+</code></pre>
+<ul>
+<li>
+<strong>You keep typing the password in clear</strong>, in the manager: it encrypts it when it writes the file, with the vault open
+as administrator. Written by hand or by an older manager, it stays readable until <strong>Fix</strong> in the settings check.</li>
+<li>
+<strong>It stays readable while a device that takes it cannot open it</strong> (older than 0.5.1, or with no status yet); the
+settings check names those devices. With no device of 0.5.1 at all, nothing is encrypted.</li>
+<li>
+<strong>A new device waits until you accept it.</strong> It appears in <strong>To look at</strong> (Home) and in the Health Center, with its
+model, MAC and address, the start of the fingerprint of its key and when it appeared: <strong>Accept</strong> or <strong>Refuse</strong>, with
+the vault open as administrator. A refused one never gets the passwords; the Health Center keeps it, to accept it after
+all. Past five waiting, the manager says so. The devices already there the first time the manager 1.4.0 looks at the
+folder, before anything is encrypted, are accepted without asking (those still on an older version too, when they are
+updated).</li>
+<li>
+<strong>Once accepted</strong> it gets the passwords the next time the manager looks at the folder (it must be running, the vault
+open). Until then it keeps the password it has and says <code>(waiting for MGMT_PASSWORD)</code> in its state of the central
+settings; a setting that cannot work without it (e.g. <code>WIFI=on</code> with no key on the device) keeps all the central
+settings waiting. A device older than 0.5.1 added later, or gone back, cannot use an encrypted value: update it first.</li>
+<li>
+<strong>A device that reports another key</strong> under the same name (installed again, or someone writing in <code>status\</code>) is left
+out until you press <strong>Accept</strong> on it, and confirm.</li>
+<li>
+<strong>What it protects</strong>: who can read the folder, or a copy of it, no longer reads the passwords. <strong>What it does not</strong>: who
+has the vault of the manager and its code, or a device in hand without a TPM, can open them. Who can write in
+<code>status\</code> can make a device of his own appear, but it gets nothing unless you accept it (the fingerprint is not shown
+on the devices: accept what you know you added); he could still take the place of a device accepted the first time that
+has not yet reported a key. Copies made before (NAS snapshots, your own backups) still hold them in clear: change the
+passwords if that matters.</li>
+<li>The manager keeps the key that opens them in the vault: with another vault, or a vault made new, type the passwords
+again. A new vault accepts by itself the devices the files are already encrypted for, and asks about the others.</li>
+</ul>
 <div class="markdown-heading"><h3 class="heading-element">The signed manifest</h3><a id="the-signed-manifest" class="anchor" aria-label="Permalink: The signed manifest" href="#the-signed-manifest"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>With <code>CONFIG_SIGNED=required</code> the manager 1.2.0 also writes <code>config\MANIFEST.conf</code>, signed with the key of the site
 (<code>MANIFEST.conf.sig</code>): the list of the files of <code>config\</code> (settings, groups, jobs, SSH keys, CAs, languages,
@@ -1051,6 +1203,11 @@ checks them as before.</li>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>SCREEN_OFF_MINUTES</code></td>
+<td><code>0</code></td>
+<td>minutes without keyboard, mouse or touch, outside a session, before the screen is switched off (0 = never, max 1440): the monitors go to sleep (DPMS) where they can and are black where they cannot; the device stays on and reachable. The first key, click or tap only brings the screen back. Never during a session, nor while a web page is open or a software update installs; a badge shown and a question of the schedule bring the screen back</td>
+</tr>
 <tr>
 <td><code>POWER_ON_TIME</code></td>
 <td></td>
@@ -1187,7 +1344,7 @@ with the changed file.</p>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/configuration.md">docs/configuration.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/management.html"><b>Managing an OpenThinRDP fleet</b><span>One shared folder runs the whole thin client fleet: settings per device or group, your logo, remote screen, signed updates with pilots and rollback.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.</span></a><a href="https://openthinrdp.com/guides.html"><b>OpenThinRDP guides</b><span>Every guide by goal: get started, remote desktop, USB and webcams, Wi-Fi, VPN, 802.1X with NPS or FreeRADIUS, RD Gateway, kiosk screens, updates.</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">Just the ISO</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.1">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>

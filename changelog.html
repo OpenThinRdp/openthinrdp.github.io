@@ -48,12 +48,114 @@ the start of an entry, and in the file MAJOR of the repository) changes how a se
 with a management folder installs it only once the manager released it, one without installs it by itself
 (versions before 0.5.0 ask on their screen).
 Downloads and signed update packages: <a href="https://github.com/OpenThinRdp/openthinrdp/releases">releases</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">0.5.1 (2026-12-31)</h2><a id="051-2026-12-31" class="anchor" aria-label="Permalink: 0.5.1 (2026-12-31)" href="#051-2026-12-31"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The screen can switch off at the sign-in screen, the Raspberry Pi takes the kernel of Raspberry Pi, and updates from
+the management folder need no Internet. The sign-in with a PIN or a badge stays free until 28 February 2027. It works with the
+manager 1.3.4; the settings marked below come in the dialogs of the manager 1.4.0, not released yet.</p>
+<div class="markdown-heading"><h3 class="heading-element">What to do</h3><a id="what-to-do" class="anchor" aria-label="Permalink: What to do" href="#what-to-do"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Coming from 0.4.7:</strong> 0.5.1 is a normal release, the latest one: a device without a management folder installs it
+by itself and gets everything of 0.5.0 below too. With a management folder it installs as your site says.</li>
+<li>
+<strong>Nothing to do to keep what you have.</strong> By default only the automatic attempts to session collections of RDS change
+(see <em>Changed</em>).</li>
+<li>
+<strong>If you sign in with a PIN, a badge or a QR card: it stays free for everybody until 28 February 2027 included</strong>, as
+announced with 0.5.0. Until then, with or without a licence, the devices keep asking for the PIN or the badge and the
+manager removes nothing. <strong>From 1 March 2027 it needs a licence</strong>: without one the devices ask for the Windows password,
+the manager (1.4.0) removes the PIN and badge set up on them and revokes their certificates; the people stay in the vault
+and are enrolled again once the licence is active. The licence activation code is shown by the coming manager 1.4.0, in
+<strong>Settings &gt; Security and keys &gt; Licence</strong>. <a href="https://openthinrdp.com/management.html#licence-of-the-sign-in-with-a-pin-or-a-badge">The licence</a>.</li>
+<li>
+<strong>A PIN alone at a shared workstation may now have 4 digits</strong> (0.5.0 asked 6): 4 is the minimum everywhere.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">New</h3><a id="new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>The screen switches off when nobody uses the device</strong> (<code>SCREEN_OFF_MINUTES</code>, 0 = never, the default): after
+those minutes without keyboard, mouse or touch outside a session the monitors go to sleep (black where they
+cannot), and the device stays on and reachable. The key or click that brings the screen back reaches no field and
+presses no button. Never during a session.</li>
+<li>
+<strong>Proxy</strong>: <code>PROXY</code>, <code>PROXY_EXCEPT</code> and <code>RDP_PROXY</code> for devices that reach the Internet through a proxy, with or
+without user and password, "Basic" or NTLM (not Kerberos) (licence, updates, packages, anonymous data, Tailscale, browser; optionally the remote
+desktop). The device says when it does not get out. <strong>They are set from the coming manager 1.4.0, or by hand in the
+configuration</strong> (<code>common.conf</code>, a group or a device). <a href="https://openthinrdp.com/settings.html#proxy">Proxy</a>.</li>
+<li>
+<strong>The passwords in the management folder can be encrypted</strong> (account of the folder, 802.1X, proxy, Wi-Fi), each for
+the devices that take it. <strong>It takes the coming manager 1.4.0</strong>, which does it by itself: with the manager 1.3.4 they
+stay readable, as before. They also stay readable while a device that takes them is older than 0.5.1. A device that
+appears later gets them once you press <strong>Accept</strong> on it in the manager (the ones already there are accepted by
+themselves). <a href="https://openthinrdp.com/settings.html#secrets-in-the-folder">Secrets in the folder</a>.</li>
+<li>
+<strong>Raspberry Pi 4 and 5</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/issues/61">#61</a>): the image takes the kernel
+and the boot firmware from Raspberry Pi, and a device that has Debian's moves to them with the update. The pointer is drawn by the display controller again, and the serial console
+is no longer offered to Windows as a COM port.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Changed</h3><a id="changed" class="anchor" aria-label="Permalink: Changed" href="#changed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Session collections of RDS: fewer automatic attempts, after growing pauses</strong>
+(<a href="https://github.com/OpenThinRdp/openthinrdp/issues/300">#300</a>). With a session collection (<code>LOAD_BALANCE_INFO</code>
+starting with <code>tsv://MS Terminal Services Plugin</code>), after a session drops the device reconnects once at once, then
+after about 30 s, 1, 2 and 5 minutes, a little more or less on each device, and then asks. <strong>Pools of virtual machines
+(VDI), single PCs and connections without a broker behave as before.</strong> <code>AUTO_RETRY=off</code> turns every automatic attempt
+and reconnection off everywhere: one attempt per sign-in, then a screen with <em>Try again</em>.
+<a href="https://openthinrdp.com/settings.html#automatic-attempts">Automatic attempts</a>.</li>
+<li>
+<strong>The FreeRDP logs can be kept on the device</strong> (<code>RDP_LOG_ARCHIVE</code>, off by default): one compressed file for every
+attempt and session, without passwords, for <code>RDP_LOG_DAYS</code> days (30) and at most <code>RDP_LOG_MB</code> MiB (100); the
+diagnostics of the device take the newest ones.
+<a href="https://openthinrdp.com/settings.html#freerdp-logs-kept-on-the-device">FreeRDP logs kept on the device</a>.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Fixed</h3><a id="fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<p><strong>The session log no longer fills with smart card errors</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/issues/299">#299</a>).
+On a device where no smart card reader was ever plugged in (PC/SC is installed only then) FreeRDP was still told to
+redirect the readers, and wrote <code>SCARD_E_NO_SERVICE</code> at every request of Windows, thousands of lines an hour. Now the
+readers are redirected only once PC/SC is there; after the first reader is plugged in, the next connection has them.
+Sign-in with a certificate kept in the TPM is not affected.</p>
+</li>
+<li>
+<p><strong>A session host that cannot open sessions is no longer asked every few seconds</strong>
+(<a href="https://github.com/OpenThinRdp/openthinrdp/issues/300">#300</a>). With a session collection of RDS,
+<code>ERRCONNECT_ACTIVATION_TIMEOUT</code> was taken for a virtual machine still starting and tried again at a steady pace for
+minutes. Now the device waits for a machine only when the broker said it is starting one; otherwise it tries again
+after about 30 s, 1, 2 and 5 minutes and then says so, with <em>Try again</em>.</p>
+</li>
+<li>
+<p><strong>An update from the management folder needs no Internet</strong> (<a href="https://github.com/OpenThinRdp/openthinrdp/issues/298">#298</a>).
+Installing the packages of the release, apt asked a Debian mirror for what the device did not have (<code>tpm2-tools</code> and
+the libraries of the new FreeRDP among others), and a device without Internet, or behind a proxy that answers with a
+sign-in page, stayed on the old version. The update package now carries those <code>.deb</code> files of Debian and installs
+them from there; a mirror is asked only when they are not enough. A package the device can start and sign in
+without (those of the PIN and badge sign-in) no longer keeps the others off: it is reported as missing and tried
+again later.</p>
+</li>
+<li>
+<p>An "update now" job of the schedule tries again also a version given up after 3 failed attempts; <strong>Force update</strong> of
+the coming manager 1.4.0 does the same.</p>
+</li>
+<li>
+<p>Going back to a version from before the new network (<code>UPDATE_TO</code>, or 0.4.x chosen in the manager) keeps the old
+network also after the next starts: it was moved to the new one again.</p>
+</li>
+<li>
+<p>The settings page of the device shows every choice by its name, not by the value kept in the file.</p>
+</li>
+<li>
+<p>The hardware test no longer fails the memory of a device with 2 GB: the graphics built into the processor keep a
+part of it, and it shows 1.5 to 1.9 GB.</p>
+</li>
+</ul>
 <div class="markdown-heading"><h2 class="heading-element">0.5.0 (2026-12-24)</h2><a id="050-2026-12-24" class="anchor" aria-label="Permalink: 0.5.0 (2026-12-24)" href="#050-2026-12-24"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Beta.</strong> With this many changes we mark it as a beta, so that you know something may not work as it should.</p>
 <p>OpenThinRDP 0.5.0 brings sign-in with PIN, badge or QR card and protected sign-in (both beta), UDP through an RD
 Gateway, FreeRDP 3.35.0, one program for the screen of the device, our own installer, scripts of the site and the card
 of the Raspberry Pi 4.</p>
-<div class="markdown-heading"><h3 class="heading-element">What to do</h3><a id="what-to-do" class="anchor" aria-label="Permalink: What to do" href="#what-to-do"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">What to do</h3><a id="what-to-do-1" class="anchor" aria-label="Permalink: What to do" href="#what-to-do-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>A Raspberry Pi card with the first test image (0.2.1)</strong> is written again, not updated.</li>
@@ -67,7 +169,7 @@ device, in the image, or on a stick written by the manager.</li>
 <li>
 <strong>If you set <code>SESSION_CLOSE_KEY</code></strong>: the key has the name X gives it (<code>escape</code>, not <code>esc</code>).</li>
 </ul>
-<div class="markdown-heading"><h3 class="heading-element">New</h3><a id="new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">New</h3><a id="new-1" class="anchor" aria-label="Permalink: New" href="#new-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>Sign in with a PIN, a badge or a QR card</strong> instead of the Windows password (<code>SIGNIN</code>, <code>SIGNIN_DESKTOP</code>,
@@ -139,7 +241,7 @@ read at that moment is no longer written over, and a program of the TPM that doe
 <li>
 <strong>The report says the Deep Sleep Control of a Dell</strong> (<code>FW_DEEP_SLEEP</code>), which keeps <code>POWER_ON_TIME</code> from waking it.</li>
 </ul>
-<div class="markdown-heading"><h3 class="heading-element">Fixed</h3><a id="fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Fixed</h3><a id="fixed-1" class="anchor" aria-label="Permalink: Fixed" href="#fixed-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Sessions, sound and USB:</p>
 <ul>
 <li>
@@ -295,7 +397,7 @@ once it is written.</li>
 <strong>Wi-Fi names and passphrases are measured in bytes</strong> (32, and 8 to 63), not characters: 17 accented letters passed as
 a name. The try of the Wi-Fi page no longer leaves its lock to the supplicant it starts.</li>
 </ul>
-<div class="markdown-heading"><h3 class="heading-element">Changed</h3><a id="changed" class="anchor" aria-label="Permalink: Changed" href="#changed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Changed</h3><a id="changed-1" class="anchor" aria-label="Permalink: Changed" href="#changed-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
 <strong>Only the FreeRDP of OpenThinRDP</strong>: the key that closes a session, the breakdown of UDP, the address of the computer
@@ -2140,7 +2242,7 @@ installation.</li>
 <p class="source">This page is <a href="https://github.com/OpenThinRdp/openthinrdp/blob/main/CHANGELOG.md">CHANGELOG.md</a> as published on <a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>, where the documentation, the releases and the discussions are.</p>
 </main>
 <section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/features.html"><b>OpenThinRDP features</b><span>RDP over UDP, sign-in kiosk, reconnection, USB, webcams and smart cards, shared-folder management, signed updates with rollback, web page screens.</span></a><a href="https://openthinrdp.com/faq.html"><b>Thin client FAQ</b><span>Free IGEL or Dell ThinOS alternative? Which OS for a used Wyse 5070 or HP t630? Old PCs after Windows 10, slow RDP, Remmina or FreeRDP: answered.</span></a><a href="https://openthinrdp.com/getting-started.html"><b>Getting started with OpenThinRDP</b><span>Set up the shared folder and the free Windows manager, let it write the USB stick, try a device live, install it and roll out your thin clients.</span></a></div></div></section>
-<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.0">Just the ISO</a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Your thin client, set up by itself.</h2><p class="fine">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.1">&#11015; At home: the Assistant</a><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; For a company: the manager</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.5.1">Just the ISO</a></div></div></section>
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>

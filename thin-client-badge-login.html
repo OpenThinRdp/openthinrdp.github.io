@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thin client badge, PIN and QR card login &#8211; OpenThinRDP</title>
+<meta name="description" content="RFID badge, PIN or QR card login for shared RDP thin clients and workstations: fast user switching, no password typed in front of others.">
+<link rel="canonical" href="https://openthinrdp.com/thin-client-badge-login.html">
+
+<link rel="icon" href="https://openthinrdp.com/img/icon.png">
+<link rel="alternate" type="text/plain" href="https://openthinrdp.com/llms-full.txt" title="The documentation in one text file">
+<link rel="alternate" type="application/atom+xml" href="https://openthinrdp.com/feed.xml" title="OpenThinRDP: releases and pages">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenThinRDP">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Thin client badge, PIN and QR card login &#8211; OpenThinRDP">
+<meta property="og:description" content="RFID badge, PIN or QR card login for shared RDP thin clients and workstations: fast user switching, no password typed in front of others.">
+<meta property="og:url" content="https://openthinrdp.com/thin-client-badge-login.html">
+<meta property="og:image" content="https://openthinrdp.com/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-dark.min.css">
+<link rel="preload" href="https://openthinrdp.com/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://openthinrdp.com/landing.css">
+<link rel="stylesheet" href="https://openthinrdp.com/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openthinrdp.com/"},{"@type":"ListItem","position":2,"name":"For companies","item":"https://openthinrdp.com/business.html"},{"@type":"ListItem","position":3,"name":"Badge, PIN and QR card login","item":"https://openthinrdp.com/thin-client-badge-login.html"}]}</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a thin client sign in to RDP with an RFID badge?","acceptedAnswer":{"@type":"Answer","text":"Yes. With OpenThinRDP a USB RFID or ID card reader on the thin client opens the person\u0027s Windows Remote Desktop session, with or without a PIN after the badge."}},{"@type":"Question","name":"Do I need special hardware?","acceptedAnswer":{"@type":"Answer","text":"A 64-bit PC or thin client with a TPM 2.0, and for badges or QR cards a USB reader. A PIN needs only the keyboard."}},{"@type":"Question","name":"Do I need a domain or a certificate authority?","acceptedAnswer":{"@type":"Answer","text":"No. With the certificate authority of your company Windows sees a smart card sign-in; without it the Windows password is sealed in the security chip of the device."}},{"@type":"Question","name":"Is the PIN the same on every device?","acceptedAnswer":{"@type":"Answer","text":"Yes, on every device where the person is allowed to sign in."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Annual subscription per site: it unlocks the feature for the whole site. Free during the beta, until the end of February 2027. One subscription for the site, however many devices and people."}}]}</script>
+</head>
+<body class="doc">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="32" height="32"><span>OpenThin<b>RDP</b></span></a>
+    <nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/thin-client-badge-login.html">Badge login</a><a href="https://openthinrdp.com/android.html">Android app</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a></nav>
+    <a class="btn btn-sm" href="https://openthinrdp.com/#download">Download</a>
+    <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Main"><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/manager.html">Free manager</a><a href="https://openthinrdp.com/thin-client-badge-login.html">Badge login</a><a href="https://openthinrdp.com/android.html">Android app</a><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a><a href="https://openthinrdp.com/#download">Download</a></nav></details>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="https://openthinrdp.com/">Home</a> <span>&#8250;</span> <a href="https://openthinrdp.com/business.html">For companies</a> <span>&#8250;</span> <span>Badge, PIN and QR card login</span></nav></div>
+<main class="markdown-body">
+<h1>Badge, PIN or QR card login for shared thin clients: change user in seconds, type no password</h1>
+<p class="status"><strong>Beta</strong> Available today with OpenThinRDP 0.5.0 and the free OpenThinRDP Manager 1.3.4.
+While it is in use, the devices and the manager send the anonymous data in full (never names, addresses or anything typed):
+<a href="https://openthinrdp.com/privacy.html">privacy</a>.</p>
+<p>A ward, a warehouse bay, a till: several people, one screen. With OpenThinRDP each of them holds a badge to the reader or
+types a few digits, and their Windows desktop opens. No long password spelled out on a keyboard while somebody waits
+behind, and none written on a note under the monitor.</p>
+<div class="ctas"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp/releases">&#11015; Get the thin client</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; Get the manager</a><a class="btn btn-ghost" href="https://openthinrdp.com/manager-guide.html#access-pin-and-badge-instead-of-the-windows-password">The guide</a></div>
+<p class="price">Annual subscription per site: it unlocks the feature for the whole site. Free during the beta, until the end of February 2027.</p>
+<p>One subscription covers every thin client and every workstation of the site: no cost per device, none per person.
+From the next manager, the subscription is requested with one click from the module's page.</p>
+
+<h2 id="time-saved">The calls you stop getting</h2>
+<div class="tiles">
+<div><h3>"I forgot my password"</h3><p>People sign in with what they carry or a short PIN. A forgotten PIN is shown again by the administrator, in the manager.</p></div>
+<div><h3>"My account is locked"</h3><p>A wrong PIN is judged by the security chip of the device and never reaches Windows, so it does not count against the Windows account.</p></div>
+<div><h3>"Who was on that station?"</h3><p>The access log says who signed in where and when, with wrong PINs and blocked devices.</p></div>
+<div><h3>"I lost my card"</h3><p>Give the person a new QR code and the old card is worthless at every device. Switch a person off and their keys leave every device.</p></div>
+</div>
+
+<h2 id="where">Made for places where people take turns</h2>
+<div class="tiles">
+<div><h3>Hospital ward</h3><p>A nurse shows the badge at the trolley or the desk and reads the chart on her own desktop. The next colleague shows hers: the first session leaves the screen and stays open on its server.</p></div>
+<div><h3>Warehouse</h3><p>One station at the loading bay, one Windows account, and the log still says which operator booked the goods.</p></div>
+<div><h3>Till and shop counter</h3><p>Change of cashier with a badge tap, with the customer in front of you. The barcode reader of the till keeps working as before.</p></div>
+<div><h3>Clinic and reception</h3><p>Leave the room: after the minutes you choose without keyboard and mouse, the session leaves the screen and the sign-in asks again.</p></div>
+<div><h3>Shift work</h3><p>At the change of shift nobody types a domain password on a shared keyboard. Each person has a PIN or a badge of their own.</p></div>
+<div><h3>Workshop floor</h3><p>Gloves on and no wish to type: a QR card under the reader, printed by you on the office printer.</p></div>
+</div>
+
+<h2 id="ways">Four ways to sign in</h2>
+<ul>
+<li><strong>PIN</strong>: 4 to 12 digits. The easy ones, such as 1111 or 1234, are refused.</li>
+<li><strong>Badge</strong>: an RFID card or ID card read by a USB reader. The reader belongs to the sign-in screen, so a badge never types into Windows.</li>
+<li><strong>QR card</strong>: made and printed from the manager, the size of a credit card, read by a USB QR reader.</li>
+<li><strong>Badge and PIN</strong>: the card you hold and the number you know. The strongest choice.</li>
+</ul>
+<figure><img src="https://openthinrdp.com/img/signin-qr-card.png" alt="A QR card made by the OpenThinRDP Manager, with a code and the name of the person" width="606" height="382" loading="lazy"><figcaption>A QR card as the manager saves it (test name).</figcaption></figure>
+
+<h2 id="station-or-personal">Station desktop or personal desktop</h2>
+<table>
+<thead><tr><th></th><th>Desktop of the station</th><th>Desktop of the person</th></tr></thead>
+<tbody>
+<tr><td>Windows account</td><td>the one of the device, the same for everybody there</td><td>each person's own</td></tr>
+<tr><td>What the person does</td><td>PIN or badge</td><td>types the user name and the PIN, or shows the badge</td></tr>
+<tr><td>Good for</td><td>tills, warehouse bays, shared stations</td><td>wards, offices, people who move between rooms</td></tr>
+<tr><td>The log says</td><td>who was at the station</td><td>who opened which desktop, where</td></tr>
+</tbody>
+</table>
+
+<h2 id="more-devices">One person, many thin clients</h2>
+<p>For each person you choose where they may sign in: every device, some groups, or single devices. The same PIN or badge
+works on all of them, and with a personal desktop each one opens that person's own desktop. Move to another room, show the
+badge, carry on.</p>
+
+<h2 id="you-manage">What you do, from one window</h2>
+<ol>
+<li>In the manager choose the operating mode and how people sign in: for the whole site, a group or one device.</li>
+<li>Add a person: a name, a PIN (the manager proposes one), a badge number or a new QR card, and where they may sign in.</li>
+<li>The manager sends it to the devices at once. A device that is off takes it when it reports again.</li>
+<li>Later: show a forgotten PIN, unblock a device, switch a person off, read the access log.</li>
+</ol>
+<figure><img src="https://openthinrdp.com/img/signin-people.png" alt="OpenThinRDP Manager, page PIN and badge: people with PIN, badge or QR card and where they may sign in" width="728" height="600" loading="lazy"><figcaption>The people, in the manager (test data).</figcaption></figure>
+<figure><img src="https://openthinrdp.com/img/signin-new-person.png" alt="OpenThinRDP Manager, dialog New person: name, PIN, badge, QR card and where they may sign in" width="728" height="624" loading="lazy"><figcaption>A new person.</figcaption></figure>
+
+<h2 id="domain">With your domain, or without</h2>
+<ul>
+<li><strong>With certificates</strong> (recommended, needs the certificate authority of your company): each person gets on each
+device a key made in its security chip, and Windows sees a smart card sign-in. No Windows password is on the device or on
+the network.</li>
+<li><strong>Without certificates</strong>: the Windows password, written once in the manager, is sealed in the security chip of
+each device under the person's PIN or badge. It works without a domain too.</li>
+</ul>
+
+<h2 id="features">Everything in it</h2>
+<table>
+<thead><tr><th>Function</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>PIN, badge, QR card, badge and PIN</td><td>chosen for the whole site, a group or a device</td></tr>
+<tr><td>Station or personal desktop</td><td>one shared Windows account, or each person's own</td></tr>
+<tr><td>Where a person may sign in</td><td>every device, groups, single devices</td></tr>
+<tr><td>Leave the session</td><td>after the minutes you set, or when another badge is shown</td></tr>
+<tr><td>Wrong PINs</td><td>from the fifth in a row a wait that doubles; after 20 the device waits for you to unblock it</td></tr>
+<tr><td>Stolen device</td><td>the credentials open only in the security chip of that device</td></tr>
+<tr><td>Lost card</td><td>a new code, and the old card is worthless everywhere</td></tr>
+<tr><td>Windows password as a way out</td><td>off as it comes; switch it on for a person not yet enrolled or a forgotten badge</td></tr>
+<tr><td>Access log</td><td>who, where and when; kept one year or six months</td></tr>
+<tr><td>Who sees what</td><td>people and passwords are for administrators; operators see devices and the log</td></tr>
+</tbody>
+</table>
+
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>OpenThinRDP 0.5.0 or later on the thin client or PC, with a TPM 2.0 (devices without one keep the Windows password).</li>
+<li>OpenThinRDP Manager 1.3.4 or later, with SSH switched on for the devices.</li>
+<li>For badges a USB RFID or ID card reader, for QR cards a USB QR reader.</li>
+<li>A 125 kHz badge can be copied with a cheap reader, and a QR card with a photo: with those, choose badge and PIN.</li>
+</ul>
+
+<h2 id="faq">Questions</h2>
+<div id="faq-list">
+<h3>Can a thin client sign in to RDP with an RFID badge?</h3>
+<p>Yes. With OpenThinRDP a USB RFID or ID card reader on the thin client opens the person's Windows Remote Desktop session, with or without a PIN after the badge.</p>
+<h3>Do I need special hardware?</h3>
+<p>A 64-bit PC or thin client with a TPM 2.0, and for badges or QR cards a USB reader. A PIN needs only the keyboard.</p>
+<h3>Do I need a domain or a certificate authority?</h3>
+<p>No. With the certificate authority of your company Windows sees a smart card sign-in; without it the Windows password is sealed in the security chip of the device.</p>
+<h3>Is the PIN the same on every device?</h3>
+<p>Yes, on every device where the person is allowed to sign in.</p>
+<h3>What does it cost?</h3>
+<p>Annual subscription per site: it unlocks the feature for the whole site. Free during the beta, until the end of February 2027. One subscription for the site, however many devices and people.</p>
+</div>
+
+<p class="source">Questions and ideas: <a href="https://github.com/OpenThinRdp/openthinrdp/discussions">discussions on GitHub</a> or <a href="mailto:info@openthinrdp.com">info@openthinrdp.com</a>.</p>
+</main>
+<section class="related"><div class="wrap"><p class="eyebrow">Read next</p><div class="rel"><a href="https://openthinrdp.com/business.html"><b>Free thin clients for Remote Desktop Services and VDI</b><span>Free thin client OS for RDS, VDI behind an RD Connection Broker and Windows VMs on Hyper-V, Proxmox or VMware: zero-touch, signed updates, no fees.</span></a><a href="https://openthinrdp.com/manager-guide.html"><b>OpenThinRDP Manager guide</b><span>The free OpenThinRDP Manager in full: Health Center for Hyper-V, Proxmox, vSphere, RDS and SQL, certificates, thin client updates, jobs and the vault.</span></a><a href="https://openthinrdp.com/android.html"><b>Android app</b><span>Windows Remote Desktop on Android, coming soon: set up by one QR code, WireGuard inside the app, RDP over UDP, files and printing.</span></a></div></div></section>
+<section class="final"><div class="wrap center"><h2>Give your people a badge instead of a password.</h2><p class="fine">Annual subscription per site: it unlocks the feature for the whole site. Free during the beta, until the end of February 2027.</p><div class="ctas center"><a class="btn" href="https://github.com/OpenThinRdp/openthinrdp/releases">&#11015; The thin client</a><a class="btn btn-ghost" href="https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest">&#11015; The manager</a></div></div></section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand" href="https://openthinrdp.com/"><img src="https://openthinrdp.com/img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
+      <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. Release 0.4.7.</p></div>
+    <div class="foot-cols">
+      <nav aria-label="For you"><b>For you</b><a href="https://openthinrdp.com/home.html">At home</a><a href="https://openthinrdp.com/business.html">For companies</a><a href="https://openthinrdp.com/stories.html">Stories</a><a href="https://openthinrdp.com/used-thin-client.html">Used thin clients</a><a href="https://openthinrdp.com/old-pc-thin-client.html">After Windows 10</a><a href="https://openthinrdp.com/raspberry-pi-thin-client.html">Raspberry Pi</a><a href="https://openthinrdp.com/android.html">Android app (coming soon)</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="https://openthinrdp.com/features.html">Features</a><a href="https://openthinrdp.com/thin-client-badge-login.html">Badge and PIN login</a><a href="https://openthinrdp.com/udp.html">RDP over UDP</a><a href="https://openthinrdp.com/hardware.html">Hardware</a><a href="https://openthinrdp.com/proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="Alternatives"><b>Alternatives</b><a href="https://openthinrdp.com/alternatives.html">Compare</a><a href="https://openthinrdp.com/igel-alternative.html">IGEL OS alternative</a><a href="https://openthinrdp.com/replace-dell-thinos.html">Dell ThinOS alternative</a><a href="https://openthinrdp.com/hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="https://openthinrdp.com/linux-thin-client.html">Linux thin client</a><a href="https://openthinrdp.com/rdp-thin-client.html">RDP thin client</a><a href="https://openthinrdp.com/freerdp-kiosk.html">FreeRDP kiosk</a><a href="https://openthinrdp.com/zero-client.html">Zero client</a></nav>
+      <nav aria-label="Manager"><b>Manager</b><a href="https://openthinrdp.com/manager.html">The manager</a><a href="https://openthinrdp.com/manager-guide.html">Manager guide</a></nav>
+      <nav aria-label="Resources"><b>Resources</b><a href="https://openthinrdp.com/guides.html">Guides</a><a href="https://openthinrdp.com/getting-started.html">Getting started</a><a href="https://openthinrdp.com/settings.html">Every setting</a><a href="https://openthinrdp.com/management.html">Managing the fleet</a><a href="https://openthinrdp.com/faq.html">FAQ</a><a href="https://openthinrdp.com/privacy.html">Privacy</a><a href="https://openthinrdp.com/changelog.html">Changelog</a></nav>
+      <nav aria-label="Contact"><b>Contact</b><a href="https://github.com/OpenThinRdp/openthinrdp/discussions">Discussions</a><a href="https://github.com/OpenThinRdp/openthinrdp/issues">Report a problem</a><a href="mailto:info@openthinrdp.com">info@openthinrdp.com</a><a href="https://liberapay.com/Ceschi-Ops">Liberapay</a><a href="https://paypal.me/openthinrdp">PayPal</a></nav>
+    </div>
+    <p class="fine">Windows and Remote Desktop are trademarks of Microsoft. OpenThinRDP is not affiliated with Microsoft, with openthinclient or with any vendor named here.</p>
+  </div>
+</footer>
+<script async src="/count.js"></script>
+</body>
+</html>

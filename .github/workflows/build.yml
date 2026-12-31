@@ -16,6 +16,9 @@ on:
     paths:
       - landing.template
       - landing.css
+      - badge-login.template
+      - android.template
+      - style.css
       - build-from-readme.ps1
 
 permissions:

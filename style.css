@@ -68,3 +68,28 @@ body.doc { background: radial-gradient(900px 420px at 80% 0%, rgba(26, 163, 255,
 .markdown-body blockquote p, .markdown-body blockquote li { font-size: 16px; font-style: normal; color: #f2f6fb; }
 .story button { font-family: inherit; }
 .markdown-body .ctas { margin: 0 0 24px; }
+/* the pages that sell a feature (badge-login.template, android.template) and the boxes that lead to them */
+.markdown-body .status, .markdown-body .soon { margin: 0 0 18px; padding: 12px 18px; border: 1px solid var(--blue); border-radius: 12px; background: rgba(26, 163, 255, .10); }
+.markdown-body .status strong, .markdown-body .soon strong { display: inline-block; margin-right: 10px; padding: 2px 12px; border-radius: 999px; background: #fff; color: #040608; font-weight: 800; }
+.markdown-body .soon { padding: 18px 22px; font-size: 18px; border-width: 2px; }
+.markdown-body .soon strong { font-size: 20px; text-transform: uppercase; }
+.markdown-body .price { font-size: 19px; font-weight: 700; margin-top: 18px; }
+.markdown-body .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 16px; }
+.markdown-body .tiles > div { padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: #0a1017; }
+.markdown-body .tiles h3 { margin: 0 0 6px; font-size: 17px; }
+.markdown-body .tiles p { margin: 0; color: var(--muted); font-size: 15px; }
+.markdown-body figure { margin: 18px 0; text-align: center; }
+.markdown-body figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.markdown-body .phones { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+.markdown-body .phones figure { width: 260px; max-width: 46%; }
+.markdown-body .phones img { border: 1px solid var(--line); border-radius: 22px; }
+.markdown-body .fine { color: var(--muted); font-size: 14px; text-align: center; }
+.markdown-body .btn, .markdown-body .btn:hover { color: #040608; text-decoration: none; }
+.markdown-body .btn-ghost, .markdown-body .btn-ghost:hover { color: var(--text); }
+.markdown-body .btn-soon { background: transparent; border: 2px dashed var(--blue); color: var(--text) !important; cursor: default; }
+.markdown-body .btn-soon:hover { transform: none; filter: none; }
+.markdown-body .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.markdown-body .promo { margin: 0 0 24px; padding: 18px 22px; border: 1px solid var(--blue); border-radius: 14px; background: rgba(26, 163, 255, .08); }
+.markdown-body .promo p { margin: 0 0 6px; }
+.markdown-body .promo p:last-child { margin: 0; }
+@media (max-width: 720px) { .markdown-body .tiles { grid-template-columns: 1fr; } .markdown-body table { display: block; overflow-x: auto; } }

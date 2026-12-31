@@ -68,6 +68,19 @@
 <section class="block">
   <div class="wrap block-in reveal">
     <div class="block-text">
+      <p class="eyebrow">Badge &middot; PIN &middot; QR card &middot; {{PIN_STATUS}}</p>
+      <h2>Change user in seconds. <span class="grad">Type no password.</span></h2>
+      <p>For wards, warehouses, tills and shift work: each person shows a badge or types a PIN on the shared thin client, and their Windows desktop opens.</p>
+      <p>{{PIN_PRICE}}</p>
+      <a href="{{SITE}}thin-client-badge-login.html">Badge and PIN login &rarr;</a>
+    </div>
+    <div class="shot"><img src="{{SITE}}img/signin-people.png" alt="People who sign in with a PIN, a badge or a QR card, in the OpenThinRDP Manager" width="728" height="600" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap block-in reveal">
+    <div class="block-text">
       <p class="eyebrow">RDP over UDP</p>
       <h2>TCP freezes. <span class="grad">UDP keeps moving.</span></h2>
       <p>On a bad Wi-Fi or a busy line the screen keeps moving, where TCP stops.</p>
@@ -81,7 +94,7 @@
   </div>
 </section>
 
-<section class="block alt">
+<section class="block">
   <div class="wrap block-in reveal">
     <div class="block-text">
       <p class="eyebrow">The free manager</p>
@@ -93,7 +106,7 @@
   </div>
 </section>
 
-<section class="block">
+<section class="block alt">
   <div class="wrap block-in reveal">
     <div class="block-text">
       <p class="eyebrow">Hardware</p>
@@ -104,6 +117,15 @@
     <div class="chips">
       <span>Dell Wyse 5070</span><span>HP t630</span><span>HP t730</span><span>Lenovo ThinkCentre</span><span>Fujitsu Futro</span><span>IGEL UD</span><span>Dell OptiPlex</span><span>Intel NUC</span><span>any laptop</span><span>Raspberry Pi 4</span><span>Hyper-V, Proxmox, VMware</span>
     </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow center reveal">
+    <p class="eyebrow center">Android &middot; Coming soon</p>
+    <h2 class="center">Your Windows desktop <span class="grad">in your pocket.</span></h2>
+    <p>An RDP app for phones, tablets and Chromebooks: one QR code from the manager, a VPN inside the app, RDP over UDP. {{APP_PRICE}}</p>
+    <p><a href="{{SITE}}android.html">OpenThinRDP for Android &rarr;</a></p>
   </div>
 </section>
 
@@ -124,7 +146,7 @@
       <article><h3>For a company</h3><p>The manager writes every stick, updates every device, watches the servers.</p><a class="btn" href="{{MGR}}">&#11015; OpenThinRDP Manager</a></article>
       <article><h3>Just the image</h3><p>The ISO for any 64-bit PC: live from a stick, or installed.</p><a class="btn btn-ghost" href="{{ISO}}">&#11015; OpenThinRDP {{VER}}</a></article>
     </div>
-    <p class="fine center">Free, and it stays free. It saves you licences? <a href="https://liberapay.com/Ceschi-Ops">Liberapay</a> &middot; <a href="https://paypal.me/openthinrdp">PayPal</a></p>
+    <p class="fine center">The thin client and the manager are free, and stay free. It saves you licences? <a href="https://liberapay.com/Ceschi-Ops">Liberapay</a> &middot; <a href="https://paypal.me/openthinrdp">PayPal</a></p>
   </div>
 </section>
 

@@ -1,0 +1,68 @@
+<p class="soon"><strong>Coming soon</strong> OpenThinRDP for Android is in the making. It will be set up with the next OpenThinRDP Manager.</p>
+<h1>Your Windows desktop on your phone: an Android RDP app with the VPN built in</h1>
+<p><strong>Scan one QR code. Type your Windows password. Work.</strong> OpenThinRDP for Android brings your Windows Remote
+Desktop to phones, tablets and Chromebooks. The manager fills in the address, the VPN and the settings of your site: nobody
+types a server name, a port or a key.</p>
+<div class="ctas"><span class="btn btn-soon">Coming soon</span><a class="btn btn-ghost" href="{{MGR}}">Get the manager</a><a class="btn btn-ghost" href="{{THIN}}">Get the thin client</a></div>
+<p class="price">{{APP_PRICE}}</p>
+<div class="phones">
+<figure><img src="{{SITE}}img/android-new-connection.png" alt="OpenThinRDP for Android, new connection: PC address, user name, password, domain and broker" width="432" height="960" loading="lazy"><figcaption>A connection.</figcaption></figure>
+<figure><img src="{{SITE}}img/android-vpn.png" alt="OpenThinRDP for Android, WireGuard VPN settings inside the app" width="432" height="960" loading="lazy"><figcaption>WireGuard, inside the app.</figcaption></figure>
+</div>
+<p class="fine">Screens of a test version with test data.</p>
+
+<h2 id="set-up">Set up by one QR code</h2>
+<ul>
+<li><strong>The manager shows a QR code and a PIN</strong>: scan, type the PIN, and the phone has its connection, its VPN and the settings of your site.</li>
+<li><strong>A new phone</strong>: export the configuration to a file protected by a password and import it there.</li>
+<li><strong>Several sites in one app</strong> (coming in 0.3.0): the office and your PC at home, each with its own licence, its own VPN and its own connections.</li>
+</ul>
+
+<h2 id="connection">A connection that holds</h2>
+<ul>
+<li><strong>WireGuard VPN inside the app</strong>, used only for the connection: the rest of the phone stays on its network. No second app.</li>
+<li><strong>RDP over UDP</strong>, also inside the VPN, and TCP where UDP is blocked.</li>
+<li><strong>A lost network does not lose your work</strong>: it reconnects by itself to the same Windows session.</li>
+<li><strong>Turn the PC on</strong> (Wake-on-LAN) from the sign-in page, on the office network.</li>
+</ul>
+
+<h2 id="password">Your password, your fingerprint</h2>
+<p>Tick <em>Remember the password</em> and the next time a fingerprint, your face or the screen lock fills it in. Your site
+can switch this off.</p>
+
+<h2 id="touch">Windows, made for fingers</h2>
+<ul>
+<li><strong>One finger scrolls</strong> like a mouse wheel; long press and drag selects.</li>
+<li><strong>Three fingers switch windows</strong>: sideways is Alt+Tab, up is Win+Tab, down shows the desktop.</li>
+<li><strong>Touchpad mode</strong> moves the pointer the way a laptop does.</li>
+<li><strong>A key bar you arrange yourself</strong>: Esc, Tab, Ctrl, Alt, the Windows key, copy, paste and more.</li>
+<li><strong>Physical keyboard and mouse</strong>, DeX and Chromebooks: shortcuts, wheel and right click.</li>
+<li><strong>Foldables and rotation</strong>: the desktop takes the new size of the screen.</li>
+<li><strong>A shortcut on the home screen</strong> opens one connection with a tap.</li>
+</ul>
+
+<h2 id="files">Files, printing, clipboard, sound</h2>
+<ul>
+<li><strong>A folder of the phone is a drive in Windows</strong>: copy files both ways.</li>
+<li><strong>Share with OpenThinRDP</strong> from any app, and the file is there for your PC.</li>
+<li><strong>Print to PDF</strong> from Windows to the phone, with the PDF printer driver Windows already has.</li>
+<li><strong>Clipboard with text, images and files</strong>, both ways.</li>
+<li><strong>Sound and microphone</strong>, switched on connection by connection.</li>
+</ul>
+<p>Your site decides: files can be switched off for its phones from the manager. The rules of your Windows domain count too.</p>
+
+<h2 id="licence">Licensed per site</h2>
+<p>{{APP_PRICE}} Each site has its own licence, and each phone takes its settings from the QR code of its site.</p>
+<p>The app speaks seven languages, needs Android 10 or later and is installed from its APK.</p>
+
+<h2 id="faq">Questions</h2>
+<div id="faq-list">
+<h3>Is there an RDP app for Android with a built-in VPN?</h3>
+<p>OpenThinRDP for Android has WireGuard inside the app, used only for its own Remote Desktop connection. It is coming soon.</p>
+<h3>Can I reach both my office and my PC at home?</h3>
+<p>Yes, from version 0.3.0: several sites in one app, each with its own licence, VPN and connections.</p>
+<h3>Can I download it now?</h3>
+<p>It comes soon, set up with the next OpenThinRDP Manager. Meanwhile get the manager and the thin client ready.</p>
+<h3>What does it cost?</h3>
+<p>{{APP_PRICE}}</p>
+</div>

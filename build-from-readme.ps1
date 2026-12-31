@@ -1,6 +1,6 @@
 # Builds https://openthinrdp.com/ from the documents published on GitHub, so the site is never a second copy
 # of the documentation: the text rendered by GitHub itself, links pointing to the pages of the site or to GitHub.
-# The pages are listed in $site_pages below. English only (decided 13/10; the Italian pages were removed on 20/10), because a
+# The pages are listed in $site_pages below (badge-login.template and android.template are written by hand). English only (decided 13/10; the Italian pages were removed on 20/10), because a
 # translation lags behind and says wrong things. Then llms-full.txt (the main documents whole, for AI assistants) and sitemap.xml.
 # Run it after every release (or change of those documents), then commit and push this folder.
 #   powershell -ExecutionPolicy Bypass -File build-from-readme.ps1
@@ -12,6 +12,12 @@ $gh = 'C:\Program Files\GitHub CLI\gh.exe'
 if (-not (Test-Path -LiteralPath $gh)) { $gh = 'gh' }   # the GitHub runner of .github/workflows/build.yml: gh on the PATH
 $repo = 'OpenThinRdp/openthinrdp'; $blob = "https://github.com/$repo/blob/main"; $raw = "https://raw.githubusercontent.com/$repo/main"
 $site = 'https://openthinrdp.com/'
+# the state and the price of the two paid features, said here and nowhere else: the pages, the boxes and the home take
+# them from these lines. When the sign-in leaves the beta, change $pinStatus and $pinPrice
+$pinStatus = 'Beta'
+$pinPrice = 'Annual subscription per site: it unlocks the feature for the whole site. Free during the beta, until the end of February 2027.'
+$appPrice = 'Annual subscription per site.'
+$pinPage = 'thin-client-badge-login.html'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ver = (& $gh api "repos/$repo/releases/latest" --jq .tag_name) -replace '^v', ''
 $otrVer = $ver
@@ -224,6 +230,12 @@ $site_pages = @(
   @{ Doc = 'README.md'; Repo = 'OpenThinRdp/openthinrdp-manager'; Url = 'manager.html'; Lang = 'en'; Faq = $true
      Title = "Free RDS, Hyper-V and Proxmox health check tool"; Name = "Free Hyper-V, Proxmox and Remote Desktop health check"
      Desc = 'Find what is broken in Hyper-V, Proxmox, vSphere, Remote Desktop, Citrix, Veeam and certificates before users call. Free, no agent, no server.' }
+  @{ Doc = 'badge-login.template'; Url = 'thin-client-badge-login.html'; Lang = 'en'; Local = $true; Faq = $true
+     Title = 'Thin client badge, PIN and QR card login &#8211; OpenThinRDP'; Name = 'Badge, PIN and QR card login'
+     Desc = 'RFID badge, PIN or QR card login for shared RDP thin clients and workstations: fast user switching, no password typed in front of others.' }
+  @{ Doc = 'android.template'; Url = 'android.html'; Lang = 'en'; Local = $true; Faq = $true
+     Title = 'Android RDP app with WireGuard VPN built in &#8211; OpenThinRDP'; Name = 'Android app'
+     Desc = 'Windows Remote Desktop on Android, coming soon: set up by one QR code, WireGuard inside the app, RDP over UDP, files and printing.' }
   @{ Doc = 'docs/manager.md'; Url = 'manager-guide.html'; Lang = 'en'
      Title = "OpenThinRDP Manager guide: Health Center and fleet"; Name = "OpenThinRDP Manager guide"
      Desc = 'The free OpenThinRDP Manager in full: Health Center for Hyper-V, Proxmox, vSphere, RDS and SQL, certificates, thin client updates, jobs and the vault.' }
@@ -310,17 +322,19 @@ foreach ($p in $site_pages) {
 # the name of a page in the breadcrumb and in "Read next": its Name, else its title up to the dash
 function Get-PageName($p) { if ($p.Name) { $p.Name } else { ($p.Title -split ' &#8211; ')[0] } }
 # where each page sits on the site (the breadcrumb) and the pages offered at its end
-$section = @{ 'home.html' = 'At home'; 'business.html' = 'For companies'; 'getting-started.html' = 'For companies'; 'replace-dell-thinos.html' = 'For companies'
+$section = @{ 'thin-client-badge-login.html' = 'For companies'; 'android.html' = 'Manager'; 'home.html' = 'At home'; 'business.html' = 'For companies'; 'getting-started.html' = 'For companies'; 'replace-dell-thinos.html' = 'For companies'
   'proxmox-vmware-thin-client.html' = 'For companies'; 'used-thin-client.html' = 'For companies'; 'old-pc-thin-client.html' = 'For companies'
   'raspberry-pi-thin-client.html' = 'At home'; 'manager.html' = 'Manager'; 'manager-guide.html' = 'Manager'
   'settings.html' = 'Guides'; 'management.html' = 'Guides'; 'cant-connect.html' = 'At home'; 'pc.html' = 'At home'
   'igel-alternative.html' = 'For companies'; 'hp-thinpro-alternative.html' = 'For companies'; 'linux-thin-client.html' = 'For companies'; 'rdp-thin-client.html' = 'For companies'
   'freerdp-kiosk.html' = 'For companies'; 'zero-client.html' = 'For companies' }
 $related = @{
+  'thin-client-badge-login.html' = 'business.html', 'manager-guide.html', 'android.html'
+  'android.html' = 'manager.html', 'thin-client-badge-login.html', 'business.html'
   'home.html' = 'pc.html', 'cant-connect.html', 'raspberry-pi-thin-client.html'
   'cant-connect.html' = 'pc.html', 'home.html', 'faq.html'
   'pc.html' = 'cant-connect.html', 'home.html', 'privacy.html'
-  'business.html' = 'getting-started.html', 'manager.html', 'igel-alternative.html'
+  'business.html' = 'thin-client-badge-login.html', 'getting-started.html', 'manager.html'
   'getting-started.html' = 'business.html', 'manager-guide.html', 'hardware.html'
   'used-thin-client.html' = 'hardware.html', 'replace-dell-thinos.html', 'old-pc-thin-client.html'
   'old-pc-thin-client.html' = 'used-thin-client.html', 'home.html', 'getting-started.html'
@@ -335,10 +349,10 @@ $related = @{
   'zero-client.html' = 'rdp-thin-client.html', 'used-thin-client.html', 'igel-alternative.html'
   'hardware.html' = 'used-thin-client.html', 'old-pc-thin-client.html', 'raspberry-pi-thin-client.html'
   'udp.html' = 'linux-thin-client.html', 'features.html', 'freerdp-kiosk.html'
-  'features.html' = 'udp.html', 'manager.html', 'business.html'
+  'features.html' = 'thin-client-badge-login.html', 'udp.html', 'manager.html'
   'replace-dell-thinos.html' = 'igel-alternative.html', 'hp-thinpro-alternative.html', 'used-thin-client.html'
   'proxmox-vmware-thin-client.html' = 'business.html', 'manager.html', 'getting-started.html'
-  'manager.html' = 'manager-guide.html', 'business.html', 'getting-started.html'
+  'manager.html' = 'manager-guide.html', 'thin-client-badge-login.html', 'android.html'
   'manager-guide.html' = 'manager.html', 'getting-started.html', 'business.html'
   'privacy.html' = 'faq.html', 'features.html', 'business.html'
   'stories.html' = 'igel-alternative.html', 'hardware.html', 'business.html'
@@ -348,7 +362,7 @@ $related = @{
   'management.html' = 'settings.html', 'manager-guide.html', 'guides.html'
 }
 # the same menu and footer on the home page and on every other page
-$navLinks = '<a href="{0}home.html">At home</a><a href="{0}business.html">For companies</a><a href="{0}manager.html">Free manager</a><a href="{0}guides.html">Guides</a><a href="{0}features.html">Features</a><a href="{0}faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>' -f $site
+$navLinks = '<a href="{0}home.html">At home</a><a href="{0}business.html">For companies</a><a href="{0}manager.html">Free manager</a><a href="{0}thin-client-badge-login.html">Badge login</a><a href="{0}android.html">Android app</a><a href="{0}guides.html">Guides</a><a href="{0}features.html">Features</a><a href="{0}faq.html">FAQ</a><a href="https://github.com/OpenThinRdp/openthinrdp">GitHub</a>' -f $site
 function Get-Nav([string]$iso) {
 @"
 <header class="nav">
@@ -367,8 +381,8 @@ $footHtml = @"
     <div><a class="brand" href="$site"><img src="${site}img/icon.png" alt="" width="24" height="24"><span>OpenThin<b>RDP</b></span></a>
       <p>The first open source thin client with RDP over UDP, and a free manager for the servers behind it. Release $ver.</p></div>
     <div class="foot-cols">
-      <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}stories.html">Stories</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">After Windows 10</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a></nav>
-      <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
+      <nav aria-label="For you"><b>For you</b><a href="${site}home.html">At home</a><a href="${site}business.html">For companies</a><a href="${site}stories.html">Stories</a><a href="${site}used-thin-client.html">Used thin clients</a><a href="${site}old-pc-thin-client.html">After Windows 10</a><a href="${site}raspberry-pi-thin-client.html">Raspberry Pi</a><a href="${site}android.html">Android app (coming soon)</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="${site}features.html">Features</a><a href="${site}thin-client-badge-login.html">Badge and PIN login</a><a href="${site}udp.html">RDP over UDP</a><a href="${site}hardware.html">Hardware</a><a href="${site}proxmox-vmware-thin-client.html">Proxmox and VMware</a></nav>
       <nav aria-label="Alternatives"><b>Alternatives</b><a href="${site}alternatives.html">Compare</a><a href="${site}igel-alternative.html">IGEL OS alternative</a><a href="${site}replace-dell-thinos.html">Dell ThinOS alternative</a><a href="${site}hp-thinpro-alternative.html">HP ThinPro alternative</a><a href="${site}linux-thin-client.html">Linux thin client</a><a href="${site}rdp-thin-client.html">RDP thin client</a><a href="${site}freerdp-kiosk.html">FreeRDP kiosk</a><a href="${site}zero-client.html">Zero client</a></nav>
       <nav aria-label="Manager"><b>Manager</b><a href="${site}manager.html">The manager</a><a href="${site}manager-guide.html">Manager guide</a></nav>
       <nav aria-label="Resources"><b>Resources</b><a href="${site}guides.html">Guides</a><a href="${site}getting-started.html">Getting started</a><a href="${site}settings.html">Every setting</a><a href="${site}management.html">Managing the fleet</a><a href="${site}faq.html">FAQ</a><a href="${site}privacy.html">Privacy</a><a href="${site}changelog.html">Changelog</a></nav>
@@ -488,9 +502,33 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 '@
 
+# the words of the two paid features and the downloads, into a page written here
+function Set-Words([string]$html) {
+  $html = $html.Replace('{{SITE}}', $site).Replace('{{MGR}}', $mgr).Replace('{{THIN}}', $thin)
+  $html = $html.Replace('{{PIN_STATUS}}', $pinStatus).Replace('{{PIN_PRICE}}', $pinPrice).Replace('{{APP_PRICE}}', $appPrice)
+  if ($html -match '\{\{[A-Z_]+\}\}') { throw "a {{...}} left: $($Matches[0])" }
+  $html
+}
+# FAQPage structured data of a page written here: the questions of <div id="faq-list">
+function Get-HtmlFaqJson([string]$html) {
+  $list = [regex]::Match($html, '(?s)<div id="faq-list">(.*?)</div>').Groups[1].Value
+  $items = foreach ($m in [regex]::Matches($list, '(?s)<h3[^>]*>(.+?)</h3>\s*<p>(.+?)</p>')) {
+    [ordered]@{ '@type' = 'Question'; name = [Net.WebUtility]::HtmlDecode($m.Groups[1].Value)
+      acceptedAnswer = [ordered]@{ '@type' = 'Answer'; text = [Net.WebUtility]::HtmlDecode(($m.Groups[2].Value -replace '<[^>]+>', '')) } }
+  }
+  if (-not @($items).Count) { throw 'no question in faq-list' }
+  ConvertTo-Json ([ordered]@{ '@context' = 'https://schema.org'; '@type' = 'FAQPage'; mainEntity = @($items) }) -Depth 6 -Compress
+}
+$thin = "https://github.com/$repo/releases"
+$promoHtml = "<div class=`"promo`"><p><strong><a href=`"$site$pinPage`">Shared workstations: sign in with a badge, a PIN or a QR card</a></strong></p><p>$pinPrice</p><p><a href=`"${site}android.html`">OpenThinRDP for Android, the RDP app with the VPN inside: coming soon</a></p></div>"
+
 function Build-Page($p) {
   $t = $ui[$p.Lang]
   $file = if ($p.Url -eq '' -or $p.Url.EndsWith('/')) { $p.Url + 'index.html' } else { $p.Url }
+  if ($p.Local) {
+    $md = ''
+    $body = Set-Words ([IO.File]::ReadAllText((Join-Path $here $p.Doc), $utf8))
+  } else {
   $md = Get-Doc $p.Doc
   $tmp = [IO.Path]::GetTempFileName(); [IO.File]::WriteAllText($tmp, $md, $utf8)
   # mode=markdown, not gfm: gfm (the mode of issue comments) turns every line break of the source into <br>, cutting
@@ -518,6 +556,7 @@ function Build-Page($p) {
     $s = (($s0 -replace '[^\p{L}\p{Nd}\s_-]', '') -replace '\s', '-')
     if ($seen.ContainsKey($s)) { $seen[$s]++; $s = "$s-$($seen[$s])" } else { $seen[$s] = 0 }
     "<h$($m.Groups[1].Value) id=`"$s`" dir=`"auto`">$($m.Groups[2].Value)</h$($m.Groups[1].Value)>" }, 'Singleline')
+  }
   # the models by brand: a search box over every table of the section, before its first brand
   # the stories: their form under "Tell your story"
   if ($p.Url -eq 'stories.html') {
@@ -538,6 +577,12 @@ function Build-Page($p) {
     $buttons = "<div class=`"ctas`"><a class=`"btn`" href=`"$($top[0])`">&#11015; $($top[1])</a><a class=`"btn btn-ghost`" href=`"#$($top[2])`">How it works</a></div>"
     $body = $re.Replace($body, { param($m) $m.Value + "`n" + $buttons }, 1)
   }
+  # the boxes that lead to the pages of the two paid features, under the title (and the download) of the main pages
+  if ($p.Url -in 'business.html', 'features.html', 'manager.html', 'manager-guide.html') {
+    $re = [regex]$(if ($top) { '</h1>[\s\S]*?</div>\s*<div class="ctas">[\s\S]*?</div>' } else { '</h1>[\s\S]*?</div>' })
+    if (-not $re.IsMatch($body)) { throw "$($p.Url): no title to put the box under" }
+    $body = $re.Replace($body, { param($m) $m.Value + "`n" + $promoHtml }, 1)
+  }
   $url = $site + $p.Url
   $alt = ''; $other = ''
   if ($p.ContainsKey('Alt') -and ($site_pages | Where-Object { $_.Url -eq $p.Alt -and $_.Doc -ne $p.Doc })) {
@@ -548,8 +593,9 @@ function Build-Page($p) {
   } elseif ($p.Lang -eq 'it') {
     $other = "<a href=`"$site`" hreflang=`"en`">$($t.Other)</a>"
   }
-  $faqLd = if ($p.Faq) { "<script type=`"application/ld+json`">" + (Get-FaqJson $md) + "</script>" } else { '' }
-  $footer = $t.Footer -f "<a href=`"$blob/$doc`">$doc</a>", $repo
+  $faqLd = if ($p.Faq) { "<script type=`"application/ld+json`">" + $(if ($p.Local) { Get-HtmlFaqJson $body } else { Get-FaqJson $md }) + "</script>" } else { '' }
+  $footer = if ($p.Local) { "Questions and ideas: <a href=`"https://github.com/$repo/discussions`">discussions on GitHub</a> or <a href=`"mailto:info@openthinrdp.com`">info@openthinrdp.com</a>." }
+    else { $t.Footer -f "<a href=`"$blob/$doc`">$doc</a>", $repo }
   # breadcrumb: Home > the part of the site > this page, on the page and as BreadcrumbList for search engines
   $name = Get-PageName $p
   $crumbs = @(@{ n = 'Home'; u = $site })
@@ -566,6 +612,18 @@ function Build-Page($p) {
     "<a href=`"$site$r`"><b>$(Get-PageName $q)</b><span>$d</span></a>" } }
   $relHtml = if ($rel) { "<section class=`"related`"><div class=`"wrap`"><p class=`"eyebrow`">Read next</p><div class=`"rel`">$($rel -join '')</div></div></section>" } else { '' }
   $cta = if ($p.ContainsKey('Repo')) { "<h2>Know what is broken before your users call.</h2><p class=`"fine`">Free, nothing to install, no agent: download, extract, run.</p><div class=`"ctas center`"><a class=`"btn`" href=`"https://github.com/$repo/releases/latest`">&#11015; Download the manager</a><a class=`"btn btn-ghost`" href=`"${site}manager-guide.html`">The guide</a></div>" } else { "<h2>Your thin client, set up by itself.</h2><p class=`"fine`">Free. The tool writes the USB stick already pointed at your PC or your broker: boot, sign in, your Windows desktop.</p><div class=`"ctas center`"><a class=`"btn`" href=`"$asst`">&#11015; At home: the Assistant</a><a class=`"btn`" href=`"$mgr`">&#11015; For a company: the manager</a><a class=`"btn btn-ghost`" href=`"$iso`">Just the ISO</a></div>" }
+  # what search engines read of the program of the page; not for a page written here: neither a free program nor one to
+  # download yet
+  $swLd = if ($p.Local) { '' } else { @"
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"$(if ($p.ContainsKey('Repo')) { 'OpenThinRDP Manager' } else { 'OpenThinRDP' })","applicationCategory":"$(if ($p.ContainsKey('Repo')) { 'UtilitiesApplication' } else { 'OperatingSystem' })",
+ "operatingSystem":"$(if ($p.ContainsKey('Repo')) { 'Windows' } else { 'Debian 13 (Linux)' })","softwareVersion":"$ver","license":"https://github.com/$repo/blob/main/$(if ($p.ContainsKey('Repo')) { 'LICENSE.md' } else { 'LICENSE' })",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"$site",
+ "downloadUrl":"https://github.com/$repo/releases/latest","codeRepository":"https://github.com/$repo"}
+</script>
+"@ }
+  if ($p.Url -eq $pinPage) { $cta = "<h2>Give your people a badge instead of a password.</h2><p class=`"fine`">$pinPrice</p><div class=`"ctas center`"><a class=`"btn`" href=`"$thin`">&#11015; The thin client</a><a class=`"btn btn-ghost`" href=`"$mgr`">&#11015; The manager</a></div>" }
+  if ($p.Url -eq 'android.html') { $cta = "<h2>Coming soon. Get your site ready.</h2><p class=`"fine`">$appPrice</p><div class=`"ctas center`"><a class=`"btn`" href=`"$mgr`">&#11015; The manager</a><a class=`"btn btn-ghost`" href=`"$thin`">The thin client</a></div>" }
   $html = @"
 <!doctype html>
 <html lang="$($p.Lang)">
@@ -592,12 +650,7 @@ $alt
 <link rel="stylesheet" href="${site}landing.css">
 <link rel="stylesheet" href="${site}style.css">
 <script type="application/ld+json">$crumbLd</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"$(if ($p.ContainsKey('Repo')) { 'OpenThinRDP Manager' } else { 'OpenThinRDP' })","applicationCategory":"$(if ($p.ContainsKey('Repo')) { 'UtilitiesApplication' } else { 'OperatingSystem' })",
- "operatingSystem":"$(if ($p.ContainsKey('Repo')) { 'Windows' } else { 'Debian 13 (Linux)' })","softwareVersion":"$ver","license":"https://github.com/$repo/blob/main/$(if ($p.ContainsKey('Repo')) { 'LICENSE.md' } else { 'LICENSE' })",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"$site",
- "downloadUrl":"https://github.com/$repo/releases/latest","codeRepository":"https://github.com/$repo"}
-</script>
+$swLd
 $faqLd
 </head>
 <body class="doc">
@@ -635,8 +688,8 @@ $script:otherRepo = $false
 $homePage = $site_pages | Where-Object { $_.Url -eq '' }
 # the banner of the home: to the 0.5.0 in the changelog once it is there, else to the top of the page
 $news = if ([IO.File]::ReadAllText((Join-Path $here 'changelog.html')) -match 'id="(050-[^"]*)"') { '#' + $Matches[1] } else { '' }
-$land = [IO.File]::ReadAllText((Join-Path $here 'landing.template')).Replace('{{TITLE}}', $homePage.Title).Replace('{{DESC}}', $homePage.Desc).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{NEWS}}', $news).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
-if ($land -match 'noindex|\{\{[A-Z]+\}\}') { throw "index.html: noindex or a {{...}} left: $($Matches[0])" }
+$land = [IO.File]::ReadAllText((Join-Path $here 'landing.template')).Replace('{{TITLE}}', $homePage.Title).Replace('{{DESC}}', $homePage.Desc).Replace('{{NAV}}', (Get-Nav $iso)).Replace('{{NEWS}}', $news).Replace('{{FOOT}}', $footHtml).Replace('{{SITE}}', $site).Replace('{{VER}}', $ver).Replace('{{ISO}}', $iso).Replace('{{MGR}}', $mgr).Replace('{{ASSIST}}', $asst).Replace('{{PIN_PRICE}}', $pinPrice).Replace('{{APP_PRICE}}', $appPrice).Replace('{{PIN_STATUS}}', $pinStatus).Replace('{{DOWNLOADS}}', $downloads).Replace('{{MODELS}}', $models)
+if ($land -match 'noindex|\{\{[A-Z_]+\}\}') { throw "index.html: noindex or a {{...}} left: $($Matches[0])" }
 [IO.File]::WriteAllText((Join-Path $here 'index.html'), $land, $utf8); "index.html: landing, release $ver"
 # 404.html: GitHub Pages shows it for any address that does not exist; the menu and the ways in, not a dead end
 $nf = @"
@@ -672,6 +725,8 @@ foreach ($d in $fullDocs) { $full += "`n`n---`n`n<!-- $blob/$d -->`n`n" + (Get-D
 # sitemap.xml: every page with the day its document last changed on GitHub (today on every page at every build told
 # Google the dates mean nothing), with its other language
 function Get-DocDate($p) {
+  # a page written here: the day of its last commit, today when not committed yet
+  if ($p.Local) { $d = [string](& git -C $here log -1 --format=%cs -- $p.Doc); if ($d -match '^\d{4}-\d\d-\d\d$') { return $d }; return $today }
   $r = if ($p.ContainsKey('Repo')) { $p.Repo } else { 'OpenThinRdp/openthinrdp' }
   $d = try { [string](& $gh api "repos/$r/commits?path=$($p.Doc)&per_page=1" --jq '.[0].commit.committer.date') } catch { '' }
   $d = if ($d -match '^\d{4}-\d\d-\d\d') { $Matches[0] } else { $today }

@@ -198,3 +198,7 @@ blockquote footer { color: var(--muted); font-size: 14px; }
 .cards.c2 { grid-template-columns: 1fr 1fr; } .cards.c4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .cards.c4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .cards.c2, .cards.c4 { grid-template-columns: 1fr; } }
+/* nine entries in the menu: one line each, the button with the menu earlier */
+.nav nav { gap: 18px; } .nav nav a { white-space: nowrap; }
+@media (max-width: 1100px) { .nav nav { display: none; } .nav .btn-sm { margin-left: auto; } .menu { display: block; } .menu nav { display: flex; } }
+@media (max-width: 480px) { .nav .btn-sm { display: none; } .menu { margin-left: auto; } }

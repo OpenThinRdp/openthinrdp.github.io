@@ -48,6 +48,7 @@ HP HP ProDesk 400 G6 SFF
 HP HP ProDesk 5 G1i Thin Client
 HP HP ProOne 440 23.8 inch G9 All-in-One Desktop PC
 HP HP ProOne 600 G5 21.5-in All-in-One
+HP HP Spectre x360 Convertible 13-w0XX
 HP HP t530 Thin Client
 HP HP ZBook Firefly 16 inch G9 Mobile Workstation PC
 HP t520

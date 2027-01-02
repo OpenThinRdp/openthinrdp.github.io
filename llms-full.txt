@@ -1179,7 +1179,7 @@ were in use; **starts** means it started and got a network, without a session ye
 | Lenovo type 3701 |  | &#9989; works: Windows desktop reached, Wi-Fi |
 | Lenovo type 80LT |  | &#9989; works: Windows desktop reached |
 | Lenovo type 80TF |  | &#9989; works: Windows desktop reached |
-| Lenovo type 81DM |  | starts and gets a network; no session yet |
+| Lenovo type 81DM |  | &#9989; works: Windows desktop reached |
 | Lenovo type 9728 |  | &#9989; works: Windows desktop reached |
 | Lenovo type S01P |  | &#9989; works: Windows desktop reached |
 
